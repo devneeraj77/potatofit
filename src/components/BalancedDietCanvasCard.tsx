@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import { Check, Download, Palette } from "lucide-react";
+import { Check, Download, FileDown, Palette } from "lucide-react";
 import type {
   BalancedDietAgePlan,
   DietPreference,
@@ -337,11 +337,15 @@ function renderBalancedDietCanvas(
 interface BalancedDietCanvasCardProps {
   plan: BalancedDietAgePlan;
   dietPreference: DietPreference;
+  onDownloadPdf?: () => void;
+  pdfExported?: boolean;
 }
 
 export default function BalancedDietCanvasCard({
   plan,
   dietPreference,
+  onDownloadPdf,
+  pdfExported = false,
 }: BalancedDietCanvasCardProps) {
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const [theme, setTheme] = useState<CardThemeId>("obsidian");
@@ -378,9 +382,9 @@ export default function BalancedDietCanvasCard({
   };
 
   return (
-    <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-4">
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div className="space-y-0.5">
+    <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-6 space-y-4">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="space-y-0.5 min-w-0">
           <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
             Static Printable Reference Card · {plan.sanskrit} ({plan.ageRange})
           </p>
@@ -391,13 +395,13 @@ export default function BalancedDietCanvasCard({
 
         <div className="flex flex-wrap items-center gap-2">
           <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30">
-            <Palette className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72] ml-2 mr-1" />
+            <Palette className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72] ml-1.5 mr-0.5 shrink-0" />
             {(["obsidian", "khadi"] as const).map((t) => (
               <button
                 key={t}
                 type="button"
                 onClick={() => setTheme(t)}
-                className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   theme === t
                     ? "bg-[#f7fe72] text-[#0B0E0C]"
                     : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
@@ -408,20 +412,40 @@ export default function BalancedDietCanvasCard({
             ))}
           </div>
 
+          {onDownloadPdf && (
+            <button
+              type="button"
+              onClick={onDownloadPdf}
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {pdfExported ? (
+                <>
+                  <Check className="w-3.5 h-3.5" />
+                  <span>Downloaded PDF</span>
+                </>
+              ) : (
+                <>
+                  <FileDown className="w-3.5 h-3.5" />
+                  <span>Download Full PDF</span>
+                </>
+              )}
+            </button>
+          )}
+
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {downloaded ? (
               <>
-                <Check className="w-3.5 h-3.5" />
-                <span>Saved Meal Card PNG</span>
+                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
+                <span className="text-emerald-700 dark:text-[#f7fe72]">Saved PNG</span>
               </>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5" />
-                <span>Download Plate Card (PNG)</span>
+                <Download className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                <span>Download Plate (PNG)</span>
               </>
             )}
           </button>

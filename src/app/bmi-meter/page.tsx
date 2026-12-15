@@ -13,9 +13,8 @@ import {
   ShieldCheck,
   SlidersHorizontal,
 } from "lucide-react";
-import PotatoFitLogo from "@/components/PotatoFitLogo";
+import SubpageHeader, { type SubpageNavItem } from "@/components/SubpageHeader";
 import BmiMeterGauge from "@/components/BmiMeterGauge";
-import { ThemeToggleQuick } from "@/components/ThemeToggleGlide";
 import {
   ORIGIN_COUNTRIES,
   getCountryBmiZone,
@@ -48,6 +47,13 @@ const QUICK_PRESETS: QuickPreset[] = [
   { id: "female_ref", label: "Female (58 kg)", gender: "female", age: 27, heightCm: 164, weightKg: 58 },
   { id: "tall", label: "Tall (88 kg)", gender: "male", age: 34, heightCm: 188, weightKg: 88 },
   { id: "youth", label: "Teen (15 yrs)", gender: "female", age: 15, heightCm: 160, weightKg: 50 },
+];
+
+const BMI_METER_NAV: SubpageNavItem[] = [
+  { label: "Balanced Diet", href: "/balanced-diet" },
+  { label: "Weight Guide", href: "/weight-guide" },
+  { label: "Ideal Ages", href: "/ideal-ages" },
+  { label: "Home", href: "/" },
 ];
 
 function BmiMeterContent() {
@@ -287,55 +293,10 @@ function BmiMeterContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
-      {/* Top Bar Contract: 1-row, 3 zones */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0B0E0C]/90 backdrop-blur-xl border-b border-[#D5DDD6] dark:border-[#757761]/25 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          <Link href="/" className="whitespace-nowrap shrink-0">
-            <PotatoFitLogo size="sm" variant="dark" />
-          </Link>
+    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+      <SubpageHeader navItems={BMI_METER_NAV} />
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#37413B] dark:text-[#CBD2C7]">
-            <Link
-              href="/balanced-diet"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Balanced Diet
-            </Link>
-            <Link
-              href="/weight-guide"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Weight Guide
-            </Link>
-            <Link
-              href="/ideal-ages"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Ideal Ages
-            </Link>
-            <Link
-              href="/"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Home
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggleQuick />
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Open Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-10">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         {/* Page Heading & Toolbar */}
         <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#D5DDD6] dark:border-[#757761]/25 pb-6">
           <div className="space-y-2 max-w-3xl">
@@ -353,44 +314,46 @@ function BmiMeterContent() {
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+          <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
             {/* Global Unit Switcher */}
             <div
               role="group"
               aria-label="Measurement Unit Standard"
-              className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30"
+              className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto"
             >
               <button
                 type="button"
                 onClick={() => handleUnitChange("metric")}
                 aria-pressed={unitSystem === "metric"}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   unitSystem === "metric"
                     ? "bg-[#f7fe72] text-[#0B0E0C]"
                     : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                 }`}
               >
-                <Globe className="w-3.5 h-3.5" />
-                <span>Metric (cm · kg)</span>
+                <Globe className="w-3.5 h-3.5 shrink-0" />
+                <span className="sm:hidden">Metric (SI)</span>
+                <span className="hidden sm:inline">Metric (cm · kg)</span>
               </button>
               <button
                 type="button"
                 onClick={() => handleUnitChange("imperial")}
                 aria-pressed={unitSystem === "imperial"}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   unitSystem === "imperial"
                     ? "bg-[#f7fe72] text-[#0B0E0C]"
                     : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                 }`}
               >
-                <span>Imperial (ft/in · lb)</span>
+                <span className="sm:hidden">Imperial</span>
+                <span className="hidden sm:inline">Imperial (ft/in · lb)</span>
               </button>
             </div>
 
             <button
               type="button"
               onClick={handleCopyReport}
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {copied ? (
                 <>
@@ -410,7 +373,7 @@ function BmiMeterContent() {
         {/* Asymmetric Split Instrument Console */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* LEFT 5 COLS: Biometric Controls */}
-          <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 flex flex-col justify-between gap-6">
             <div className="space-y-5">
               <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#757761]/20">
                 <div className="flex items-center gap-2">
@@ -520,7 +483,7 @@ function BmiMeterContent() {
                     max={120}
                     value={parsedAge}
                     onChange={(e) => setAgeInput(e.target.value)}
-                    className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                    className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                   />
                 </div>
               </div>
@@ -556,7 +519,7 @@ function BmiMeterContent() {
                       max={230}
                       value={Math.round(parsedHeightCm)}
                       onChange={(e) => setHeightCmInput(e.target.value)}
-                      className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                     />
                   </div>
                 ) : (
@@ -627,7 +590,7 @@ function BmiMeterContent() {
                       max={200}
                       value={Math.round(parsedWeightKg)}
                       onChange={(e) => setWeightKgInput(e.target.value)}
-                      className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                     />
                   </div>
                 ) : (
@@ -649,7 +612,7 @@ function BmiMeterContent() {
                       max={440}
                       value={Math.round(kgToLb(parsedWeightKg))}
                       onChange={(e) => setWeightLbInput(e.target.value)}
-                      className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                     />
                   </div>
                 )}
@@ -677,7 +640,7 @@ function BmiMeterContent() {
           </div>
 
           {/* RIGHT 7 COLS: Main Semicircular BMI Meter Stage */}
-          <div className="lg:col-span-7 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 sm:p-8 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-7 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-8 flex flex-col justify-between gap-6">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D5DDD6] dark:border-[#757761]/20">
               <div>
                 <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">

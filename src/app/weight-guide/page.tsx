@@ -2,21 +2,18 @@
 
 import React, { useMemo, useState } from "react";
 import dynamic from "next/dynamic";
-import Link from "next/link";
 import {
   Scale,
   Ruler,
   Calendar,
   Flame,
   RotateCcw,
-  ArrowRight,
   CheckCircle2,
   AlertTriangle,
   Info,
 } from "lucide-react";
-import PotatoFitLogo from "@/components/PotatoFitLogo";
 import AgeStageExecutionGuide from "@/components/AgeStageExecutionGuide";
-import { ThemeToggleQuick } from "@/components/ThemeToggleGlide";
+import SubpageHeader, { type SubpageNavItem } from "@/components/SubpageHeader";
 import {
   AGE_LIFE_STAGES,
   buildHeightAgeWeightMatrix,
@@ -27,6 +24,14 @@ import {
   type BodyFrame,
   type TextureStyleId,
 } from "@/lib/weight-guide-data";
+
+const WEIGHT_GUIDE_NAV: SubpageNavItem[] = [
+  { label: "Weight Calculator", href: "#calculator-stage", isAnchor: true },
+  { label: "Height-Age Chart", href: "#height-age-chart", isAnchor: true },
+  { label: "Life Execution", href: "#life-execution-guide", isAnchor: true },
+  { label: "Ideal Ages (1–120)", href: "/ideal-ages" },
+  { label: "Balanced Diet", href: "/balanced-diet" },
+];
 
 const WeightTextureCanvas = dynamic(
   () => import("@/components/WeightTextureCanvas"),
@@ -134,59 +139,8 @@ export default function WeightGuidePage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
-      {/* Top Bar Contract: Brand — Concise Nav Links — Single Primary CTA */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0B0E0C]/90 backdrop-blur-xl border-b border-[#D5DDD6] dark:border-[#757761]/25 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          <Link href="/" className="whitespace-nowrap shrink-0">
-            <PotatoFitLogo size="sm" variant="dark" />
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#37413B] dark:text-[#CBD2C7]">
-            <a
-              href="#calculator-stage"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Weight Calculator
-            </a>
-            <a
-              href="#height-age-chart"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Height-Age Chart
-            </a>
-            <a
-              href="#life-execution-guide"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Life Execution
-            </a>
-            <Link
-              href="/ideal-ages"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Ideal Ages (1–120)
-            </Link>
-            <Link
-              href="/balanced-diet"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Balanced Diet
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggleQuick />
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Open Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+      <SubpageHeader navItems={WEIGHT_GUIDE_NAV} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
         {/* Page Intro Header */}
@@ -208,7 +162,7 @@ export default function WeightGuidePage() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-20"
         >
           {/* Left Control & Telemetry Deck */}
-          <div className="lg:col-span-5 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-6">
+          <div className="lg:col-span-5 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-6">
             <div className="flex items-center justify-between border-b border-[#D5DDD6] dark:border-[#757761]/20 pb-3">
               <div>
                 <h2 className="text-base font-bold text-[#111814] dark:text-white">Biometric Parameters</h2>
@@ -407,7 +361,7 @@ export default function WeightGuidePage() {
           </div>
 
           {/* Right Live Konva Procedural Image Texture Canvas */}
-          <div className="lg:col-span-7">
+          <div className="lg:col-span-7 min-w-0">
             <WeightTextureCanvas
               input={input}
               result={result}
@@ -420,7 +374,7 @@ export default function WeightGuidePage() {
         </section>
 
         {/* 4-Column Tabular Daily Targets Strip */}
-        <section className="grid grid-cols-2 lg:grid-cols-4 gap-4">
+        <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
           <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/25 p-5 space-y-1">
             <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Target Sweet Spot</p>
             <p className="text-2xl font-mono font-black text-[#854D0E] dark:text-[#f7fe72] tabular-nums">

@@ -147,7 +147,7 @@ export default function BiometricFuelStudio({
         {/* LEFT 4 COLUMNS: Wearable & Telemetry Source */}
         <div
           id="wearable-sync"
-          className="lg:col-span-4 border-b lg:border-b-0 lg:border-r border-[#D5DDD6] dark:border-[#1E2923] p-6 flex flex-col justify-between gap-6 bg-[#F8FAF8] dark:bg-[#0E1310] scroll-mt-20"
+          className="lg:col-span-4 min-w-0 border-b lg:border-b-0 lg:border-r border-[#D5DDD6] dark:border-[#1E2923] p-4 sm:p-6 flex flex-col justify-between gap-6 bg-[#F8FAF8] dark:bg-[#0E1310] scroll-mt-20"
         >
           <div className="space-y-5">
             <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#1E2923]">
@@ -216,38 +216,38 @@ export default function BiometricFuelStudio({
               <Activity className="w-4 h-4 text-emerald-700 dark:text-[#10B981]" />
             </div>
 
-            <div className="grid grid-cols-3 gap-3">
-              <div className="bg-white dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3 rounded-sm">
-                <div className="flex items-center gap-1 text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
-                  <Flame className="w-3 h-3 text-[#854D0E] dark:text-[#FACC15]" />
-                  <span>BURN</span>
+            <div className="grid grid-cols-3 gap-2 sm:gap-3">
+              <div className="min-w-0 bg-white dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-2.5 sm:p-3 rounded-sm">
+                <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
+                  <Flame className="w-3 h-3 text-[#854D0E] dark:text-[#FACC15] shrink-0" />
+                  <span className="truncate">BURN</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums mt-1">
+                <p className="font-mono text-base sm:text-lg font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums mt-1">
                   {activeBurnKcal}
                 </p>
-                <p className="font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8]">kcal</p>
+                <p className="font-mono text-[10px] sm:text-[11px] text-[#58645C] dark:text-[#94A3B8]">kcal</p>
               </div>
 
-              <div className="bg-white dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3 rounded-sm">
-                <div className="flex items-center gap-1 text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
-                  <HeartPulse className="w-3 h-3 text-emerald-700 dark:text-[#10B981]" />
-                  <span>RECOV</span>
+              <div className="min-w-0 bg-white dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-2.5 sm:p-3 rounded-sm">
+                <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
+                  <HeartPulse className="w-3 h-3 text-emerald-700 dark:text-[#10B981] shrink-0" />
+                  <span className="truncate">RECOV</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-emerald-700 dark:text-[#10B981] tabular-nums mt-1">
+                <p className="font-mono text-base sm:text-lg font-bold text-emerald-700 dark:text-[#10B981] tabular-nums mt-1">
                   {recoveryScore}%
                 </p>
-                <p className="font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8]">sleep/HRV</p>
+                <p className="font-mono text-[10px] sm:text-[11px] text-[#58645C] dark:text-[#94A3B8] truncate">sleep/HRV</p>
               </div>
 
-              <div className="bg-white dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3 rounded-sm">
-                <div className="flex items-center gap-1 text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
-                  <Droplets className="w-3 h-3 text-sky-600 dark:text-[#38BDF8]" />
-                  <span>WATER</span>
+              <div className="min-w-0 bg-white dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-2.5 sm:p-3 rounded-sm">
+                <div className="flex items-center gap-1 text-[10px] sm:text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
+                  <Droplets className="w-3 h-3 text-sky-600 dark:text-[#38BDF8] shrink-0" />
+                  <span className="truncate">WATER</span>
                 </div>
-                <p className="font-mono text-lg font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums mt-1">
+                <p className="font-mono text-base sm:text-lg font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums mt-1">
                   {calibratedMacros.hydrationL}
                 </p>
-                <p className="font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8]">liters</p>
+                <p className="font-mono text-[10px] sm:text-[11px] text-[#58645C] dark:text-[#94A3B8]">liters</p>
               </div>
             </div>
 
@@ -259,8 +259,8 @@ export default function BiometricFuelStudio({
         </div>
 
         {/* RIGHT 8 COLUMNS: Calibrated Daily Meal Box Builder */}
-        <div id="meal-box" className="lg:col-span-8 flex flex-col justify-between scroll-mt-20">
-          <div className="p-6 space-y-6">
+        <div id="meal-box" className="lg:col-span-8 min-w-0 flex flex-col justify-between scroll-mt-20">
+          <div className="p-4 sm:p-6 space-y-6">
             {/* Top Row: 4:3 Athletic Meal Box Photo + Macro Donut Ring */}
             <div className="grid grid-cols-1 md:grid-cols-12 gap-6 items-stretch">
               {/* 4:3 Photography Preview */}
@@ -408,8 +408,8 @@ export default function BiometricFuelStudio({
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-3 shrink-0">
-                    <div className="font-mono text-xs text-right tabular-nums space-y-0.5">
+                  <div className="flex flex-wrap sm:flex-nowrap items-center justify-between sm:justify-end gap-3 shrink-0">
+                    <div className="font-mono text-xs text-left sm:text-right tabular-nums space-y-0.5">
                       <div className="text-[#111814] dark:text-[#F8FAFC] font-bold">
                         {dish.kcal} kcal
                       </div>
@@ -432,10 +432,10 @@ export default function BiometricFuelStudio({
             </div>
           </div>
 
-          {/* Sticky Bottom Studio Bar */}
-          <div className="sticky bottom-0 z-20 bg-white/95 dark:bg-[#0B0F0C]/95 backdrop-blur-md border-t border-[#D5DDD6] dark:border-[#1E2923] px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-            <div className="space-y-0.5">
-              <div className="flex items-center gap-2 font-mono text-sm">
+          {/* Sticky Bottom Studio Bar (desktop sticky only to avoid mobile bottom bar collision) */}
+          <div className="md:sticky md:bottom-0 md:z-20 bg-white/95 dark:bg-[#0B0F0C]/95 backdrop-blur-md border-t border-[#D5DDD6] dark:border-[#1E2923] px-4 sm:px-6 py-4 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+            <div className="space-y-0.5 min-w-0">
+              <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 font-mono text-sm">
                 <span className="text-[#58645C] dark:text-[#94A3B8]">Daily Plan Total:</span>
                 <span className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
                   ₹{boxTotals.priceInr}/day

@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useCallback, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -8,29 +8,45 @@ import {
   Clock,
   Copy,
   Droplets,
+  FileDown,
   Leaf,
   Scale,
   ShieldCheck,
   Table2,
   Utensils,
 } from "lucide-react";
-import PotatoFitLogo from "@/components/PotatoFitLogo";
+import SubpageHeader, { type SubpageNavItem } from "@/components/SubpageHeader";
 import BalancedDietCanvasCard from "@/components/BalancedDietCanvasCard";
 import BodyNutritionCalculatorForm from "@/components/BodyNutritionCalculatorForm";
-import { ThemeToggleQuick } from "@/components/ThemeToggleGlide";
 import {
   BALANCED_DIET_BY_AGE,
   type BalancedDietAgePlan,
   type DietPreference,
   type SexViewMode,
 } from "@/lib/balanced-diet-data";
+import {
+  exportBalancedDietPdf,
+  type PersonalNutritionPdfSnapshot,
+} from "@/lib/balanced-diet-pdf";
 import type { LifeEpochId } from "@/lib/ideal-ages-data";
+
+const BALANCED_DIET_NAV: SubpageNavItem[] = [
+  { label: "Nutrition Form", href: "#nutrition-calculator", isAnchor: true },
+  { label: "Meal Blueprint", href: "#meal-blueprint", isAnchor: true },
+  { label: "BMI Meter", href: "/bmi-meter" },
+  { label: "All Ages Matrix", href: "#all-ages-matrix", isAnchor: true },
+  { label: "Ideal Ages (1–120)", href: "/ideal-ages" },
+];
 
 export default function BalancedDietPage() {
   const [selectedEpochId, setSelectedEpochId] = useState<LifeEpochId>("yuva");
   const [sexView, setSexView] = useState<SexViewMode>("both");
   const [dietPref, setDietPref] = useState<DietPreference>("veg");
   const [copied, setCopied] = useState(false);
+  const [pdfExported, setPdfExported] = useState(false);
+  const personalSnapshotGetterRef = useRef<
+    (() => PersonalNutritionPdfSnapshot) | null
+  >(null);
 
   const activePlan: BalancedDietAgePlan = useMemo(
     () =>
@@ -38,6 +54,20 @@ export default function BalancedDietPage() {
       BALANCED_DIET_BY_AGE[3],
     [selectedEpochId]
   );
+
+  const handleDownloadPdf = useCallback(() => {
+    const personal = personalSnapshotGetterRef.current
+      ? personalSnapshotGetterRef.current()
+      : null;
+    exportBalancedDietPdf({
+      plan: activePlan,
+      dietPref,
+      sexView,
+      personal,
+    });
+    setPdfExported(true);
+    setTimeout(() => setPdfExported(false), 2400);
+  }, [activePlan, dietPref, sexView]);
 
   const showMale = sexView === "both" || sexView === "male";
   const showFemale = sexView === "both" || sexView === "female";
@@ -87,61 +117,10 @@ export default function BalancedDietPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
-      {/* Top Bar Contract: Brand — Concise Single-Line Nav — Single Primary CTA */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0B0E0C]/90 backdrop-blur-xl border-b border-[#D5DDD6] dark:border-[#757761]/25 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          <Link href="/" className="whitespace-nowrap shrink-0">
-            <PotatoFitLogo size="sm" variant="dark" />
-          </Link>
+    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+      <SubpageHeader navItems={BALANCED_DIET_NAV} />
 
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#37413B] dark:text-[#CBD2C7]">
-            <a
-              href="#nutrition-calculator"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Nutrition Form
-            </a>
-            <a
-              href="#meal-blueprint"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Meal Blueprint
-            </a>
-            <Link
-              href="/bmi-meter"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              BMI Meter
-            </Link>
-            <a
-              href="#all-ages-matrix"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              All Ages Matrix
-            </a>
-            <Link
-              href="/ideal-ages"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Ideal Ages (1–120)
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggleQuick />
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Open Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
-
-      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-14">
+      <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-14">
         {/* Intro Header */}
         <section className="space-y-4 max-w-4xl">
           <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#58645C] dark:text-[#A0A493]">
@@ -176,6 +155,9 @@ export default function BalancedDietPage() {
             setSelectedEpochId(epochId);
             setSexView(selectedGender);
           }}
+          onDownloadPdf={handleDownloadPdf}
+          pdfExported={pdfExported}
+          snapshotGetterRef={personalSnapshotGetterRef}
         />
 
         {/* Interactive Age Epoch Selector & Filter Bar */}
@@ -201,78 +183,101 @@ export default function BalancedDietPage() {
           </div>
 
           {/* Filter & Utility Toolbar */}
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pt-2 border-t border-[#D5DDD6] dark:border-[#757761]/20">
-            <div className="flex flex-wrap items-center gap-3">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 pt-2 border-t border-[#D5DDD6] dark:border-[#757761]/20">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full xl:w-auto">
               {/* Sex View Mode */}
-              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30">
+              <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto">
                 {(
                   [
-                    { id: "both", label: "Compare Male & Female" },
-                    { id: "male", label: "Male Plan" },
-                    { id: "female", label: "Female Plan" },
+                    { id: "both", label: "Compare Male & Female", shortLabel: "Both" },
+                    { id: "male", label: "Male Plan", shortLabel: "Male" },
+                    { id: "female", label: "Female Plan", shortLabel: "Female" },
                   ] as const
                 ).map((mode) => (
                   <button
                     key={mode.id}
                     type="button"
                     onClick={() => setSexView(mode.id)}
-                    className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                    className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap text-center ${
                       sexView === mode.id
                         ? "bg-[#f7fe72] text-[#0B0E0C]"
                         : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                     }`}
                   >
-                    {mode.label}
+                    <span className="sm:hidden">{mode.shortLabel}</span>
+                    <span className="hidden sm:inline">{mode.label}</span>
                   </button>
                 ))}
               </div>
 
               {/* Veg vs Non-Veg Preference */}
-              <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30">
+              <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => setDietPref("veg")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     dietPref === "veg"
                       ? "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-[#0B0E0C]"
                       : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                   }`}
                 >
-                  <Leaf className="w-3.5 h-3.5" />
-                  <span>Vegetarian (Sattvic)</span>
+                  <Leaf className="w-3.5 h-3.5 shrink-0" />
+                  <span className="sm:hidden">Vegetarian</span>
+                  <span className="hidden sm:inline">Vegetarian (Sattvic)</span>
                 </button>
                 <button
                   type="button"
                   onClick={() => setDietPref("nonveg")}
-                  className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     dietPref === "nonveg"
                       ? "bg-[#f4e76e] text-[#0B0E0C]"
                       : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                   }`}
                 >
-                  <Utensils className="w-3.5 h-3.5" />
-                  <span>Eggetarian / Non-Veg</span>
+                  <Utensils className="w-3.5 h-3.5 shrink-0" />
+                  <span className="sm:hidden">Egg / Non-Veg</span>
+                  <span className="hidden sm:inline">Eggetarian / Non-Veg</span>
                 </button>
               </div>
             </div>
 
-            <button
-              type="button"
-              onClick={handleCopyMealPlan}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0 self-start lg:self-auto"
-            >
-              {copied ? (
-                <>
-                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
-                  <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Meal Plan</span>
-                </>
-              ) : (
-                <>
-                  <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
-                  <span>Copy Full-Day Meal Plan</span>
-                </>
-              )}
-            </button>
+            <div className="flex flex-wrap items-center gap-2 shrink-0">
+              <button
+                type="button"
+                onClick={handleDownloadPdf}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {pdfExported ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Downloaded PDF</span>
+                  </>
+                ) : (
+                  <>
+                    <FileDown className="w-3.5 h-3.5" />
+                    <span>Download PDF</span>
+                  </>
+                )}
+              </button>
+
+              <button
+                type="button"
+                onClick={handleCopyMealPlan}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {copied ? (
+                  <>
+                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
+                    <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Meal Plan</span>
+                  </>
+                ) : (
+                  <>
+                    <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                    <span>Copy Meal Plan</span>
+                  </>
+                )}
+              </button>
+            </div>
           </div>
         </section>
 
@@ -316,7 +321,7 @@ export default function BalancedDietPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-4 text-left">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-left">
                   <div>
                     <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
                       Protein
@@ -398,7 +403,7 @@ export default function BalancedDietPage() {
                   </div>
                 </div>
 
-                <div className="grid grid-cols-3 sm:grid-cols-6 gap-4 text-left">
+                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-left">
                   <div>
                     <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
                       Protein
@@ -590,7 +595,12 @@ export default function BalancedDietPage() {
 
         {/* Downloadable Static Canvas Thali Plate & Macro Card */}
         <section id="plate-visual" className="scroll-mt-24">
-          <BalancedDietCanvasCard plan={activePlan} dietPreference={dietPref} />
+          <BalancedDietCanvasCard
+            plan={activePlan}
+            dietPreference={dietPref}
+            onDownloadPdf={handleDownloadPdf}
+            pdfExported={pdfExported}
+          />
         </section>
 
         {/* All Ideal Ages (1 to 120) Male vs Female Balanced Diet Matrix */}

@@ -716,12 +716,12 @@ export default function IdealAgesCanvasAtlas() {
   };
 
   return (
-    <div className="space-y-6">
+    <div className="space-y-6 min-w-0">
       {/* Atlas Theme & Full Poster Download Bar */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl bg-[#121815] border border-[#757761]/30 p-4 sm:p-5">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-5">
         <div className="flex flex-wrap items-center gap-2">
-          <span className="text-xs font-mono text-[#A0A493] mr-1 flex items-center gap-1.5">
-            <Palette className="w-3.5 h-3.5 text-[#f7fe72]" />
+          <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] mr-1 flex items-center gap-1.5">
+            <Palette className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
             <span>Canvas Print Texture:</span>
           </span>
           {(Object.keys(ATLAS_PALETTES) as AtlasThemeId[]).map((tid) => (
@@ -731,8 +731,8 @@ export default function IdealAgesCanvasAtlas() {
               onClick={() => setTheme(tid)}
               className={`px-3 py-1.5 rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
                 theme === tid
-                  ? "bg-[#f7fe72] text-[#0B0E0C] border-[#f7fe72]"
-                  : "bg-[#0B0E0C] text-[#CBD2C7] border-[#757761]/35 hover:border-[#f7fe72]/60"
+                  ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
+                  : "bg-[#F8FAF8] dark:bg-[#0B0E0C] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/35 hover:border-[#854D0E]/60 dark:hover:border-[#f7fe72]/60"
               }`}
             >
               {ATLAS_PALETTES[tid].label}
@@ -743,16 +743,16 @@ export default function IdealAgesCanvasAtlas() {
         <button
           type="button"
           onClick={handleDownloadFullPoster}
-          className="inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          className="inline-flex w-full md:w-auto items-center justify-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer text-center shrink-0"
         >
           {downloadedId === "full-poster" ? (
             <>
-              <Check className="w-4 h-4" />
+              <Check className="w-4 h-4 shrink-0" />
               <span>Full 1–120 Poster Downloaded</span>
             </>
           ) : (
             <>
-              <ImageIcon className="w-4 h-4" />
+              <ImageIcon className="w-4 h-4 shrink-0" />
               <span>Download Full 1–120 Static Poster (PNG)</span>
             </>
           )}
@@ -760,9 +760,9 @@ export default function IdealAgesCanvasAtlas() {
       </div>
 
       {/* Primary Master Chart: Ideal Weight (kg) Ages 1 to 120 */}
-      <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-4 sm:p-5 space-y-3">
+      <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-5 space-y-3">
         <div className="flex flex-wrap items-center justify-between gap-3">
-          <div className="text-xs font-mono text-[#A0A493]">
+          <div className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
             Static Canvas Chart 01 · Universal Ideal Weight Range (1 to 120 Years)
           </div>
           <button
@@ -774,16 +774,16 @@ export default function IdealAgesCanvasAtlas() {
                 "weight"
               )
             }
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#19221D] text-white border border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {downloadedId === "weight" ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-emerald-400">Saved PNG</span>
+                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                <span className="text-emerald-700 dark:text-emerald-400">Saved PNG</span>
               </>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 text-[#f7fe72]" />
+                <Download className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
                 <span>Download Weight Chart PNG</span>
               </>
             )}
@@ -792,7 +792,7 @@ export default function IdealAgesCanvasAtlas() {
 
         <canvas
           ref={weightCanvasRef}
-          className="w-full h-auto rounded-2xl block border border-[#757761]/20"
+          className="w-full h-auto rounded-2xl block border border-[#D5DDD6] dark:border-[#757761]/20"
           aria-label="Universal Ideal Weight in kg from Age 1 to 120 Canvas Chart"
         />
       </div>
@@ -800,9 +800,9 @@ export default function IdealAgesCanvasAtlas() {
       {/* Two Secondary Universal Canvas Charts Side-by-Side */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* Chart 2: Daily Prana Energy & Sleep */}
-        <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-4 sm:p-5 space-y-3">
+        <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-mono text-[#A0A493]">
+            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
               Static Canvas Chart 02 · Prana (kcal) &amp; Nidra Sleep
             </span>
             <button
@@ -814,16 +814,16 @@ export default function IdealAgesCanvasAtlas() {
                   "prana"
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#19221D] text-white border border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {downloadedId === "prana" ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Saved PNG</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-400">Saved PNG</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-3.5 h-3.5 text-[#f7fe72]" />
+                  <Download className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
                   <span>Download PNG</span>
                 </>
               )}
@@ -831,15 +831,15 @@ export default function IdealAgesCanvasAtlas() {
           </div>
           <canvas
             ref={pranaCanvasRef}
-            className="w-full h-auto rounded-2xl block border border-[#757761]/20"
+            className="w-full h-auto rounded-2xl block border border-[#D5DDD6] dark:border-[#757761]/20"
             aria-label="Universal Daily Calories and Sleep Hours from Age 1 to 120 Canvas Chart"
           />
         </div>
 
         {/* Chart 3: Resting Heart Rate & Vitality Reserve */}
-        <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-4 sm:p-5 space-y-3">
+        <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="text-xs font-mono text-[#A0A493]">
+            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
               Static Canvas Chart 03 · Resting HR &amp; Vitality Reserve
             </span>
             <button
@@ -851,16 +851,16 @@ export default function IdealAgesCanvasAtlas() {
                   "longevity"
                 )
               }
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#19221D] text-white border border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {downloadedId === "longevity" ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-400" />
-                  <span className="text-emerald-400">Saved PNG</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                  <span className="text-emerald-700 dark:text-emerald-400">Saved PNG</span>
                 </>
               ) : (
                 <>
-                  <Download className="w-3.5 h-3.5 text-[#f7fe72]" />
+                  <Download className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
                   <span>Download PNG</span>
                 </>
               )}
@@ -868,7 +868,7 @@ export default function IdealAgesCanvasAtlas() {
           </div>
           <canvas
             ref={longevityCanvasRef}
-            className="w-full h-auto rounded-2xl block border border-[#757761]/20"
+            className="w-full h-auto rounded-2xl block border border-[#D5DDD6] dark:border-[#757761]/20"
             aria-label="Universal Resting Heart Rate and Vitality Reserve from Age 1 to 120 Canvas Chart"
           />
         </div>

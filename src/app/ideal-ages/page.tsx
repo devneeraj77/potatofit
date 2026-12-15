@@ -10,15 +10,22 @@ import {
   Scale,
   Table2,
 } from "lucide-react";
-import PotatoFitLogo from "@/components/PotatoFitLogo";
 import IdealAgesCanvasAtlas from "@/components/IdealAgesCanvasAtlas";
-import { ThemeToggleQuick } from "@/components/ThemeToggleGlide";
+import SubpageHeader, { type SubpageNavItem } from "@/components/SubpageHeader";
 import {
   KEY_MILESTONE_AGES,
   LIFE_EPOCHS,
   UNIVERSAL_AGE_SERIES,
   type LifeEpochId,
 } from "@/lib/ideal-ages-data";
+
+const IDEAL_AGES_NAV: SubpageNavItem[] = [
+  { label: "Canvas Atlas", href: "#canvas-atlas", isAnchor: true },
+  { label: "Life Epochs", href: "#life-epochs", isAnchor: true },
+  { label: "1–120 Directory", href: "#age-directory", isAnchor: true },
+  { label: "Balanced Diet", href: "/balanced-diet" },
+  { label: "Weight Calculator", href: "/weight-guide" },
+];
 
 type DirectoryMode = "milestones" | "full";
 
@@ -42,59 +49,8 @@ export default function IdealAgesPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
-      {/* Top Bar Contract: Brand — Concise Single-Line Nav — Single Primary CTA */}
-      <header className="sticky top-0 z-40 bg-white/90 dark:bg-[#0B0E0C]/90 backdrop-blur-xl border-b border-[#D5DDD6] dark:border-[#757761]/25 transition-colors">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
-          <Link href="/" className="whitespace-nowrap shrink-0">
-            <PotatoFitLogo size="sm" variant="dark" />
-          </Link>
-
-          <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#37413B] dark:text-[#CBD2C7]">
-            <a
-              href="#canvas-atlas"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Canvas Atlas
-            </a>
-            <a
-              href="#life-epochs"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Life Epochs
-            </a>
-            <a
-              href="#age-directory"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              1–120 Directory
-            </a>
-            <Link
-              href="/balanced-diet"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Balanced Diet
-            </Link>
-            <Link
-              href="/weight-guide"
-              className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-            >
-              Weight Calculator
-            </Link>
-          </nav>
-
-          <div className="flex items-center gap-2.5 shrink-0">
-            <ThemeToggleQuick />
-            <Link
-              href="/dashboard"
-              className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors whitespace-nowrap shrink-0"
-            >
-              <span>Open Dashboard</span>
-              <ArrowRight className="w-3.5 h-3.5" />
-            </Link>
-          </div>
-        </div>
-      </header>
+    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+      <SubpageHeader navItems={IDEAL_AGES_NAV} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12 space-y-16">
         {/* Universal Atlas Intro Header */}
@@ -207,13 +163,13 @@ export default function IdealAgesPage() {
               </h2>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-3 w-full lg:w-auto">
               {/* Milestone vs Full 1–120 Toggle */}
-              <div className="inline-flex rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-1">
+              <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-1">
                 <button
                   type="button"
                   onClick={() => setDirectoryMode("milestones")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap text-center ${
                     directoryMode === "milestones"
                       ? "bg-[#f7fe72] text-[#0B0E0C]"
                       : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
@@ -224,7 +180,7 @@ export default function IdealAgesPage() {
                 <button
                   type="button"
                   onClick={() => setDirectoryMode("full")}
-                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap text-center ${
                     directoryMode === "full"
                       ? "bg-[#f7fe72] text-[#0B0E0C]"
                       : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
@@ -235,7 +191,7 @@ export default function IdealAgesPage() {
               </div>
 
               {/* Epoch Dropdown Filter */}
-              <div className="inline-flex items-center gap-2 px-3 py-2 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 text-xs">
+              <div className="inline-flex items-center gap-2 px-3 py-2 w-full sm:w-auto rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 text-xs">
                 <Filter className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72] shrink-0" />
                 <label htmlFor="epoch-filter" className="sr-only">
                   Filter by Lifespan Epoch
@@ -246,7 +202,7 @@ export default function IdealAgesPage() {
                   onChange={(e) =>
                     setSelectedEpoch(e.target.value as LifeEpochId | "all")
                   }
-                  className="bg-transparent text-[#111814] dark:text-white font-medium focus:outline-none cursor-pointer"
+                  className="bg-transparent min-w-0 flex-1 text-[#111814] dark:text-white font-medium focus:outline-none cursor-pointer"
                 >
                   <option value="all" className="bg-white dark:bg-[#121815] text-[#111814] dark:text-white">
                     All Epochs (1–120)

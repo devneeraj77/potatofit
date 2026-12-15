@@ -172,7 +172,7 @@ export default function AgeStageExecutionGuide({
       </div>
 
       {/* Main Single-Elevation Stage Blueprint Card */}
-      <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 sm:p-8 space-y-7">
+      <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-6 lg:p-8 space-y-7">
         {/* Stage Title & Focus */}
         <div className="space-y-2 pb-6 border-b border-[#D5DDD6] dark:border-[#757761]/20">
           <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#854D0E] dark:text-[#f4e76e]">
@@ -269,7 +269,7 @@ export default function AgeStageExecutionGuide({
         {/* Interactive Category Tabs for Detailed Execution */}
         <div className="space-y-5">
           <div
-            className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30 w-fit"
+            className="grid grid-cols-2 sm:flex sm:flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-fit"
             role="tablist"
             aria-label="Daily life execution sections"
           >
@@ -300,7 +300,7 @@ export default function AgeStageExecutionGuide({
                   role="tab"
                   aria-selected={isActive}
                   onClick={() => setActiveTab(tab.id)}
-                  className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                  className={`inline-flex items-center justify-center gap-1.5 px-3 py-2 sm:px-3.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? "bg-[#f7fe72] text-[#0B0E0C]"
                       : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"

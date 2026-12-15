@@ -134,7 +134,7 @@ export default function BiometricTelemetryGrid({
 
         <div className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm overflow-hidden">
           <div className="overflow-x-auto">
-            <table className="w-full text-left border-collapse">
+            <table className="w-full min-w-[580px] text-left border-collapse">
               <thead>
                 <tr className="bg-[#EDF1ED] dark:bg-[#0C100D] border-b border-[#D5DDD6] dark:border-[#1E2923] font-mono text-xs uppercase tracking-wider">
                   <th className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] w-1/4">
@@ -297,9 +297,9 @@ export default function BiometricTelemetryGrid({
           </article>
 
           {/* Card 2: Protein & Micronutrient Streak */}
-          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
+          <article className="min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
                 <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   02 · 7-DAY ADHERENCE
                 </p>
@@ -307,7 +307,7 @@ export default function BiometricTelemetryGrid({
                   Protein &amp; Micronutrient Streak
                 </h3>
               </div>
-              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
+              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums shrink-0">
                 6 / 7 HIT · 96% AVG
               </span>
             </div>
@@ -351,9 +351,9 @@ export default function BiometricTelemetryGrid({
           </article>
 
           {/* Card 3: Smart Hydration & Electrolyte Alerts */}
-          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
+          <article className="min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
                 <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   03 · ELECTROLYTE CADENCE
                 </p>
@@ -398,27 +398,27 @@ export default function BiometricTelemetryGrid({
             </div>
 
             <ul className="space-y-2 text-xs font-mono">
-              <li className="flex items-center justify-between py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
-                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1]">
-                  <Droplets className="w-3.5 h-3.5 text-emerald-700 dark:text-[#10B981]" />
-                  <span>06:30 · Pre-Session 500ml + Rock Salt</span>
+              <li className="flex items-center justify-between gap-2 py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
+                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1] min-w-0">
+                  <Droplets className="w-3.5 h-3.5 text-emerald-700 dark:text-[#10B981] shrink-0" />
+                  <span className="truncate">06:30 · Pre-Session 500ml + Rock Salt</span>
                 </span>
-                <span className="text-emerald-700 dark:text-[#10B981]">DONE</span>
+                <span className="text-emerald-700 dark:text-[#10B981] shrink-0">DONE</span>
               </li>
-              <li className="flex items-center justify-between py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
-                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1]">
-                  <Droplets className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#FACC15]" />
-                  <span>16:30 · 750ml + 400mg Sodium / Lemon</span>
+              <li className="flex items-center justify-between gap-2 py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
+                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1] min-w-0">
+                  <Droplets className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#FACC15] shrink-0" />
+                  <span className="truncate">16:30 · 750ml + 400mg Sodium / Lemon</span>
                 </span>
-                <span className="text-[#854D0E] dark:text-[#FACC15]">NEXT ALERT</span>
+                <span className="text-[#854D0E] dark:text-[#FACC15] shrink-0">NEXT ALERT</span>
               </li>
             </ul>
           </article>
 
           {/* Card 4: Weekly Body-Comp & Weight Trend */}
-          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
-            <div className="flex items-start justify-between gap-3">
-              <div>
+          <article className="min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+            <div className="flex flex-wrap items-start justify-between gap-3">
+              <div className="min-w-0">
                 <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   04 · 8-WEEK RECOMPOSITION
                 </p>
@@ -426,7 +426,7 @@ export default function BiometricTelemetryGrid({
                   Weekly Body-Comp &amp; Weight Trend
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
+              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums shrink-0">
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>+1.8% LEAN MASS</span>
               </span>

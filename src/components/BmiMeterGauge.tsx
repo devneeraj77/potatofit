@@ -249,10 +249,10 @@ export default function BmiMeterGauge({
         }`}
       >
         <svg
-          viewBox="0 0 360 218"
+          viewBox="0 0 360 224"
           role="img"
           aria-label={`BMI Meter reading ${bmi.toFixed(1)} kilograms per square meter, classified as ${displayLabel}`}
-          className="w-full h-auto overflow-visible select-none"
+          className="w-full h-auto block overflow-hidden select-none"
         >
           {/* Subtle base dial track */}
           <path

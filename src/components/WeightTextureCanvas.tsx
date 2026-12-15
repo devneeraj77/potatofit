@@ -746,14 +746,14 @@ export default function WeightTextureCanvas({
   };
 
   return (
-    <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-4 sm:p-6 space-y-4">
+    <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-6 space-y-4">
       {/* Contextual Canvas Texture Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-        <div>
-          <p className="text-xs font-mono text-[#A0A493]">
+        <div className="min-w-0">
+          <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
             Konva Canvas Engine · Procedural Image Texture Blueprint
           </p>
-          <h2 className="text-base sm:text-lg font-bold text-white mt-0.5">
+          <h2 className="text-base sm:text-lg font-bold text-[#111814] dark:text-white mt-0.5">
             Live Textured Weight Blueprint (Click Canvas or Controls)
           </h2>
         </div>
@@ -770,8 +770,8 @@ export default function WeightTextureCanvas({
                 onClick={() => onChangeTexture(tid)}
                 className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                   active
-                    ? "bg-[#f7fe72] text-[#0B0E0C] border-[#f7fe72]"
-                    : "bg-[#0B0E0C] text-[#CBD2C7] border-[#757761]/35 hover:border-[#f7fe72]/60"
+                    ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
+                    : "bg-[#F8FAF8] dark:bg-[#0B0E0C] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/35 hover:border-[#854D0E]/60 dark:hover:border-[#f7fe72]/60"
                 }`}
               >
                 <Palette className="w-3.5 h-3.5" />
@@ -783,8 +783,8 @@ export default function WeightTextureCanvas({
       </div>
 
       {/* Responsive Konva Stage Container */}
-      <div className="w-full overflow-hidden rounded-2xl border border-[#757761]/30 bg-[#0B0E0C] flex justify-center">
-        <div ref={containerRef} className="leading-none" />
+      <div className="w-full overflow-hidden rounded-2xl border border-[#D5DDD6] dark:border-[#757761]/30 bg-[#0B0E0C] flex justify-center">
+        <div ref={containerRef} className="leading-none max-w-full" />
       </div>
 
       {/* Contextual Action Buttons Below Canvas */}
@@ -793,45 +793,45 @@ export default function WeightTextureCanvas({
           <button
             type="button"
             onClick={() => setShowLifeStepsOnCard((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#18201B] text-[#E2E7DE] border border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#111814] dark:text-[#E2E7DE] border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Layers className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <Layers className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
             <span>{showLifeStepsOnCard ? "Hide Life Steps on Texture" : "Show Life Steps on Texture"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setTextureSeed((s) => s + 1)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#18201B] text-[#E2E7DE] border border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#111814] dark:text-[#E2E7DE] border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#f4e76e]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f4e76e]" />
             <span>Regenerate Grain</span>
           </button>
 
           <button
             type="button"
             onClick={onApplySweetSpot}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#18201B] text-[#f7fe72] border border-[#f7fe72]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#854D0E] dark:text-[#f7fe72] border border-[#D4C300]/60 dark:border-[#f7fe72]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Preview Sweet Spot ({result.sweetSpotKg} kg)</span>
           </button>
         </div>
 
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <button
             type="button"
             onClick={handleCopyImage}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#0B0E0C] hover:bg-[#18201B] text-white border border-[#757761]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {copiedNotice ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-400" />
-                <span className="text-emerald-400">Image Copied</span>
+                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-emerald-400" />
+                <span className="text-emerald-700 dark:text-emerald-400">Image Copied</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#A0A493]" />
+                <Copy className="w-3.5 h-3.5 text-[#58645C] dark:text-[#A0A493]" />
                 <span>Copy Image</span>
               </>
             )}

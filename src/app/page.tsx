@@ -117,7 +117,7 @@ export default function Home() {
       : "CONNECT WEARABLE";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#F5F7F5] dark:bg-[#090C0A] text-[#111814] dark:text-[#F8FAFC] selection:bg-[#FACC15] selection:text-[#090C0A] pb-16 md:pb-0 transition-colors">
+    <div className="min-h-screen overflow-x-clip flex flex-col bg-[#F5F7F5] dark:bg-[#090C0A] text-[#111814] dark:text-[#F8FAFC] selection:bg-[#FACC15] selection:text-[#090C0A] pb-20 md:pb-0 transition-colors">
       {/* 2. Sticky Navigation Header */}
       <PrecisionNavbar
         syncReadyLabel={syncLabel}
@@ -126,15 +126,15 @@ export default function Home() {
         onOpenDashboard={() => setViewMode("dashboard")}
       />
 
-      <main className="flex-1">
+      <main className="flex-1 min-w-0">
         {/* 3. Hero Section — Action-First Biometric Entry (12-Column Asymmetric Split) */}
         <section
           aria-labelledby="hero-heading"
-          className="max-w-7xl mx-auto py-14 px-4 sm:px-6 border-b border-[#D5DDD6] dark:border-[#1E2923]"
+          className="max-w-7xl mx-auto py-10 sm:py-14 px-4 sm:px-6 border-b border-[#D5DDD6] dark:border-[#1E2923]"
         >
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
+          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-stretch">
             {/* Left 7 Columns */}
-            <div className="lg:col-span-7 flex flex-col justify-between gap-8">
+            <div className="lg:col-span-7 min-w-0 flex flex-col justify-between gap-8">
               <div className="space-y-5">
                 <p className="font-mono text-xs tracking-wider text-emerald-700 dark:text-[#10B981]">
                   [SYS.01 {"//"} ATHLETIC NUTRITION &amp; BIOMETRIC TELEMETRY]
@@ -194,16 +194,16 @@ export default function Home() {
             </div>
 
             {/* Right 5 Columns — Interactive Quick-Calibrator Card */}
-            <div className="lg:col-span-5 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-6">
               <div className="space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#1E2923]">
-                  <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="w-4 h-4 text-[#854D0E] dark:text-[#FACC15]" />
-                    <h2 className="text-sm font-bold uppercase tracking-wide text-[#111814] dark:text-[#F8FAFC]">
+                <div className="flex items-center justify-between gap-2 pb-3 border-b border-[#D5DDD6] dark:border-[#1E2923]">
+                  <div className="flex items-center gap-2 min-w-0">
+                    <SlidersHorizontal className="w-4 h-4 text-[#854D0E] dark:text-[#FACC15] shrink-0" />
+                    <h2 className="text-sm font-bold uppercase tracking-wide text-[#111814] dark:text-[#F8FAFC] truncate">
                       Quick Macro Calibrator
                     </h2>
                   </div>
-                  <span className="font-mono text-[11px] text-emerald-700 dark:text-[#10B981]">
+                  <span className="font-mono text-[11px] text-emerald-700 dark:text-[#10B981] shrink-0">
                     LIVE ENGINE
                   </span>
                 </div>
@@ -213,7 +213,7 @@ export default function Home() {
                   <span className="font-mono text-xs uppercase tracking-wider text-[#58645C] dark:text-[#94A3B8] block">
                     01. Primary Performance Goal
                   </span>
-                  <div className="grid grid-cols-3 gap-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                     {(
                       [
                         { id: "lean_gain", label: "Lean Muscle Gain" },
@@ -238,7 +238,7 @@ export default function Home() {
                 </div>
 
                 {/* Weight (kg) & Height (cm) */}
-                <div className="grid grid-cols-2 gap-4">
+                <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between font-mono text-xs">
                       <label htmlFor="calc-weight" className="text-[#58645C] dark:text-[#94A3B8]">
@@ -285,7 +285,7 @@ export default function Home() {
                   <span className="font-mono text-xs uppercase tracking-wider text-[#58645C] dark:text-[#94A3B8] block">
                     02. Daily Activity Level
                   </span>
-                  <div className="grid grid-cols-3 gap-1.5">
+                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
                     {(
                       [
                         { id: "moderate", label: "Moderate (4×/wk)" },
@@ -379,7 +379,7 @@ export default function Home() {
               </p>
             </div>
 
-            <div className="w-full lg:w-auto lg:min-w-[420px]">
+            <div className="w-full lg:w-auto lg:min-w-[380px] min-w-0">
               {leadSubmitted ? (
                 <div className="flex items-center gap-2.5 p-4 bg-emerald-50 dark:bg-[#090C0A] border border-emerald-600/40 dark:border-[#10B981]/50 rounded-sm text-sm text-emerald-800 dark:text-[#10B981] font-mono">
                   <Check className="w-4 h-4 shrink-0" />

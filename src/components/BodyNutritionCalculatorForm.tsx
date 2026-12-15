@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import Link from "next/link";
 import {
   ArrowDown,
@@ -9,6 +9,7 @@ import {
   Check,
   Copy,
   Droplets,
+  FileDown,
   Flame,
   Globe,
   Scale,
@@ -38,10 +39,14 @@ import {
 } from "@/lib/body-nutrition-calculator";
 import type { DietPreference } from "@/lib/balanced-diet-data";
 import type { LifeEpochId } from "@/lib/ideal-ages-data";
+import type { PersonalNutritionPdfSnapshot } from "@/lib/balanced-diet-pdf";
 
 interface BodyNutritionCalculatorFormProps {
   dietPreference: DietPreference;
   onSyncToMealPlan: (epochId: LifeEpochId, gender: BiologicalGender) => void;
+  onDownloadPdf?: () => void;
+  pdfExported?: boolean;
+  snapshotGetterRef?: React.MutableRefObject<(() => PersonalNutritionPdfSnapshot) | null>;
 }
 
 type FilterTabId = "all" | NutrientCategoryId;
@@ -57,6 +62,9 @@ const CATEGORY_TABS: { id: FilterTabId; label: string }[] = [
 export default function BodyNutritionCalculatorForm({
   dietPreference,
   onSyncToMealPlan,
+  onDownloadPdf,
+  pdfExported = false,
+  snapshotGetterRef,
 }: BodyNutritionCalculatorFormProps) {
   // Origin Country & Global unit system (SI Metric vs US/UK Imperial)
   const [originCountry, setOriginCountry] = useState<OriginCountryId>("IN");
@@ -192,6 +200,45 @@ export default function BodyNutritionCalculatorForm({
       ? `${kgToLb(parsedWeightKg)} lb (${parsedWeightKg.toFixed(1)} kg)`
       : `${parsedWeightKg.toFixed(1)} kg (${kgToLb(parsedWeightKg)} lb)`;
 
+  useEffect(() => {
+    if (!snapshotGetterRef) return;
+    const activeActivityLabel =
+      ACTIVITY_OPTIONS.find((a) => a.id === activity)?.label ?? "Moderately Active";
+    const activeGoalLabel =
+      GOAL_OPTIONS.find((g) => g.id === goal)?.label ?? "Balanced Health";
+    snapshotGetterRef.current = () => ({
+      gender,
+      age: parsedAge,
+      heightSummary: displayHeightSummary,
+      weightSummary: displayWeightSummary,
+      originCountryName: countryStandard.name,
+      originAuthority: countryStandard.authority,
+      bmiStandardLabel: countryStandard.bmiStandardLabel,
+      unitSystem,
+      activityLabel: activeActivityLabel,
+      goalLabel: activeGoalLabel,
+      idealRangeLabel,
+      bmiDeltaText,
+      result,
+    });
+    return () => {
+      snapshotGetterRef.current = null;
+    };
+  }, [
+    snapshotGetterRef,
+    gender,
+    parsedAge,
+    displayHeightSummary,
+    displayWeightSummary,
+    countryStandard,
+    unitSystem,
+    activity,
+    goal,
+    idealRangeLabel,
+    bmiDeltaText,
+    result,
+  ]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const a = Number(ageInput);
@@ -283,57 +330,81 @@ export default function BodyNutritionCalculatorForm({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2.5 shrink-0">
+        <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full lg:w-auto shrink-0">
           {/* Global Unit Standard Toggle */}
           <div
             role="group"
             aria-label="Measurement Unit Standard"
-            className="inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30"
+            className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto"
           >
             <button
               type="button"
               onClick={() => handleUnitSystemChange("metric")}
               aria-pressed={unitSystem === "metric"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 unitSystem === "metric"
                   ? "bg-[#f7fe72] text-[#0B0E0C]"
                   : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
               }`}
             >
-              <Globe className="w-3.5 h-3.5" />
-              <span>Metric (cm · kg · L)</span>
+              <Globe className="w-3.5 h-3.5 shrink-0" />
+              <span className="sm:hidden">Metric (SI)</span>
+              <span className="hidden sm:inline">Metric (cm · kg · L)</span>
             </button>
             <button
               type="button"
               onClick={() => handleUnitSystemChange("imperial")}
               aria-pressed={unitSystem === "imperial"}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
+              className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 unitSystem === "imperial"
                   ? "bg-[#f7fe72] text-[#0B0E0C]"
                   : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
               }`}
             >
-              <span>Imperial (ft/in · lb · oz)</span>
+              <span className="sm:hidden">Imperial</span>
+              <span className="hidden sm:inline">Imperial (ft/in · lb · oz)</span>
             </button>
           </div>
 
-          <button
-            type="button"
-            onClick={handleCopyReport}
-            className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
-          >
-            {copiedReport ? (
-              <>
-                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
-                <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Report</span>
-              </>
-            ) : (
-              <>
-                <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
-                <span>Copy Report</span>
-              </>
+          <div className="flex flex-wrap items-center gap-2">
+            {onDownloadPdf && (
+              <button
+                type="button"
+                onClick={onDownloadPdf}
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                {pdfExported ? (
+                  <>
+                    <Check className="w-3.5 h-3.5" />
+                    <span>Downloaded PDF</span>
+                  </>
+                ) : (
+                  <>
+                    <FileDown className="w-3.5 h-3.5" />
+                    <span>Download PDF</span>
+                  </>
+                )}
+              </button>
             )}
-          </button>
+
+            <button
+              type="button"
+              onClick={handleCopyReport}
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            >
+              {copiedReport ? (
+                <>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
+                  <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Report</span>
+                </>
+              ) : (
+                <>
+                  <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                  <span>Copy Report</span>
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
 
@@ -343,7 +414,7 @@ export default function BodyNutritionCalculatorForm({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="lg:col-span-4 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 space-y-5"
+          className="lg:col-span-4 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-5"
         >
           <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#757761]/20">
             <h3 className="text-sm font-bold text-[#111814] dark:text-white">Your Body Metrics</h3>
@@ -445,7 +516,7 @@ export default function BodyNutritionCalculatorForm({
                 max={120}
                 value={parsedAge}
                 onChange={(e) => setAgeInput(e.target.value)}
-                className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
               />
             </div>
           </div>
@@ -482,7 +553,7 @@ export default function BodyNutritionCalculatorForm({
                   max={230}
                   value={parsedHeightCm}
                   onChange={(e) => setHeightCmInput(e.target.value)}
-                  className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                 />
               </div>
             ) : (
@@ -554,7 +625,7 @@ export default function BodyNutritionCalculatorForm({
                   max={200}
                   value={Math.round(parsedWeightKg)}
                   onChange={(e) => setWeightKgInput(e.target.value)}
-                  className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                 />
               </div>
             ) : (
@@ -576,7 +647,7 @@ export default function BodyNutritionCalculatorForm({
                   max={440}
                   value={Math.round(kgToLb(parsedWeightKg))}
                   onChange={(e) => setWeightLbInput(e.target.value)}
-                  className="flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                 />
               </div>
             )}
@@ -703,9 +774,9 @@ export default function BodyNutritionCalculatorForm({
         </form>
 
         {/* RIGHT COLUMN: Complete Body Nutrition Breakdown */}
-        <div className="lg:col-span-8 space-y-5">
+        <div className="lg:col-span-8 min-w-0 space-y-5">
           {/* 4-KPI Summary Strip */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3.5">
+          <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
             <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-1">
               <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#58645C] dark:text-[#A0A493]">
                 <Flame className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
