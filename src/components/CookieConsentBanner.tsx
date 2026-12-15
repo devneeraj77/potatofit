@@ -105,7 +105,7 @@ export default function CookieConsentBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: "100%", opacity: 0 }}
           transition={{ type: "spring", stiffness: 350, damping: 32 }}
-          className="fixed bottom-0 inset-x-0 z-50 p-3 sm:p-4 md:p-5 pointer-events-none"
+          className="fixed bottom-16 md:bottom-0 inset-x-0 z-50 p-3 sm:p-4 md:p-5 pointer-events-none"
         >
           <div className="max-w-4xl mx-auto w-full pointer-events-auto">
             <div className="relative overflow-hidden rounded-2xl bg-[#0E1310]/95 dark:bg-[#0B0E0C]/95 backdrop-blur-md border border-[#757761]/35 shadow-2xl text-[#E2E7DE]">

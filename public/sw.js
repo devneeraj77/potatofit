@@ -1,7 +1,6 @@
 // Uchitatvam Progressive Web App Service Worker (Production-Grade)
-const CACHE_NAME = 'uchitatvam-pwa-v2';
+const CACHE_NAME = 'uchitatvam-pwa-v3';
 const STATIC_ASSETS = [
-  '/',
   '/favicon.ico',
   '/favicon-16x16.png',
   '/favicon-32x32.png',
@@ -11,7 +10,7 @@ const STATIC_ASSETS = [
   '/site.webmanifest',
 ];
 
-// Install Event - Pre-cache core shell
+// Install Event - Pre-cache static icon assets only (never cache dynamic Next.js HTML shells)
 self.addEventListener('install', (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME).then((cache) => {
@@ -23,7 +22,7 @@ self.addEventListener('install', (event) => {
   self.skipWaiting();
 });
 
-// Activate Event - Clean old caches & claim clients
+// Activate Event - Clean old caches (including v1/v2 stale HTML caches) & claim clients
 self.addEventListener('activate', (event) => {
   event.waitUntil(
     caches.keys().then((keys) => {
@@ -35,25 +34,42 @@ self.addEventListener('activate', (event) => {
   self.clients.claim();
 });
 
-// Fetch Event - Stale while revalidate for assets, network first for pages
+// Fetch Event - Never intercept Next.js navigations, HTML documents, or RSC flight payloads
 self.addEventListener('fetch', (event) => {
-  // Only handle GET requests and http/https
-  if (event.request.method !== 'GET' || !event.request.url.startsWith('http')) {
+  const { request } = event;
+
+  // Only handle same-origin GET requests
+  if (request.method !== 'GET' || !request.url.startsWith(self.location.origin)) {
     return;
   }
 
-  // Skip API, Next internals, and auth routes
+  const url = new URL(request.url);
+
+  // Never intercept HTML navigations, Next.js RSC payloads, API, auth, admin, or _next bundles
   if (
-    event.request.url.includes('/api/') ||
-    event.request.url.includes('/_next/') ||
-    event.request.url.includes('/auth/')
+    request.mode === 'navigate' ||
+    request.destination === 'document' ||
+    request.headers.get('accept')?.includes('text/html') ||
+    request.headers.has('RSC') ||
+    request.headers.has('Next-Router-Prefetch') ||
+    request.headers.has('Next-Router-State-Tree') ||
+    url.searchParams.has('_rsc') ||
+    url.pathname.startsWith('/api/') ||
+    url.pathname.startsWith('/_next/') ||
+    url.pathname.startsWith('/auth/') ||
+    url.pathname.startsWith('/admin')
   ) {
     return;
   }
 
+  // Only cache explicit static assets (favicons, manifest, icons)
+  if (!STATIC_ASSETS.includes(url.pathname)) {
+    return;
+  }
+
   event.respondWith(
-    caches.match(event.request).then((cachedResponse) => {
-      const fetchPromise = fetch(event.request)
+    caches.match(request).then((cachedResponse) => {
+      const fetchPromise = fetch(request)
         .then((networkResponse) => {
           if (
             networkResponse &&
@@ -62,7 +78,7 @@ self.addEventListener('fetch', (event) => {
           ) {
             const responseToCache = networkResponse.clone();
             caches.open(CACHE_NAME).then((cache) => {
-              cache.put(event.request, responseToCache);
+              cache.put(request, responseToCache);
             });
           }
           return networkResponse;

@@ -1,38 +1,19 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
-import { AnimatePresence, motion } from "motion/react";
 import {
-  Check,
-  ChevronDown,
-  Languages,
-  Menu,
-  X,
-  Flame,
   ArrowRight,
-  Trophy,
-  Award,
-  Sparkles,
-  User,
+  ChevronDown,
   LogOut,
-  Activity,
-  HeartHandshake,
-  BookOpen,
+  Menu,
   Shield,
+  User,
+  X,
 } from "lucide-react";
-import {
-  FaXTwitter,
-  FaInstagram,
-  FaLinkedin,
-  FaYoutube,
-  FaThreads,
-  FaWhatsapp,
-} from "react-icons/fa6";
-import { cn } from "@/lib/utils";
 
 export interface NavbarProps {
   onOpenStreak?: () => void;
@@ -41,349 +22,25 @@ export interface NavbarProps {
   onOpenDashboard?: () => void;
 }
 
-type MegaColumn = {
-  eyebrow: string;
-  links: { label: string; href: string; active?: boolean; badge?: string; desc?: string }[];
-};
-
-type MegaMenu = {
-  columns: MegaColumn[];
-  footerLinks?: { label: string; href: string }[];
-  showSocials?: boolean;
-  image: { src: string; alt: string };
-  imageCaption?: string;
-  badgeText?: string;
-};
-
-const PROGRAMS_MENU: MegaMenu = {
-  badgeText: "Dynamic Movement",
-  columns: [
-    {
-      eyebrow: "Training Pillars",
-      links: [
-        {
-          label: "Hybrid Conditioning",
-          href: "/#programs",
-          active: true,
-          badge: "Popular",
-          desc: "Hyrox pace, high-cadence intervals & street sprints",
-        },
-        {
-          label: "Street Calisthenics",
-          href: "/#programs",
-          desc: "Bodyweight mastery, ring dips & explosive pull volume",
-        },
-        {
-          label: "Biomechanical Mobility",
-          href: "/#recovery",
-          desc: "Thoracic openers, hip decompression & sleep prep",
-        },
-      ],
-    },
-    {
-      eyebrow: "Interactive Tools",
-      links: [
-        {
-          label: "Weight by Height & Age (kg)",
-          href: "/weight-guide",
-          badge: "Canvas Guide",
-          desc: "Ideal weight in kg, textured blueprint & life execution by age",
-        },
-        {
-          label: "Ideal Ages Atlas (1–120)",
-          href: "/ideal-ages",
-          badge: "Static PNG",
-          desc: "Universal 1–120 lifespan charts in HTML5 Canvas ready to download",
-        },
-        {
-          label: "5-Min Box Breathing",
-          href: "/#recovery",
-          badge: "Bio-Harmonize",
-          desc: "Sync parasympathetic recovery between sets",
-        },
-        {
-          label: "Set & Volume Tracker",
-          href: "/#programs",
-          desc: "Log tonnage with real-time rest interval audio cues",
-        },
-      ],
-    },
-  ],
-  footerLinks: [
-    { label: "Full Workout Routine Builder", href: "/#programs" },
-    { label: "Injury Prevention Protocol", href: "/#recovery" },
-    { label: "Coach Video Clinic Booking", href: "/#coaches" },
-  ],
-  showSocials: true,
-  image: {
-    src: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
-    alt: "Athletic Volume Training",
+const GUIDE_LINKS = [
+  {
+    label: "Weight by Height & Age (kg)",
+    href: "/weight-guide",
+    description: "Ideal weight calculator, Konva blueprint & age execution tips",
   },
-  imageCaption: "Hyper-responsive kinetic tracking & athletic load discipline",
-};
-
-const NUTRITION_MENU: MegaMenu = {
-  badgeText: "PulseAI Engine",
-  columns: [
-    {
-      eyebrow: "Local Fuel Radar",
-      links: [
-        {
-          label: "Mandi & Street Sourcing",
-          href: "/#nutrition",
-          active: true,
-          badge: "AI Live",
-          desc: "Live geospatial pricing across verified wholesale hubs",
-        },
-        {
-          label: "Macro Density Radar",
-          href: "/#nutrition",
-          desc: "Interactive visualizer of protein-to-cost efficiency",
-        },
-        {
-          label: "Balanced Diet (All Ages)",
-          href: "/balanced-diet",
-          badge: "Male & Female",
-          desc: "Full-day balanced Indian meal plans for ages 1–120 (Veg & Non-Veg)",
-        },
-        {
-          label: "High-Protein Under ₹120",
-          href: "/#nutrition",
-          badge: "Budget King",
-          desc: "Targeted recipes built from roasted sattu, sprouts & dal",
-        },
-      ],
-    },
-    {
-      eyebrow: "Vouchers & Supply",
-      links: [
-        {
-          label: "Kirana Partner Network",
-          href: "/rewards",
-          desc: "5,200+ partner grocery counters accepting XP fuel vouchers",
-        },
-        {
-          label: "Smart Macro Swaps",
-          href: "/#nutrition",
-          desc: "Substitute paneer, tofu, soya chunks with 1-tap recalculation",
-        },
-        {
-          label: "Electrolyte & Hydration",
-          href: "/dashboard",
-          desc: "Calculates salt intake for high-humidity endurance sessions",
-        },
-      ],
-    },
-  ],
-  footerLinks: [
-    { label: "Live Delhi Mandi Price Indices", href: "/#nutrition" },
-    { label: "Sourcing Maestro Verification Guide", href: "/rewards" },
-  ],
-  showSocials: true,
-  image: {
-    src: "https://images.unsplash.com/photo-1498837167922-ddd27525d352?auto=format&fit=crop&w=800&q=80",
-    alt: "Whole Food Fuel",
+  {
+    label: "Ideal Ages Atlas (1–120)",
+    href: "/ideal-ages",
+    description: "Downloadable static HTML5 Canvas lifespan charts",
   },
-  imageCaption: "Wholesale street pulses, unpolished lentils & seasonal greens",
-};
-
-const ARENA_MENU: MegaMenu = {
-  badgeText: "Live Season 4",
-  columns: [
-    {
-      eyebrow: "Competition Ranks",
-      links: [
-        {
-          label: "Global Leaderboard",
-          href: "/leaderboards",
-          active: true,
-          badge: "Live XP",
-          desc: "Real-time standings across 4,800+ verified contenders",
-        },
-        {
-          label: "South Delhi Cohort",
-          href: "/leaderboards",
-          desc: "Local cluster rivalry with live distance & volume bumpers",
-        },
-        {
-          label: "Champions Podium",
-          href: "/leaderboards",
-          desc: "Top 3 grandmasters defending Apex Legend crowns",
-        },
-      ],
-    },
-    {
-      eyebrow: "Prestige & Perks",
-      links: [
-        {
-          label: "5 Reward Tiers",
-          href: "/rewards",
-          badge: "Vouchers",
-          desc: "Unlock ₹250 to ₹500 Kirana credits + custom cast-iron trophy",
-        },
-        {
-          label: "14-Day Streak Bonus",
-          href: "/rewards",
-          desc: "1.25x XP multiplier when logging meals & mobility unbroken",
-        },
-        {
-          label: "Aura Glow Cosmetics",
-          href: "/rewards",
-          desc: "Gold Shimmer and Emerald Particle profile badges",
-        },
-      ],
-    },
-  ],
-  footerLinks: [
-    { label: "Season 4 Tournament Schedule", href: "/leaderboards" },
-    { label: "Claim Verified Grocery Codes", href: "/rewards" },
-  ],
-  showSocials: true,
-  image: {
-    src: "https://images.unsplash.com/photo-1526506118085-60ce8714f8c5?auto=format&fit=crop&w=800&q=80",
-    alt: "Arena Competition",
+  {
+    label: "Balanced Diet Meals (M / F)",
+    href: "/balanced-diet",
+    description: "Full-day Indian meal plans for ages 1–120, male & female",
   },
-  imageCaption: "Battle on live leaderboards & redeem fuel vouchers at local kiranas",
-};
-
-const LEARN_MENU: MegaMenu = {
-  badgeText: "Athletic Academy",
-  columns: [
-    {
-      eyebrow: "Programs",
-      links: [
-        {
-          label: "Hybrid Conditioning",
-          href: "/#programs",
-          active: true,
-          badge: "Popular",
-          desc: "Hyrox pace, high-cadence intervals & street sprints",
-        },
-        {
-          label: "Street Calisthenics",
-          href: "/#programs",
-          desc: "Bodyweight mastery, ring dips & explosive pull volume",
-        },
-        {
-          label: "Set & Volume Tracker",
-          href: "/#programs",
-          desc: "Log tonnage with real-time audio interval pacing",
-        },
-        {
-          label: "Biomechanical Mobility",
-          href: "/#recovery",
-          desc: "Thoracic openers, hip decompression & sleep prep",
-        },
-      ],
-    },
-    {
-      eyebrow: "Nutrition",
-      links: [
-        {
-          label: "Mandi & Street Sourcing",
-          href: "/#nutrition",
-          active: true,
-          badge: "AI Live",
-          desc: "Live geospatial pricing across verified wholesale hubs",
-        },
-        {
-          label: "High-Protein Under ₹120",
-          href: "/#nutrition",
-          badge: "Budget King",
-          desc: "Targeted recipes built from roasted sattu, sprouts & dal",
-        },
-        {
-          label: "Macro Density Radar",
-          href: "/#nutrition",
-          desc: "Interactive visualizer of protein-to-cost efficiency",
-        },
-        {
-          label: "Smart Macro Swaps",
-          href: "/#nutrition",
-          desc: "Substitute paneer, tofu, soya chunks with 1-tap recalculation",
-        },
-      ],
-    },
-    {
-      eyebrow: "Coaches",
-      links: [
-        {
-          label: "1-on-1 Video Queue",
-          href: "/#coaches",
-          active: true,
-          badge: "Live Clinics",
-          desc: "Direct video clinics with Dr. Vance & Coach Jenkins",
-        },
-        {
-          label: "Coach Sarah Jenkins",
-          href: "/#coaches",
-          desc: "Hyrox endurance lead & Olympic barbell specialist",
-        },
-        {
-          label: "Dr. Marcus Vance",
-          href: "/#coaches",
-          desc: "Biomechanical kinetic rehab & injury mitigation",
-        },
-        {
-          label: "Movement Form Audits",
-          href: "/#coaches",
-          desc: "Video postural review & cadence optimization",
-        },
-      ],
-    },
-  ],
-  footerLinks: [
-    { label: "Bharatiya Fitness vs Apps Comparison", href: "/#indian-fitness-heritage" },
-    { label: "Full Workout Routine Builder", href: "/#programs" },
-    { label: "Live Delhi Mandi Price Indices", href: "/#nutrition" },
-    { label: "Book Specialist Coach Clinic", href: "/#coaches" },
-  ],
-  showSocials: true,
-  image: {
-    src: "https://images.unsplash.com/photo-1517838277536-f5f99be501cd?auto=format&fit=crop&w=800&q=80",
-    alt: "Uchitatvam Athletic Academy",
-  },
-  imageCaption: "Complete athlete education: Programs, PulseAI nutrition & certified coach clinics",
-};
-
-const MEGA_MENUS: Record<string, MegaMenu> = {
-  Learn: LEARN_MENU,
-  Programs: PROGRAMS_MENU,
-  Nutrition: NUTRITION_MENU,
-  Arena: ARENA_MENU,
-};
-
-type NavItem = {
-  label: string;
-  hasMenu: boolean;
-  icon: React.ComponentType<{ className?: string }>;
-  href?: string;
-};
-
-const NAV_ITEMS: NavItem[] = [
-  { label: "Learn", hasMenu: true, icon: BookOpen },
-  { label: "Arena", hasMenu: true, icon: Trophy },
-  { label: "Bharatiya Fitness", hasMenu: false, icon: Sparkles, href: "/#indian-fitness-heritage" },
-];
-
-const LANGUAGES = [
-  { code: "EN", label: "English", sub: "Global" },
-  { code: "HI", label: "हिन्दी", sub: "National" },
-  { code: "PA", label: "ਪੰਜਾਬੀ", sub: "Regional" },
-  { code: "BN", label: "বাংলা", sub: "Regional" },
-] as const;
-
-const SOCIALS = [
-  { href: "https://twitter.com", label: "X", icon: FaXTwitter },
-  { href: "https://instagram.com", label: "Instagram", icon: FaInstagram },
-  { href: "https://linkedin.com", label: "LinkedIn", icon: FaLinkedin },
-  { href: "https://youtube.com", label: "YouTube", icon: FaYoutube },
-  { href: "https://threads.net", label: "Threads", icon: FaThreads },
-  { href: "https://whatsapp.com", label: "WhatsApp", icon: FaWhatsapp },
 ];
 
 export default function Navbar({
-  onOpenStreak,
   onOpenSignIn,
   onOpenTrial,
   onOpenDashboard,
@@ -392,61 +49,37 @@ export default function Navbar({
   const router = useRouter();
   const { data: session } = useSession();
 
-  // Mega-menu and interaction states
-  const [openMenu, setOpenMenu] = useState<string | null>(null);
+  const [guidesOpen, setGuidesOpen] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
-  const [langOpen, setLangOpen] = useState(false);
-  const [language, setLanguage] = useState<(typeof LANGUAGES)[number]>(LANGUAGES[0]);
+  const headerRef = useRef<HTMLElement | null>(null);
 
-  const navContainerRef = useRef<HTMLDivElement | null>(null);
-  const langRef = useRef<HTMLDivElement | null>(null);
-
-  // Close menus on outside click
   useEffect(() => {
-    const handleClickOutside = (e: MouseEvent) => {
-      if (
-        navContainerRef.current &&
-        !navContainerRef.current.contains(e.target as Node)
-      ) {
-        setOpenMenu(null);
+    const handleOutsideClick = (e: MouseEvent) => {
+      if (headerRef.current && !headerRef.current.contains(e.target as Node)) {
+        setGuidesOpen(false);
         setMobileOpen(false);
-        setLangOpen(false);
       }
     };
-
-    document.addEventListener("mousedown", handleClickOutside);
-    return () => document.removeEventListener("mousedown", handleClickOutside);
-  }, []);
-
-  // Escape key closes menus
-  useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
       if (e.key === "Escape") {
-        setOpenMenu(null);
+        setGuidesOpen(false);
         setMobileOpen(false);
-        setLangOpen(false);
       }
     };
+
+    document.addEventListener("mousedown", handleOutsideClick);
     window.addEventListener("keydown", handleKeyDown);
-    return () => window.removeEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("mousedown", handleOutsideClick);
+      window.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  // Toggle mega dropdown
-  const toggleMenu = (label: string, hasMenu: boolean) => {
-    if (!hasMenu) {
-      setOpenMenu(null);
-      return;
-    }
-    setLangOpen(false);
-    setOpenMenu((current) => (current === label ? null : label));
-  };
-
-  // Cross-page anchor resolver
   const handleAnchorClick = (
     e: React.MouseEvent<HTMLAnchorElement>,
     href: string
   ) => {
-    setOpenMenu(null);
+    setGuidesOpen(false);
     setMobileOpen(false);
     if (href.startsWith("/#") && pathname === "/") {
       e.preventDefault();
@@ -458,9 +91,8 @@ export default function Navbar({
     }
   };
 
-  // Action handlers
   const handleSignIn = () => {
-    setOpenMenu(null);
+    setGuidesOpen(false);
     setMobileOpen(false);
     if (onOpenSignIn) {
       onOpenSignIn();
@@ -470,14 +102,14 @@ export default function Navbar({
   };
 
   const handleTrial = () => {
-    setOpenMenu(null);
+    setGuidesOpen(false);
     setMobileOpen(false);
     if (onOpenTrial) {
       onOpenTrial();
     } else if (pathname === "/") {
-      const anchor = document.getElementById("trial-anchor");
+      const anchor = document.getElementById("fuel-engine");
       if (anchor) {
-        anchor.scrollIntoView({ behavior: "smooth" });
+        anchor.scrollIntoView({ behavior: "smooth", block: "start" });
       } else {
         router.push("/onboarding");
       }
@@ -487,7 +119,7 @@ export default function Navbar({
   };
 
   const handleDashboard = () => {
-    setOpenMenu(null);
+    setGuidesOpen(false);
     setMobileOpen(false);
     if (onOpenDashboard) {
       onOpenDashboard();
@@ -496,613 +128,308 @@ export default function Navbar({
     }
   };
 
-  const activeMenu = openMenu ? MEGA_MENUS[openMenu] : null;
+  const isGuideActive =
+    pathname === "/weight-guide" ||
+    pathname === "/ideal-ages" ||
+    pathname === "/balanced-diet";
 
   return (
-    <header className="sticky top-0 z-40 w-full flex justify-center px-3 sm:px-6 py-3 sm:py-4 transition-all duration-300">
-      <div ref={navContainerRef} className="w-full max-w-7xl">
-        <motion.div
-          layout
-          transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden rounded-2xl border border-[#757761]/35 bg-[#121815]/95 shadow-2xl shadow-black/80 backdrop-blur-xl text-[#E2E7DE] transition-all"
+    <header
+      ref={headerRef}
+      className="sticky top-0 z-40 w-full border-b border-[#757761]/25 bg-[#F4F6F5]/95 dark:bg-[#0B0E0C]/95 backdrop-blur-md text-[#121815] dark:text-[#E2E7DE] transition-colors"
+    >
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
+        {/* Zone 1: Brand Wordmark */}
+        <Link
+          href="/"
+          onClick={(e) => {
+            if (pathname === "/") {
+              e.preventDefault();
+              window.scrollTo({ top: 0, behavior: "smooth" });
+            }
+            setGuidesOpen(false);
+            setMobileOpen(false);
+          }}
+          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg"
+          aria-label="Uchitatvam Home"
         >
-          {/* Top Navbar Row */}
-          <div className="flex items-center justify-between gap-3 sm:gap-4 lg:gap-6 px-4 py-2.5 sm:px-6 sm:py-3">
-            {/* 1. Left: Uchitatvam Brand Mark */}
-            <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-              <Link
-                href="/"
-                onClick={(e) => {
-                  if (pathname === "/") {
-                    e.preventDefault();
-                    window.scrollTo({ top: 0, behavior: "smooth" });
-                  }
-                  setOpenMenu(null);
-                  setMobileOpen(false);
-                }}
-                className="group flex items-center gap-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-xl p-0.5"
-                aria-label="Uchitatvam Home"
-              >
-                <Image
-                  src="/universal-uchi-logo.svg"
-                  alt="Uchitatvam"
-                  width={34}
-                  height={34}
-                  priority
-                  referrerPolicy="no-referrer"
-                  className="w-8 h-8 sm:w-9 sm:h-9 object-contain shrink-0"
-                />
-                <div className="hidden sm:flex flex-col justify-center">
-                  <span className="font-bold text-base sm:text-lg uppercase tracking-[0.15em] text-white font-heading leading-tight">
-                    Uchitatvam
-                  </span>
-                  <span className="text-[8px] sm:text-[9px] font-semibold uppercase tracking-[0.24em] font-mono text-[#f7fe72]/90 leading-none mt-0.5">
-                    Appropriateness
-                  </span>
-                </div>
-              </Link>
+          <Image
+            src="/universal-uchi-logo.svg"
+            alt="Uchitatvam"
+            width={30}
+            height={30}
+            priority
+            referrerPolicy="no-referrer"
+            className="w-7 h-7 object-contain shrink-0"
+          />
+          <span className="font-heading font-bold text-lg tracking-tight text-[#121815] dark:text-white">
+            Uchitatvam
+          </span>
+        </Link>
 
-              {/* Streak Trigger */}
-              {onOpenStreak && (
-                <button
-                  type="button"
-                  onClick={onOpenStreak}
-                  title="View Active Streak Adherence"
-                  className="hidden xl:flex items-center gap-1.5 px-2.5 py-1 rounded-lg bg-[#f7fe72]/15 border border-[#f7fe72]/30 text-xs font-mono font-bold text-[#f7fe72] hover:bg-[#f7fe72]/25 transition-all cursor-pointer"
-                >
-                  <Flame className="w-3.5 h-3.5 fill-[#f7fe72] text-[#f7fe72]" />
-                  <span>14D STREAK</span>
-                </button>
-              )}
-            </div>
+        {/* Zone 2: Clean Single-Line Navigation Links */}
+        <nav
+          aria-label="Primary Navigation"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#505445] dark:text-[#CBD2C7]"
+        >
+          <Link
+            href="/#fuel-engine"
+            onClick={(e) => handleAnchorClick(e, "/#fuel-engine")}
+            className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+          >
+            Fuel Engine
+          </Link>
 
-            {/* 2. Center: Desktop Clean Single-Line Nav Links */}
-            <nav className="hidden lg:flex items-center gap-1 xl:gap-2">
-              {NAV_ITEMS.map((item) => {
-                const isOpen = openMenu === item.label;
-                const Icon = item.icon;
+          <Link
+            href="/#meal-box"
+            onClick={(e) => handleAnchorClick(e, "/#meal-box")}
+            className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+          >
+            Meal Box
+          </Link>
 
-                if (!item.hasMenu) {
+          {/* Standard Dropdown for Reference Guides */}
+          <div className="relative">
+            <button
+              type="button"
+              onClick={() => setGuidesOpen((v) => !v)}
+              aria-expanded={guidesOpen}
+              className={`inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
+                guidesOpen || isGuideActive
+                  ? "text-[#121815] dark:text-[#f7fe72] font-semibold"
+                  : "hover:text-[#121815] dark:hover:text-[#f7fe72]"
+              }`}
+            >
+              <span>Guides</span>
+              <ChevronDown
+                className={`w-3.5 h-3.5 transition-transform duration-150 ${
+                  guidesOpen ? "rotate-180" : ""
+                }`}
+              />
+            </button>
+
+            {guidesOpen && (
+              <div className="absolute left-0 top-full mt-3 w-72 rounded-xl border border-[#757761]/30 bg-white dark:bg-[#121815] shadow-lg p-1.5 z-50">
+                {GUIDE_LINKS.map((item) => {
+                  const active = pathname === item.href;
                   return (
-                    <a
-                      key={item.label}
-                      href={item.href ?? "#"}
-                      onClick={(e) => handleAnchorClick(e, item.href ?? "#")}
-                      className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold text-[#CBD2C7] hover:text-[#f7fe72] hover:bg-white/5 transition-colors cursor-pointer"
+                    <Link
+                      key={item.href}
+                      href={item.href}
+                      onClick={() => setGuidesOpen(false)}
+                      className={`block rounded-lg px-3 py-2.5 transition-colors ${
+                        active
+                          ? "bg-[#EAEFEA] dark:bg-[#1A241E] text-[#121815] dark:text-[#f7fe72]"
+                          : "hover:bg-[#F4F6F5] dark:hover:bg-white/5 text-[#121815] dark:text-white"
+                      }`}
                     >
-                      <Icon className="w-3.5 h-3.5 opacity-70" />
-                      <span>{item.label}</span>
-                    </a>
+                      <div className="text-xs font-semibold">{item.label}</div>
+                      <div className="text-[11px] text-[#505445] dark:text-[#A0A493] mt-0.5 leading-snug">
+                        {item.description}
+                      </div>
+                    </Link>
                   );
-                }
+                })}
+              </div>
+            )}
+          </div>
 
-                return (
-                  <button
-                    key={item.label}
-                    onClick={() => toggleMenu(item.label, item.hasMenu)}
-                    aria-expanded={isOpen}
-                    className={cn(
-                      "flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-all cursor-pointer",
-                      isOpen
-                        ? "bg-white/10 text-[#f7fe72]"
-                        : "text-[#CBD2C7] hover:text-[#f7fe72] hover:bg-white/5"
-                    )}
-                  >
-                    <Icon className="w-3.5 h-3.5 opacity-70" />
-                    <span>{item.label}</span>
-                    <ChevronDown
-                      className={cn(
-                        "h-3.5 w-3.5 transition-transform duration-300 opacity-60",
-                        isOpen && "rotate-180 opacity-100"
-                      )}
-                    />
-                  </button>
-                );
-              })}
+          <Link
+            href="/leaderboards"
+            onClick={() => setGuidesOpen(false)}
+            className={`transition-colors whitespace-nowrap shrink-0 ${
+              pathname === "/leaderboards"
+                ? "text-[#121815] dark:text-[#f7fe72] font-semibold"
+                : "hover:text-[#121815] dark:hover:text-[#f7fe72]"
+            }`}
+          >
+            Leaderboards
+          </Link>
 
+          <Link
+            href="/rewards"
+            onClick={() => setGuidesOpen(false)}
+            className={`transition-colors whitespace-nowrap shrink-0 ${
+              pathname === "/rewards"
+                ? "text-[#121815] dark:text-[#f7fe72] font-semibold"
+                : "hover:text-[#121815] dark:hover:text-[#f7fe72]"
+            }`}
+          >
+            Rewards
+          </Link>
+        </nav>
+
+        {/* Zone 3: Right Actions */}
+        <div className="flex items-center gap-3 shrink-0">
+          {session?.user ? (
+            <div className="hidden sm:flex items-center gap-2.5">
               <Link
-                href="/leaderboards"
-                className={cn(
-                  "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-all",
-                  pathname === "/leaderboards"
-                    ? "bg-[#757761]/25 text-[#f7fe72] border border-[#757761]/50"
-                    : "text-[#CBD2C7] hover:text-[#f7fe72] hover:bg-white/5"
-                )}
+                href="/admin"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+                title="Admin Control Center"
               >
-                <Trophy className="w-3.5 h-3.5 text-[#f7fe72]" />
-                <span>Leaderboards</span>
+                <Shield className="w-3.5 h-3.5" />
+                <span>Admin</span>
               </Link>
 
-              <Link
-                href="/rewards"
-                className={cn(
-                  "hidden xl:flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs xl:text-sm font-semibold transition-all",
-                  pathname === "/rewards"
-                    ? "bg-[#f4e76e]/20 text-[#f4e76e] border border-[#f4e76e]/40"
-                    : "text-[#CBD2C7] hover:text-[#f7fe72] hover:bg-white/5"
-                )}
+              <button
+                type="button"
+                onClick={handleDashboard}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
               >
-                <Award className="w-3.5 h-3.5 text-[#f4e76e]" />
-                <span>Rewards</span>
+                <User className="w-3.5 h-3.5" />
+                <span>Dashboard</span>
+              </button>
+
+              <button
+                type="button"
+                onClick={() => signOut({ redirect: false })}
+                className="p-2 rounded-lg text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                title="Sign Out"
+                aria-label="Sign Out"
+              >
+                <LogOut className="w-4 h-4" />
+              </button>
+            </div>
+          ) : (
+            <div className="hidden sm:flex items-center gap-4">
+              <button
+                type="button"
+                onClick={handleSignIn}
+                className="text-sm font-medium text-[#505445] dark:text-[#CBD2C7] hover:text-[#121815] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              >
+                Sign In
+              </button>
+
+              <button
+                type="button"
+                onClick={handleTrial}
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+              >
+                <span>Start Trial</span>
+                <ArrowRight className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          )}
+
+          {/* Mobile Menu Toggle */}
+          <button
+            type="button"
+            onClick={() => setMobileOpen((v) => !v)}
+            className="lg:hidden p-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+          >
+            {mobileOpen ? (
+              <X className="w-5 h-5" />
+            ) : (
+              <Menu className="w-5 h-5" />
+            )}
+          </button>
+        </div>
+      </div>
+
+      {/* Standard Full-Width Mobile Navigation Drawer */}
+      {mobileOpen && (
+        <div className="lg:hidden border-t border-[#757761]/25 bg-[#F4F6F5] dark:bg-[#0B0E0C] px-4 sm:px-6 py-4 space-y-4">
+          <div className="flex flex-col space-y-1 text-sm font-medium">
+            <Link
+              href="/#fuel-engine"
+              onClick={(e) => handleAnchorClick(e, "/#fuel-engine")}
+              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+            >
+              Fuel Engine
+            </Link>
+            <Link
+              href="/#meal-box"
+              onClick={(e) => handleAnchorClick(e, "/#meal-box")}
+              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+            >
+              Meal Box
+            </Link>
+            <Link
+              href="/leaderboards"
+              onClick={() => setMobileOpen(false)}
+              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+            >
+              Leaderboards
+            </Link>
+            <Link
+              href="/rewards"
+              onClick={() => setMobileOpen(false)}
+              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+            >
+              Rewards
+            </Link>
+          </div>
+
+          <div className="pt-3 border-t border-[#757761]/20 space-y-1">
+            <p className="px-2 pb-1 text-xs font-mono text-[#505445] dark:text-[#A0A493]">
+              Health &amp; Diet Guides
+            </p>
+            {GUIDE_LINKS.map((item) => (
+              <Link
+                key={item.href}
+                href={item.href}
+                onClick={() => setMobileOpen(false)}
+                className="block py-2 px-2 rounded-lg text-sm font-medium text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+              >
+                {item.label}
               </Link>
-            </nav>
+            ))}
+          </div>
 
-            {/* 3. Right Utility Cluster: Language + Auth + High-Voltage CTA */}
-            <div className="flex items-center gap-1.5 sm:gap-2.5 shrink-0">
-
-              {/* Language Selector Popover (Desktop) */}
-              <div className="relative hidden sm:block" ref={langRef}>
+          <div className="pt-3 border-t border-[#757761]/20 flex flex-col gap-2">
+            {session?.user ? (
+              <>
                 <button
                   type="button"
-                  onClick={() => {
-                    setOpenMenu(null);
-                    setLangOpen((v) => !v);
-                  }}
-                  aria-expanded={langOpen}
-                  aria-label="Select Athlete Locale"
-                  className={cn(
-                    "flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-mono font-bold transition-colors cursor-pointer border",
-                    langOpen
-                      ? "bg-white/10 text-white border-[#757761]/40"
-                      : "text-[#A0A594] hover:text-white border-transparent hover:border-[#757761]/30"
-                  )}
+                  onClick={handleDashboard}
+                  className="w-full py-2.5 px-4 rounded-lg text-xs font-bold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] cursor-pointer"
                 >
-                  <Languages className="h-3.5 w-3.5 text-[#757761]" />
-                  <span>{language.code}</span>
-                  <ChevronDown
-                    className={cn(
-                      "h-3 w-3 transition-transform duration-300 opacity-60",
-                      langOpen && "rotate-180"
-                    )}
-                  />
+                  Open Dashboard
                 </button>
-
-                <AnimatePresence>
-                  {langOpen && (
-                    <motion.div
-                      initial={{ opacity: 0, y: -6, scale: 0.96 }}
-                      animate={{ opacity: 1, y: 0, scale: 1 }}
-                      exit={{ opacity: 0, y: -6, scale: 0.96 }}
-                      transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute right-0 top-full z-30 mt-2 w-48 overflow-hidden rounded-2xl border border-[#757761]/35 bg-[#121815] p-1.5 shadow-2xl shadow-black/80"
-                    >
-                      <div className="px-3 py-1.5 text-[10px] font-mono uppercase tracking-wider text-[#757761] border-b border-[#757761]/20 mb-1">
-                        Select Local Dialect
-                      </div>
-                      {LANGUAGES.map((lng) => (
-                        <button
-                          key={lng.code}
-                          type="button"
-                          onClick={() => {
-                            setLanguage(lng);
-                            setLangOpen(false);
-                          }}
-                          className={cn(
-                            "flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-xs font-semibold transition-colors cursor-pointer",
-                            lng.code === language.code
-                              ? "bg-[#18201A] text-[#f7fe72]"
-                              : "text-[#CBD2C7] hover:bg-white/5"
-                          )}
-                        >
-                          <div className="flex flex-col">
-                            <span>{lng.label}</span>
-                            <span className="text-[10px] text-[#A0A594]">{lng.sub}</span>
-                          </div>
-                          {lng.code === language.code && (
-                            <Check className="h-4 w-4 text-[#f7fe72]" />
-                          )}
-                        </button>
-                      ))}
-                    </motion.div>
-                  )}
-                </AnimatePresence>
-              </div>
-
-              {/* Session Profile / Sign In */}
-              {session?.user ? (
-                <div className="hidden sm:flex items-center gap-1.5 shrink-0">
-                  <button
-                    type="button"
-                    onClick={handleDashboard}
-                    className="flex items-center gap-2 px-2.5 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#757761]/35 text-xs font-bold text-[#E2E7DE] hover:text-[#f7fe72] transition-all cursor-pointer"
-                    title="Open Athlete Dashboard"
-                  >
-                    <div className="w-5 h-5 rounded-full bg-[#18201A] text-[#f7fe72] border border-[#757761]/40 flex items-center justify-center text-[10px] font-black">
-                      {session.user.name?.[0]?.toUpperCase() || <User className="w-3 h-3" />}
-                    </div>
-                    <span className="max-w-[75px] truncate text-xs">
-                      {session.user.name?.split(" ")[0] || "Athlete"}
-                    </span>
-                  </button>
-
+                <div className="flex items-center justify-between pt-1">
                   <Link
                     href="/admin"
-                    className="flex items-center gap-1 px-2 py-1 rounded-lg bg-[#18201A] border border-[#757761]/40 text-[#f7fe72] text-[11px] font-mono font-bold hover:bg-[#202B24] transition-colors"
-                    title="Open Admin Control Center"
+                    onClick={() => setMobileOpen(false)}
+                    className="text-xs font-medium text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72]"
                   >
-                    <Shield className="w-3 h-3" />
-                    <span>Admin</span>
+                    Admin Control Center
                   </Link>
-
                   <button
                     type="button"
-                    onClick={() => signOut({ redirect: false })}
-                    className="text-xs font-semibold text-[#A0A594] hover:text-white p-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
-                    title="Sign Out"
+                    onClick={() => {
+                      setMobileOpen(false);
+                      signOut({ redirect: false });
+                    }}
+                    className="text-xs font-medium text-rose-500 cursor-pointer"
                   >
-                    <LogOut className="w-3.5 h-3.5" />
+                    Sign Out
                   </button>
                 </div>
-              ) : (
+              </>
+            ) : (
+              <div className="grid grid-cols-2 gap-2.5">
                 <button
                   type="button"
                   onClick={handleSignIn}
-                  className="hidden md:block text-xs font-bold text-[#CBD2C7] hover:text-[#f7fe72] px-2.5 py-1.5 rounded-lg hover:bg-white/5 transition-colors cursor-pointer shrink-0"
+                  className="py-2.5 px-4 rounded-lg text-xs font-semibold border border-[#757761]/35 text-[#121815] dark:text-white cursor-pointer"
                 >
                   Sign In
                 </button>
-              )}
-
-              {/* Primary High-Voltage Accent Button */}
-              <button
-                type="button"
-                onClick={session?.user ? handleDashboard : handleTrial}
-                className="group inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 text-[#0B0E0C] text-xs font-black tracking-wide shadow-md active:scale-95 transition-all cursor-pointer shrink-0 whitespace-nowrap"
-              >
-                <span>{session?.user ? "Dashboard" : "Start Trial"}</span>
-                <ArrowRight className="w-3 h-3 text-[#0B0E0C] transition-transform duration-200 group-hover:translate-x-0.5" />
-              </button>
-
-              {/* Mobile / Tablet Menu Button */}
-              <button
-                type="button"
-                onClick={() => setMobileOpen((v) => !v)}
-                className="lg:hidden p-2 rounded-xl text-[#CBD2C7] hover:bg-white/10 border border-[#757761]/30 transition-all cursor-pointer shrink-0"
-                aria-label={mobileOpen ? "Close menu" : "Open menu"}
-                aria-expanded={mobileOpen}
-              >
-                {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-              </button>
-            </div>
-          </div>
-
-          {/* Desktop Mega Dropdown (Animated with Motion layout) */}
-          <AnimatePresence initial={false}>
-            {activeMenu && (
-              <motion.div
-                key={openMenu}
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-                className="hidden overflow-hidden lg:block border-t border-[#757761]/30 bg-[#0B0E0C]/95 text-[#E2E7DE]"
-              >
-                <div
-                  className={cn(
-                    "grid gap-6 px-8 pb-7 pt-5",
-                    activeMenu.columns.length >= 3
-                      ? "grid-cols-[repeat(3,minmax(0,1fr))_auto]"
-                      : "grid-cols-[1fr_1fr_auto]"
-                  )}
+                <button
+                  type="button"
+                  onClick={handleTrial}
+                  className="py-2.5 px-4 rounded-lg text-xs font-bold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] cursor-pointer"
                 >
-                  {activeMenu.columns.map((col, colIdx) => (
-                    <div key={col.eyebrow} className="flex flex-col gap-4">
-                      <div className="flex items-center gap-2">
-                        <span className="w-fit rounded-lg border border-[#757761]/30 bg-[#18201A] px-2.5 py-0.5 text-[11px] font-mono font-bold uppercase tracking-wider text-[#A0A493]">
-                          {col.eyebrow}
-                        </span>
-                        {colIdx === 0 && activeMenu.badgeText && (
-                          <span className="flex items-center gap-1 text-[10px] font-mono font-bold text-[#f7fe72]">
-                            <Sparkles className="w-3 h-3" />
-                            {activeMenu.badgeText}
-                          </span>
-                        )}
-                      </div>
-
-                      <ul className="flex flex-col gap-2">
-                        {col.links.map((link) => (
-                          <li key={link.label}>
-                            <a
-                              href={link.href}
-                              onClick={(e) => handleAnchorClick(e, link.href)}
-                              className="group block rounded-xl p-2.5 transition-all hover:bg-[#18201A] border border-transparent hover:border-[#757761]/35 shadow-xs"
-                            >
-                              <div className="flex items-center gap-2">
-                                <span
-                                  className={cn(
-                                    "text-sm font-bold transition-colors group-hover:text-[#f7fe72]",
-                                    link.active
-                                      ? "text-[#f7fe72]"
-                                      : "text-[#E2E7DE]"
-                                  )}
-                                >
-                                  {link.label}
-                                </span>
-                                {link.badge && (
-                                  <span className="rounded-md bg-[#f7fe72] text-[#0B0E0C] px-1.5 py-0.5 text-[9px] font-black uppercase tracking-wider">
-                                    {link.badge}
-                                  </span>
-                                )}
-                              </div>
-                              {link.desc && (
-                                <p className="text-xs text-[#A0A493] mt-0.5 line-clamp-1">
-                                  {link.desc}
-                                </p>
-                              )}
-                            </a>
-                          </li>
-                        ))}
-                      </ul>
-
-                      {/* Footer links under the second column */}
-                      {colIdx === activeMenu.columns.length - 1 && activeMenu.footerLinks && (
-                        <div className="mt-auto flex flex-col gap-1.5 pt-4 border-t border-[#757761]/25">
-                          {activeMenu.footerLinks.map((item) => (
-                            <a
-                              key={item.label}
-                              href={item.href}
-                              onClick={(e) => handleAnchorClick(e, item.href)}
-                              className="flex items-center gap-1 text-xs font-medium text-[#A0A493] hover:text-[#f7fe72] transition-colors"
-                            >
-                              <ArrowRight className="w-3 h-3 text-[#f7fe72]" />
-                              <span>{item.label}</span>
-                            </a>
-                          ))}
-                        </div>
-                      )}
-                    </div>
-                  ))}
-
-                  {/* Mega Menu Visual Preview Card */}
-                  <div className="relative hidden h-64 w-80 flex-col justify-end overflow-hidden rounded-2xl md:flex border border-[#757761]/35 shadow-lg group">
-                    <img
-                      src={activeMenu.image.src}
-                      alt={activeMenu.image.alt}
-                      className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-[#0B0E0C] via-[#0B0E0C]/50 to-transparent" />
-                    {activeMenu.imageCaption && (
-                      <div className="relative z-10 p-4 space-y-1">
-                        <div className="flex items-center gap-1.5 text-[10px] font-mono font-bold text-[#f7fe72] uppercase tracking-wider">
-                          <Activity className="w-3 h-3" />
-                          <span>Uchitatvam Verified Engine</span>
-                        </div>
-                        <p className="text-xs font-semibold text-white leading-relaxed">
-                          {activeMenu.imageCaption}
-                        </p>
-                      </div>
-                    )}
-                  </div>
-                </div>
-
-                {/* Social Community Strip */}
-                {activeMenu.showSocials && (
-                  <div className="flex items-center justify-between border-t border-[#757761]/25 px-8 py-3 bg-[#0B0E0C]/80">
-                    <div className="flex items-center gap-2 text-xs text-[#A0A493]">
-                      <HeartHandshake className="w-3.5 h-3.5 text-[#f7fe72]" />
-                      <span>Join 12,000+ athletes across Delhi NCR</span>
-                    </div>
-
-                    <div className="flex items-center gap-3">
-                      {SOCIALS.map(({ href, label, icon: Icon }) => (
-                        <a
-                          key={label}
-                          href={href}
-                          target="_blank"
-                          rel="noreferrer"
-                          aria-label={label}
-                          className="text-[#A0A594] hover:text-[#f7fe72] transition-colors p-1"
-                        >
-                          <Icon className="h-4 w-4" />
-                        </a>
-                      ))}
-                    </div>
-                  </div>
-                )}
-              </motion.div>
+                  Start Trial
+                </button>
+              </div>
             )}
-          </AnimatePresence>
-
-          {/* Mobile Panel Accordion (Zero Overlay, Built into Island) */}
-          <AnimatePresence initial={false}>
-            {mobileOpen && (
-              <motion.div
-                key="mobile-panel"
-                initial={{ height: 0, opacity: 0 }}
-                animate={{ height: "auto", opacity: 1 }}
-                exit={{ height: 0, opacity: 0 }}
-                transition={{ duration: 0.3 }}
-                className="overflow-hidden lg:hidden border-t border-[#757761]/25 px-5 py-4 space-y-4 bg-[#121815] text-[#E2E7DE]"
-              >
-                {/* Primary Nav Accordions */}
-                <div className="flex flex-col gap-1.5">
-                  {NAV_ITEMS.map((item) => {
-                    const isExpanded = openMenu === item.label;
-                    const Icon = item.icon;
-
-                    if (!item.hasMenu) {
-                      return (
-                        <a
-                          key={item.label}
-                          href={item.href ?? "#"}
-                          onClick={(e) => handleAnchorClick(e, item.href ?? "#")}
-                          className="flex items-center justify-between rounded-xl p-3 text-xs font-bold text-[#E2E7DE] hover:bg-white/5 transition-colors"
-                        >
-                          <div className="flex items-center gap-2">
-                            <Icon className="w-4 h-4 text-[#757761]" />
-                            <span>{item.label}</span>
-                          </div>
-                          <ArrowRight className="w-3.5 h-3.5 text-[#757761]" />
-                        </a>
-                      );
-                    }
-
-                    return (
-                      <div key={item.label} className="rounded-xl overflow-hidden border border-[#757761]/25">
-                        <button
-                          type="button"
-                          onClick={() => toggleMenu(item.label, true)}
-                          className="flex w-full items-center justify-between p-3 text-left text-xs font-bold text-[#E2E7DE] bg-white/5 cursor-pointer"
-                        >
-                          <div className="flex items-center gap-2">
-                            <Icon className="w-4 h-4 text-[#f7fe72]" />
-                            <span>{item.label}</span>
-                          </div>
-                          <ChevronDown
-                            className={cn(
-                              "h-4 w-4 transition-transform text-[#757761]",
-                              isExpanded && "rotate-180"
-                            )}
-                          />
-                        </button>
-
-                        {isExpanded && activeMenu && (
-                          <div className="p-3 bg-[#18201A] space-y-3 border-t border-[#757761]/25">
-                            {activeMenu.columns.map((c) => (
-                              <div key={c.eyebrow} className="space-y-1">
-                                <div className="px-2 py-0.5 text-[10px] font-mono font-bold uppercase tracking-wider text-[#f7fe72]">
-                                  {c.eyebrow}
-                                </div>
-                                <div className="space-y-1">
-                                  {c.links.map((link) => (
-                                    <a
-                                      key={link.label}
-                                      href={link.href}
-                                      onClick={(e) => handleAnchorClick(e, link.href)}
-                                      className="flex items-center justify-between p-2 rounded-lg text-xs font-medium text-[#CBD2C7] hover:bg-white/5 transition-colors"
-                                    >
-                                      <span>{link.label}</span>
-                                      {link.badge && (
-                                        <span className="rounded-md bg-[#f7fe72] text-[#0B0E0C] px-1.5 py-0.5 text-[9px] font-black uppercase">
-                                          {link.badge}
-                                        </span>
-                                      )}
-                                    </a>
-                                  ))}
-                                </div>
-                              </div>
-                            ))}
-                          </div>
-                        )}
-                      </div>
-                    );
-                  })}
-                </div>
-
-                {/* Direct Links: Leaderboards & Rewards */}
-                <div className="grid grid-cols-2 gap-2 pt-2 border-t border-[#757761]/20">
-                  <Link
-                    href="/leaderboards"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-black/5 dark:bg-[#18201A] border border-[#757761]/25 dark:border-[#757761]/35 text-xs font-bold text-[#7A5A00] dark:text-[#f7fe72]"
-                  >
-                    <Trophy className="w-3.5 h-3.5 text-[#f7fe72]" />
-                    <span>Leaderboards</span>
-                  </Link>
-
-                  <Link
-                    href="/rewards"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/5 border border-[#757761]/35 text-xs font-bold text-[#E2E7DE]"
-                  >
-                    <Award className="w-3.5 h-3.5 text-[#f4e76e]" />
-                    <span>Rewards</span>
-                  </Link>
-
-                  <Link
-                    href="/admin"
-                    onClick={() => setMobileOpen(false)}
-                    className="flex items-center justify-center gap-1.5 p-2.5 rounded-xl bg-white/5 border border-[#757761]/35 text-xs font-bold text-[#f7fe72]"
-                  >
-                    <Shield className="w-3.5 h-3.5 text-[#f7fe72]" />
-                    <span>Admin Ops</span>
-                  </Link>
-                </div>
-
-
-                {/* Mobile Language Switcher */}
-                <div className="pt-2 border-t border-[#757761]/25 space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#A0A493]">
-                    Language / बोली
-                  </span>
-                  <div className="grid grid-cols-4 gap-1.5">
-                    {LANGUAGES.map((lng) => (
-                      <button
-                        key={lng.code}
-                        type="button"
-                        onClick={() => setLanguage(lng)}
-                        className={cn(
-                          "rounded-lg border py-1.5 text-center text-xs font-mono font-bold transition-all cursor-pointer",
-                          lng.code === language.code
-                            ? "border-[#f7fe72] bg-[#f7fe72] text-[#0B0E0C]"
-                            : "border-[#757761]/35 text-[#CBD2C7] bg-white/5"
-                        )}
-                      >
-                        {lng.code}
-                      </button>
-                    ))}
-                  </div>
-                </div>
-
-                {/* Mobile Session Status & CTA */}
-                <div className="pt-2 border-t border-[#757761]/25 space-y-2">
-                  {session?.user ? (
-                    <div className="flex items-center justify-between p-2.5 rounded-xl bg-white/5 border border-[#757761]/35">
-                      <div className="flex items-center gap-2 min-w-0">
-                        <div className="w-6 h-6 rounded-full bg-[#18201A] text-[#f7fe72] border border-[#757761]/40 flex items-center justify-center text-xs font-black shrink-0">
-                          {session.user.name?.[0]?.toUpperCase() || <User className="w-3.5 h-3.5" />}
-                        </div>
-                        <span className="text-xs font-bold text-[#E2E7DE] truncate">
-                          {session.user.name}
-                        </span>
-                      </div>
-
-                      <div className="flex items-center gap-2 shrink-0">
-                        <button
-                          type="button"
-                          onClick={handleDashboard}
-                          className="px-2.5 py-1 rounded-lg bg-[#757761]/30 text-[11px] font-bold text-[#f7fe72]"
-                        >
-                          Dashboard
-                        </button>
-                        <button
-                          type="button"
-                          onClick={() => {
-                            setMobileOpen(false);
-                            signOut({ redirect: false });
-                          }}
-                          className="p-1 rounded-lg text-rose-500 hover:bg-rose-500/10 cursor-pointer"
-                          title="Sign Out"
-                        >
-                          <LogOut className="w-3.5 h-3.5" />
-                        </button>
-                      </div>
-                    </div>
-                  ) : (
-                    <div className="grid grid-cols-2 gap-2">
-                      <button
-                        type="button"
-                        onClick={handleSignIn}
-                        className="py-2.5 text-center text-xs font-bold text-[#E2E7DE] bg-white/5 hover:bg-white/10 border border-[#757761]/35 rounded-xl transition-colors cursor-pointer"
-                      >
-                        Sign In
-                      </button>
-
-                      <button
-                        type="button"
-                        onClick={handleTrial}
-                        className="py-2.5 text-center text-xs font-black text-[#0B0E0C] bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] rounded-xl shadow-md transition-all active:scale-95 cursor-pointer"
-                      >
-                        Start Trial
-                      </button>
-                    </div>
-                  )}
-                </div>
-              </motion.div>
-            )}
-          </AnimatePresence>
-        </motion.div>
-      </div>
+          </div>
+        </div>
+      )}
     </header>
   );
 }

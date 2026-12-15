@@ -21,7 +21,7 @@ const jetbrainsMono = JetBrains_Mono({
 });
 
 export const viewport: Viewport = {
-  themeColor: "#0B0E0C",
+  themeColor: "#090C0A",
   width: "device-width",
   initialScale: 1,
 };
@@ -89,11 +89,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="manifest" href="/site.webmanifest" />
         <StructuredData />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F4F6F5] text-[#121815] dark:bg-[#0B0E0C] dark:text-[#E2E7DE] transition-colors">
+      <body className="min-h-full flex flex-col bg-[#090C0A] text-[#F8FAFC] transition-colors">
         <ThemeProvider
           attribute="class"
-          defaultTheme="system"
-          enableSystem
+          defaultTheme="dark"
+          enableSystem={false}
           disableTransitionOnChange={false}
         >
           <AuthProvider>

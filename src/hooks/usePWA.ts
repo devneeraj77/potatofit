@@ -110,13 +110,30 @@ export function usePWA() {
 
     if ("serviceWorker" in navigator) {
       navigator.serviceWorker
-        .register("/sw.js")
+        .register("/sw.js", { updateViaCache: "none" })
         .then((reg) => {
           setSwRegistration(reg);
+          reg.update().catch(() => {});
         })
         .catch((err) => {
           console.warn("ServiceWorker registration error:", err);
         });
+    }
+
+    if ("caches" in window) {
+      caches
+        .keys()
+        .then((keys) =>
+          Promise.all(
+            keys
+              .filter(
+                (key) =>
+                  key === "uchitatvam-pwa-v1" || key === "uchitatvam-pwa-v2"
+              )
+              .map((key) => caches.delete(key))
+          )
+        )
+        .catch(() => {});
     }
 
     return () => {
