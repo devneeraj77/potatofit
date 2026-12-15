@@ -81,6 +81,20 @@ export default function PrecisionNavbar({
     }
   };
 
+  const handleFullSignOut = async () => {
+    setMobileOpen(false);
+    setGuidesOpen(false);
+    try {
+      await fetch("/api/auth/social/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch {
+      // ignore if no social cookie present
+    }
+    await signOut({ redirect: false });
+  };
+
   return (
     <header
       ref={headerRef}
@@ -221,7 +235,7 @@ export default function PrecisionNavbar({
               </button>
               <button
                 type="button"
-                onClick={() => signOut({ redirect: false })}
+                onClick={handleFullSignOut}
                 aria-label="Sign Out"
                 title="Sign Out"
                 className="p-2 text-[#94A3B8] hover:text-[#F8FAFC] transition-colors cursor-pointer"
@@ -336,10 +350,7 @@ export default function PrecisionNavbar({
                 </button>
                 <button
                   type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    signOut({ redirect: false });
-                  }}
+                  onClick={handleFullSignOut}
                   className="py-2.5 px-4 border border-[#1E2923] text-[#F8FAFC] rounded-sm text-xs font-semibold cursor-pointer"
                 >
                   Sign Out

@@ -97,8 +97,22 @@ export default function Navbar({
     if (onOpenSignIn) {
       onOpenSignIn();
     } else {
-      router.push("/api/auth/signin");
+      router.push("/signin");
     }
+  };
+
+  const handleFullSignOut = async () => {
+    setGuidesOpen(false);
+    setMobileOpen(false);
+    try {
+      await fetch("/api/auth/social/logout", {
+        method: "POST",
+        credentials: "include",
+      });
+    } catch {
+      // ignore if no social session cookie
+    }
+    await signOut({ redirect: false });
   };
 
   const handleTrial = () => {
@@ -283,7 +297,7 @@ export default function Navbar({
 
               <button
                 type="button"
-                onClick={() => signOut({ redirect: false })}
+                onClick={handleFullSignOut}
                 className="p-2 rounded-lg text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 title="Sign Out"
                 aria-label="Sign Out"
@@ -399,10 +413,7 @@ export default function Navbar({
                   </Link>
                   <button
                     type="button"
-                    onClick={() => {
-                      setMobileOpen(false);
-                      signOut({ redirect: false });
-                    }}
+                    onClick={handleFullSignOut}
                     className="text-xs font-medium text-rose-500 cursor-pointer"
                   >
                     Sign Out

@@ -15,11 +15,12 @@ import {
   Loader2,
 } from "lucide-react";
 import PotatoFitLogo from "@/components/PotatoFitLogo";
+import SocialAuthButtons from "@/components/SocialAuthButtons";
 
 function SignInContent() {
   const router = useRouter();
   const searchParams = useSearchParams();
-  const callbackUrl = searchParams.get("callbackUrl") || "/admin";
+  const callbackUrl = searchParams.get("callbackUrl") || "/dashboard";
   const errorParam = searchParams.get("error");
 
   const [email, setEmail] = useState("");
@@ -88,44 +89,61 @@ function SignInContent() {
   };
 
   return (
-    <div className="min-h-screen flex flex-col justify-between bg-[#F4F6F5] dark:bg-[#0B0E0C] text-[#121815] dark:text-[#E2E7DE] transition-colors p-4 sm:p-6 lg:p-8">
+    <div className="min-h-screen flex flex-col justify-between bg-[#090C0A] text-[#F8FAFC] transition-colors p-4 sm:p-6 lg:p-8">
       {/* Top Bar with Return Link */}
       <div className="max-w-md w-full mx-auto flex items-center justify-between">
         <Link
           href="/"
-          className="inline-flex items-center gap-1.5 text-xs text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors"
+          className="inline-flex items-center gap-1.5 text-xs text-[#94A3B8] hover:text-[#FACC15] transition-colors"
         >
           <ArrowLeft className="w-3.5 h-3.5" />
-          <span>Back to Public App</span>
+          <span>Back to Home</span>
         </Link>
-        <span className="text-[11px] font-mono uppercase tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+        <span className="text-[11px] font-mono uppercase tracking-wider text-[#10B981] font-semibold">
           Auth Service
         </span>
       </div>
 
       {/* Main Login Card */}
       <div className="max-w-md w-full mx-auto my-8">
-        <div className="p-6 sm:p-8 rounded-3xl bg-white dark:bg-[#0E1310] border border-[#757761]/30 shadow-2xl space-y-6">
+        <div className="p-6 sm:p-8 rounded-sm bg-[#111613] border border-[#1E2923] shadow-2xl space-y-5">
           {/* Logo & Headline */}
           <div className="text-center space-y-2">
             <div className="flex justify-center mb-3">
               <PotatoFitLogo size="md" variant="dark" />
             </div>
-            <h1 className="text-xl sm:text-2xl font-black tracking-tight text-[#121815] dark:text-white">
+            <h1 className="text-xl sm:text-2xl font-bold tracking-tight text-[#F8FAFC]">
               {callbackUrl.includes("/admin")
                 ? "Admin Control Authentication"
                 : "Athlete Sign In"}
             </h1>
-            <p className="text-xs text-[#505445] dark:text-[#A0A493]">
+            <p className="text-xs text-[#94A3B8]">
               {callbackUrl.includes("/admin")
-                ? "Verify your administrative credentials to manage protocols and blogs."
-                : "Sign in to synchronize wearable biometrics and track daily quests."}
+                ? "Sign in with Google, Facebook, X, or your administrator credentials."
+                : "Sign in with Google, Facebook, X, or email to sync your biometrics."}
             </p>
+          </div>
+
+          {/* Social OAuth Login Buttons */}
+          <SocialAuthButtons
+            disabled={isLoading}
+            onSuccess={() => {
+              router.push(callbackUrl);
+              router.refresh();
+            }}
+          />
+
+          <div className="relative flex items-center py-0.5">
+            <div className="flex-grow border-t border-[#1E2923]" />
+            <span className="shrink-0 mx-3 font-mono text-[11px] uppercase text-[#64748B]">
+              or email login
+            </span>
+            <div className="flex-grow border-t border-[#1E2923]" />
           </div>
 
           {/* Error Banner */}
           {errorMessage && (
-            <div className="p-3.5 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-600 dark:text-amber-400 text-xs flex items-start gap-2.5">
+            <div className="p-3.5 rounded-sm bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs flex items-start gap-2.5">
               <ShieldAlert className="w-4 h-4 shrink-0 mt-0.5" />
               <div className="leading-relaxed">{errorMessage}</div>
             </div>
