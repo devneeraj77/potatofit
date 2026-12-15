@@ -38,6 +38,11 @@ const GUIDE_LINKS = [
     href: "/balanced-diet",
     desc: "Full-day Indian meal plans for ages 1–120",
   },
+  {
+    label: "Precision BMI Meter",
+    href: "/bmi-meter",
+    desc: "Live WHO Global & Asian-Indian semicircular BMI dial",
+  },
 ];
 
 export default function PrecisionNavbar({

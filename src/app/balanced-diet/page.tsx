@@ -107,12 +107,12 @@ export default function BalancedDietPage() {
             >
               Meal Blueprint
             </a>
-            <a
-              href="#plate-visual"
+            <Link
+              href="/bmi-meter"
               className="hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
             >
-              Plate Visual
-            </a>
+              BMI Meter
+            </Link>
             <a
               href="#all-ages-matrix"
               className="hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
@@ -693,7 +693,31 @@ export default function BalancedDietPage() {
         </section>
 
         {/* Cross-Navigation to Companion Reference Pages */}
-        <section className="grid grid-cols-1 md:grid-cols-2 gap-6 pb-8">
+        <section className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8">
+          <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-6 flex flex-col justify-between gap-4">
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#f7fe72]">
+                <Scale className="w-3.5 h-3.5" />
+                <span>WHO Global &amp; Asian Dial</span>
+              </div>
+              <h3 className="text-lg font-bold text-white">
+                Precision BMI Meter
+              </h3>
+              <p className="text-xs sm:text-sm text-[#A0A493] leading-relaxed">
+                Inspect your live semicircular BMI dial, BMI Prime, Ponderal
+                Index, and height-calibrated WHO weight zones in Metric or
+                Imperial units.
+              </p>
+            </div>
+            <Link
+              href="/bmi-meter"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#f7fe72] hover:underline whitespace-nowrap"
+            >
+              <span>Open BMI Meter</span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </Link>
+          </div>
+
           <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-6 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#f4e76e]">

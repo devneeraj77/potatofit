@@ -1,8 +1,10 @@
 "use client";
 
 import React, { useMemo, useState } from "react";
+import Link from "next/link";
 import {
   ArrowDown,
+  ArrowRight,
   Calculator,
   Check,
   Copy,
@@ -12,6 +14,7 @@ import {
   Scale,
   Sparkles,
 } from "lucide-react";
+import BmiMeterGauge from "@/components/BmiMeterGauge";
 import {
   ACTIVITY_OPTIONS,
   GOAL_OPTIONS,
@@ -517,64 +520,44 @@ export default function BodyNutritionCalculatorForm({
             )}
           </div>
 
-          {/* COMPACT LIVE BMI SNIPPET INSIDE THE FORM */}
+          {/* COMPACT LIVE BMI METER DIAL INSIDE THE FORM */}
           <div
-            aria-label="Live Body Mass Index Summary"
-            className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 p-3.5 space-y-2.5"
+            aria-label="Live Body Mass Index Meter"
+            className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 p-4 space-y-2.5"
           >
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
                 <Scale className="w-3.5 h-3.5 text-[#f7fe72]" />
                 <span className="text-[11px] font-mono uppercase tracking-wider text-[#A0A493]">
-                  Live BMI Snippet
+                  Live BMI Meter
                 </span>
               </div>
-              <span className={`text-xs font-mono font-bold ${bmiToneClass}`}>
-                {result.bmiStatus}
+              <Link
+                href={`/bmi-meter?age=${parsedAge}&h=${Math.round(parsedHeightCm)}&w=${parsedWeightKg.toFixed(1)}&g=${gender}&u=${unitSystem}`}
+                className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#f7fe72] hover:underline whitespace-nowrap"
+              >
+                <span>Full Meter</span>
+                <ArrowRight className="w-3 h-3" />
+              </Link>
+            </div>
+
+            <BmiMeterGauge
+              bmi={result.bmi}
+              standard="who_global"
+              size="compact"
+              statusLabelOverride={result.bmiStatus}
+            />
+
+            <div className="pt-2 border-t border-[#757761]/20 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono">
+              <span className="text-[#CBD2C7] tabular-nums">
+                Healthy: <strong className="text-white">{idealRangeLabel}</strong>
+              </span>
+              <span className="text-[#A0A493]">
+                {unitSystem === "imperial" ? "703 × lb / in²" : "kg / m²"}
               </span>
             </div>
-
-            <div className="flex items-baseline justify-between gap-2">
-              <div className="font-mono tabular-nums">
-                <span className="text-2xl font-bold text-white">
-                  {result.bmi.toFixed(1)}
-                </span>
-                <span className="text-[11px] text-[#A0A493] ml-1.5">
-                  kg/m²
-                </span>
-              </div>
-              <span className="text-[11px] font-mono text-[#CBD2C7] tabular-nums">
-                Healthy: {idealRangeLabel}
-              </span>
-            </div>
-
-            {/* Segmented WHO BMI Gauge Bar (14 -> 18.5 -> 25 -> 30 -> 38) */}
-            <div className="space-y-1">
-              <div className="relative h-2 w-full rounded-full overflow-hidden flex bg-[#161F1A]">
-                <div className="h-full bg-sky-400/75" style={{ width: "19%" }} />
-                <div className="h-full bg-emerald-400/85" style={{ width: "27%" }} />
-                <div className="h-full bg-[#f7fe72]/85" style={{ width: "21%" }} />
-                <div className="h-full bg-amber-500/85" style={{ width: "33%" }} />
-                <div
-                  className="absolute top-0 bottom-0 w-1 bg-white shadow-[0_0_6px_rgba(255,255,255,0.9)]"
-                  style={{ left: `calc(${result.bmiMarkerPct}% - 2px)` }}
-                  aria-hidden="true"
-                />
-              </div>
-              <div className="flex items-center justify-between text-[10px] font-mono text-[#A0A493] tabular-nums">
-                <span>14</span>
-                <span>18.5</span>
-                <span>25.0</span>
-                <span>30.0</span>
-                <span>38+</span>
-              </div>
-            </div>
-
             <p className="text-[11px] font-mono text-[#A0A493] leading-snug">
-              {bmiDeltaText} ·{" "}
-              {unitSystem === "imperial"
-                ? "703 × lb / in²"
-                : "kg / m²"}
+              {bmiDeltaText}
             </p>
           </div>
 
