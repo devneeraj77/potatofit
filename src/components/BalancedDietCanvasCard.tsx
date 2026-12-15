@@ -378,20 +378,20 @@ export default function BalancedDietCanvasCard({
   };
 
   return (
-    <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-5 sm:p-6 space-y-4">
+    <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-4">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="space-y-0.5">
-          <p className="text-xs font-mono text-[#A0A493]">
+          <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
             Static Printable Reference Card · {plan.sanskrit} ({plan.ageRange})
           </p>
-          <h3 className="text-base sm:text-lg font-bold text-white">
+          <h3 className="text-base sm:text-lg font-bold text-[#111814] dark:text-white">
             Balanced Thali Plate &amp; Male/Female Macro Canvas
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#0B0E0C] border border-[#757761]/30">
-            <Palette className="w-3.5 h-3.5 text-[#f7fe72] ml-2 mr-1" />
+          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30">
+            <Palette className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72] ml-2 mr-1" />
             {(["obsidian", "khadi"] as const).map((t) => (
               <button
                 key={t}
@@ -400,7 +400,7 @@ export default function BalancedDietCanvasCard({
                 className={`px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   theme === t
                     ? "bg-[#f7fe72] text-[#0B0E0C]"
-                    : "text-[#CBD2C7] hover:text-white"
+                    : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                 }`}
               >
                 {PALETTES[t].label}
@@ -430,7 +430,7 @@ export default function BalancedDietCanvasCard({
 
       <canvas
         ref={canvasRef}
-        className="w-full h-auto rounded-2xl block border border-[#757761]/25"
+        className="w-full h-auto rounded-2xl block border border-[#D5DDD6] dark:border-[#757761]/25"
         aria-label={`Balanced diet plate and male versus female macro card for ${plan.sanskrit} ages ${plan.ageRange}`}
       />
     </div>

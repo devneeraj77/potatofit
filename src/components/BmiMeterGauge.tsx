@@ -1,6 +1,11 @@
 "use client";
 
 import React, { useMemo } from "react";
+import {
+  getCountryBmiZone,
+  getOriginCountryStandard,
+  type OriginCountryId,
+} from "@/lib/origin-country-standards";
 
 export type BmiStandardId = "who_global" | "who_asian";
 
@@ -27,7 +32,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 12,
       maxBmi: 18.5,
       color: "#38BDF8",
-      textClass: "text-sky-300",
+      textClass: "text-sky-700 dark:text-sky-300",
       clinicalNote: "Below 18.5 kg/m² — prioritize nutrient-dense calories and resistance strength.",
     },
     {
@@ -37,7 +42,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 18.5,
       maxBmi: 25.0,
       color: "#10B981",
-      textClass: "text-emerald-300",
+      textClass: "text-emerald-700 dark:text-emerald-300",
       clinicalNote: "18.5–24.9 kg/m² — optimal cardiometabolic & longevity range (WHO Global).",
     },
     {
@@ -47,7 +52,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 25.0,
       maxBmi: 30.0,
       color: "#F7FE72",
-      textClass: "text-[#f7fe72]",
+      textClass: "text-[#854D0E] dark:text-[#f7fe72]",
       clinicalNote: "25.0–29.9 kg/m² — elevated body mass; combine high-protein deficit with daily steps.",
     },
     {
@@ -57,7 +62,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 30.0,
       maxBmi: 35.0,
       color: "#F59E0B",
-      textClass: "text-amber-400",
+      textClass: "text-amber-700 dark:text-amber-400",
       clinicalNote: "30.0–34.9 kg/m² — higher insulin & cardiovascular load; structured fat-loss plan advised.",
     },
     {
@@ -67,7 +72,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 35.0,
       maxBmi: 42.0,
       color: "#F43F5E",
-      textClass: "text-rose-400",
+      textClass: "text-rose-700 dark:text-rose-400",
       clinicalNote: "35.0+ kg/m² — high metabolic risk; pair medical guidance with sustainable nutrition.",
     },
   ],
@@ -79,7 +84,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 12,
       maxBmi: 18.5,
       color: "#38BDF8",
-      textClass: "text-sky-300",
+      textClass: "text-sky-700 dark:text-sky-300",
       clinicalNote: "Below 18.5 kg/m² — build lean tissue with whole protein and strength training.",
     },
     {
@@ -89,7 +94,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 18.5,
       maxBmi: 23.0,
       color: "#10B981",
-      textClass: "text-emerald-300",
+      textClass: "text-emerald-700 dark:text-emerald-300",
       clinicalNote: "18.5–22.9 kg/m² — optimal Asian / Indian WHO metabolic cutoff range.",
     },
     {
@@ -99,7 +104,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 23.0,
       maxBmi: 25.0,
       color: "#F7FE72",
-      textClass: "text-[#f7fe72]",
+      textClass: "text-[#854D0E] dark:text-[#f7fe72]",
       clinicalNote: "23.0–24.9 kg/m² — early visceral-fat risk threshold for South Asian physiology.",
     },
     {
@@ -109,7 +114,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 25.0,
       maxBmi: 30.0,
       color: "#F59E0B",
-      textClass: "text-amber-400",
+      textClass: "text-amber-700 dark:text-amber-400",
       clinicalNote: "25.0–29.9 kg/m² — WHO Asian-Indian obesity band; focus on waist reduction & fiber.",
     },
     {
@@ -119,7 +124,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       minBmi: 30.0,
       maxBmi: 42.0,
       color: "#F43F5E",
-      textClass: "text-rose-400",
+      textClass: "text-rose-700 dark:text-rose-400",
       clinicalNote: "30.0+ kg/m² — elevated cardiometabolic load; guided nutrition & medical monitoring.",
     },
   ],
@@ -178,6 +183,7 @@ function describeSemicircleArc(
 interface BmiMeterGaugeProps {
   bmi: number;
   standard?: BmiStandardId;
+  originCountry?: OriginCountryId;
   size?: "compact" | "full";
   statusLabelOverride?: string;
 }
@@ -185,13 +191,22 @@ interface BmiMeterGaugeProps {
 export default function BmiMeterGauge({
   bmi,
   standard = "who_global",
+  originCountry,
   size = "full",
   statusLabelOverride,
 }: BmiMeterGaugeProps) {
-  const zones = BMI_ZONES_BY_STANDARD[standard];
+  const countrySpec = useMemo(
+    () => (originCountry ? getOriginCountryStandard(originCountry) : null),
+    [originCountry]
+  );
+
+  const zones = countrySpec ? countrySpec.zones : BMI_ZONES_BY_STANDARD[standard];
   const activeZone = useMemo(
-    () => getBmiZoneForValue(bmi, standard),
-    [bmi, standard]
+    () =>
+      originCountry
+        ? getCountryBmiZone(bmi, originCountry)
+        : getBmiZoneForValue(bmi, standard),
+    [bmi, standard, originCountry]
   );
 
   const normalized = bmiToNormalized(bmi);
@@ -203,11 +218,12 @@ export default function BmiMeterGauge({
   const arcRadius = 132;
   const strokeWidth = size === "compact" ? 18 : 22;
 
-  // Scale tick values tailored to active standard
-  const majorTicks =
-    standard === "who_asian"
-      ? [12, 18.5, 23, 25, 30, 36, 42]
-      : [12, 18.5, 25, 30, 35, 42];
+  // Scale tick values tailored to active origin country or WHO standard
+  const majorTicks = countrySpec
+    ? countrySpec.majorTicks
+    : standard === "who_asian"
+    ? [12, 18.5, 23, 25, 30, 36, 42]
+    : [12, 18.5, 25, 30, 35, 42];
 
   const minorTicks = useMemo(() => {
     const arr: number[] = [];
@@ -217,7 +233,11 @@ export default function BmiMeterGauge({
     return arr;
   }, []);
 
-  const upperHealthy = standard === "who_asian" ? 22.9 : 24.9;
+  const upperHealthy = countrySpec
+    ? countrySpec.healthyBmiMax
+    : standard === "who_asian"
+    ? 22.9
+    : 24.9;
   const bmiPrime = Number((bmi / upperHealthy).toFixed(2));
   const displayLabel = statusLabelOverride ?? activeZone.label;
 
@@ -238,7 +258,7 @@ export default function BmiMeterGauge({
           <path
             d={describeSemicircleArc(cx, cy, arcRadius, BMI_METER_MIN, BMI_METER_MAX, 0)}
             fill="none"
-            stroke="#1A241E"
+            stroke="var(--gauge-track)"
             strokeWidth={strokeWidth + 4}
             strokeLinecap="butt"
           />
@@ -260,7 +280,7 @@ export default function BmiMeterGauge({
                 fill="none"
                 stroke={zone.color}
                 strokeWidth={isCurrent ? strokeWidth + 2 : strokeWidth - 2}
-                strokeOpacity={isCurrent ? 1 : 0.42}
+                strokeOpacity={isCurrent ? 1 : 0.48}
                 strokeLinecap="butt"
                 className="transition-all duration-300"
               />
@@ -271,8 +291,8 @@ export default function BmiMeterGauge({
           <path
             d={describeSemicircleArc(cx, cy, arcRadius - 22, BMI_METER_MIN, BMI_METER_MAX, 0)}
             fill="none"
-            stroke="#757761"
-            strokeOpacity="0.28"
+            stroke="var(--gauge-muted)"
+            strokeOpacity="0.35"
             strokeWidth="1"
             strokeDasharray="2 4"
           />
@@ -289,7 +309,7 @@ export default function BmiMeterGauge({
                 y1={inner.y.toFixed(1)}
                 x2={outer.x.toFixed(1)}
                 y2={outer.y.toFixed(1)}
-                stroke="#757761"
+                stroke="var(--gauge-muted)"
                 strokeOpacity="0.45"
                 strokeWidth="1"
               />
@@ -309,14 +329,14 @@ export default function BmiMeterGauge({
                   y1={inner.y.toFixed(1)}
                   x2={outer.x.toFixed(1)}
                   y2={outer.y.toFixed(1)}
-                  stroke="#CBD2C7"
+                  stroke="var(--gauge-tick)"
                   strokeWidth="1.5"
                 />
                 <text
                   x={labelPt.x.toFixed(1)}
                   y={(labelPt.y + 3).toFixed(1)}
                   textAnchor="middle"
-                  fill="#A0A493"
+                  fill="var(--gauge-muted)"
                   fontSize={size === "compact" ? "10.5" : "10"}
                   fontFamily="var(--font-mono), monospace"
                   fontWeight="600"
@@ -338,7 +358,7 @@ export default function BmiMeterGauge({
             {/* Needle body */}
             <polygon
               points={`${cx - 3.5},${cy} ${cx + 3.5},${cy} ${cx + 0.9},${cy - (arcRadius - 8)} ${cx - 0.9},${cy - (arcRadius - 8)}`}
-              fill="#FFFFFF"
+              fill="var(--gauge-needle)"
             />
             {/* Colored tip matching active BMI zone */}
             <circle
@@ -353,7 +373,7 @@ export default function BmiMeterGauge({
               y1={cy}
               x2={cx}
               y2={cy + 14}
-              stroke="#757761"
+              stroke="var(--gauge-muted)"
               strokeWidth="2.5"
               strokeLinecap="round"
             />
@@ -364,18 +384,18 @@ export default function BmiMeterGauge({
             cx={cx}
             cy={cy}
             r="10"
-            fill="#121815"
+            fill="var(--gauge-hub)"
             stroke={activeZone.color}
             strokeWidth="2.5"
           />
-          <circle cx={cx} cy={cy} r="3.5" fill="#FFFFFF" />
+          <circle cx={cx} cy={cy} r="3.5" fill="var(--gauge-needle)" />
 
           {/* Digital Value Readout Beneath Hub */}
           <text
             x={cx}
             y={cy - 44}
             textAnchor="middle"
-            fill="#A0A493"
+            fill="var(--gauge-muted)"
             fontSize="10"
             fontFamily="var(--font-mono), monospace"
             letterSpacing="1.6"
@@ -386,7 +406,7 @@ export default function BmiMeterGauge({
             x={cx}
             y={cy - 18}
             textAnchor="middle"
-            fill="#FFFFFF"
+            fill="var(--gauge-text)"
             fontSize={size === "compact" ? "26" : "30"}
             fontFamily="var(--font-mono), monospace"
             fontWeight="700"
@@ -397,7 +417,8 @@ export default function BmiMeterGauge({
             x={cx}
             y={cy + 30}
             textAnchor="middle"
-            fill={activeZone.color}
+            fill="currentColor"
+            className={activeZone.textClass}
             fontSize={size === "compact" ? "11.5" : "12.5"}
             fontFamily="var(--font-mono), monospace"
             fontWeight="700"
@@ -409,7 +430,7 @@ export default function BmiMeterGauge({
 
       {/* Zone Legend Strip (Full Size Only) */}
       {size === "full" && (
-        <div className="w-full pt-3 mt-1 border-t border-[#757761]/20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] font-mono">
+        <div className="w-full pt-3 mt-1 border-t border-[#D5DDD6] dark:border-[#757761]/20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] font-mono">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {zones.map((z) => {
               const isCurrent = z.id === activeZone.id;
@@ -417,7 +438,9 @@ export default function BmiMeterGauge({
                 <div
                   key={z.id}
                   className={`flex items-center gap-1.5 ${
-                    isCurrent ? "text-white font-bold" : "text-[#A0A493]"
+                    isCurrent
+                      ? "text-[#111814] dark:text-white font-bold"
+                      : "text-[#58645C] dark:text-[#A0A493]"
                   }`}
                 >
                   <span
@@ -430,8 +453,11 @@ export default function BmiMeterGauge({
               );
             })}
           </div>
-          <span className="text-[#CBD2C7] tabular-nums">
-            BMI Prime: <strong className="text-white">{bmiPrime.toFixed(2)}</strong>
+          <span className="text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
+            BMI Prime:{" "}
+            <strong className="text-[#111814] dark:text-white">
+              {bmiPrime.toFixed(2)}
+            </strong>
           </span>
         </div>
       )}

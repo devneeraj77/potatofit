@@ -1,6 +1,6 @@
 @import "tailwindcss";
 
-@variant dark (&:where(.dark, .dark *, [data-theme=dark], [data-theme=dark] *));
+@custom-variant dark (&:where(.dark, .dark *, [data-theme=dark], [data-theme=dark] *));
 
 :root {
   --background: #F4F6F5;
@@ -23,6 +23,14 @@
   --color-sage: #757761;
   --color-gold: #f4e76e;
   --color-lime: #f7fe72;
+  --gauge-track: #E2E8E3;
+  --gauge-hub: #FFFFFF;
+  --gauge-needle: #0F1712;
+  --gauge-text: #0F1712;
+  --gauge-muted: #526057;
+  --gauge-tick: #47554C;
+  --scrollbar-track: #EEF2EE;
+  --scrollbar-thumb: #C7D1C9;
   color-scheme: light;
 }
 
@@ -47,6 +55,14 @@
   --color-sage: #757761;
   --color-gold: #f4e76e;
   --color-lime: #f7fe72;
+  --gauge-track: #1A241E;
+  --gauge-hub: #121815;
+  --gauge-needle: #FFFFFF;
+  --gauge-text: #FFFFFF;
+  --gauge-muted: #A0A493;
+  --gauge-tick: #CBD2C7;
+  --scrollbar-track: #0B0E0C;
+  --scrollbar-thumb: #18201A;
   color-scheme: dark;
 }
 
@@ -112,16 +128,16 @@ h3 {
   letter-spacing: 0.14em;
 }
 
-/* Custom subtle smoked obsidian & sage scrollbar */
+/* Custom theme-aware scrollbar */
 ::-webkit-scrollbar {
   width: 6px;
   height: 6px;
 }
 ::-webkit-scrollbar-track {
-  background: #0B0E0C;
+  background: var(--scrollbar-track);
 }
 ::-webkit-scrollbar-thumb {
-  background: #18201A;
+  background: var(--scrollbar-thumb);
   border-radius: 9999px;
   border: 1px solid rgba(117, 119, 97, 0.3);
 }

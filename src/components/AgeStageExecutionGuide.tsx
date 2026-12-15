@@ -106,13 +106,13 @@ export default function AgeStageExecutionGuide({
       {/* Header Row */}
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
         <div className="space-y-1">
-          <p className="text-xs font-mono text-[#A0A493]">
+          <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
             Dinacharya · Vyayama · Ahara · Svastha by Age Bracket
           </p>
-          <h2 className="text-2xl sm:text-3xl font-bold text-white tracking-tight">
+          <h2 className="text-2xl sm:text-3xl font-bold text-[#111814] dark:text-white tracking-tight">
             Daily Life Execution Tips by Age Stage
           </h2>
-          <p className="text-sm text-[#CBD2C7] max-w-2xl">
+          <p className="text-sm text-[#37413B] dark:text-[#CBD2C7] max-w-2xl">
             Select any age stage to view concrete exercise frequency, a 7-day
             movement split, nutrition timing, daily schedule, and weight-status
             coaching calibrated to how metabolism evolves across decades.
@@ -123,16 +123,16 @@ export default function AgeStageExecutionGuide({
           <button
             type="button"
             onClick={handleCopyDailyPlan}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#121815] hover:bg-[#19221D] text-[#E2E7DE] border border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-[#E2E7DE] border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {copiedPlan ? (
               <>
-                <Check className="w-3.5 h-3.5 text-[#f7fe72]" />
-                <span className="text-[#f7fe72]">Plan Copied</span>
+                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
+                <span className="text-emerald-700 dark:text-[#f7fe72]">Plan Copied</span>
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#f7fe72]" />
+                <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
                 <span>Copy Daily Plan</span>
               </>
             )}
@@ -141,7 +141,7 @@ export default function AgeStageExecutionGuide({
           <button
             type="button"
             onClick={() => onLoadAgeIntoCanvas(midAgeForStage)}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0B0E0C] hover:bg-[#19221D] text-[#f7fe72] border border-[#f7fe72]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="px-3.5 py-2 rounded-xl text-xs font-bold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#854D0E] dark:text-[#f7fe72] border border-[#D4C300]/60 dark:border-[#f7fe72]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             Load Age {midAgeForStage} into Canvas
           </button>
@@ -160,8 +160,8 @@ export default function AgeStageExecutionGuide({
               onClick={() => onSelectStage(stageItem.id)}
               className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
                 isSelected
-                  ? "bg-[#f7fe72] text-[#0B0E0C] border-[#f7fe72]"
-                  : "bg-[#121815] text-[#CBD2C7] border-[#757761]/30 hover:border-[#f7fe72]/60"
+                  ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
+                  : "bg-white dark:bg-[#121815] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/30 hover:border-[#854D0E]/60 dark:hover:border-[#f7fe72]/60"
               }`}
             >
               {stageItem.rangeLabel} · {stageItem.sanskritName}
@@ -172,93 +172,93 @@ export default function AgeStageExecutionGuide({
       </div>
 
       {/* Main Single-Elevation Stage Blueprint Card */}
-      <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-6 sm:p-8 space-y-7">
+      <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 sm:p-8 space-y-7">
         {/* Stage Title & Focus */}
-        <div className="space-y-2 pb-6 border-b border-[#757761]/20">
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#f4e76e]">
+        <div className="space-y-2 pb-6 border-b border-[#D5DDD6] dark:border-[#757761]/20">
+          <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-mono text-[#854D0E] dark:text-[#f4e76e]">
             <span>{activeStage.rangeLabel}</span>
-            <span className="text-[#757761]">·</span>
+            <span className="text-[#8B968E] dark:text-[#757761]">·</span>
             <span>
               Target BMI {activeStage.targetBmiRange[0]}–
               {activeStage.targetBmiRange[1]}
             </span>
-            <span className="text-[#757761]">·</span>
+            <span className="text-[#8B968E] dark:text-[#757761]">·</span>
             <span>{activeStage.proteinPerKg} g/kg Protein</span>
-            <span className="text-[#757761]">·</span>
+            <span className="text-[#8B968E] dark:text-[#757761]">·</span>
             <span>{activeStage.sleepTarget} Sleep</span>
           </div>
-          <h3 className="text-xl sm:text-2xl font-bold text-white">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#111814] dark:text-white">
             {activeStage.sanskritName}: {activeStage.title}
           </h3>
-          <p className="text-sm text-[#CBD2C7] max-w-3xl leading-relaxed">
+          <p className="text-sm text-[#37413B] dark:text-[#CBD2C7] max-w-3xl leading-relaxed">
             {activeStage.focusSummary}
           </p>
         </div>
 
         {/* 4-Column Quantitative Daily Prescriptions Strip (Unboxed Hairline Dividers) */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-6 border-b border-[#757761]/20">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5 pb-6 border-b border-[#D5DDD6] dark:border-[#757761]/20">
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#A0A493]">Strength Frequency</p>
-            <p className="text-sm font-bold text-white">
+            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Strength Frequency</p>
+            <p className="text-sm font-bold text-[#111814] dark:text-white">
               {activeStage.exerciseSchedule.strengthFrequency}
             </p>
-            <p className="text-xs text-[#A0A493]">
+            <p className="text-xs text-[#58645C] dark:text-[#A0A493]">
               {activeStage.exerciseSchedule.sessionDuration}
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#A0A493]">Cardio &amp; Mobility</p>
-            <p className="text-sm font-bold text-white">
+            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Cardio &amp; Mobility</p>
+            <p className="text-sm font-bold text-[#111814] dark:text-white">
               {activeStage.exerciseSchedule.cardioFrequency}
             </p>
-            <p className="text-xs text-[#A0A493]">
+            <p className="text-xs text-[#58645C] dark:text-[#A0A493]">
               {activeStage.exerciseSchedule.mobilityFrequency}
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#A0A493]">Nutrition Cadence</p>
-            <p className="text-sm font-bold text-white">
+            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Nutrition Cadence</p>
+            <p className="text-sm font-bold text-[#111814] dark:text-white">
               {activeStage.nutritionPlan.mealsPerDay}
             </p>
-            <p className="text-xs text-[#A0A493]">
+            <p className="text-xs text-[#58645C] dark:text-[#A0A493]">
               Window: {activeStage.nutritionPlan.eatingWindow}
             </p>
           </div>
 
           <div className="space-y-1">
-            <p className="text-xs font-mono text-[#A0A493]">Macro Split &amp; Steps</p>
-            <p className="text-sm font-bold text-[#f7fe72]">
+            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Macro Split &amp; Steps</p>
+            <p className="text-sm font-bold text-[#854D0E] dark:text-[#f7fe72]">
               {activeStage.dailyStepsTarget}
             </p>
-            <p className="text-xs text-[#A0A493]">
+            <p className="text-xs text-[#58645C] dark:text-[#A0A493]">
               {activeStage.nutritionPlan.macroSplit}
             </p>
           </div>
         </div>
 
         {/* Weight-Status Adapted Daily Action Note */}
-        <div className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 p-5 space-y-3">
+        <div className="rounded-2xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#f7fe72]">
+            <div className="flex items-center gap-2 text-xs font-mono text-[#854D0E] dark:text-[#f7fe72]">
               <Target className="w-4 h-4 shrink-0" />
               <span className="font-bold">{statusCoaching.headline}</span>
             </div>
-            <span className="text-xs font-mono text-[#A0A493] tabular-nums">
+            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">
               Status: {result.status} · {result.dailyPranaKcal.toLocaleString()}{" "}
               kcal · {result.dailyProteinG} g protein
             </span>
           </div>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#CBD2C7] leading-relaxed">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
             <div>
-              <span className="font-mono text-[11px] text-[#f4e76e] block mb-0.5">
+              <span className="font-mono text-[11px] text-[#854D0E] dark:text-[#f4e76e] block mb-0.5">
                 Nutrition Execution
               </span>
               {statusCoaching.nutritionAction}
             </div>
             <div>
-              <span className="font-mono text-[11px] text-[#f4e76e] block mb-0.5">
+              <span className="font-mono text-[11px] text-[#854D0E] dark:text-[#f4e76e] block mb-0.5">
                 Movement Execution
               </span>
               {statusCoaching.exerciseAction}
@@ -269,7 +269,7 @@ export default function AgeStageExecutionGuide({
         {/* Interactive Category Tabs for Detailed Execution */}
         <div className="space-y-5">
           <div
-            className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#0B0E0C] border border-[#757761]/30 w-fit"
+            className="flex flex-wrap items-center gap-1.5 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30 w-fit"
             role="tablist"
             aria-label="Daily life execution sections"
           >
@@ -303,7 +303,7 @@ export default function AgeStageExecutionGuide({
                   className={`inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                     isActive
                       ? "bg-[#f7fe72] text-[#0B0E0C]"
-                      : "text-[#CBD2C7] hover:text-white"
+                      : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
                   }`}
                 >
                   <Icon className="w-3.5 h-3.5 shrink-0" />
@@ -346,16 +346,16 @@ export default function AgeStageExecutionGuide({
                 return (
                   <div
                     key={pillar.key}
-                    className="space-y-3 pb-4 border-b border-[#757761]/15 md:border-b-0"
+                    className="space-y-3 pb-4 border-b border-[#E4EAE4] dark:border-[#757761]/15 md:border-b-0"
                   >
-                    <h4 className="text-sm font-bold text-white flex items-center gap-2">
-                      <Icon className="w-4 h-4 text-[#f7fe72] shrink-0" />
+                    <h4 className="text-sm font-bold text-[#111814] dark:text-white flex items-center gap-2">
+                      <Icon className="w-4 h-4 text-[#854D0E] dark:text-[#f7fe72] shrink-0" />
                       <span>{pillar.title}</span>
                     </h4>
-                    <ul className="space-y-2.5 text-sm text-[#CBD2C7] leading-relaxed">
+                    <ul className="space-y-2.5 text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
                       {pillar.items.map((step, i) => (
                         <li key={i} className="flex items-start gap-2.5">
-                          <span className="font-mono text-xs text-[#f7fe72] mt-1 shrink-0 tabular-nums">
+                          <span className="font-mono text-xs text-[#854D0E] dark:text-[#f7fe72] mt-1 shrink-0 tabular-nums">
                             {String(i + 1).padStart(2, "0")}
                           </span>
                           <span>{step}</span>
@@ -371,9 +371,9 @@ export default function AgeStageExecutionGuide({
           {/* Tab 2: 7-Day Weekly Exercise Frequency Plan */}
           {activeTab === "exercise" && (
             <div className="space-y-4 pt-1">
-              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#A0A493]">
-                <span className="inline-flex items-center gap-1.5 text-white font-semibold">
-                  <CalendarDays className="w-3.5 h-3.5 text-[#f7fe72]" />
+              <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+                <span className="inline-flex items-center gap-1.5 text-[#111814] dark:text-white font-semibold">
+                  <CalendarDays className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
                   <span>
                     7-Day Training Frequency for {activeStage.sanskritName} (
                     {activeStage.rangeLabel})
@@ -389,31 +389,31 @@ export default function AgeStageExecutionGuide({
                 {activeStage.exerciseSchedule.weeklyPlan.map((slot) => {
                   const intensityTextColor =
                     slot.intensity === "High"
-                      ? "text-[#f7fe72]"
+                      ? "text-[#854D0E] dark:text-[#f7fe72]"
                       : slot.intensity === "Moderate"
-                        ? "text-emerald-300"
+                        ? "text-emerald-700 dark:text-emerald-300"
                         : slot.intensity === "Light"
-                          ? "text-sky-300"
-                          : "text-[#A0A493]";
+                          ? "text-sky-700 dark:text-sky-300"
+                          : "text-[#58645C] dark:text-[#A0A493]";
 
                   return (
                     <div
                       key={slot.day}
-                      className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 p-3.5 flex flex-col justify-between gap-2.5"
+                      className="rounded-2xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/25 p-3.5 flex flex-col justify-between gap-2.5"
                     >
                       <div className="space-y-1.5">
                         <div className="flex items-center justify-between gap-1 text-[11px] font-mono">
-                          <span className="font-bold text-white">
+                          <span className="font-bold text-[#111814] dark:text-white">
                             {slot.day}
                           </span>
                           <span className={intensityTextColor}>
                             {slot.intensity}
                           </span>
                         </div>
-                        <p className="text-xs font-bold text-white leading-snug">
+                        <p className="text-xs font-bold text-[#111814] dark:text-white leading-snug">
                           {slot.focus}
                         </p>
-                        <p className="text-[11px] text-[#CBD2C7] leading-relaxed">
+                        <p className="text-[11px] text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
                           {slot.detail}
                         </p>
                       </div>
@@ -427,8 +427,8 @@ export default function AgeStageExecutionGuide({
           {/* Tab 3: Nutrition & Meal Blueprint */}
           {activeTab === "nutrition" && (
             <div className="space-y-5 pt-1">
-              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[#A0A493]">
-                <span className="text-white font-semibold">
+              <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+                <span className="text-[#111814] dark:text-white font-semibold">
                   Target: {result.dailyPranaKcal.toLocaleString()} kcal ·{" "}
                   {result.dailyProteinG} g Protein · {result.dailyWaterL} L
                   Water
@@ -441,35 +441,35 @@ export default function AgeStageExecutionGuide({
                 {activeStage.nutritionPlan.mealBlueprint.map((meal) => (
                   <div
                     key={meal.slot}
-                    className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 p-4 space-y-1.5"
+                    className="rounded-2xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/25 p-4 space-y-1.5"
                   >
                     <div className="flex items-center justify-between gap-2">
-                      <h4 className="text-sm font-bold text-white">
+                      <h4 className="text-sm font-bold text-[#111814] dark:text-white">
                         {meal.slot}
                       </h4>
-                      <span className="text-xs font-mono text-[#f7fe72] tabular-nums">
+                      <span className="text-xs font-mono text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
                         {meal.timing}
                       </span>
                     </div>
-                    <p className="text-xs sm:text-sm text-[#CBD2C7] leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
                       {meal.tip}
                     </p>
                   </div>
                 ))}
               </div>
 
-              <div className="pt-3 border-t border-[#757761]/20 space-y-2">
-                <h4 className="text-xs font-mono uppercase tracking-wider text-[#f4e76e] flex items-center gap-1.5">
+              <div className="pt-3 border-t border-[#D5DDD6] dark:border-[#757761]/20 space-y-2">
+                <h4 className="text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f4e76e] flex items-center gap-1.5">
                   <AlertCircle className="w-3.5 h-3.5 shrink-0" />
                   <span>What to Limit for {activeStage.rangeLabel}</span>
                 </h4>
-                <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#CBD2C7] leading-relaxed">
+                <ul className="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
                   {activeStage.nutritionPlan.avoidList.map((avoid, idx) => (
                     <li
                       key={idx}
-                      className="flex items-start gap-2 rounded-xl bg-[#0B0E0C] border border-[#757761]/20 p-3"
+                      className="flex items-start gap-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/20 p-3"
                     >
-                      <span className="font-mono text-[#f4e76e] shrink-0">
+                      <span className="font-mono text-[#854D0E] dark:text-[#f4e76e] shrink-0">
                         {String(idx + 1).padStart(2, "0")}
                       </span>
                       <span>{avoid}</span>
@@ -486,17 +486,17 @@ export default function AgeStageExecutionGuide({
               {activeStage.dailyTimeline.map((item, idx) => (
                 <div
                   key={item.block}
-                  className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 p-4 space-y-2"
+                  className="rounded-2xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/25 p-4 space-y-2"
                 >
                   <div className="flex items-center justify-between text-xs font-mono">
-                    <span className="text-[#f7fe72] font-bold">
+                    <span className="text-[#854D0E] dark:text-[#f7fe72] font-bold">
                       {String(idx + 1).padStart(2, "0")} · {item.block}
                     </span>
-                    <span className="text-[#A0A493] tabular-nums">
+                    <span className="text-[#58645C] dark:text-[#A0A493] tabular-nums">
                       {item.window}
                     </span>
                   </div>
-                  <p className="text-xs sm:text-sm text-[#CBD2C7] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
                     {item.action}
                   </p>
                 </div>
@@ -506,16 +506,16 @@ export default function AgeStageExecutionGuide({
         </div>
 
         {/* Interactive Daily Execution Checklist */}
-        <div className="pt-6 border-t border-[#757761]/20 space-y-3">
+        <div className="pt-6 border-t border-[#D5DDD6] dark:border-[#757761]/20 space-y-3">
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <h4 className="text-sm font-bold text-white flex items-center gap-2">
-              <HeartPulse className="w-4 h-4 text-[#f7fe72]" />
+            <h4 className="text-sm font-bold text-[#111814] dark:text-white flex items-center gap-2">
+              <HeartPulse className="w-4 h-4 text-[#854D0E] dark:text-[#f7fe72]" />
               <span>
                 Daily Execution Checklist ({activeStage.sanskritName})
               </span>
             </h4>
             <div className="flex items-center gap-3">
-              <span className="text-xs font-mono text-[#f7fe72] tabular-nums">
+              <span className="text-xs font-mono text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
                 {stageChecklistDone} / {activeStage.checklistItems.length}{" "}
                 completed today
               </span>
@@ -527,7 +527,7 @@ export default function AgeStageExecutionGuide({
                       activeStage.checklistItems.map((i) => i.id)
                     )
                   }
-                  className="inline-flex items-center gap-1 text-xs font-mono text-[#A0A493] hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-[#58645C] dark:text-[#A0A493] hover:text-[#111814] dark:hover:text-white transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset</span>
@@ -546,25 +546,27 @@ export default function AgeStageExecutionGuide({
                   onClick={() => onToggleHabit(item.id)}
                   className={`flex items-center justify-between gap-3 p-3.5 rounded-xl border text-left transition-colors cursor-pointer ${
                     done
-                      ? "bg-emerald-500/10 border-emerald-500/40 text-white"
-                      : "bg-[#0B0E0C] border-[#757761]/25 text-[#CBD2C7] hover:border-[#f7fe72]/50"
+                      ? "bg-emerald-50 border-emerald-400 text-[#111814] dark:bg-emerald-500/10 dark:border-emerald-500/40 dark:text-white"
+                      : "bg-[#F8FAF8] dark:bg-[#0B0E0C] border-[#D5DDD6] dark:border-[#757761]/25 text-[#37413B] dark:text-[#CBD2C7] hover:border-[#854D0E]/50 dark:hover:border-[#f7fe72]/50"
                   }`}
                 >
                   <div className="flex items-center gap-2.5 min-w-0">
                     {done ? (
-                      <CheckSquare className="w-4 h-4 text-[#f7fe72] shrink-0" />
+                      <CheckSquare className="w-4 h-4 text-emerald-700 dark:text-[#f7fe72] shrink-0" />
                     ) : (
-                      <Square className="w-4 h-4 text-[#757761] shrink-0" />
+                      <Square className="w-4 h-4 text-[#8B968E] dark:text-[#757761] shrink-0" />
                     )}
                     <span
                       className={`text-xs font-medium ${
-                        done ? "line-through text-[#A0A493]" : "text-white"
+                        done
+                          ? "line-through text-[#58645C] dark:text-[#A0A493]"
+                          : "text-[#111814] dark:text-white"
                       }`}
                     >
                       {item.label}
                     </span>
                   </div>
-                  <span className="text-[11px] font-mono text-[#A0A493] shrink-0">
+                  <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] shrink-0">
                     {item.pillar}
                   </span>
                 </button>

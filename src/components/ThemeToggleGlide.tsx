@@ -115,11 +115,19 @@ export function ThemeToggleGlide({ className = "", size = "sm" }: ThemeToggleGli
   );
 }
 
-export function ThemeToggleQuick({ className = "" }: { className?: string }) {
+export function ThemeToggleQuick({
+  className = "",
+  showLabel = false,
+}: {
+  className?: string;
+  showLabel?: boolean;
+}) {
   const isClient = useIsClient();
   const { theme, setTheme, resolvedTheme } = useTheme();
 
-  const isDark = isClient ? (resolvedTheme === "dark" || theme === "dark") : true;
+  const isDark = isClient
+    ? (resolvedTheme ?? theme) === "dark"
+    : true;
 
   const toggle = () => {
     const nextTheme = isDark ? "light" : "dark";
@@ -148,18 +156,22 @@ export function ThemeToggleQuick({ className = "" }: { className?: string }) {
     <button
       type="button"
       onClick={toggle}
-      aria-label={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      title={isDark ? "Switch to light theme" : "Switch to dark theme"}
-      className={`p-2 rounded-xl border transition-all cursor-pointer flex items-center justify-center ${
-        isDark
-          ? "border-[#757761]/35 bg-white/5 text-[#f7fe72] hover:bg-white/10 hover:border-[#f7fe72]/50"
-          : "border-[#757761]/30 bg-black/5 text-[#7A5A00] hover:bg-black/10 hover:border-[#7A5A00]/50"
-      } ${className}`}
+      aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      title={isDark ? "Switch to light mode" : "Switch to dark mode"}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] ${
+        showLabel ? "px-3 py-2 text-xs font-semibold" : "p-2"
+      } bg-[#EDF1ED] hover:bg-[#E2E8E2] border-[#C9D3CB] text-[#111814] dark:bg-[#121815] dark:hover:bg-[#19221C] dark:border-[#757761]/35 dark:text-[#f7fe72] ${className}`}
     >
       {isDark ? (
-        <Sun className="w-4 h-4 text-[#f7fe72]" />
+        <>
+          <Sun className="w-4 h-4 shrink-0" />
+          {showLabel && <span>Light Mode</span>}
+        </>
       ) : (
-        <Moon className="w-4 h-4 text-[#7A5A00]" />
+        <>
+          <Moon className="w-4 h-4 shrink-0" />
+          {showLabel && <span>Dark Mode</span>}
+        </>
       )}
     </button>
   );

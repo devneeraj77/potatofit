@@ -117,7 +117,7 @@ export default function Home() {
       : "CONNECT WEARABLE";
 
   return (
-    <div className="min-h-screen flex flex-col bg-[#090C0A] text-[#F8FAFC] selection:bg-[#FACC15] selection:text-[#090C0A] pb-16 md:pb-0">
+    <div className="min-h-screen flex flex-col bg-[#F5F7F5] dark:bg-[#090C0A] text-[#111814] dark:text-[#F8FAFC] selection:bg-[#FACC15] selection:text-[#090C0A] pb-16 md:pb-0 transition-colors">
       {/* 2. Sticky Navigation Header */}
       <PrecisionNavbar
         syncReadyLabel={syncLabel}
@@ -130,25 +130,25 @@ export default function Home() {
         {/* 3. Hero Section — Action-First Biometric Entry (12-Column Asymmetric Split) */}
         <section
           aria-labelledby="hero-heading"
-          className="max-w-7xl mx-auto py-14 px-4 sm:px-6 border-b border-[#1E2923]"
+          className="max-w-7xl mx-auto py-14 px-4 sm:px-6 border-b border-[#D5DDD6] dark:border-[#1E2923]"
         >
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-stretch">
             {/* Left 7 Columns */}
             <div className="lg:col-span-7 flex flex-col justify-between gap-8">
               <div className="space-y-5">
-                <p className="font-mono text-xs tracking-wider text-[#10B981]">
+                <p className="font-mono text-xs tracking-wider text-emerald-700 dark:text-[#10B981]">
                   [SYS.01 {"//"} ATHLETIC NUTRITION &amp; BIOMETRIC TELEMETRY]
                 </p>
 
                 <h1
                   id="hero-heading"
-                  className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#F8FAFC] leading-[1.05]"
+                  className="text-4xl sm:text-6xl font-extrabold tracking-tight text-[#111814] dark:text-[#F8FAFC] leading-[1.05]"
                 >
                   Fuel Your Performance The{" "}
-                  <span className="text-[#FACC15]">Uchitatvam</span> Way.
+                  <span className="text-[#854D0E] dark:text-[#FACC15]">Uchitatvam</span> Way.
                 </h1>
 
-                <p className="text-sm sm:text-base text-[#CBD5E1] max-w-2xl leading-relaxed">
+                <p className="text-sm sm:text-base text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
                   Sync your smartwatch recovery data or enter your body metrics
                   to generate calibrated daily Indian meal boxes and macro
                   targets.
@@ -167,16 +167,16 @@ export default function Home() {
                   <button
                     type="button"
                     onClick={() => scrollToId("wearable-sync")}
-                    className="inline-flex items-center gap-2 bg-transparent hover:bg-[#111613] text-[#F8FAFC] border border-[#1E2923] hover:border-[#FACC15]/60 px-6 py-3.5 rounded-sm text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
+                    className="inline-flex items-center gap-2 bg-white dark:bg-transparent hover:bg-[#EDF1ED] dark:hover:bg-[#111613] text-[#111814] dark:text-[#F8FAFC] border border-[#C9D3CB] dark:border-[#1E2923] hover:border-[#854D0E]/50 dark:hover:border-[#FACC15]/60 px-6 py-3.5 rounded-sm text-sm font-semibold transition-colors cursor-pointer whitespace-nowrap"
                   >
-                    <Watch className="w-4 h-4 text-[#10B981]" />
+                    <Watch className="w-4 h-4 text-emerald-700 dark:text-[#10B981]" />
                     <span>Sync Wearable</span>
                   </button>
                 </div>
               </div>
 
               {/* 3-Item Trust Strip */}
-              <div className="pt-6 border-t border-[#1E2923] grid grid-cols-1 sm:grid-cols-3 gap-4">
+              <div className="pt-6 border-t border-[#D5DDD6] dark:border-[#1E2923] grid grid-cols-1 sm:grid-cols-3 gap-4">
                 {[
                   "130g+ Daily Protein Options",
                   "Live Google Fit & Smartwatch Sync",
@@ -184,9 +184,9 @@ export default function Home() {
                 ].map((item) => (
                   <div
                     key={item}
-                    className="flex items-center gap-2 text-sm text-[#CBD5E1]"
+                    className="flex items-center gap-2 text-sm text-[#37413B] dark:text-[#CBD5E1]"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#10B981] shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 text-emerald-700 dark:text-[#10B981] shrink-0" />
                     <span className="font-medium">{item}</span>
                   </div>
                 ))}
@@ -194,23 +194,23 @@ export default function Home() {
             </div>
 
             {/* Right 5 Columns — Interactive Quick-Calibrator Card */}
-            <div className="lg:col-span-5 bg-[#111613] border border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-6">
+            <div className="lg:col-span-5 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-6">
               <div className="space-y-5">
-                <div className="flex items-center justify-between pb-3 border-b border-[#1E2923]">
+                <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#1E2923]">
                   <div className="flex items-center gap-2">
-                    <SlidersHorizontal className="w-4 h-4 text-[#FACC15]" />
-                    <h2 className="text-sm font-bold uppercase tracking-wide text-[#F8FAFC]">
+                    <SlidersHorizontal className="w-4 h-4 text-[#854D0E] dark:text-[#FACC15]" />
+                    <h2 className="text-sm font-bold uppercase tracking-wide text-[#111814] dark:text-[#F8FAFC]">
                       Quick Macro Calibrator
                     </h2>
                   </div>
-                  <span className="font-mono text-[11px] text-[#10B981]">
+                  <span className="font-mono text-[11px] text-emerald-700 dark:text-[#10B981]">
                     LIVE ENGINE
                   </span>
                 </div>
 
                 {/* Goal Selector */}
                 <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#94A3B8] block">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#58645C] dark:text-[#94A3B8] block">
                     01. Primary Performance Goal
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -228,7 +228,7 @@ export default function Home() {
                         className={`px-2.5 py-2.5 rounded-sm text-xs font-bold border transition-colors cursor-pointer text-center ${
                           goal === item.id
                             ? "bg-[#FACC15] text-[#090C0A] border-[#FACC15]"
-                            : "bg-[#090C0A] text-[#CBD5E1] border-[#1E2923] hover:border-[#334155]"
+                            : "bg-[#EDF1ED] dark:bg-[#090C0A] text-[#37413B] dark:text-[#CBD5E1] border-[#D5DDD6] dark:border-[#1E2923] hover:border-[#854D0E]/50 dark:hover:border-[#334155]"
                         }`}
                       >
                         {item.label}
@@ -241,10 +241,10 @@ export default function Home() {
                 <div className="grid grid-cols-2 gap-4">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <label htmlFor="calc-weight" className="text-[#94A3B8]">
+                      <label htmlFor="calc-weight" className="text-[#58645C] dark:text-[#94A3B8]">
                         WEIGHT (KG)
                       </label>
-                      <span className="text-[#F8FAFC] font-bold tabular-nums">
+                      <span className="text-[#111814] dark:text-[#F8FAFC] font-bold tabular-nums">
                         {weightKg} kg
                       </span>
                     </div>
@@ -255,16 +255,16 @@ export default function Home() {
                       max={120}
                       value={weightKg}
                       onChange={(e) => setWeightKg(Number(e.target.value))}
-                      className="w-full accent-[#FACC15] cursor-pointer"
+                      className="w-full accent-[#854D0E] dark:accent-[#FACC15] cursor-pointer"
                     />
                   </div>
 
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between font-mono text-xs">
-                      <label htmlFor="calc-height" className="text-[#94A3B8]">
+                      <label htmlFor="calc-height" className="text-[#58645C] dark:text-[#94A3B8]">
                         HEIGHT (CM)
                       </label>
-                      <span className="text-[#F8FAFC] font-bold tabular-nums">
+                      <span className="text-[#111814] dark:text-[#F8FAFC] font-bold tabular-nums">
                         {heightCm} cm
                       </span>
                     </div>
@@ -275,14 +275,14 @@ export default function Home() {
                       max={205}
                       value={heightCm}
                       onChange={(e) => setHeightCm(Number(e.target.value))}
-                      className="w-full accent-[#FACC15] cursor-pointer"
+                      className="w-full accent-[#854D0E] dark:accent-[#FACC15] cursor-pointer"
                     />
                   </div>
                 </div>
 
                 {/* Daily Activity Level */}
                 <div className="space-y-2">
-                  <span className="font-mono text-xs uppercase tracking-wider text-[#94A3B8] block">
+                  <span className="font-mono text-xs uppercase tracking-wider text-[#58645C] dark:text-[#94A3B8] block">
                     02. Daily Activity Level
                   </span>
                   <div className="grid grid-cols-3 gap-1.5">
@@ -299,8 +299,8 @@ export default function Home() {
                         onClick={() => setActivity(tier.id)}
                         className={`px-2 py-2 rounded-sm text-xs font-semibold border transition-colors cursor-pointer ${
                           activity === tier.id
-                            ? "bg-[#141E18] text-[#10B981] border-[#10B981]/60"
-                            : "bg-[#090C0A] text-[#94A3B8] border-[#1E2923] hover:text-[#F8FAFC]"
+                            ? "bg-emerald-50 dark:bg-[#141E18] text-emerald-800 dark:text-[#10B981] border-emerald-600/60 dark:border-[#10B981]/60"
+                            : "bg-[#EDF1ED] dark:bg-[#090C0A] text-[#58645C] dark:text-[#94A3B8] border-[#D5DDD6] dark:border-[#1E2923] hover:text-[#111814] dark:hover:text-[#F8FAFC]"
                         }`}
                       >
                         {tier.label}
@@ -311,18 +311,18 @@ export default function Home() {
               </div>
 
               {/* Instant Target Readout + Generate CTA */}
-              <div className="pt-4 border-t border-[#1E2923] space-y-3">
-                <div className="bg-[#090C0A] border border-[#1E2923] p-3.5 rounded-sm font-mono text-xs tabular-nums">
-                  <span className="text-[#94A3B8] block mb-1">
+              <div className="pt-4 border-t border-[#D5DDD6] dark:border-[#1E2923] space-y-3">
+                <div className="bg-[#EDF1ED] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3.5 rounded-sm font-mono text-xs tabular-nums">
+                  <span className="text-[#58645C] dark:text-[#94A3B8] block mb-1">
                     LIVE CALIBRATED OUTPUT
                   </span>
-                  <p className="text-[#F8FAFC] font-bold leading-relaxed">
+                  <p className="text-[#111814] dark:text-[#F8FAFC] font-bold leading-relaxed">
                     TARGET:{" "}
-                    <span className="text-[#FACC15]">
+                    <span className="text-[#854D0E] dark:text-[#FACC15]">
                       {calibratedMacros.kcal.toLocaleString()} KCAL
                     </span>{" "}
                     •{" "}
-                    <span className="text-[#10B981]">
+                    <span className="text-emerald-700 dark:text-[#10B981]">
                       {calibratedMacros.proteinG}G PROTEIN
                     </span>{" "}
                     • {calibratedMacros.carbsG}G CARBS
@@ -360,20 +360,20 @@ export default function Home() {
         {/* 8A. Compact Action-Driven Lead-Capture Strip */}
         <section
           aria-labelledby="blueprint-heading"
-          className="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#1E2923]"
+          className="max-w-7xl mx-auto px-4 sm:px-6 py-14 border-b border-[#D5DDD6] dark:border-[#1E2923]"
         >
-          <div className="bg-[#111613] border border-[#1E2923] rounded-sm p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
+          <div className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 sm:p-8 flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="space-y-1.5 max-w-xl">
-              <p className="font-mono text-xs uppercase tracking-wider text-[#10B981]">
+              <p className="font-mono text-xs uppercase tracking-wider text-emerald-700 dark:text-[#10B981]">
                 FREE ATHLETE PDF &amp; MACRO PROTOCOL
               </p>
               <h2
                 id="blueprint-heading"
-                className="text-xl sm:text-2xl font-bold text-[#F8FAFC]"
+                className="text-xl sm:text-2xl font-bold text-[#111814] dark:text-[#F8FAFC]"
               >
                 Get Your Free 7-Day High-Protein Indian Athlete Blueprint
               </h2>
-              <p className="text-sm text-[#CBD5E1]">
+              <p className="text-sm text-[#37413B] dark:text-[#CBD5E1]">
                 Includes exact raw-weight grocery lists, vegetarian &amp;
                 non-veg 135g+ protein recipes, and race-day hydration charts.
               </p>
@@ -381,7 +381,7 @@ export default function Home() {
 
             <div className="w-full lg:w-auto lg:min-w-[420px]">
               {leadSubmitted ? (
-                <div className="flex items-center gap-2.5 p-4 bg-[#090C0A] border border-[#10B981]/50 rounded-sm text-sm text-[#10B981] font-mono">
+                <div className="flex items-center gap-2.5 p-4 bg-emerald-50 dark:bg-[#090C0A] border border-emerald-600/40 dark:border-[#10B981]/50 rounded-sm text-sm text-emerald-800 dark:text-[#10B981] font-mono">
                   <Check className="w-4 h-4 shrink-0" />
                   <span>
                     Blueprint dispatched. Check your inbox or WhatsApp.
@@ -395,7 +395,7 @@ export default function Home() {
                 >
                   <div className="flex flex-col sm:flex-row gap-2.5">
                     <div className="relative flex-1">
-                      <Mail className="w-4 h-4 text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
+                      <Mail className="w-4 h-4 text-[#58645C] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" />
                       <label htmlFor="blueprint-contact" className="sr-only">
                         Email or WhatsApp number
                       </label>
@@ -405,7 +405,7 @@ export default function Home() {
                         value={leadContact}
                         onChange={(e) => setLeadContact(e.target.value)}
                         placeholder="Email or WhatsApp (+91...)"
-                        className="w-full pl-10 pr-4 py-3 bg-[#090C0A] border border-[#1E2923] focus:border-[#FACC15] focus:outline-none rounded-sm text-sm text-[#F8FAFC] placeholder:text-[#64748B]"
+                        className="w-full pl-10 pr-4 py-3 bg-[#F5F7F5] dark:bg-[#090C0A] border border-[#C9D3CB] dark:border-[#1E2923] focus:border-[#854D0E] dark:focus:border-[#FACC15] focus:outline-none rounded-sm text-sm text-[#111814] dark:text-[#F8FAFC] placeholder:text-[#64748B]"
                       />
                     </div>
                     <button
@@ -416,7 +416,7 @@ export default function Home() {
                     </button>
                   </div>
                   {leadError && (
-                    <p className="text-xs font-mono text-amber-400">
+                    <p className="text-xs font-mono text-amber-700 dark:text-amber-400">
                       {leadError}
                     </p>
                   )}
@@ -427,9 +427,9 @@ export default function Home() {
         </section>
       </main>
 
-      {/* 8B. Clean 4-Column Dark Footer */}
-      <footer className="bg-[#090C0A] text-[#94A3B8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-[#1E2923]">
+      {/* 8B. Clean 4-Column Footer */}
+      <footer className="bg-[#EDF1ED] dark:bg-[#090C0A] text-[#58645C] dark:text-[#94A3B8] transition-colors">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-[#D5DDD6] dark:border-[#1E2923]">
           <div className="space-y-3">
             <div className="flex items-center gap-2">
               <Image
@@ -440,25 +440,25 @@ export default function Home() {
                 referrerPolicy="no-referrer"
                 className="w-6 h-6 object-contain"
               />
-              <span className="font-mono text-sm font-bold tracking-wider text-[#F8FAFC]">
+              <span className="font-mono text-sm font-bold tracking-wider text-[#111814] dark:text-[#F8FAFC]">
                 UCHITATVAM
               </span>
             </div>
-            <p className="text-sm text-[#94A3B8] leading-relaxed">
+            <p className="text-sm text-[#58645C] dark:text-[#94A3B8] leading-relaxed">
               Precision athletic fuel and biometric telemetry built for Indian
               athletes, runners, and strength lifters.
             </p>
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111814] dark:text-[#F8FAFC]">
               Platform
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <a
                   href="#fuel-engine"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Biometric Fuel Engine
                 </a>
@@ -466,7 +466,7 @@ export default function Home() {
               <li>
                 <a
                   href="#meal-box"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Daily Meal Box Studio
                 </a>
@@ -474,7 +474,7 @@ export default function Home() {
               <li>
                 <a
                   href="#biometrics"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Telemetry &amp; Streaks
                 </a>
@@ -482,7 +482,7 @@ export default function Home() {
               <li>
                 <a
                   href="#coaches"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Certified Coaches
                 </a>
@@ -491,14 +491,30 @@ export default function Home() {
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111814] dark:text-[#F8FAFC]">
               Reference Tools
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
+                  href="/bmi-meter"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
+                >
+                  Precision BMI Meter
+                </Link>
+              </li>
+              <li>
+                <Link
+                  href="/balanced-diet"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
+                >
+                  Balanced Diet Meals (M / F)
+                </Link>
+              </li>
+              <li>
+                <Link
                   href="/weight-guide"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Weight by Height &amp; Age (kg)
                 </Link>
@@ -506,39 +522,23 @@ export default function Home() {
               <li>
                 <Link
                   href="/ideal-ages"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Ideal Ages Atlas (1–120)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/balanced-diet"
-                  className="hover:text-[#FACC15] transition-colors"
-                >
-                  Balanced Diet Meals (M / F)
-                </Link>
-              </li>
-              <li>
-                <Link
-                  href="/leaderboards"
-                  className="hover:text-[#FACC15] transition-colors"
-                >
-                  Athlete Leaderboards
                 </Link>
               </li>
             </ul>
           </div>
 
           <div className="space-y-3">
-            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#F8FAFC]">
+            <h3 className="font-mono text-xs font-bold uppercase tracking-wider text-[#111814] dark:text-[#F8FAFC]">
               Account &amp; Trust
             </h3>
             <ul className="space-y-2 text-sm">
               <li>
                 <Link
                   href="/dashboard"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Athlete Dashboard
                 </Link>
@@ -546,7 +546,7 @@ export default function Home() {
               <li>
                 <Link
                   href="/rewards"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Fuel Vouchers &amp; Perks
                 </Link>
@@ -554,7 +554,7 @@ export default function Home() {
               <li>
                 <Link
                   href="/privacy"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Privacy &amp; Biometric Security
                 </Link>
@@ -562,7 +562,7 @@ export default function Home() {
               <li>
                 <Link
                   href="/terms"
-                  className="hover:text-[#FACC15] transition-colors"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
                 >
                   Terms of Service
                 </Link>
@@ -571,10 +571,10 @@ export default function Home() {
           </div>
         </div>
 
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#64748B]">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 py-5 flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono text-[#58645C] dark:text-[#64748B]">
           <p>© 2026 Uchitatvam Biometrics Inc. All rights reserved.</p>
           <div className="flex items-center gap-4">
-            <Link href="/admin" className="hover:text-[#FACC15] transition-colors">
+            <Link href="/admin" className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors">
               Admin Operations
             </Link>
             <span>·</span>
@@ -584,14 +584,14 @@ export default function Home() {
       </footer>
 
       {/* 8C. Mobile-Only Sticky Telemetry Bottom Bar */}
-      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-[#090C0A]/95 backdrop-blur-md border-t border-[#1E2923] px-4 py-2.5 flex items-center justify-between gap-3">
+      <div className="md:hidden fixed bottom-0 inset-x-0 z-40 bg-white/95 dark:bg-[#090C0A]/95 backdrop-blur-md border-t border-[#D5DDD6] dark:border-[#1E2923] px-4 py-2.5 flex items-center justify-between gap-3">
         <div className="font-mono text-xs tabular-nums min-w-0">
-          <span className="text-[#94A3B8] block text-[10px]">
+          <span className="text-[#58645C] dark:text-[#94A3B8] block text-[10px]">
             LIVE TARGET
           </span>
-          <span className="text-[#F8FAFC] font-bold">
+          <span className="text-[#111814] dark:text-[#F8FAFC] font-bold">
             {calibratedMacros.kcal.toLocaleString()} kcal •{" "}
-            <span className="text-[#10B981]">
+            <span className="text-emerald-700 dark:text-[#10B981]">
               {calibratedMacros.proteinG}g P
             </span>
           </span>

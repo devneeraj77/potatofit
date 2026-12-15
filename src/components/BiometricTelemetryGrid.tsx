@@ -114,58 +114,58 @@ export default function BiometricTelemetryGrid({
       {/* SECTION 5: Focused Comparison Matrix */}
       <section
         aria-labelledby="comparison-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#1E2923]"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923]"
       >
         <div className="space-y-2 mb-8">
-          <p className="font-mono text-xs tracking-wider uppercase text-[#10B981]">
+          <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
             [SYS.03 {"//"} PERFORMANCE BENCHMARK]
           </p>
           <h2
             id="comparison-heading"
-            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]"
+            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
           >
             Why Uchitatvam Beats Generic Diets
           </h2>
-          <p className="text-sm text-[#CBD5E1] max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
             Built for Indian athletic physiology, daily wearable telemetry, and
             zero guesswork raw-weight portions.
           </p>
         </div>
 
-        <div className="bg-[#111613] border border-[#1E2923] rounded-sm overflow-hidden">
+        <div className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm overflow-hidden">
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse">
               <thead>
-                <tr className="bg-[#0C100D] border-b border-[#1E2923] font-mono text-xs uppercase tracking-wider">
-                  <th className="py-4 px-5 text-[#94A3B8] w-1/4">
+                <tr className="bg-[#EDF1ED] dark:bg-[#0C100D] border-b border-[#D5DDD6] dark:border-[#1E2923] font-mono text-xs uppercase tracking-wider">
+                  <th className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] w-1/4">
                     Metric / Feature
                   </th>
-                  <th className="py-4 px-5 text-[#94A3B8] w-3/8">
+                  <th className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] w-3/8">
                     Generic Meal Apps
                   </th>
-                  <th className="py-4 px-5 text-[#FACC15] w-3/8">
+                  <th className="py-4 px-5 text-[#854D0E] dark:text-[#FACC15] w-3/8">
                     Uchitatvam Precision Fuel
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#1E2923] text-sm">
+              <tbody className="divide-y divide-[#D5DDD6] dark:divide-[#1E2923] text-sm">
                 {COMPARISON_MATRIX_ROWS.map((row) => (
                   <tr
                     key={row.metric}
-                    className="hover:bg-[#151C18] transition-colors"
+                    className="hover:bg-[#F5F7F5] dark:hover:bg-[#151C18] transition-colors"
                   >
-                    <td className="py-4 px-5 font-bold text-[#F8FAFC] whitespace-nowrap">
+                    <td className="py-4 px-5 font-bold text-[#111814] dark:text-[#F8FAFC] whitespace-nowrap">
                       {row.metric}
                     </td>
-                    <td className="py-4 px-5 text-[#94A3B8] leading-relaxed">
+                    <td className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] leading-relaxed">
                       <span className="inline-flex items-start gap-2">
-                        <Minus className="w-4 h-4 text-[#475569] shrink-0 mt-0.5" />
+                        <Minus className="w-4 h-4 text-[#94A3B8] dark:text-[#475569] shrink-0 mt-0.5" />
                         <span>{row.genericApps}</span>
                       </span>
                     </td>
-                    <td className="py-4 px-5 text-[#F8FAFC] font-medium leading-relaxed">
+                    <td className="py-4 px-5 text-[#111814] dark:text-[#F8FAFC] font-medium leading-relaxed">
                       <span className="inline-flex items-start gap-2">
-                        <Check className="w-4 h-4 text-[#10B981] shrink-0 mt-0.5" />
+                        <Check className="w-4 h-4 text-emerald-700 dark:text-[#10B981] shrink-0 mt-0.5" />
                         <span>{row.uchitatvamFuel}</span>
                       </span>
                     </td>
@@ -181,19 +181,19 @@ export default function BiometricTelemetryGrid({
       <section
         id="biometrics"
         aria-labelledby="biometrics-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#1E2923] scroll-mt-16"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923] scroll-mt-16"
       >
         <div className="space-y-2 mb-8">
-          <p className="font-mono text-xs tracking-wider uppercase text-[#10B981]">
+          <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
             [SYS.04 {"//"} BIOMETRIC &amp; HABIT TELEMETRY]
           </p>
           <h2
             id="biometrics-heading"
-            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]"
+            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
           >
             Real-Time Athletic Telemetry &amp; Adherence
           </h2>
-          <p className="text-sm text-[#CBD5E1] max-w-2xl leading-relaxed">
+          <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
             Four focused performance modules tracking split-time workload,
             protein streak discipline, electrolyte hydration, and lean mass
             trajectory.
@@ -202,18 +202,18 @@ export default function BiometricTelemetryGrid({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* Card 1: Split-Time & Workout Load Tracker */}
-          <article className="bg-[#111613] border border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
+          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs text-[#94A3B8]">
+                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   01 · WORKOUT LOAD
                 </p>
-                <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
+                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
                   Split-Time &amp; Workout Load Tracker
                 </h3>
               </div>
 
-              <div className="inline-flex border border-[#1E2923] bg-[#090C0A] rounded-sm p-0.5">
+              <div className="inline-flex border border-[#D5DDD6] dark:border-[#1E2923] bg-[#EDF1ED] dark:bg-[#090C0A] rounded-sm p-0.5">
                 {(["400m", "1600m"] as const).map((mode) => (
                   <button
                     key={mode}
@@ -222,7 +222,7 @@ export default function BiometricTelemetryGrid({
                     className={`px-2.5 py-1 font-mono text-xs font-bold rounded-sm transition-colors cursor-pointer ${
                       splitMode === mode
                         ? "bg-[#FACC15] text-[#090C0A]"
-                        : "text-[#94A3B8] hover:text-[#F8FAFC]"
+                        : "text-[#58645C] dark:text-[#94A3B8] hover:text-[#111814] dark:hover:text-[#F8FAFC]"
                     }`}
                   >
                     {mode}
@@ -231,26 +231,26 @@ export default function BiometricTelemetryGrid({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 bg-[#090C0A] border border-[#1E2923] p-3.5 rounded-sm font-mono">
+            <div className="grid grid-cols-2 gap-4 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3.5 rounded-sm font-mono">
               <div>
-                <span className="text-[11px] text-[#94A3B8] block">
+                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
                   AVERAGE SPLIT
                 </span>
-                <span className="text-base font-bold text-[#FACC15] tabular-nums">
+                <span className="text-base font-bold text-[#854D0E] dark:text-[#FACC15] tabular-nums">
                   {activeSplit.avgPace}
                 </span>
               </div>
               <div>
-                <span className="text-[11px] text-[#94A3B8] block">
+                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
                   SESSION BURN
                 </span>
-                <span className="text-base font-bold text-[#10B981] tabular-nums">
+                <span className="text-base font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
                   {activeSplit.burnKcal} kcal
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#090C0A] border border-[#1E2923] p-4 rounded-sm">
+            <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm">
               <svg
                 viewBox="0 0 360 120"
                 className="w-full h-32"
@@ -263,13 +263,13 @@ export default function BiometricTelemetryGrid({
                     y1={y}
                     x2="346"
                     y2={y}
-                    stroke="#1E2923"
+                    stroke="var(--gauge-track)"
                     strokeWidth="1"
                   />
                 ))}
                 <polyline
                   fill="none"
-                  stroke="#FACC15"
+                  stroke="#EAB308"
                   strokeWidth="2.5"
                   points={burnPathPoints}
                 />
@@ -283,7 +283,7 @@ export default function BiometricTelemetryGrid({
                         x={x}
                         y="117"
                         textAnchor="middle"
-                        fill="#94A3B8"
+                        fill="var(--gauge-muted)"
                         fontSize="9"
                         fontFamily="monospace"
                       >
@@ -297,22 +297,22 @@ export default function BiometricTelemetryGrid({
           </article>
 
           {/* Card 2: Protein & Micronutrient Streak */}
-          <article className="bg-[#111613] border border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
+          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs text-[#94A3B8]">
+                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   02 · 7-DAY ADHERENCE
                 </p>
-                <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
+                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
                   Protein &amp; Micronutrient Streak
                 </h3>
               </div>
-              <span className="font-mono text-xs font-bold text-[#10B981] tabular-nums">
+              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
                 6 / 7 HIT · 96% AVG
               </span>
             </div>
 
-            <div className="bg-[#090C0A] border border-[#1E2923] p-4 rounded-sm space-y-3">
+            <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm space-y-3">
               <div className="h-40 flex items-end justify-between gap-2.5 pt-4">
                 {PROTEIN_STREAK_DAYS.map((entry) => {
                   const hit = entry.grams >= entry.target;
@@ -322,18 +322,18 @@ export default function BiometricTelemetryGrid({
                       key={entry.day}
                       className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"
                     >
-                      <span className="font-mono text-[10px] text-[#CBD5E1] tabular-nums">
+                      <span className="font-mono text-[10px] text-[#37413B] dark:text-[#CBD5E1] tabular-nums">
                         {entry.grams}g
                       </span>
-                      <div className="w-full bg-[#161F1A] h-28 flex items-end rounded-sm overflow-hidden">
+                      <div className="w-full bg-[#E2E8E3] dark:bg-[#161F1A] h-28 flex items-end rounded-sm overflow-hidden">
                         <div
                           className={`w-full transition-all ${
-                            hit ? "bg-[#10B981]" : "bg-[#FACC15]"
+                            hit ? "bg-[#10B981]" : "bg-[#EAB308]"
                           }`}
                           style={{ height: `${heightPct}%` }}
                         />
                       </div>
-                      <span className="font-mono text-[11px] text-[#94A3B8]">
+                      <span className="font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8]">
                         {entry.day}
                       </span>
                     </div>
@@ -342,22 +342,22 @@ export default function BiometricTelemetryGrid({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#94A3B8]">
+            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#58645C] dark:text-[#94A3B8]">
               <span>Floor: {calibratedMacros.proteinG}g / day</span>
-              <span className="text-[#10B981]">
+              <span className="text-emerald-700 dark:text-[#10B981]">
                 Iron · B12 · Vitamin D3 Verified
               </span>
             </div>
           </article>
 
           {/* Card 3: Smart Hydration & Electrolyte Alerts */}
-          <article className="bg-[#111613] border border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
+          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs text-[#94A3B8]">
+                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   03 · ELECTROLYTE CADENCE
                 </p>
-                <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
+                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
                   Smart Hydration &amp; Electrolyte Alerts
                 </h3>
               </div>
@@ -377,19 +377,19 @@ export default function BiometricTelemetryGrid({
               </button>
             </div>
 
-            <div className="space-y-2.5 bg-[#090C0A] border border-[#1E2923] p-4 rounded-sm">
+            <div className="space-y-2.5 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm">
               <div className="flex items-baseline justify-between font-mono">
-                <span className="text-xl font-bold text-[#F8FAFC] tabular-nums">
+                <span className="text-xl font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
                   {loggedWaterL.toFixed(2)} L{" "}
-                  <span className="text-xs font-normal text-[#94A3B8]">
+                  <span className="text-xs font-normal text-[#58645C] dark:text-[#94A3B8]">
                     / {calibratedMacros.hydrationL} L target
                   </span>
                 </span>
-                <span className="text-xs font-bold text-[#10B981] tabular-nums">
+                <span className="text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
                   {hydrationPct}%
                 </span>
               </div>
-              <div className="w-full h-2.5 bg-[#161F1A] rounded-sm overflow-hidden">
+              <div className="w-full h-2.5 bg-[#E2E8E3] dark:bg-[#161F1A] rounded-sm overflow-hidden">
                 <div
                   className="h-full bg-[#10B981] transition-all duration-200"
                   style={{ width: `${hydrationPct}%` }}
@@ -398,60 +398,60 @@ export default function BiometricTelemetryGrid({
             </div>
 
             <ul className="space-y-2 text-xs font-mono">
-              <li className="flex items-center justify-between py-2 px-3 bg-[#090C0A] border border-[#1E2923] rounded-sm">
-                <span className="flex items-center gap-2 text-[#CBD5E1]">
-                  <Droplets className="w-3.5 h-3.5 text-[#10B981]" />
+              <li className="flex items-center justify-between py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
+                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1]">
+                  <Droplets className="w-3.5 h-3.5 text-emerald-700 dark:text-[#10B981]" />
                   <span>06:30 · Pre-Session 500ml + Rock Salt</span>
                 </span>
-                <span className="text-[#10B981]">DONE</span>
+                <span className="text-emerald-700 dark:text-[#10B981]">DONE</span>
               </li>
-              <li className="flex items-center justify-between py-2 px-3 bg-[#090C0A] border border-[#1E2923] rounded-sm">
-                <span className="flex items-center gap-2 text-[#CBD5E1]">
-                  <Droplets className="w-3.5 h-3.5 text-[#FACC15]" />
+              <li className="flex items-center justify-between py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
+                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1]">
+                  <Droplets className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#FACC15]" />
                   <span>16:30 · 750ml + 400mg Sodium / Lemon</span>
                 </span>
-                <span className="text-[#FACC15]">NEXT ALERT</span>
+                <span className="text-[#854D0E] dark:text-[#FACC15]">NEXT ALERT</span>
               </li>
             </ul>
           </article>
 
           {/* Card 4: Weekly Body-Comp & Weight Trend */}
-          <article className="bg-[#111613] border border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
+          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
             <div className="flex items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs text-[#94A3B8]">
+                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
                   04 · 8-WEEK RECOMPOSITION
                 </p>
-                <h3 className="text-lg font-bold text-[#F8FAFC] mt-0.5">
+                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
                   Weekly Body-Comp &amp; Weight Trend
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-[#10B981] tabular-nums">
+              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
                 <TrendingUp className="w-3.5 h-3.5" />
                 <span>+1.8% LEAN MASS</span>
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 bg-[#090C0A] border border-[#1E2923] p-3.5 rounded-sm font-mono">
+            <div className="grid grid-cols-2 gap-4 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3.5 rounded-sm font-mono">
               <div>
-                <span className="text-[11px] text-[#94A3B8] block">
+                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
                   CURRENT WEIGHT
                 </span>
-                <span className="text-base font-bold text-[#F8FAFC] tabular-nums">
+                <span className="text-base font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
                   {weightKg.toFixed(1)} kg
                 </span>
               </div>
               <div>
-                <span className="text-[11px] text-[#94A3B8] block">
+                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
                   LEAN TISSUE SHARE
                 </span>
-                <span className="text-base font-bold text-[#10B981] tabular-nums">
+                <span className="text-base font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
                   {weightTrend[weightTrend.length - 1].leanPct}%
                 </span>
               </div>
             </div>
 
-            <div className="bg-[#090C0A] border border-[#1E2923] p-4 rounded-sm">
+            <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm">
               <svg
                 viewBox="0 0 360 120"
                 className="w-full h-32"
@@ -464,7 +464,7 @@ export default function BiometricTelemetryGrid({
                     y1={y}
                     x2="346"
                     y2={y}
-                    stroke="#1E2923"
+                    stroke="var(--gauge-track)"
                     strokeWidth="1"
                   />
                 ))}
@@ -483,12 +483,12 @@ export default function BiometricTelemetryGrid({
                       74;
                   return (
                     <g key={pt.week}>
-                      <circle cx={x} cy={y} r="3.5" fill="#FACC15" />
+                      <circle cx={x} cy={y} r="3.5" fill="#EAB308" />
                       <text
                         x={x}
                         y="117"
                         textAnchor="middle"
-                        fill="#94A3B8"
+                        fill="var(--gauge-muted)"
                         fontSize="9"
                         fontFamily="monospace"
                       >
@@ -507,27 +507,27 @@ export default function BiometricTelemetryGrid({
       <section
         id="coaches"
         aria-labelledby="coaches-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#1E2923] scroll-mt-16"
+        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923] scroll-mt-16"
       >
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
           <div className="space-y-2">
-            <p className="font-mono text-xs tracking-wider uppercase text-[#10B981]">
+            <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
               [SYS.05 {"//"} VERIFIED SPECIALISTS]
             </p>
             <h2
               id="coaches-heading"
-              className="text-2xl sm:text-4xl font-bold tracking-tight text-[#F8FAFC]"
+              className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
             >
               Certified Performance Coaches
             </h2>
-            <p className="text-sm text-[#CBD5E1] max-w-2xl leading-relaxed">
+            <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
               Work directly with credentialed sports nutritionists and exercise
               physiologists who audit your wearable telemetry and meal-box
               macros.
             </p>
           </div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[#94A3B8]">
-            <ShieldCheck className="w-4 h-4 text-[#10B981]" />
+          <div className="flex items-center gap-2 font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
+            <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-[#10B981]" />
             <span>ISSN · CSCS · Ph.D. VERIFIED PANEL</span>
           </div>
         </div>
@@ -536,10 +536,10 @@ export default function BiometricTelemetryGrid({
           {PRECISION_COACHES.map((coach) => (
             <article
               key={coach.id}
-              className="bg-[#111613] border border-[#1E2923] rounded-sm overflow-hidden flex flex-col justify-between"
+              className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm overflow-hidden flex flex-col justify-between"
             >
               <div>
-                <div className="relative aspect-[4/3] bg-[#090C0A] border-b border-[#1E2923] overflow-hidden">
+                <div className="relative aspect-[4/3] bg-[#EDF1ED] dark:bg-[#090C0A] border-b border-[#D5DDD6] dark:border-[#1E2923] overflow-hidden">
                   <Image
                     src={coach.photo}
                     alt={`${coach.name} — ${coach.role}`}
@@ -547,33 +547,33 @@ export default function BiometricTelemetryGrid({
                     sizes="(max-width: 768px) 100vw, 33vw"
                     className="object-cover object-top"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-[#111613] to-transparent" />
+                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white dark:from-[#111613] to-transparent" />
                 </div>
 
                 <div className="p-6 space-y-3">
                   <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span className="text-[#FACC15] font-bold tracking-wider">
+                    <span className="text-[#854D0E] dark:text-[#FACC15] font-bold tracking-wider">
                       {coach.badge}
                     </span>
-                    <span className="text-[#10B981] tabular-nums">
+                    <span className="text-emerald-700 dark:text-[#10B981] tabular-nums">
                       {coach.rating.toFixed(2)} ★ ({coach.reviewsCount})
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-[#F8FAFC]">
+                    <h3 className="text-xl font-bold text-[#111814] dark:text-[#F8FAFC]">
                       {coach.name}
                     </h3>
-                    <p className="font-mono text-xs text-[#94A3B8] mt-0.5">
+                    <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8] mt-0.5">
                       {coach.credentials}
                     </p>
                   </div>
 
-                  <p className="text-sm text-[#CBD5E1] leading-relaxed">
+                  <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] leading-relaxed">
                     {coach.bio}
                   </p>
 
-                  <div className="pt-2 border-t border-[#1E2923] flex items-center gap-2 text-xs font-mono text-[#10B981]">
+                  <div className="pt-2 border-t border-[#D5DDD6] dark:border-[#1E2923] flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-[#10B981]">
                     <Award className="w-3.5 h-3.5 shrink-0" />
                     <span>{coach.highlightMetric}</span>
                   </div>
@@ -584,7 +584,7 @@ export default function BiometricTelemetryGrid({
                 <button
                   type="button"
                   onClick={() => onBookCoach(coach)}
-                  className="w-full py-2.5 px-4 bg-[#090C0A] hover:bg-[#FACC15] text-[#F8FAFC] hover:text-[#090C0A] border border-[#1E2923] hover:border-[#FACC15] rounded-sm text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                  className="w-full py-2.5 px-4 bg-[#EDF1ED] dark:bg-[#090C0A] hover:bg-[#FACC15] text-[#111814] dark:text-[#F8FAFC] hover:text-[#090C0A] border border-[#C9D3CB] dark:border-[#1E2923] hover:border-[#FACC15] rounded-sm text-xs font-bold tracking-wide transition-colors cursor-pointer"
                 >
                   Book 1-on-1 Audit
                 </button>

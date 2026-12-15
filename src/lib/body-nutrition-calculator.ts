@@ -1,5 +1,10 @@
 import type { LifeEpochId } from "@/lib/ideal-ages-data";
 import type { DietPreference } from "@/lib/balanced-diet-data";
+import {
+  getCountryBmiZone,
+  getOriginCountryStandard,
+  type OriginCountryId,
+} from "@/lib/origin-country-standards";
 
 export type BiologicalGender = "male" | "female";
 export type UnitSystem = "metric" | "imperial";
@@ -29,6 +34,7 @@ export interface BodyNutritionInput {
   activity: ActivityLevelId;
   goal: NutritionGoalId;
   unitSystem?: UnitSystem;
+  originCountry?: OriginCountryId;
 }
 
 export interface NutrientRequirementItem {
@@ -46,6 +52,9 @@ export interface NutrientRequirementItem {
 export interface BodyNutritionResult {
   epochId: LifeEpochId;
   epochLabel: string;
+  originCountryId: OriginCountryId;
+  originCountryName: string;
+  originAuthority: string;
   bmi: number;
   bmiCategory: BmiCategoryId;
   bmiStatus: string;
@@ -156,9 +165,10 @@ export function resolveEpochForAge(age: number): { id: LifeEpochId; label: strin
   return { id: "shatayu", label: "Shatayu (100–120 yrs)" };
 }
 
-function classifyWhoBmi(
+function classifyCountryBmi(
   bmi: number,
-  age: number
+  age: number,
+  countryId: OriginCountryId
 ): { category: BmiCategoryId; label: string } {
   if (age < 18) {
     if (bmi < 14.5) return { category: "underweight", label: "Below Growth Range" };
@@ -166,16 +176,16 @@ function classifyWhoBmi(
     if (bmi <= 26.0) return { category: "overweight", label: "Above Growth Range" };
     return { category: "obese", label: "High Pediatric BMI" };
   }
-  if (bmi < 18.5) return { category: "underweight", label: "Underweight (WHO)" };
-  if (bmi < 25.0) return { category: "normal", label: "Healthy Weight (WHO)" };
-  if (bmi < 30.0) return { category: "overweight", label: "Overweight (WHO)" };
-  return { category: "obese", label: "Obese (WHO)" };
+  const zone = getCountryBmiZone(bmi, countryId);
+  const category: BmiCategoryId =
+    zone.id === "obese_1" || zone.id === "obese_2" ? "obese" : zone.id;
+  return { category, label: zone.label };
 }
 
 /**
  * Calculates personalized daily requirements for every major nutrient class
  * (Macronutrients, 13 Essential Vitamins, 10 Essential Minerals, and Hydration/Electrolytes)
- * using global WHO / FAO / IOM DRI / EFSA standards in SI Metric or US/UK Imperial units.
+ * using global WHO / FAO / IOM DRI / EFSA / ICMR-NIN standards calibrated to Origin Country.
  */
 export function calculateFullBodyNutrition(
   rawInput: BodyNutritionInput
@@ -184,20 +194,24 @@ export function calculateFullBodyNutrition(
   const heightCm = Math.max(50, Math.min(230, rawInput.heightCm));
   const weightKg = Math.max(7, Math.min(200, rawInput.weightKg));
   const unitSystem: UnitSystem = rawInput.unitSystem ?? "metric";
+  const originCountryId: OriginCountryId = rawInput.originCountry ?? "IN";
+  const countryStd = getOriginCountryStandard(originCountryId);
   const { gender, activity, goal } = rawInput;
   const isMale = gender === "male";
 
   const epoch = resolveEpochForAge(age);
   const heightM = heightCm / 100;
   const bmi = Number((weightKg / (heightM * heightM)).toFixed(1));
-  const bmiInfo = classifyWhoBmi(bmi, age);
+  const bmiInfo = classifyCountryBmi(bmi, age, originCountryId);
 
   // Map BMI 14..38 onto 0..100% for compact WHO BMI visual gauge
   const bmiMarkerPct = Math.max(2, Math.min(98, Math.round(((bmi - 14) / (38 - 14)) * 100)));
 
-  // WHO Global healthy weight band (pediatric-adjusted vs adult WHO 18.5–24.9 kg/m²)
-  const minBmi = age < 6 ? 14.5 : age < 13 ? 15.0 : age < 18 ? 17.0 : 18.5;
-  const maxBmi = age < 6 ? 18.0 : age < 13 ? 19.5 : age < 18 ? 22.5 : 24.9;
+  // Origin Country healthy weight band (pediatric-adjusted vs country adult clinical BMI range)
+  const minBmi =
+    age < 6 ? 14.5 : age < 13 ? 15.0 : age < 18 ? 17.0 : countryStd.healthyBmiMin;
+  const maxBmi =
+    age < 6 ? 18.0 : age < 13 ? 19.5 : age < 18 ? 22.5 : countryStd.healthyBmiMax;
   const idealWeightMinKg = Number((minBmi * heightM * heightM).toFixed(1));
   const idealWeightMaxKg = Number((maxBmi * heightM * heightM).toFixed(1));
   const idealWeightMinLb = Math.round(kgToLb(idealWeightMinKg));
@@ -776,6 +790,9 @@ export function calculateFullBodyNutrition(
   return {
     epochId: epoch.id,
     epochLabel: epoch.label,
+    originCountryId,
+    originCountryName: countryStd.name,
+    originAuthority: countryStd.authority,
     bmi,
     bmiCategory: bmiInfo.category,
     bmiStatus: bmiInfo.label,

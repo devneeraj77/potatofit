@@ -89,11 +89,11 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <link rel="manifest" href="/site.webmanifest" />
         <StructuredData />
       </head>
-      <body className="min-h-full flex flex-col bg-[#090C0A] text-[#F8FAFC] transition-colors">
+      <body className="min-h-full flex flex-col bg-[#F5F7F5] dark:bg-[#090C0A] text-[#111814] dark:text-[#F8FAFC] transition-colors">
         <ThemeProvider
           attribute="class"
           defaultTheme="dark"
-          enableSystem={false}
+          enableSystem={true}
           disableTransitionOnChange={false}
         >
           <AuthProvider>
