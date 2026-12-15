@@ -16,6 +16,7 @@ import {
 } from "lucide-react";
 import PotatoFitLogo from "@/components/PotatoFitLogo";
 import BalancedDietCanvasCard from "@/components/BalancedDietCanvasCard";
+import BodyNutritionCalculatorForm from "@/components/BodyNutritionCalculatorForm";
 import {
   BALANCED_DIET_BY_AGE,
   type BalancedDietAgePlan,
@@ -95,6 +96,12 @@ export default function BalancedDietPage() {
 
           <nav className="hidden md:flex items-center gap-6 text-sm font-medium text-[#CBD2C7]">
             <a
+              href="#nutrition-calculator"
+              className="hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+            >
+              Nutrition Form
+            </a>
+            <a
               href="#meal-blueprint"
               className="hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
             >
@@ -150,15 +157,24 @@ export default function BalancedDietPage() {
             sizes, and download a printable Thali plate reference card.
           </p>
           <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[#A0A493]">
+            <span>Personal 34-Nutrient Body Form</span>
+            <span>·</span>
             <span>8 Universal Age Stages (1–120 yrs)</span>
             <span>·</span>
             <span>Dedicated Male &amp; Female Portions</span>
             <span>·</span>
             <span>6 Structured Meals / Day</span>
-            <span>·</span>
-            <span>Printable Canvas Plate Card</span>
           </div>
         </section>
+
+        {/* Personal Body Nutrition Calculator Form (Age, Height, Weight, Gender -> All 34 Nutrients) */}
+        <BodyNutritionCalculatorForm
+          dietPreference={dietPref}
+          onSyncToMealPlan={(epochId, selectedGender) => {
+            setSelectedEpochId(epochId);
+            setSexView(selectedGender);
+          }}
+        />
 
         {/* Interactive Age Epoch Selector & Filter Bar */}
         <section className="space-y-4">
