@@ -84,6 +84,18 @@ const PROGRAMS_MENU: MegaMenu = {
       eyebrow: "Interactive Tools",
       links: [
         {
+          label: "Weight by Height & Age (kg)",
+          href: "/weight-guide",
+          badge: "Canvas Guide",
+          desc: "Ideal weight in kg, textured blueprint & life execution by age",
+        },
+        {
+          label: "Ideal Ages Atlas (1–120)",
+          href: "/ideal-ages",
+          badge: "Static PNG",
+          desc: "Universal 1–120 lifespan charts in HTML5 Canvas ready to download",
+        },
+        {
           label: "5-Min Box Breathing",
           href: "/#recovery",
           badge: "Bio-Harmonize",
@@ -93,11 +105,6 @@ const PROGRAMS_MENU: MegaMenu = {
           label: "Set & Volume Tracker",
           href: "/#programs",
           desc: "Log tonnage with real-time rest interval audio cues",
-        },
-        {
-          label: "1-on-1 Coach Queue",
-          href: "/#coaches",
-          desc: "Direct video clinics with Dr. Vance & Coach Jenkins",
         },
       ],
     },
@@ -132,6 +139,12 @@ const NUTRITION_MENU: MegaMenu = {
           label: "Macro Density Radar",
           href: "/#nutrition",
           desc: "Interactive visualizer of protein-to-cost efficiency",
+        },
+        {
+          label: "Balanced Diet (All Ages)",
+          href: "/balanced-diet",
+          badge: "Male & Female",
+          desc: "Full-day balanced Indian meal plans for ages 1–120 (Veg & Non-Veg)",
         },
         {
           label: "High-Protein Under ₹120",

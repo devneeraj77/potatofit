@@ -166,7 +166,7 @@ export default function FitnessInsightsChart() {
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
             <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#f7fe72] bg-[#757761]/20 border border-[#757761]/35 px-2.5 py-0.5 rounded">
-              Continuous Biometrics
+              Prana Biometrics
             </span>
             <span className="text-xs text-[#A0A493] font-mono">
               Last 7 Days Rolling Window
@@ -174,10 +174,10 @@ export default function FitnessInsightsChart() {
           </div>
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
             <TrendingUp className="w-5 h-5 text-[#f7fe72]" />
-            <span>Fitness &amp; Biometric Insights</span>
+            <span>Prana · Energy &amp; Biometric Insights</span>
           </h2>
           <p className="text-xs text-[#A0A493]">
-            Comprehensive multi-stream visualization of energy expenditure, daily locomotion cadence, autonomic HRV, and sleep architecture.
+            Multi-stream visualization of Prana energy expenditure, daily locomotion cadence, autonomic HRV, and Svastha sleep architecture.
           </p>
         </div>
 
@@ -200,10 +200,10 @@ export default function FitnessInsightsChart() {
                 )}
                 <span>
                   {activeMetricView === "activity"
-                    ? "Burn & Steps"
+                    ? "Prana & Steps"
                     : activeMetricView === "sleep_hrv"
-                    ? "Sleep & HRV"
-                    : "Readiness Score"}
+                    ? "Nidra & HRV"
+                    : "Svastha Score"}
                 </span>
                 <ChevronDown className="w-3 h-3 text-[#A0A594]" />
               </Button>
@@ -220,36 +220,36 @@ export default function FitnessInsightsChart() {
                 >
                   <Dropdown.Item
                     id="activity"
-                    textValue="Burn & Steps"
+                    textValue="Prana & Steps"
                     className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
                   >
                     <div className="flex items-center gap-2">
                       <Flame className="w-3.5 h-3.5 text-[#f7fe72]" />
-                      <Label className="text-xs font-semibold">Burn &amp; Steps</Label>
+                      <Label className="text-xs font-semibold">Prana &amp; Steps</Label>
                     </div>
                     {activeMetricView === "activity" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="sleep_hrv"
-                    textValue="Sleep & HRV"
+                    textValue="Nidra & HRV"
                     className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
                   >
                     <div className="flex items-center gap-2">
                       <Moon className="w-3.5 h-3.5 text-[#f7fe72]" />
-                      <Label className="text-xs font-semibold">Sleep &amp; HRV</Label>
+                      <Label className="text-xs font-semibold">Nidra &amp; HRV</Label>
                     </div>
                     {activeMetricView === "sleep_hrv" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="recovery"
-                    textValue="Readiness Score"
+                    textValue="Svastha Score"
                     className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
                   >
                     <div className="flex items-center gap-2">
                       <HeartPulse className="w-3.5 h-3.5 text-[#f7fe72]" />
-                      <Label className="text-xs font-semibold">Readiness Score</Label>
+                      <Label className="text-xs font-semibold">Svastha Score</Label>
                     </div>
                     {activeMetricView === "recovery" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
                   </Dropdown.Item>
@@ -269,17 +269,17 @@ export default function FitnessInsightsChart() {
                 <Tabs.List aria-label="Metric views" className="flex items-center gap-1.5 p-1 bg-[#0B0E0C] border border-[#757761]/35 rounded-xl">
                   <Tabs.Tab id="activity" className="cursor-pointer">
                     <Flame className="w-3.5 h-3.5" />
-                    <span>Burn &amp; Steps</span>
+                    <span>Prana &amp; Steps</span>
                     <Tabs.Indicator />
                   </Tabs.Tab>
                   <Tabs.Tab id="sleep_hrv" className="cursor-pointer">
                     <Moon className="w-3.5 h-3.5" />
-                    <span>Sleep &amp; HRV</span>
+                    <span>Nidra &amp; HRV</span>
                     <Tabs.Indicator />
                   </Tabs.Tab>
                   <Tabs.Tab id="recovery" className="cursor-pointer">
                     <HeartPulse className="w-3.5 h-3.5" />
-                    <span>Readiness Score</span>
+                    <span>Svastha Score</span>
                     <Tabs.Indicator />
                   </Tabs.Tab>
                 </Tabs.List>

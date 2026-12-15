@@ -176,7 +176,7 @@ export default function RecoveryInsightCard({
           <div>
             <div className="flex items-center gap-2 flex-wrap">
               <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
-                Recovery Insight &amp; Adaptive Prescription
+                Svastha · Wellness Insight &amp; Adaptive Prescription
               </h2>
               <span
                 className={`text-[11px] font-bold px-2.5 py-0.5 rounded-full border font-mono ${status.badgeColor}`}
@@ -185,7 +185,7 @@ export default function RecoveryInsightCard({
               </span>
             </div>
             <p className="text-xs sm:text-sm text-[#A0A493] mt-0.5">
-              Bio-harmonic synthesis of your recent {trainingTonnageKg.toLocaleString()} kg volume, {activeBurnKcal} kcal burn, and {sleepHours}h sleep architecture.
+              Bio-harmonic synthesis of your recent {trainingTonnageKg.toLocaleString()} kg Vyayama volume, {activeBurnKcal} kcal Prana burn, and {sleepHours}h sleep architecture.
             </p>
           </div>
         </div>
@@ -223,7 +223,7 @@ export default function RecoveryInsightCard({
               </span>
             </div>
             <div className="flex flex-col text-left">
-              <span className="text-[10px] text-slate-400 font-mono uppercase font-bold">Autonomic</span>
+              <span className="text-[10px] text-slate-400 font-mono uppercase font-bold">Svastha</span>
               <span className="text-xs font-bold text-white leading-none">Readiness</span>
             </div>
           </div>

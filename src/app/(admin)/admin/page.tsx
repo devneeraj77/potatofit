@@ -23,6 +23,7 @@ import {
   MessageSquare,
 } from "lucide-react";
 import type { BlogPost, BlogCategory } from "@/lib/blog-store";
+import SvasthaHealthStatusBanner from "@/components/admin/SvasthaHealthStatusBanner";
 
 export default function AdminOverviewPage() {
   const [blogs, setBlogs] = useState<BlogPost[]>([]);
@@ -61,16 +62,16 @@ export default function AdminOverviewPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
-              Mission Control
+              Svastha Mission Control
             </span>
             <span className="text-xs text-[#757761]">·</span>
             <span className="text-xs text-[#A0A493]">Uchitatvam Operations</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
-            Administrative Management
+            Svastha Administrative Overview
           </h1>
           <p className="text-xs sm:text-sm text-[#505445] dark:text-[#A0A493] mt-0.5">
-            Manage performance blogs, athletic categories, user streaks, and wearable telemetry feeds.
+            Monitor 24-hour Svastha biometric readiness, Dharana focus categories, Prana telemetry, and Mandi supply chains.
           </p>
         </div>
 
@@ -87,17 +88,20 @@ export default function AdminOverviewPage() {
             className="inline-flex items-center gap-2 px-3.5 py-2 rounded-xl text-xs font-semibold text-[#121815] dark:text-[#CBD2C7] bg-white dark:bg-[#18211C] border border-[#757761]/35 hover:bg-[#757761]/15 transition-colors"
           >
             <Tags className="w-4 h-4" />
-            <span>Categories</span>
+            <span>Dharana Categories</span>
           </Link>
         </div>
       </div>
+
+      {/* 24-Hour Biometric Svastha Health Status Indicator */}
+      <SvasthaHealthStatusBanner />
 
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
         {/* Card 1: Published Blogs */}
         <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-[#757761]">Published Articles</span>
+            <span className="text-xs font-mono uppercase text-[#757761]">Jnana · Published Articles</span>
             <div className="p-2 rounded-xl bg-[#1D2520] text-[#f7fe72]">
               <FileText className="w-4 h-4" />
             </div>
@@ -130,10 +134,10 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        {/* Card 3: Mandi Categories */}
+        {/* Card 3: Dharana Categories */}
         <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-[#757761]">Active Categories</span>
+            <span className="text-xs font-mono uppercase text-[#757761]">Dharana · Focus Areas</span>
             <div className="p-2 rounded-xl bg-[#1D2520] text-[#34d399]">
               <Tags className="w-4 h-4" />
             </div>
@@ -142,14 +146,14 @@ export default function AdminOverviewPage() {
             {loading ? "..." : categories.length}
           </div>
           <div className="text-[11px] text-[#505445] dark:text-[#A0A493]">
-            Fuel, Recovery, Biomechanics, Mandi
+            Ahara Fuel, Svastha Recovery, Vyayama, Mandi
           </div>
         </div>
 
         {/* Card 4: Active Athletes */}
         <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 shadow-xs space-y-2">
           <div className="flex items-center justify-between">
-            <span className="text-xs font-mono uppercase text-[#757761]">Registered Athletes</span>
+            <span className="text-xs font-mono uppercase text-[#757761]">Prana · Active Athletes</span>
             <div className="p-2 rounded-xl bg-[#1D2520] text-[#fbbf24]">
               <Users className="w-4 h-4" />
             </div>

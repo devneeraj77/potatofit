@@ -1,6 +1,7 @@
 "use client";
 
-import React, { useState } from "react";
+import React, { useMemo, useState } from "react";
+import dynamic from "next/dynamic";
 import {
   Store,
   Plus,
@@ -11,7 +12,36 @@ import {
   Trash2,
   ShieldCheck,
   Tag,
+  Footprints,
+  Navigation,
+  Map as MapIcon,
+  Check,
+  X,
 } from "lucide-react";
+import {
+  calculateWalkingMetrics,
+  USER_LOCATION_PRESETS,
+  USER_LOCATION_STORAGE_KEY,
+  type MapVendor,
+  type SavedUserLocation,
+} from "@/lib/mandi-geo";
+
+const VendorsMandiMap = dynamic(
+  () => import("@/components/admin/VendorsMandiMap"),
+  {
+    ssr: false,
+    loading: () => (
+      <div className="h-[520px] w-full rounded-2xl bg-white dark:bg-[#111210] border border-gray-200 dark:border-white/[0.08] flex items-center justify-center">
+        <div className="text-center space-y-2">
+          <MapIcon className="w-8 h-8 text-emerald-600 dark:text-[#f7fe72] mx-auto animate-pulse" />
+          <p className="text-xs font-mono text-gray-500 dark:text-[#9a9d88]">
+            Loading React Leaflet Mandi Map...
+          </p>
+        </div>
+      </div>
+    ),
+  }
+);
 
 interface Vendor {
   id: string;
@@ -24,7 +54,17 @@ interface Vendor {
   verified: boolean;
   rating: number;
   athletesMapped: number;
+  lat: number;
+  lng: number;
 }
+
+const CITY_CENTER_COORDS: Record<string, { lat: number; lng: number }> = {
+  Indore: { lat: 22.7196, lng: 75.8577 },
+  Bhopal: { lat: 23.2599, lng: 77.4126 },
+  "Delhi NCR": { lat: 28.5672, lng: 77.2436 },
+  Bengaluru: { lat: 12.9716, lng: 77.5946 },
+  Mumbai: { lat: 19.076, lng: 72.8777 },
+};
 
 const INITIAL_VENDORS: Vendor[] = [
   {
@@ -38,6 +78,8 @@ const INITIAL_VENDORS: Vendor[] = [
     verified: true,
     rating: 4.9,
     athletesMapped: 840,
+    lat: 22.7074,
+    lng: 75.8758,
   },
   {
     id: "v-2",
@@ -50,6 +92,36 @@ const INITIAL_VENDORS: Vendor[] = [
     verified: true,
     rating: 4.8,
     athletesMapped: 620,
+    lat: 22.7492,
+    lng: 75.8911,
+  },
+  {
+    id: "v-6",
+    name: "Choithram Kisan Mandi Hub",
+    category: "Vegetable Mandi",
+    city: "Indore",
+    address: "Gate 2, Choithram Krishi Upaj Mandi",
+    phone: "+91 98262 55019",
+    produceItems: ["Kala Chana", "Amaranth Greens", "Drumsticks", "Desi Tomatoes", "Sprouts"],
+    verified: true,
+    rating: 4.8,
+    athletesMapped: 960,
+    lat: 22.6836,
+    lng: 75.8559,
+  },
+  {
+    id: "v-7",
+    name: "Palasia Sattvic Organic Mart",
+    category: "Organic Grocer",
+    city: "Indore",
+    address: "New Palasia Main Road, Sector B",
+    phone: "+91 97550 22314",
+    produceItems: ["Cold-Pressed Mustard Oil", "Sattu Flour", "Organic Jaggery", "Chia & Hemp"],
+    verified: true,
+    rating: 4.9,
+    athletesMapped: 510,
+    lat: 22.7254,
+    lng: 75.8878,
   },
   {
     id: "v-3",
@@ -62,6 +134,36 @@ const INITIAL_VENDORS: Vendor[] = [
     verified: true,
     rating: 4.7,
     athletesMapped: 490,
+    lat: 23.2229,
+    lng: 77.4321,
+  },
+  {
+    id: "v-8",
+    name: "Okhla & Lajpat Fresh Mandi",
+    category: "Vegetable Mandi",
+    city: "Delhi NCR",
+    address: "Block C, Okhla Sabzi Mandi",
+    phone: "+91 98104 77612",
+    produceItems: ["Sarson Saag", "Bathua", "Sweet Potato", "Green Peas", "Carrots"],
+    verified: true,
+    rating: 4.9,
+    athletesMapped: 1340,
+    lat: 28.5542,
+    lng: 77.2718,
+  },
+  {
+    id: "v-9",
+    name: "Prakriti Harvest Organic Grocer",
+    category: "Organic Grocer",
+    city: "Delhi NCR",
+    address: "Lajpat Nagar II, Central Market",
+    phone: "+91 98118 44120",
+    produceItems: ["A2 Bilona Ghee", "Roasted Sattu", "Moong Dal", "Organic Honey"],
+    verified: true,
+    rating: 4.8,
+    athletesMapped: 790,
+    lat: 28.5701,
+    lng: 77.2412,
   },
   {
     id: "v-4",
@@ -74,6 +176,8 @@ const INITIAL_VENDORS: Vendor[] = [
     verified: false,
     rating: 4.5,
     athletesMapped: 280,
+    lat: 28.5706,
+    lng: 77.3261,
   },
   {
     id: "v-5",
@@ -86,22 +190,77 @@ const INITIAL_VENDORS: Vendor[] = [
     verified: true,
     rating: 4.9,
     athletesMapped: 1120,
+    lat: 12.9982,
+    lng: 77.5713,
+  },
+  {
+    id: "v-10",
+    name: "Deccan Roots Organic Pantry",
+    category: "Organic Grocer",
+    city: "Bengaluru",
+    address: "12th Main, Indiranagar",
+    phone: "+91 94484 61290",
+    produceItems: ["Sprouted Ragi Malt", "Cold-Pressed Coconut Oil", "Farm Tofu", "Millet Flakes"],
+    verified: true,
+    rating: 4.8,
+    athletesMapped: 685,
+    lat: 12.9718,
+    lng: 77.6412,
   },
 ];
+
+function getInitialUserLocation(): SavedUserLocation {
+  if (typeof window !== "undefined") {
+    try {
+      const raw = window.localStorage.getItem(USER_LOCATION_STORAGE_KEY);
+      if (raw) {
+        const parsed = JSON.parse(raw) as Partial<SavedUserLocation>;
+        if (
+          typeof parsed.lat === "number" &&
+          typeof parsed.lng === "number" &&
+          typeof parsed.label === "string"
+        ) {
+          return {
+            label: parsed.label,
+            city: parsed.city || "Saved Location",
+            lat: parsed.lat,
+            lng: parsed.lng,
+          };
+        }
+      }
+    } catch {
+      // Fall back to default preset
+    }
+  }
+  return USER_LOCATION_PRESETS[0];
+}
 
 export default function VendorsManagementPage() {
   const [vendors, setVendors] = useState<Vendor[]>(INITIAL_VENDORS);
   const [searchQuery, setSearchQuery] = useState("");
   const [cityFilter, setCityFilter] = useState("all");
   const [showAddModal, setShowAddModal] = useState(false);
+  const [selectedVendorId, setSelectedVendorId] = useState<string | null>("v-1");
+  const [confirmDeleteId, setConfirmDeleteId] = useState<string | null>(null);
+  const [userLocation, setUserLocation] = useState<SavedUserLocation>(getInitialUserLocation);
 
   // New vendor form state
   const [newName, setNewName] = useState("");
-  const [newCategory, setNewCategory] = useState<"Vegetable Mandi" | "Organic Grocer" | "Dairy & Protein" | "Superfoods">("Vegetable Mandi");
+  const [newCategory, setNewCategory] =
+    useState<Vendor["category"]>("Vegetable Mandi");
   const [newCity, setNewCity] = useState("Indore");
   const [newAddress, setNewAddress] = useState("");
   const [newPhone, setNewPhone] = useState("");
   const [newItems, setNewItems] = useState("");
+
+  const handleUpdateUserLocation = (next: SavedUserLocation) => {
+    setUserLocation(next);
+    try {
+      window.localStorage.setItem(USER_LOCATION_STORAGE_KEY, JSON.stringify(next));
+    } catch {
+      // Ignore storage errors
+    }
+  };
 
   const handleToggleVerify = (id: string) => {
     setVendors((prev) =>
@@ -109,15 +268,19 @@ export default function VendorsManagementPage() {
     );
   };
 
-  const handleDelete = (id: string) => {
-    if (confirm("Are you sure you want to remove this vendor?")) {
-      setVendors((prev) => prev.filter((v) => v.id !== id));
-    }
+  const handleConfirmDelete = (id: string) => {
+    setVendors((prev) => prev.filter((v) => v.id !== id));
+    if (selectedVendorId === id) setSelectedVendorId(null);
+    setConfirmDeleteId(null);
   };
 
   const handleAddVendor = (e: React.FormEvent) => {
     e.preventDefault();
     if (!newName || !newAddress) return;
+
+    const baseCoord = CITY_CENTER_COORDS[newCity] ?? CITY_CENTER_COORDS.Indore;
+    const jitterLat = (((vendors.length * 17) % 11) - 5) * 0.0045;
+    const jitterLng = (((vendors.length * 23) % 11) - 5) * 0.0045;
 
     const vendor: Vendor = {
       id: "v-" + Date.now().toString(36),
@@ -126,13 +289,19 @@ export default function VendorsManagementPage() {
       city: newCity,
       address: newAddress.trim(),
       phone: newPhone.trim() || "+91 98000 00000",
-      produceItems: newItems.split(",").map((i) => i.trim()).filter(Boolean),
+      produceItems: newItems
+        .split(",")
+        .map((i) => i.trim())
+        .filter(Boolean),
       verified: true,
       rating: 5.0,
-      athletesMapped: 0,
+      athletesMapped: 45,
+      lat: Number((baseCoord.lat + jitterLat).toFixed(4)),
+      lng: Number((baseCoord.lng + jitterLng).toFixed(4)),
     };
 
     setVendors([vendor, ...vendors]);
+    setSelectedVendorId(vendor.id);
     setShowAddModal(false);
     setNewName("");
     setNewAddress("");
@@ -140,14 +309,34 @@ export default function VendorsManagementPage() {
     setNewItems("");
   };
 
-  const filteredVendors = vendors.filter((v) => {
-    const matchesSearch =
-      v.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
-      v.produceItems.some((i) => i.toLowerCase().includes(searchQuery.toLowerCase()));
-    const matchesCity = cityFilter === "all" || v.city === cityFilter;
-    return matchesSearch && matchesCity;
-  });
+  const filteredVendors = useMemo(() => {
+    return vendors.filter((v) => {
+      const matchesSearch =
+        v.name.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        v.address.toLowerCase().includes(searchQuery.toLowerCase()) ||
+        v.produceItems.some((i) => i.toLowerCase().includes(searchQuery.toLowerCase()));
+      const matchesCity = cityFilter === "all" || v.city === cityFilter;
+      return matchesSearch && matchesCity;
+    });
+  }, [vendors, searchQuery, cityFilter]);
+
+  const mapVendors = useMemo<MapVendor[]>(() => {
+    return filteredVendors.map((v) => ({
+      id: v.id,
+      name: v.name,
+      city: v.city,
+      category: v.category === "Superfoods" ? "Supplements & Superfoods" : v.category,
+      contactName: v.name,
+      phone: v.phone,
+      status: v.verified ? "Active" : "Pending Review",
+      athletesMapped: v.athletesMapped,
+      rating: v.rating,
+      verified: v.verified,
+      specialties: v.produceItems,
+      lat: v.lat,
+      lng: v.lng,
+    }));
+  }, [filteredVendors]);
 
   return (
     <div className="space-y-6">
@@ -156,16 +345,18 @@ export default function VendorsManagementPage() {
         <div>
           <div className="flex items-center gap-2 mb-1">
             <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
-              Hyper-Local Supply Chain
+              Ahara · Hyper-Local Supply Chain
             </span>
             <span className="text-xs text-[#757761]">·</span>
-            <span className="text-xs font-mono text-[#34d399]">Farmer &amp; Grocer Network</span>
+            <span className="text-xs font-mono text-emerald-600 dark:text-[#34d399]">
+              Mandi &amp; Organic Grocer Network
+            </span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
             Local Grocers &amp; Vegetable Mandis
           </h1>
           <p className="text-xs text-[#505445] dark:text-[#CBD2C7]">
-            Map athlete fuel recommendations directly to neighborhood stalls, seasonal vegetable farmers, and verified dairy suppliers.
+            Explore Mandi hub concentration, toggle spatial layers, and inspect walking distance from your saved neighborhood location.
           </p>
         </div>
 
@@ -178,6 +369,15 @@ export default function VendorsManagementPage() {
           <span>Add Local Vendor</span>
         </button>
       </div>
+
+      {/* Interactive React Leaflet Mandi Map with Layer Control & Walking Distance */}
+      <VendorsMandiMap
+        vendors={mapVendors}
+        selectedVendorId={selectedVendorId}
+        onSelectVendor={setSelectedVendorId}
+        userLocation={userLocation}
+        onUpdateUserLocation={handleUpdateUserLocation}
+      />
 
       {/* Filter and Search Bar */}
       <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
@@ -199,7 +399,7 @@ export default function VendorsManagementPage() {
             onChange={(e) => setCityFilter(e.target.value)}
             className="px-2.5 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
           >
-            <option value="all">All Cities</option>
+            <option value="all">All Cities ({vendors.length})</option>
             <option value="Indore">Indore</option>
             <option value="Bhopal">Bhopal</option>
             <option value="Delhi NCR">Delhi NCR</option>
@@ -210,83 +410,141 @@ export default function VendorsManagementPage() {
 
       {/* Vendors Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
-        {filteredVendors.map((vendor) => (
-          <div
-            key={vendor.id}
-            className="p-5 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25 hover:border-[#f7fe72]/50 transition-all flex flex-col justify-between shadow-xs"
-          >
-            <div className="space-y-3">
-              <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#18211C] text-[#f7fe72] border border-[#757761]/35 font-bold">
-                  {vendor.category}
-                </span>
+        {filteredVendors.map((vendor) => {
+          const walk = calculateWalkingMetrics(
+            userLocation.lat,
+            userLocation.lng,
+            vendor.lat,
+            vendor.lng
+          );
+          const isSelected = selectedVendorId === vendor.id;
 
-                <button
-                  type="button"
-                  onClick={() => handleToggleVerify(vendor.id)}
-                  className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded border cursor-pointer transition-colors ${
-                    vendor.verified
-                      ? "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
-                      : "bg-amber-500/10 text-amber-400 border-amber-500/30"
-                  }`}
-                  title="Click to toggle verification badge"
-                >
-                  <ShieldCheck className="w-3 h-3" />
-                  <span>{vendor.verified ? "Verified Partner" : "Pending Audit"}</span>
-                </button>
-              </div>
-
-              <div>
-                <h3 className="text-base font-bold text-[#121815] dark:text-white flex items-center justify-between">
-                  <span>{vendor.name}</span>
-                  <span className="text-xs font-mono text-[#f7fe72] bg-black/40 px-1.5 py-0.5 rounded">
-                    ★ {vendor.rating}
+          return (
+            <div
+              key={vendor.id}
+              className={`p-5 rounded-2xl bg-white dark:bg-[#0E1310] border transition-all flex flex-col justify-between shadow-xs ${
+                isSelected
+                  ? "border-emerald-500 dark:border-[#f7fe72] ring-1 ring-emerald-500/30 dark:ring-[#f7fe72]/30"
+                  : "border-[#757761]/25 hover:border-[#f7fe72]/50"
+              }`}
+            >
+              <div className="space-y-3">
+                <div className="flex items-center justify-between gap-2">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#18211C] text-[#f7fe72] border border-[#757761]/35 font-bold">
+                    {vendor.category}
                   </span>
-                </h3>
-                <div className="flex items-center gap-1.5 text-xs text-[#505445] dark:text-[#A0A493] mt-1">
-                  <MapPin className="w-3.5 h-3.5 text-[#34d399] shrink-0" />
-                  <span className="truncate">{vendor.address}, {vendor.city}</span>
-                </div>
-                <div className="flex items-center gap-1.5 text-xs font-mono text-[#757761] mt-1">
-                  <Phone className="w-3 h-3 shrink-0" />
-                  <span>{vendor.phone}</span>
-                </div>
-              </div>
 
-              {/* Produce tags */}
-              <div className="pt-2">
-                <span className="text-[10px] font-mono uppercase text-[#757761] block mb-1.5">
-                  Available Athlete Produce:
-                </span>
-                <div className="flex flex-wrap gap-1">
-                  {vendor.produceItems.map((item) => (
-                    <span
-                      key={item}
-                      className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F6F5] dark:bg-[#141A16] text-[#505445] dark:text-[#CBD2C7] border border-[#757761]/20"
-                    >
-                      <Tag className="w-2.5 h-2.5 text-[#f7fe72]" />
-                      <span>{item}</span>
+                  <button
+                    type="button"
+                    onClick={() => handleToggleVerify(vendor.id)}
+                    className={`inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded border cursor-pointer transition-colors ${
+                      vendor.verified
+                        ? "bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border-emerald-500/30"
+                        : "bg-amber-500/10 text-amber-700 dark:text-amber-400 border-amber-500/30"
+                    }`}
+                    title="Click to toggle verification badge"
+                  >
+                    <ShieldCheck className="w-3 h-3" />
+                    <span>{vendor.verified ? "Verified Partner" : "Pending Audit"}</span>
+                  </button>
+                </div>
+
+                <div>
+                  <h3 className="text-base font-bold text-[#121815] dark:text-white flex items-center justify-between gap-2">
+                    <span className="truncate">{vendor.name}</span>
+                    <span className="text-xs font-mono text-[#f7fe72] bg-black/75 px-1.5 py-0.5 rounded shrink-0 tabular-nums">
+                      ★ {vendor.rating}
                     </span>
-                  ))}
+                  </h3>
+                  <div className="flex items-center gap-1.5 text-xs text-[#505445] dark:text-[#A0A493] mt-1">
+                    <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-[#34d399] shrink-0" />
+                    <span className="truncate">
+                      {vendor.address}, {vendor.city}
+                    </span>
+                  </div>
+                  <div className="flex items-center justify-between gap-2 mt-1.5 text-xs font-mono">
+                    <span className="inline-flex items-center gap-1.5 text-[#757761]">
+                      <Phone className="w-3 h-3 shrink-0" />
+                      <span>{vendor.phone}</span>
+                    </span>
+                    <span className="inline-flex items-center gap-1 text-emerald-700 dark:text-[#f7fe72] font-bold tabular-nums">
+                      <Footprints className="w-3 h-3" />
+                      <span>
+                        {walk.formattedDistance} · {walk.formattedTime}
+                      </span>
+                    </span>
+                  </div>
+                </div>
+
+                {/* Produce tags */}
+                <div className="pt-2">
+                  <span className="text-[10px] font-mono uppercase text-[#757761] block mb-1.5">
+                    Available Athlete Produce:
+                  </span>
+                  <div className="flex flex-wrap gap-1">
+                    {vendor.produceItems.map((item) => (
+                      <span
+                        key={item}
+                        className="inline-flex items-center gap-1 text-[10px] font-mono px-2 py-0.5 rounded bg-[#F4F6F5] dark:bg-[#141A16] text-[#505445] dark:text-[#CBD2C7] border border-[#757761]/20"
+                      >
+                        <Tag className="w-2.5 h-2.5 text-emerald-600 dark:text-[#f7fe72]" />
+                        <span>{item}</span>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              </div>
+
+              <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#757761]/15 text-[11px] font-mono">
+                <span className="text-emerald-700 dark:text-[#34d399] font-bold tabular-nums">
+                  {vendor.athletesMapped.toLocaleString()} Athletes Mapped
+                </span>
+
+                <div className="flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={() => setSelectedVendorId(vendor.id)}
+                    className="inline-flex items-center gap-1 text-[11px] font-semibold text-gray-700 dark:text-[#CBD2C7] hover:text-emerald-700 dark:hover:text-[#f7fe72] cursor-pointer"
+                    title="Focus on map and display walking path"
+                  >
+                    <Navigation className="w-3 h-3" />
+                    <span>Map</span>
+                  </button>
+
+                  {confirmDeleteId === vendor.id ? (
+                    <div className="inline-flex items-center gap-1">
+                      <button
+                        type="button"
+                        onClick={() => handleConfirmDelete(vendor.id)}
+                        className="p-1 text-rose-500 hover:bg-rose-500/10 rounded cursor-pointer"
+                        title="Confirm remove vendor"
+                      >
+                        <Check className="w-3.5 h-3.5" />
+                      </button>
+                      <button
+                        type="button"
+                        onClick={() => setConfirmDeleteId(null)}
+                        className="p-1 text-gray-500 hover:bg-white/10 rounded cursor-pointer"
+                        title="Cancel"
+                      >
+                        <X className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={() => setConfirmDeleteId(vendor.id)}
+                      className="text-[#757761] hover:text-rose-500 p-1 transition-colors cursor-pointer"
+                      title="Remove Vendor"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  )}
                 </div>
               </div>
             </div>
-
-            <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#757761]/15 text-[11px] font-mono">
-              <span className="text-[#34d399] font-bold">
-                {vendor.athletesMapped.toLocaleString()} Athletes Mapped
-              </span>
-              <button
-                type="button"
-                onClick={() => handleDelete(vendor.id)}
-                className="text-[#757761] hover:text-red-400 p-1 transition-colors"
-                title="Remove Vendor"
-              >
-                <Trash2 className="w-3.5 h-3.5" />
-              </button>
-            </div>
-          </div>
-        ))}
+          );
+        })}
       </div>
 
       {/* Modal: Add Vendor */}
@@ -301,9 +559,9 @@ export default function VendorsManagementPage() {
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="p-1 text-[#757761] hover:text-white rounded-lg"
+                className="p-1 text-[#757761] hover:text-white rounded-lg cursor-pointer"
               >
-                ✕
+                <X className="w-4 h-4" />
               </button>
             </div>
 
@@ -352,7 +610,9 @@ export default function VendorsManagementPage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Local Address / Stall Number</label>
+                <label className="block font-mono text-[#A0A493] mb-1">
+                  Local Address / Stall Number
+                </label>
                 <input
                   type="text"
                   required
@@ -375,7 +635,9 @@ export default function VendorsManagementPage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Produce Items (Comma separated)</label>
+                <label className="block font-mono text-[#A0A493] mb-1">
+                  Produce Items (Comma separated)
+                </label>
                 <input
                   type="text"
                   placeholder="Sweet Potato, Spinach, Paneer, Desi Eggs, Bananas"
@@ -389,7 +651,7 @@ export default function VendorsManagementPage() {
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3 py-2 rounded-xl text-xs text-[#A0A493] hover:text-white"
+                  className="px-3 py-2 rounded-xl text-xs text-[#A0A493] hover:text-white cursor-pointer"
                 >
                   Cancel
                 </button>

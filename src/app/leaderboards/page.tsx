@@ -34,6 +34,11 @@ import PotatoFitLogo from "@/components/PotatoFitLogo";
 import {
   ArenaToastProvider,
 } from "@/components/ArenaToastSystem";
+import {
+  Contender,
+  generateGlobalBaseContenders,
+  normalizeHandleSlug,
+} from "@/lib/leaderboard-data";
 
 // Self-contained high-performance confetti particle burst harmonized with 60-30-10 palette
 function triggerArenaConfetti(canvas: HTMLCanvasElement | null) {
@@ -112,306 +117,7 @@ function triggerArenaConfetti(canvas: HTMLCanvasElement | null) {
   render();
 }
 
-export interface Contender {
-  id: string;
-  rank: number;
-  prevRank: number;
-  name: string;
-  handle: string;
-  avatarText: string;
-  location: string;
-  tier: "Apex Diamond" | "Diamond II" | "Platinum I" | "Platinum III" | "Gold I" | "Silver I" | "Bronze Vanguard";
-  xp: number;
-  streak: number;
-  volumeKg: number;
-  nutritionScore: number;
-  isCurrentUser?: boolean;
-  favDish: string;
-  fistBumps: number;
-  hasFistBumped?: boolean;
-}
-
-// Deterministic generator for 100+ registered athletes in global base
-function generateGlobalBaseContenders(currentUserXp: number, currentUserRank: number): Contender[] {
-  const curatedTop10: Contender[] = [
-    {
-      id: "c1",
-      rank: 1,
-      prevRank: 1,
-      name: "Aarav Sharma",
-      handle: "@aarav_fit",
-      avatarText: "AS",
-      location: "South Delhi / Lajpat Nagar",
-      tier: "Apex Diamond",
-      xp: 18450,
-      streak: 42,
-      volumeKg: 48600,
-      nutritionScore: 99,
-      favDish: "Sattu High-Protein Bowl (₹85)",
-      fistBumps: 342,
-    },
-    {
-      id: "c2",
-      rank: 2,
-      prevRank: 3,
-      name: "Maya Patel",
-      handle: "@mayalifts",
-      avatarText: "MP",
-      location: "Koramangala, Bangalore",
-      tier: "Apex Diamond",
-      xp: 16890,
-      streak: 38,
-      volumeKg: 42100,
-      nutritionScore: 96,
-      favDish: "Spiced Lentil & Tofu Medley (₹72)",
-      fistBumps: 289,
-    },
-    {
-      id: "c3",
-      rank: 3,
-      prevRank: 2,
-      name: "Rohan Verma",
-      handle: "@rohan_v",
-      avatarText: "RV",
-      location: "Bandra West, Mumbai",
-      tier: "Apex Diamond",
-      xp: 15220,
-      streak: 29,
-      volumeKg: 39500,
-      nutritionScore: 94,
-      favDish: "Paneer & Spinach Power Scramble (₹92)",
-      fistBumps: 215,
-    },
-    {
-      id: "c4",
-      rank: 4,
-      prevRank: 6,
-      name: "Elena Rostova",
-      handle: "@elena_mover",
-      avatarText: "ER",
-      location: "Indiranagar, Bangalore",
-      tier: "Diamond II",
-      xp: 13900,
-      streak: 24,
-      volumeKg: 36200,
-      nutritionScore: 92,
-      favDish: "Millet & Roasted Gram Porridge",
-      fistBumps: 164,
-    },
-    {
-      id: "c5",
-      rank: 5,
-      prevRank: 4,
-      name: "Vikram Malhotra",
-      handle: "@vikram_iron",
-      avatarText: "VM",
-      location: "Saket, South Delhi",
-      tier: "Diamond II",
-      xp: 13420,
-      streak: 31,
-      volumeKg: 38900,
-      nutritionScore: 91,
-      favDish: "Curd & Chia Seed Sattu Shake",
-      fistBumps: 148,
-    },
-    {
-      id: "c6",
-      rank: 6,
-      prevRank: 7,
-      name: "Ananya Iyer",
-      handle: "@ananya_run",
-      avatarText: "AI",
-      location: "Powai, Mumbai",
-      tier: "Platinum I",
-      xp: 11840,
-      streak: 21,
-      volumeKg: 28400,
-      nutritionScore: 97,
-      favDish: "Spiced Chickpea & Beetroot Salad",
-      fistBumps: 119,
-    },
-    {
-      id: "c7",
-      rank: 7,
-      prevRank: 5,
-      name: "Kabir Mehta",
-      handle: "@kabir_lift",
-      avatarText: "KM",
-      location: "Greater Kailash, Delhi",
-      tier: "Platinum I",
-      xp: 11210,
-      streak: 19,
-      volumeKg: 31200,
-      nutritionScore: 89,
-      favDish: "Soya Chunk & Mustard Leaf Bhurji",
-      fistBumps: 96,
-    },
-    {
-      id: "c8",
-      rank: 8,
-      prevRank: 8,
-      name: "Zoya Chen",
-      handle: "@zoya_zen",
-      avatarText: "ZC",
-      location: "Whitefield, Bangalore",
-      tier: "Platinum III",
-      xp: 9940,
-      streak: 16,
-      volumeKg: 24800,
-      nutritionScore: 95,
-      favDish: "Organic Farm Tempeh Bowl",
-      fistBumps: 82,
-    },
-    {
-      id: "c9",
-      rank: 9,
-      prevRank: 10,
-      name: "Tenzin Norbu",
-      handle: "@tenzin_power",
-      avatarText: "TN",
-      location: "Hauz Khas, Delhi",
-      tier: "Platinum III",
-      xp: 9620,
-      streak: 18,
-      volumeKg: 26300,
-      nutritionScore: 93,
-      favDish: "Tibetan Roasted Barley & Yak Whey",
-      fistBumps: 77,
-    },
-    {
-      id: "c10",
-      rank: 10,
-      prevRank: 9,
-      name: "Priyanshu Das",
-      handle: "@priyanshu_fit",
-      avatarText: "PD",
-      location: "Salt Lake, Kolkata",
-      tier: "Platinum III",
-      xp: 9350,
-      streak: 15,
-      volumeKg: 23900,
-      nutritionScore: 90,
-      favDish: "Sprouted Moong & Curd Medley",
-      fistBumps: 68,
-    },
-  ];
-
-  const names = [
-    { name: "Meera Joshi", handle: "@meeraj", loc: "South Delhi / Hauz Khas", dish: "Sprouted Chana & Lemon Chat" },
-    { name: "Arjun Singhania", handle: "@arjun_s", loc: "Gurgaon Cyber City", dish: "Grilled Tofu & Brown Rice" },
-    { name: "Devika Nair", handle: "@devikan", loc: "Indiranagar, Bangalore", dish: "Steamed Ragi Idli & Sambar" },
-    { name: "Siddharth Rao", handle: "@sid_iron", loc: "Jubilee Hills, Hyderabad", dish: "High-Protein Horsegram Khichdi" },
-    { name: "Pooja Kapoor", handle: "@pooja_k", loc: "Saket, South Delhi", dish: "Curd Rice with Sautéed Flaxseed" },
-    { name: "Sameer Khan", handle: "@sameer_k", loc: "Bandra West, Mumbai", dish: "Spiced Paneer Tikka (240g)" },
-    { name: "Tara Deshmukh", handle: "@tara_fit", loc: "Kothrud, Pune", dish: "Rajma Masala & Quinoa Bowl" },
-    { name: "Neil Sen", handle: "@neil_lift", loc: "South Delhi / Lajpat Nagar", dish: "Sattu & Buttermilk Refuel Shake" },
-    { name: "Fatima Zahra", handle: "@fatima_z", loc: "Alwarpet, Chennai", dish: "Moong Sprouts & Grated Coconut" },
-    { name: "Aditya Varma", handle: "@aditya_v", loc: "Vasant Kunj, Delhi", dish: "Egg White Bhurji & Multigrain Roti" },
-    { name: "Sneha Nambiar", handle: "@sneha_fit", loc: "HSR Layout, Bangalore", dish: "Tempeh Stir Fry with Greens" },
-    { name: "Rahul Bhatia", handle: "@rahul_b", loc: "Connaught Place, Delhi", dish: "Boiled Chickpea Chaat" },
-    { name: "Priya Reddy", handle: "@priya_r", loc: "Banjara Hills, Hyderabad", dish: "Paneer & Spinach Green Salad" },
-    { name: "Harsh Vardhan", handle: "@harsh_v", loc: "Noida Sector 62", dish: "Peanut Butter Oatmeal with Sattu" },
-    { name: "Kavita Rao", handle: "@kavita_r", loc: "Aundh, Pune", dish: "Soyabean Curry & Brown Rice" },
-    { name: "Manish Tiwari", handle: "@manish_t", loc: "South Delhi / Malviya Nagar", dish: "Roasted Chana & Almonds Bowl" },
-    { name: "Rhea Chawla", handle: "@rhea_c", loc: "Bandra, Mumbai", dish: "Chia Seed Berry Sattu Smoothie" },
-    { name: "Divya Sundaram", handle: "@divya_s", loc: "Mylapore, Chennai", dish: "Curd & Flaxseed Power Mix" },
-    { name: "Kunal Ghosh", handle: "@kunal_g", loc: "Park Street, Kolkata", dish: "Steamed Fish & Green Veggies" },
-    { name: "Ishaan Gupta", handle: "@ishaan_g", loc: "South Delhi / GK-2", dish: "Paneer Scramble with Spinach" },
-    { name: "Nisha Singhal", handle: "@nisha_s", loc: "Viman Nagar, Pune", dish: "Ragi Dosa with Peanut Chutney" },
-    { name: "Alok Kumar", handle: "@alok_k", loc: "South Delhi / Lajpat Nagar", dish: "High-Protein Dal Makhani (Fit)" },
-    { name: "Simran Gill", handle: "@simran_g", loc: "Sector 17, Chandigarh", dish: "Sattu Shake with Pistachio" },
-    { name: "Varun Nair", handle: "@varun_n", loc: "Whitefield, Bangalore", dish: "Grilled Tofu Salad" },
-    { name: "Ananya Sen", handle: "@ananya_s", loc: "Salt Lake, Kolkata", dish: "Sprouted Green Moong Bowl" },
-    { name: "Deepak Mehta", handle: "@deepak_m", loc: "Andheri West, Mumbai", dish: "Chicken Breast & Broccoli" },
-    { name: "Shreya Roy", handle: "@shreya_r", loc: "New Town, Kolkata", dish: "Soyabean Bhurji with Peas" },
-    { name: "Gautam Malhotra", handle: "@gautam_m", loc: "South Delhi / Saket", dish: "Paneer Tikka with Mint Dip" },
-    { name: "Tanvi Saxena", handle: "@tanvi_s", loc: "DLF Phase 5, Gurgaon", dish: "Mushroom & Cottage Cheese Salad" },
-    { name: "Akash Chopra", handle: "@akash_c", loc: "Juhu, Mumbai", dish: "Egg & Avocado Sourdough" },
-    { name: "Juhi Aggarwal", handle: "@juhi_a", loc: "Civil Lines, Delhi", dish: "Moong Chilla with Tofu Stuffing" },
-  ];
-
-  const fullList: Contender[] = [...curatedTop10];
-  let currentXpCounter = 9200;
-
-  for (let r = 11; r <= 100; r++) {
-    if (r === currentUserRank) {
-      fullList.push({
-        id: "c_current_user",
-        rank: currentUserRank,
-        prevRank: currentUserRank + 3,
-        name: "David Kim (You)",
-        handle: "@davidk",
-        avatarText: "DK",
-        location: "South Delhi / Lajpat Nagar",
-        tier: "Gold I",
-        xp: currentUserXp,
-        streak: 14,
-        volumeKg: 21400,
-        nutritionScore: 93,
-        favDish: "Sattu Spiced Protein Bowl (₹85)",
-        isCurrentUser: true,
-        fistBumps: 46,
-      });
-      continue;
-    }
-
-    const nameIdx = (r - 11) % names.length;
-    const item = names[nameIdx];
-    const initials = item.name
-      .split(" ")
-      .map((n) => n[0])
-      .join("");
-
-    currentXpCounter -= 40 + ((r * 19) % 55);
-    const tier =
-      r <= 15
-        ? "Platinum III"
-        : r <= 35
-        ? "Gold I"
-        : r <= 70
-        ? "Silver I"
-        : "Bronze Vanguard";
-
-    fullList.push({
-      id: `c_gen_${r}`,
-      rank: r,
-      prevRank: r + (r % 3 === 0 ? 1 : r % 2 === 0 ? -1 : 0),
-      name: `${item.name} ${r > 40 ? `II` : ""}`.trim(),
-      handle: `${item.handle}_${r}`,
-      avatarText: initials,
-      location: item.loc,
-      tier,
-      xp: currentXpCounter,
-      streak: Math.max(3, 20 - Math.floor(r / 6)),
-      volumeKg: Math.max(12000, 30000 - r * 160),
-      nutritionScore: Math.max(75, 96 - Math.floor(r / 5)),
-      favDish: item.dish,
-      fistBumps: Math.max(8, 70 - Math.floor(r * 0.6)),
-    });
-  }
-
-  if (!fullList.some((c) => c.isCurrentUser)) {
-    fullList.push({
-      id: "c_current_user",
-      rank: currentUserRank,
-      prevRank: currentUserRank + 2,
-      name: "David Kim (You)",
-      handle: "@davidk",
-      avatarText: "DK",
-      location: "South Delhi / Lajpat Nagar",
-      tier: "Gold I",
-      xp: currentUserXp,
-      streak: 14,
-      volumeKg: 21400,
-      nutritionScore: 93,
-      favDish: "Sattu Spiced Protein Bowl (₹85)",
-      isCurrentUser: true,
-      fistBumps: 46,
-    });
-  }
-
-  return fullList;
-}
+export type { Contender };
 
 export default function LeaderboardsPage() {
   const router = useRouter();
@@ -1394,20 +1100,26 @@ export default function LeaderboardsPage() {
 
                                 {/* Athlete Name */}
                                 <div className="flex items-center gap-2">
-                                  <span
-                                    className={`${
+                                  <Link
+                                    href={`/leaderboards/${normalizeHandleSlug(contender.handle)}`}
+                                    className={`hover:text-[#f7fe72] hover:underline transition-colors ${
                                       isUser
                                         ? "text-base sm:text-lg font-black text-white tracking-tight"
                                         : "font-bold text-white text-xs"
                                     }`}
                                   >
                                     {contender.name}
-                                  </span>
+                                  </Link>
                                 </div>
 
                                 {/* Handle & Location */}
                                 <div className={`flex items-center gap-1 text-[#A0A594] truncate ${isUser ? "text-xs font-medium mt-0.5" : "text-[11px]"}`}>
-                                  <span className={isUser ? "font-bold text-[#CBD2C7]" : ""}>{contender.handle}</span>
+                                  <Link
+                                    href={`/leaderboards/${normalizeHandleSlug(contender.handle)}`}
+                                    className={`hover:text-[#f7fe72] transition-colors ${isUser ? "font-bold text-[#CBD2C7]" : ""}`}
+                                  >
+                                    {contender.handle}
+                                  </Link>
                                   <span>·</span>
                                   <span className="truncate max-w-[180px] text-[#757761]">{contender.location}</span>
                                 </div>

@@ -248,14 +248,14 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
   const [isRewardModalOpen, setIsRewardModalOpen] = useState(false);
 
   const sidebarLinks = [
-    { id: "schedule", label: "Today's Schedule", icon: Calendar },
-    { id: "insights", label: "Fitness Insights", icon: TrendingUp },
-    { id: "consistency", label: "Activity Heatmap", icon: CalendarDays },
-    { id: "workouts", label: "Workout Logs", icon: Dumbbell },
-    { id: "nutrition", label: "Meal & Macros", icon: Utensils },
-    { id: "metrics", label: "Body Metrics", icon: Activity },
-    { id: "recovery", label: "Recovery Score", icon: Moon },
-    { id: "settings", label: "Settings", icon: Settings },
+    { id: "schedule", label: "Dinacharya · Schedule", icon: Calendar },
+    { id: "insights", label: "Prana · Energy Insights", icon: TrendingUp },
+    { id: "consistency", label: "Tapas · Activity Heatmap", icon: CalendarDays },
+    { id: "workouts", label: "Vyayama · Workout Logs", icon: Dumbbell },
+    { id: "nutrition", label: "Ahara · Meal & Macros", icon: Utensils },
+    { id: "metrics", label: "Dharana · Focus Metrics", icon: Activity },
+    { id: "recovery", label: "Svastha · Health Status", icon: Moon },
+    { id: "settings", label: "Dharana · Daily Goals", icon: Settings },
   ];
 
   return (
@@ -443,7 +443,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
 
           {/* Arena & Leaderboard Shortcut */}
           <div className="pt-2">
-            <a
+            <Link
               href="/leaderboards"
               className="w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-[#f7fe72] bg-[#757761]/20 hover:bg-[#757761]/30 border border-[#757761]/40 transition-all shadow-2xs group cursor-pointer"
             >
@@ -454,7 +454,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
               <span className="text-[10px] bg-[#f7fe72] text-[#0B0E0C] font-mono px-1.5 py-0.5 rounded font-black">
                 LIVE
               </span>
-            </a>
+            </Link>
           </div>
         </div>
 
@@ -506,21 +506,30 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
             <div className="flex items-center gap-2 text-xs font-bold text-[#A0A493] uppercase tracking-wider font-mono">
               <span>Thursday, October 22</span>
               <span>•</span>
-              <span className="text-[#f7fe72]">Active Training Block 2</span>
+              <span className="text-[#f7fe72]">Dharana Training Block 2</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight mt-0.5">
-              Personal Vitality Dashboard
+              Svastha · Personal Vitality Dashboard
             </h1>
           </div>
 
           <div className="flex flex-wrap items-center gap-2 sm:gap-3">
-            <a
+            <Link
               href="/leaderboards"
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] text-[#0B0E0C] shadow-md text-xs font-black cursor-pointer transition-all active:scale-95 hover:brightness-110"
             >
               <Trophy className="w-3.5 h-3.5 text-[#0B0E0C]" />
               <span>Global Arena (#42)</span>
-            </a>
+            </Link>
+
+            <Link
+              href="/weight-guide"
+              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#121815] hover:bg-[#181f1b] border border-[#757761]/35 shadow-2xs text-xs font-semibold text-[#E2E7DE] hover:text-white cursor-pointer transition-all active:scale-95"
+              title="Ideal Weight by Height & Age (kg) with Konva Texture Blueprint"
+            >
+              <Activity className="w-3.5 h-3.5 text-[#f7fe72]" />
+              <span>Weight Guide (kg)</span>
+            </Link>
 
             <Link
               href="/rewards"
@@ -539,7 +548,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#121815] hover:bg-[#181f1b] border border-[#757761]/35 shadow-2xs text-xs font-semibold text-[#E2E7DE] hover:text-white cursor-pointer transition-all active:scale-95"
             >
               <TrendingUp className="w-3.5 h-3.5 text-[#f7fe72]" />
-              <span>Fitness Insights</span>
+              <span>Prana Insights</span>
             </button>
 
             <button
@@ -550,7 +559,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#121815] hover:bg-[#181f1b] border border-[#757761]/35 shadow-2xs text-xs font-semibold text-[#E2E7DE] hover:text-white cursor-pointer transition-all active:scale-95"
             >
               <CalendarDays className="w-3.5 h-3.5 text-[#f7fe72]" />
-              <span>Activity Heatmap</span>
+              <span>Tapas Heatmap</span>
             </button>
 
             <button
@@ -562,7 +571,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
               className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#121815] hover:bg-[#181f1b] border border-[#757761]/35 shadow-2xs text-xs font-semibold text-[#E2E7DE] hover:text-white cursor-pointer transition-all active:scale-95"
             >
               <Target className="w-3.5 h-3.5 text-[#f7fe72]" />
-              <span>Set Daily Goals</span>
+              <span>Dharana Goals</span>
             </button>
 
             {hasAnyConnected ? (
@@ -597,7 +606,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
             <div className="space-y-1">
               <div className="flex items-center justify-between">
                 <span className="text-xs font-bold text-[#A0A493] uppercase tracking-wider">
-                  Daily Energy Burned
+                  Prana · Daily Energy Burned
                 </span>
               </div>
               <div className="flex items-baseline gap-1">
@@ -657,7 +666,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
           <div className="bg-[#121815] rounded-2xl p-4 sm:p-5 border border-[#757761]/30 shadow-xl shadow-black/40 flex items-center justify-between">
             <div className="space-y-1">
               <span className="text-xs font-bold text-[#A0A493] uppercase tracking-wider">
-                Water Intake
+                Jala · Hydration Intake
               </span>
               <div className="flex items-baseline gap-1">
                 <span className="text-2xl font-black text-white font-mono tabular-nums">
@@ -706,7 +715,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
           <div className="bg-[#121815] rounded-2xl p-4 sm:p-5 border border-[#757761]/30 shadow-xl shadow-black/40 flex items-center justify-between">
             <div className="space-y-1">
               <span className="text-xs font-bold text-[#A0A493] uppercase tracking-wider">
-                Sleep Readiness
+                Svastha · Sleep Readiness
               </span>
               <div className="flex items-baseline gap-1.5">
                 <span className="text-2xl font-black text-white font-mono">
@@ -744,7 +753,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
           <div className="bg-[#121815] rounded-2xl p-4 sm:p-5 border border-[#757761]/30 shadow-xl shadow-black/40 flex items-center justify-between">
             <div className="space-y-1">
               <span className="text-xs font-bold text-[#A0A493] uppercase tracking-wider">
-                Active Habit Streak
+                Tapas · Active Habit Streak
               </span>
               <div className="flex items-baseline gap-1">
                 <span className="text-2xl font-black text-[#f7fe72] font-mono">14 Days</span>
@@ -789,7 +798,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
               <div>
                 <div className="flex items-center gap-2 flex-wrap">
                   <h2 className="text-base font-bold text-white">
-                    Set Daily Vitality Goals
+                    Dharana · Daily Focus &amp; Vitality Goals
                   </h2>
                   <span className="inline-flex items-center gap-1 text-[11px] font-mono font-semibold text-[#f7fe72] bg-[#757761]/20 border border-[#757761]/30 px-2 py-0.5 rounded-full">
                     <Database className="w-3 h-3" />
@@ -797,7 +806,7 @@ export default function DashboardView({ onBackToHome, onOpenGuidedSession }: Das
                   </span>
                 </div>
                 <p className="text-xs text-[#A0A493] mt-0.5">
-                  Define your daily energy burn and hydration targets. Preferences are saved to your Supabase profile and dynamically update live progress cards.
+                  Calibrate your daily Prana energy burn and Jala hydration focus areas. Preferences sync dynamically to your profile.
                 </p>
               </div>
             </div>

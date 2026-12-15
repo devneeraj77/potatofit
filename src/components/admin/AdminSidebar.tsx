@@ -76,20 +76,20 @@ export interface NavSectionConfig {
 
 export const ADMIN_NAV_SECTIONS: NavSectionConfig[] = [
   {
-    title: "Core Operations",
+    title: "Svastha Operations",
     items: [
       {
-        label: "Overview",
+        label: "Svastha Overview",
         href: "/admin",
         icon: LayoutDashboard,
       },
       {
-        label: "Blog Articles",
+        label: "Jnana · Articles",
         href: "/admin/blog",
         icon: FileText,
       },
       {
-        label: "Categories",
+        label: "Dharana · Categories",
         href: "/admin/categories",
         icon: Tags,
       },
@@ -102,7 +102,7 @@ export const ADMIN_NAV_SECTIONS: NavSectionConfig[] = [
     ],
   },
   {
-    title: "Athletic Engine",
+    title: "Prana & Athletic Engine",
     items: [
       {
         label: "Athletes & Users",
@@ -110,24 +110,24 @@ export const ADMIN_NAV_SECTIONS: NavSectionConfig[] = [
         icon: Users,
       },
       {
-        label: "Workout Protocols",
+        label: "Vyayama · Protocols",
         href: "/admin/protocols",
         icon: Dumbbell,
       },
       {
-        label: "Quests & Challenges",
+        label: "Tapas · Quests",
         href: "/admin/quests",
         icon: Trophy,
       },
       {
-        label: "Vendors & Grocers",
+        label: "Ahara · Mandi Vendors",
         href: "/admin/vendors",
         icon: Store,
       },
     ],
   },
   {
-    title: "Growth & Telemetry",
+    title: "Prana Growth & Telemetry",
     items: [
       {
         label: "Media Assets",

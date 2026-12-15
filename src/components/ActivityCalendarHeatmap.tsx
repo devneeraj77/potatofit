@@ -491,10 +491,10 @@ export default function ActivityCalendarHeatmap() {
 
           <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
             <Calendar className="w-5 h-5 text-[#f7fe72]" />
-            <span>Activity &amp; Goal Consistency Heatmap</span>
+            <span>Dharana · Focus &amp; Activity Consistency Heatmap</span>
           </h2>
           <p className="text-xs text-[#A0A493]">
-            High-density temporal matrix rendering training frequency, energy burn, and daily goal achievement across the entire training year.
+            High-density temporal matrix rendering training frequency, Prana energy burn, and daily Dharana focus achievement across the year.
           </p>
         </div>
 
@@ -516,7 +516,7 @@ export default function ActivityCalendarHeatmap() {
                   <Footprints className="w-3.5 h-3.5 text-[#f7fe72]" />
                 )}
                 <span>
-                  {metricMode === "intensity" ? "Training Goals" : metricMode === "burn" ? "Burn (kcal)" : "Steps"}
+                  {metricMode === "intensity" ? "Dharana Goals" : metricMode === "burn" ? "Prana (kcal)" : "Steps"}
                 </span>
                 <ChevronDown className="w-3 h-3 text-[#A0A594]" />
               </Button>
@@ -531,17 +531,17 @@ export default function ActivityCalendarHeatmap() {
                   }}
                   className="space-y-1 outline-none"
                 >
-                  <Dropdown.Item id="intensity" textValue="Training Goals" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="intensity" textValue="Dharana Goals" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
                     <div className="flex items-center gap-2">
                       <Zap className="w-3.5 h-3.5 text-[#f7fe72]" />
-                      <Label className="text-xs font-semibold">Training Goals</Label>
+                      <Label className="text-xs font-semibold">Dharana Goals</Label>
                     </div>
                     {metricMode === "intensity" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
                   </Dropdown.Item>
-                  <Dropdown.Item id="burn" textValue="Burn (kcal)" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="burn" textValue="Prana (kcal)" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
                     <div className="flex items-center gap-2">
                       <Flame className="w-3.5 h-3.5 text-[#f7fe72]" />
-                      <Label className="text-xs font-semibold">Burn (kcal)</Label>
+                      <Label className="text-xs font-semibold">Prana (kcal)</Label>
                     </div>
                     {metricMode === "burn" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
                   </Dropdown.Item>
@@ -568,12 +568,12 @@ export default function ActivityCalendarHeatmap() {
                 <Tabs.List aria-label="Metric Mode" className="flex items-center gap-1 p-1 bg-[#0B0E0C] border border-[#757761]/35 rounded-xl">
                   <Tabs.Tab id="intensity" className="cursor-pointer">
                     <Zap className="w-3.5 h-3.5" />
-                    <span>Training Goals</span>
+                    <span>Dharana Goals</span>
                     <Tabs.Indicator />
                   </Tabs.Tab>
                   <Tabs.Tab id="burn" className="cursor-pointer">
                     <Flame className="w-3.5 h-3.5" />
-                    <span>Burn (kcal)</span>
+                    <span>Prana (kcal)</span>
                     <Tabs.Indicator />
                   </Tabs.Tab>
                   <Tabs.Tab id="steps" className="cursor-pointer">
@@ -594,7 +594,7 @@ export default function ActivityCalendarHeatmap() {
         <div className="bg-[#0B0E0C] rounded-2xl p-4 border border-[#757761]/25 space-y-1">
           <div className="flex items-center justify-between text-[#A0A493]">
             <span className="text-[10px] font-bold uppercase tracking-wider font-mono">
-              Annual Goal Success
+              Dharana · Annual Goal Success
             </span>
             <Target className="w-3.5 h-3.5 text-[#f7fe72]" />
           </div>

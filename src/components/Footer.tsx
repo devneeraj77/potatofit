@@ -76,8 +76,11 @@ export default function Footer() {
             </h4>
             <ul className="space-y-2.5 text-xs text-[#505445] dark:text-[#A0A493] font-medium">
               <li><a href="#coaches" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Board Certified Coaches</a></li>
-              <li><a href="/leaderboards" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Member Leaderboard</a></li>
-              <li><a href="/rewards" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Digital Rewards &amp; Perks</a></li>
+              <li><Link href="/weight-guide" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Weight by Height &amp; Age (kg)</Link></li>
+              <li><Link href="/ideal-ages" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Ideal Ages Atlas (1–120)</Link></li>
+              <li><Link href="/balanced-diet" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Balanced Diet Meals (M / F)</Link></li>
+              <li><Link href="/leaderboards" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Member Leaderboard</Link></li>
+              <li><Link href="/rewards" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Digital Rewards &amp; Perks</Link></li>
               <li><a href="#community" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors">Peer Support Network</a></li>
               <li><Link href="/admin" className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors text-[11px] font-mono font-semibold text-[#7A5A00] dark:text-[#f7fe72]">Admin Control Center →</Link></li>
             </ul>
