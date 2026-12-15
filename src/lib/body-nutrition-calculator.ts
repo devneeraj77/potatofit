@@ -2,6 +2,7 @@ import type { LifeEpochId } from "@/lib/ideal-ages-data";
 import type { DietPreference } from "@/lib/balanced-diet-data";
 
 export type BiologicalGender = "male" | "female";
+export type UnitSystem = "metric" | "imperial";
 
 export type ActivityLevelId =
   | "sedentary"
@@ -18,6 +19,8 @@ export type NutrientCategoryId =
   | "minerals"
   | "hydration";
 
+export type BmiCategoryId = "underweight" | "normal" | "overweight" | "obese";
+
 export interface BodyNutritionInput {
   age: number; // 1 to 120
   heightCm: number; // 50 to 230
@@ -25,6 +28,7 @@ export interface BodyNutritionInput {
   gender: BiologicalGender;
   activity: ActivityLevelId;
   goal: NutritionGoalId;
+  unitSystem?: UnitSystem;
 }
 
 export interface NutrientRequirementItem {
@@ -43,17 +47,28 @@ export interface BodyNutritionResult {
   epochId: LifeEpochId;
   epochLabel: string;
   bmi: number;
+  bmiCategory: BmiCategoryId;
   bmiStatus: string;
+  bmiMarkerPct: number;
+  weightDeltaFromHealthyKg: number;
   idealWeightMinKg: number;
   idealWeightMaxKg: number;
+  idealWeightMinLb: number;
+  idealWeightMaxLb: number;
   bmrKcal: number;
+  bmrKj: number;
   tdeeKcal: number;
+  tdeeKj: number;
   targetKcal: number;
+  targetKj: number;
   proteinG: number;
   carbsG: number;
   fatsG: number;
   fiberG: number;
   waterL: number;
+  waterMl: number;
+  waterFlOz: number;
+  waterCups: number;
   waterGlasses: number;
   macroSplitPct: {
     protein: number;
@@ -86,6 +101,50 @@ export const GOAL_OPTIONS: {
   { id: "muscle_gain", label: "Healthy Weight / Muscle Gain", deltaPct: 0.12 },
 ];
 
+// ---- GLOBAL UNIT CONVERSION HELPERS (ISO / SI <-> US/UK IMPERIAL) ----
+
+export function cmToFeetInches(cm: number): { feet: number; inches: number } {
+  const totalInches = cm / 2.54;
+  let feet = Math.floor(totalInches / 12);
+  let inches = Math.round(totalInches % 12);
+  if (inches === 12) {
+    feet += 1;
+    inches = 0;
+  }
+  return { feet, inches };
+}
+
+export function feetInchesToCm(feet: number, inches: number): number {
+  const safeFeet = Math.max(1, Math.min(7, Math.floor(feet || 0)));
+  const safeInches = Math.max(0, Math.min(11, Math.round(inches || 0)));
+  return Math.round((safeFeet * 12 + safeInches) * 2.54);
+}
+
+export function formatHeightFeetInches(cm: number): string {
+  const { feet, inches } = cmToFeetInches(cm);
+  return `${feet}'${inches}"`;
+}
+
+export function kgToLb(kg: number): number {
+  return Number((kg * 2.20462262).toFixed(1));
+}
+
+export function lbToKg(lb: number): number {
+  return Number((lb / 2.20462262).toFixed(1));
+}
+
+export function kcalToKj(kcal: number): number {
+  return Math.round(kcal * 4.184);
+}
+
+export function litersToFlOz(liters: number): number {
+  return Math.round(liters * 33.814);
+}
+
+export function litersToCups(liters: number): number {
+  return Number((liters * 4.22675).toFixed(1));
+}
+
 export function resolveEpochForAge(age: number): { id: LifeEpochId; label: string } {
   if (age <= 5) return { id: "shishu", label: "Shishu (1–5 yrs)" };
   if (age <= 12) return { id: "bala", label: "Bala (6–12 yrs)" };
@@ -97,31 +156,26 @@ export function resolveEpochForAge(age: number): { id: LifeEpochId; label: strin
   return { id: "shatayu", label: "Shatayu (100–120 yrs)" };
 }
 
-export function formatHeightFeetInches(cm: number): string {
-  const totalInches = cm / 2.54;
-  const feet = Math.floor(totalInches / 12);
-  const inches = Math.round(totalInches % 12);
-  if (inches === 12) return `${feet + 1}'0"`;
-  return `${feet}'${inches}"`;
-}
-
-function getBmiStatus(bmi: number, age: number): string {
+function classifyWhoBmi(
+  bmi: number,
+  age: number
+): { category: BmiCategoryId; label: string } {
   if (age < 18) {
-    if (bmi < 14.5) return "Below Growth Band";
-    if (bmi <= 22.5) return "Healthy Growth Band";
-    return "Above Growth Band";
+    if (bmi < 14.5) return { category: "underweight", label: "Below Growth Range" };
+    if (bmi <= 22.5) return { category: "normal", label: "Healthy Growth Range" };
+    if (bmi <= 26.0) return { category: "overweight", label: "Above Growth Range" };
+    return { category: "obese", label: "High Pediatric BMI" };
   }
-  if (bmi < 18.5) return "Underweight";
-  if (bmi < 23) return "Optimal (Asian/WHO)";
-  if (bmi < 25) return "Normal";
-  if (bmi < 30) return "Overweight";
-  return "Elevated BMI";
+  if (bmi < 18.5) return { category: "underweight", label: "Underweight (WHO)" };
+  if (bmi < 25.0) return { category: "normal", label: "Healthy Weight (WHO)" };
+  if (bmi < 30.0) return { category: "overweight", label: "Overweight (WHO)" };
+  return { category: "obese", label: "Obese (WHO)" };
 }
 
 /**
  * Calculates personalized daily requirements for every major nutrient class
  * (Macronutrients, 13 Essential Vitamins, 10 Essential Minerals, and Hydration/Electrolytes)
- * calibrated from ICMR-NIN / WHO / IOM DRI guidelines by Age (1–120), Height, Weight, and Gender.
+ * using global WHO / FAO / IOM DRI / EFSA standards in SI Metric or US/UK Imperial units.
  */
 export function calculateFullBodyNutrition(
   rawInput: BodyNutritionInput
@@ -129,21 +183,34 @@ export function calculateFullBodyNutrition(
   const age = Math.max(1, Math.min(120, Math.round(rawInput.age)));
   const heightCm = Math.max(50, Math.min(230, rawInput.heightCm));
   const weightKg = Math.max(7, Math.min(200, rawInput.weightKg));
+  const unitSystem: UnitSystem = rawInput.unitSystem ?? "metric";
   const { gender, activity, goal } = rawInput;
   const isMale = gender === "male";
 
   const epoch = resolveEpochForAge(age);
   const heightM = heightCm / 100;
   const bmi = Number((weightKg / (heightM * heightM)).toFixed(1));
-  const bmiStatus = getBmiStatus(bmi, age);
+  const bmiInfo = classifyWhoBmi(bmi, age);
 
-  // Healthy weight band (pediatric-adjusted vs adult 18.5–24.5 BMI band)
+  // Map BMI 14..38 onto 0..100% for compact WHO BMI visual gauge
+  const bmiMarkerPct = Math.max(2, Math.min(98, Math.round(((bmi - 14) / (38 - 14)) * 100)));
+
+  // WHO Global healthy weight band (pediatric-adjusted vs adult WHO 18.5–24.9 kg/m²)
   const minBmi = age < 6 ? 14.5 : age < 13 ? 15.0 : age < 18 ? 17.0 : 18.5;
-  const maxBmi = age < 6 ? 18.0 : age < 13 ? 19.5 : age < 18 ? 22.5 : 24.5;
-  const idealWeightMinKg = Math.round(minBmi * heightM * heightM);
-  const idealWeightMaxKg = Math.round(maxBmi * heightM * heightM);
+  const maxBmi = age < 6 ? 18.0 : age < 13 ? 19.5 : age < 18 ? 22.5 : 24.9;
+  const idealWeightMinKg = Number((minBmi * heightM * heightM).toFixed(1));
+  const idealWeightMaxKg = Number((maxBmi * heightM * heightM).toFixed(1));
+  const idealWeightMinLb = Math.round(kgToLb(idealWeightMinKg));
+  const idealWeightMaxLb = Math.round(kgToLb(idealWeightMaxKg));
 
-  // BMR: Schofield / WHO pediatric equations for ages < 18; Mifflin-St Jeor for 18–120
+  let weightDeltaFromHealthyKg = 0;
+  if (weightKg < idealWeightMinKg) {
+    weightDeltaFromHealthyKg = Number((weightKg - idealWeightMinKg).toFixed(1));
+  } else if (weightKg > idealWeightMaxKg) {
+    weightDeltaFromHealthyKg = Number((weightKg - idealWeightMaxKg).toFixed(1));
+  }
+
+  // BMR: WHO / Schofield pediatric equations for ages < 18; Mifflin-St Jeor for 18–120
   let bmrKcal: number;
   if (age <= 3) {
     bmrKcal = isMale ? 59.5 * weightKg - 30 : 58.3 * weightKg - 31;
@@ -152,7 +219,6 @@ export function calculateFullBodyNutrition(
   } else if (age <= 17) {
     bmrKcal = isMale ? 17.7 * weightKg + 658 : 13.4 * weightKg + 692;
   } else {
-    // Mifflin-St Jeor with gentle senescence damping above age 85
     const effectiveAge = age > 85 ? 85 + (age - 85) * 0.45 : age;
     bmrKcal = 10 * weightKg + 6.25 * heightCm - 5 * effectiveAge + (isMale ? 5 : -161);
   }
@@ -162,7 +228,6 @@ export function calculateFullBodyNutrition(
     ACTIVITY_OPTIONS.find((a) => a.id === activity) ?? ACTIVITY_OPTIONS[2];
   const tdeeKcal = Math.round(bmrKcal * activityObj.multiplier);
 
-  // Children & centenarians should not be pushed into aggressive calorie deficits
   const goalObj = GOAL_OPTIONS.find((g) => g.id === goal) ?? GOAL_OPTIONS[0];
   const effectiveDelta =
     age < 16 || age >= 80
@@ -177,27 +242,42 @@ export function calculateFullBodyNutrition(
     Math.round((tdeeKcal * (1 + effectiveDelta)) / 10) * 10
   );
 
-  // Protein g/kg calibrated by age stage, activity, and goal
+  const bmrKj = kcalToKj(bmrKcal);
+  const tdeeKj = kcalToKj(tdeeKcal);
+  const targetKj = kcalToKj(targetKcal);
+
+  // Protein g/kg calibrated by age stage, activity, and goal (WHO / ISSN / DRI)
   let proteinPerKg = 1.05;
   if (age <= 5) proteinPerKg = 1.15;
   else if (age <= 12) proteinPerKg = 1.1;
   else if (age <= 19) proteinPerKg = 1.25;
-  else if (age <= 55) proteinPerKg = activity === "athlete" ? 1.7 : activity === "active" ? 1.55 : activity === "moderate" ? 1.35 : 1.1;
-  else proteinPerKg = 1.25; // Seniors need higher protein/kg to counter anabolic resistance
+  else if (age <= 55)
+    proteinPerKg =
+      activity === "athlete"
+        ? 1.7
+        : activity === "active"
+        ? 1.55
+        : activity === "moderate"
+        ? 1.35
+        : 1.1;
+  else proteinPerKg = 1.25;
 
   if (goal === "muscle_gain" && age >= 16) proteinPerKg += 0.2;
   if (goal === "fat_loss" && age >= 16) proteinPerKg += 0.15;
 
-  // Cap effective weight used for protein at 1.2x upper ideal weight to avoid overestimating on high BMI
-  const proteinRefWeight = Math.min(weightKg, Math.max(idealWeightMaxKg * 1.15, weightKg * 0.85));
+  const proteinRefWeight = Math.min(
+    weightKg,
+    Math.max(idealWeightMaxKg * 1.15, weightKg * 0.85)
+  );
   const proteinG = Math.max(16, Math.round(proteinRefWeight * proteinPerKg));
 
-  // Fat % of total calories (higher in toddlers for brain myelination)
   const fatPct = age <= 3 ? 0.34 : age <= 12 ? 0.29 : goal === "fat_loss" ? 0.25 : 0.27;
   const fatsG = Math.max(22, Math.round((targetKcal * fatPct) / 9));
 
-  // Carbs fill the remaining caloric budget
-  const remainingCarbsKcal = Math.max(targetKcal * 0.32, targetKcal - proteinG * 4 - fatsG * 9);
+  const remainingCarbsKcal = Math.max(
+    targetKcal * 0.32,
+    targetKcal - proteinG * 4 - fatsG * 9
+  );
   const carbsG = Math.round(remainingCarbsKcal / 4);
 
   const macroKcalSum = proteinG * 4 + carbsG * 4 + fatsG * 9;
@@ -208,26 +288,30 @@ export function calculateFullBodyNutrition(
   };
   macroSplitPct.fats = Math.max(10, 100 - macroSplitPct.protein - macroSplitPct.carbs);
 
-  // Fiber: ~14 g per 1000 kcal (DRI standard), clamped sensibly
   const fiberG = Math.max(12, Math.min(48, Math.round((targetKcal / 1000) * 14)));
-
-  // Omega-3 (ALA + EPA/DHA combined target in grams)
   const omega3G =
     age <= 3 ? 0.7 : age <= 8 ? 0.9 : age <= 13 ? (isMale ? 1.2 : 1.0) : isMale ? 1.6 : 1.1;
-
-  // Added sugar upper cap (< 5% ideal / < 10% max WHO)
   const sugarCapG = age <= 2 ? 0 : Math.max(12, Math.round((targetKcal * 0.05) / 4));
 
-  // Hydration: weight-based + activity adjustment (L/day)
+  // Hydration: weight-based + activity adjustment
   const baseWaterL =
     age <= 5
       ? Math.max(1.0, weightKg * 0.07)
       : weightKg * (isMale ? 0.036 : 0.033) +
-        (activity === "athlete" ? 0.8 : activity === "active" ? 0.55 : activity === "moderate" ? 0.3 : 0);
+        (activity === "athlete"
+          ? 0.8
+          : activity === "active"
+          ? 0.55
+          : activity === "moderate"
+          ? 0.3
+          : 0);
   const waterL = Number(Math.max(1.0, Math.min(5.2, baseWaterL)).toFixed(1));
+  const waterMl = Math.round(waterL * 1000);
+  const waterFlOz = litersToFlOz(waterL);
+  const waterCups = litersToCups(waterL);
   const waterGlasses = Math.round(waterL / 0.25);
 
-  // ---- VITAMINS (13 Essential Vitamins by Age & Gender) ----
+  // ---- VITAMINS (13 Essential Vitamins — WHO / IOM DRI Standards) ----
   const vitAMcg =
     age <= 3 ? 300 : age <= 8 ? 400 : age <= 13 ? 600 : isMale ? 900 : 700;
   const vitCMg =
@@ -250,7 +334,7 @@ export function calculateFullBodyNutrition(
   const vitB9Mcg = age <= 3 ? 150 : age <= 8 ? 200 : age <= 13 ? 300 : 400;
   const vitB12Mcg = age <= 3 ? 0.9 : age <= 8 ? 1.2 : age <= 13 ? 1.8 : age >= 60 ? 2.6 : 2.4;
 
-  // ---- MINERALS & TRACE ELEMENTS (10 Essential Minerals by Age & Gender) ----
+  // ---- MINERALS & TRACE ELEMENTS (10 Essential Minerals — WHO / DRI Standards) ----
   const calciumMg =
     age <= 3
       ? 600
@@ -315,10 +399,13 @@ export function calculateFullBodyNutrition(
   const seleniumMcg = age <= 3 ? 20 : age <= 8 ? 30 : age <= 13 ? 40 : 55;
   const iodineMcg = age <= 8 ? 90 : age <= 13 ? 120 : 150;
   const copperMg = age <= 3 ? 0.34 : age <= 8 ? 0.44 : age <= 13 ? 0.7 : 0.9;
-
-  // ---- HYDRATION & METABOLIC COFACTORS ----
   const cholineMg =
     age <= 3 ? 200 : age <= 8 ? 250 : age <= 13 ? 375 : isMale ? 550 : 425;
+
+  const proteinRatioLabel =
+    unitSystem === "imperial"
+      ? `${(proteinG / kgToLb(weightKg)).toFixed(2)} g/lb · ${macroSplitPct.protein}% kcal`
+      : `${(proteinG / weightKg).toFixed(2)} g/kg · ${macroSplitPct.protein}% kcal`;
 
   const nutrients: NutrientRequirementItem[] = [
     // MACROS (7)
@@ -327,22 +414,22 @@ export function calculateFullBodyNutrition(
       name: "Daily Energy (Calories)",
       category: "macros",
       amount: targetKcal.toLocaleString(),
-      unit: "kcal",
-      note: `BMR ${bmrKcal.toLocaleString()} · TDEE ${tdeeKcal.toLocaleString()}`,
+      unit: `kcal (${targetKj.toLocaleString()} kJ)`,
+      note: `BMR ${bmrKcal.toLocaleString()} kcal · TDEE ${tdeeKcal.toLocaleString()} kcal`,
       bodyFunction: "Powers basal organ metabolism, brain function, movement, and tissue repair.",
-      vegSources: "Whole grains (millets, wheat, rice), dals, paneer, nuts, desi ghee",
-      nonVegSources: "Whole grains, dals, eggs, fish, chicken, nuts, desi ghee",
+      vegSources: "Whole grains (oats, millets, brown rice, quinoa), lentils, paneer/tofu, nuts",
+      nonVegSources: "Whole grains, lentils, eggs, fish, lean poultry, nuts, olive/mustard oil",
     },
     {
       id: "protein",
       name: "Protein",
       category: "macros",
       amount: `${proteinG}`,
-      unit: "g",
-      note: `${(proteinG / weightKg).toFixed(2)} g/kg · ${macroSplitPct.protein}% kcal`,
+      unit: unitSystem === "imperial" ? `g (${(proteinG / 28.3495).toFixed(1)} oz)` : "g",
+      note: proteinRatioLabel,
       bodyFunction: "Builds skeletal muscle, enzymes, hormones, antibodies, and skin/hair tissue.",
-      vegSources: "Paneer, tofu, soya chunks, moong/masoor dal, rajma, hung curd, sattu",
-      nonVegSources: "Whole eggs, chicken breast, rohu/salmon fish, paneer, dal, curd",
+      vegSources: "Paneer, tofu, soy/tempeh, lentils (dal), chickpeas, Greek yogurt/curd",
+      nonVegSources: "Whole eggs, chicken breast, salmon/rohu fish, Greek yogurt, lentils",
     },
     {
       id: "carbs",
@@ -350,10 +437,10 @@ export function calculateFullBodyNutrition(
       category: "macros",
       amount: `${carbsG}`,
       unit: "g",
-      note: `${macroSplitPct.carbs}% of daily calories`,
+      note: `${macroSplitPct.carbs}% of daily energy`,
       bodyFunction: "Primary glucose fuel for brain focus, red blood cells, and muscle glycogen.",
-      vegSources: "Jowar, bajra, ragi, oats, hand-pounded rice, sweet potato, fruits",
-      nonVegSources: "Jowar, bajra, ragi, oats, brown rice, sweet potato, seasonal fruits",
+      vegSources: "Oats, millets (jowar/bajra/ragi), quinoa, brown rice, sweet potato, fruits",
+      nonVegSources: "Oats, millets, quinoa, brown rice, sweet potato, seasonal whole fruits",
     },
     {
       id: "fiber",
@@ -361,10 +448,10 @@ export function calculateFullBodyNutrition(
       category: "macros",
       amount: `${fiberG}`,
       unit: "g",
-      note: "Soluble + insoluble mix",
+      note: "14 g per 1,000 kcal (DRI)",
       bodyFunction: "Feeds gut microbiome, flattens blood-sugar spikes, and lowers LDL cholesterol.",
-      vegSources: "Whole pulses, guava, apple, flaxseed, chia, leafy greens, oats",
-      nonVegSources: "Whole pulses, guava, apple, flaxseed, chia, leafy greens, oats",
+      vegSources: "Beans, lentils, oats, chia/flaxseed, guava, berries, apples, leafy greens",
+      nonVegSources: "Beans, lentils, oats, chia/flaxseed, guava, berries, apples, leafy greens",
     },
     {
       id: "fats",
@@ -372,10 +459,10 @@ export function calculateFullBodyNutrition(
       category: "macros",
       amount: `${fatsG}`,
       unit: "g",
-      note: `${macroSplitPct.fats}% of daily calories`,
+      note: `${macroSplitPct.fats}% of daily energy`,
       bodyFunction: "Absorbs Vitamins A/D/E/K, builds cell membranes, and synthesizes hormones.",
-      vegSources: "Almonds, walnuts, groundnuts, cold-pressed mustard/groundnut oil, A2 ghee",
-      nonVegSources: "Fatty fish, egg yolks, walnuts, almonds, mustard/olive oil, A2 ghee",
+      vegSources: "Almonds, walnuts, avocado, extra-virgin olive/mustard oil, A2 ghee",
+      nonVegSources: "Fatty fish, egg yolks, walnuts, avocado, olive/mustard oil, A2 ghee",
     },
     {
       id: "omega3",
@@ -383,10 +470,10 @@ export function calculateFullBodyNutrition(
       category: "macros",
       amount: `${omega3G}`,
       unit: "g",
-      note: "Anti-inflammatory lipid",
+      note: "ALA + EPA/DHA target",
       bodyFunction: "Protects cardiovascular vessels, brain neuroplasticity, eye retina, and joints.",
-      vegSources: "Ground flaxseeds (alsi), walnuts, chia seeds, mustard oil",
-      nonVegSources: "Indian mackerel (bangda), sardines, salmon, walnuts, flaxseeds",
+      vegSources: "Ground flaxseeds, walnuts, chia seeds, hemp seeds, algae DHA",
+      nonVegSources: "Salmon, mackerel, sardines, walnuts, flaxseeds, chia seeds",
     },
     {
       id: "sugar_cap",
@@ -394,7 +481,7 @@ export function calculateFullBodyNutrition(
       category: "macros",
       amount: sugarCapG === 0 ? "0" : `≤ ${sugarCapG}`,
       unit: "g max",
-      note: "WHO ideal upper cap",
+      note: "WHO <5% free-sugar ceiling",
       bodyFunction: "Limiting free sugars prevents insulin resistance, visceral fat, and tooth decay.",
       vegSources: "Prefer whole fruits, dates (1–2), and cinnamon over refined white sugar",
       nonVegSources: "Prefer whole fruits, dates (1–2), and cinnamon over refined white sugar",
@@ -408,8 +495,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitAMcg}`,
       unit: "µg RAE",
       bodyFunction: "Maintains night vision, mucosal immunity, and healthy skin cell renewal.",
-      vegSources: "Carrots, ripe papaya, mango, spinach, methi, sweet potato, A2 ghee",
-      nonVegSources: "Egg yolk, carrots, papaya, spinach, sweet potato, fish",
+      vegSources: "Carrots, sweet potato, spinach, papaya, mango, kale, dairy/ghee",
+      nonVegSources: "Egg yolk, carrots, sweet potato, spinach, papaya, fish",
     },
     {
       id: "vit_c",
@@ -418,8 +505,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitCMg}`,
       unit: "mg",
       bodyFunction: "Synthesizes collagen, boosts immunity, and doubles plant iron absorption.",
-      vegSources: "Amla (Indian gooseberry), guava, lemon, orange, bell peppers, drumstick",
-      nonVegSources: "Amla, guava, lemon, orange, bell peppers, tomatoes",
+      vegSources: "Amla, guava, citrus fruits (orange/lemon), kiwi, bell peppers, broccoli",
+      nonVegSources: "Amla, guava, citrus fruits, kiwi, bell peppers, tomatoes",
     },
     {
       id: "vit_d",
@@ -428,8 +515,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitDIu}`,
       unit: `IU (${vitDMcg} µg)`,
       bodyFunction: "Regulates calcium uptake, bone density, mood, and innate immune defense.",
-      vegSources: "15–20 min morning sunlight, UV-exposed mushrooms, fortified milk/curd",
-      nonVegSources: "Morning sunlight, fatty fish (salmon/mackerel), egg yolks, fortified dairy",
+      vegSources: "15–20 min morning sunlight, UV-exposed mushrooms, fortified milk/yogurt",
+      nonVegSources: "Morning sunlight, salmon/mackerel/sardines, egg yolks, fortified dairy",
     },
     {
       id: "vit_e",
@@ -438,8 +525,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitEMg}`,
       unit: "mg",
       bodyFunction: "Fat-soluble antioxidant shielding cell membranes from oxidative stress.",
-      vegSources: "Soaked almonds, sunflower seeds, peanuts, spinach, cold-pressed oils",
-      nonVegSources: "Almonds, sunflower seeds, peanuts, spinach, fish",
+      vegSources: "Almonds, sunflower seeds, peanuts, avocado, spinach, olive oil",
+      nonVegSources: "Almonds, sunflower seeds, avocado, spinach, fatty fish",
     },
     {
       id: "vit_k",
@@ -448,8 +535,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitKMcg}`,
       unit: "µg",
       bodyFunction: "Activates blood-clotting factors and binds calcium into bone matrix.",
-      vegSources: "Palak (spinach), methi, sarson ka saag, broccoli, coriander, cabbage",
-      nonVegSources: "Spinach, methi, broccoli, egg yolks, fermented curd",
+      vegSources: "Spinach, kale, fenugreek (methi), broccoli, cabbage, green herbs",
+      nonVegSources: "Spinach, kale, broccoli, egg yolks, fermented yogurt",
     },
     {
       id: "vit_b1",
@@ -458,8 +545,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitB1Mg}`,
       unit: "mg",
       bodyFunction: "Converts carbohydrates into cellular ATP energy and supports nerve signaling.",
-      vegSources: "Whole wheat, brown rice, moong dal, peanuts, sunflower seeds",
-      nonVegSources: "Whole grains, dals, fish, eggs, peanuts, sunflower seeds",
+      vegSources: "Whole grains, brown rice, lentils, black beans, peanuts, sunflower seeds",
+      nonVegSources: "Whole grains, lentils, fish, eggs, peanuts, sunflower seeds",
     },
     {
       id: "vit_b2",
@@ -468,8 +555,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitB2Mg}`,
       unit: "mg",
       bodyFunction: "Supports mitochondrial energy production, skin health, and iron metabolism.",
-      vegSources: "Milk, curd, paneer, almonds, mushrooms, leafy greens",
-      nonVegSources: "Eggs, milk, curd, lean chicken, almonds, mushrooms",
+      vegSources: "Milk, yogurt, paneer/cheese, almonds, mushrooms, spinach",
+      nonVegSources: "Eggs, milk, yogurt, lean poultry, almonds, mushrooms",
     },
     {
       id: "vit_b3",
@@ -478,8 +565,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitB3Mg}`,
       unit: "mg",
       bodyFunction: "Repairs DNA, supports healthy HDL cholesterol, and fuels brain metabolism.",
-      vegSources: "Peanuts, whole wheat, bajra, mushrooms, rajma, green peas",
-      nonVegSources: "Chicken breast, tuna/mackerel, peanuts, whole grains, mushrooms",
+      vegSources: "Peanuts, whole wheat, millets, mushrooms, kidney beans, green peas",
+      nonVegSources: "Chicken breast, tuna, salmon, peanuts, whole grains, mushrooms",
     },
     {
       id: "vit_b5",
@@ -488,7 +575,7 @@ export function calculateFullBodyNutrition(
       amount: `${vitB5Mg}`,
       unit: "mg",
       bodyFunction: "Synthesizes Coenzyme A for fat breakdown and stress-hormone balance.",
-      vegSources: "Mushrooms, sweet potato, curd, lentils, oats, sunflower seeds",
+      vegSources: "Mushrooms, sweet potato, avocado, yogurt, lentils, oats, sunflower seeds",
       nonVegSources: "Eggs, chicken, fish, mushrooms, sweet potato, lentils",
     },
     {
@@ -498,8 +585,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitB6Mg}`,
       unit: "mg",
       bodyFunction: "Builds hemoglobin, serotonin/dopamine neurotransmitters, and amino metabolism.",
-      vegSources: "Chickpeas (chole), banana, potato, pistachios, spinach, oats",
-      nonVegSources: "Chicken, fish, chickpeas, banana, eggs, spinach",
+      vegSources: "Chickpeas, banana, potatoes, pistachios, spinach, whole oats",
+      nonVegSources: "Chicken, salmon/tuna, chickpeas, banana, eggs, spinach",
     },
     {
       id: "vit_b7",
@@ -509,7 +596,7 @@ export function calculateFullBodyNutrition(
       unit: "µg",
       bodyFunction: "Supports keratin synthesis for hair/nails and fatty-acid metabolism.",
       vegSources: "Roasted peanuts, almonds, walnuts, sweet potato, cauliflower, oats",
-      nonVegSources: "Cooked whole eggs, fish, peanuts, almonds, sweet potato",
+      nonVegSources: "Cooked whole eggs, salmon, peanuts, almonds, sweet potato",
     },
     {
       id: "vit_b9",
@@ -518,8 +605,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitB9Mcg}`,
       unit: "µg DFE",
       bodyFunction: "Essential for red blood cell formation, DNA synthesis, and cellular repair.",
-      vegSources: "Palak, methi, chana/rajma, beetroot, bhindi (okra), moong sprouts",
-      nonVegSources: "Leafy greens, pulses, eggs, beetroot, bhindi, sprouts",
+      vegSources: "Spinach, lentils, chickpeas, beetroot, asparagus, okra, sprouts",
+      nonVegSources: "Leafy greens, legumes, eggs, beetroot, asparagus, sprouts",
     },
     {
       id: "vit_b12",
@@ -528,8 +615,8 @@ export function calculateFullBodyNutrition(
       amount: `${vitB12Mcg}`,
       unit: "µg",
       bodyFunction: "Protects nerve myelin sheaths, prevents fatigue anemia, and aids memory.",
-      vegSources: "Milk, dahi/curd, paneer, nutritional yeast, fortified foods (monitor yearly)",
-      nonVegSources: "Eggs, fish (rohu/sardines/salmon), chicken, milk, curd, paneer",
+      vegSources: "Milk, yogurt/curd, paneer, nutritional yeast, B12-fortified foods",
+      nonVegSources: "Eggs, fish (salmon/sardines/rohu), poultry, milk, yogurt",
     },
 
     // MINERALS (10)
@@ -540,8 +627,8 @@ export function calculateFullBodyNutrition(
       amount: `${calciumMg}`,
       unit: "mg",
       bodyFunction: "Strengthens bones and teeth, triggers muscle contraction, and steadies heartbeat.",
-      vegSources: "Ragi (finger millet), milk, curd, paneer, white sesame (til), drumstick leaves",
-      nonVegSources: "Ragi, milk, curd, paneer, sardines with soft bones, sesame seeds",
+      vegSources: "Milk, yogurt, paneer, calcium-set tofu, finger millet (ragi), sesame seeds",
+      nonVegSources: "Dairy, sardines with soft bones, ragi, tofu, sesame seeds, greens",
     },
     {
       id: "iron",
@@ -551,8 +638,8 @@ export function calculateFullBodyNutrition(
       unit: "mg",
       note: !isMale && age >= 13 && age <= 50 ? "Higher female menstrual demand" : undefined,
       bodyFunction: "Carries oxygen via hemoglobin to muscles and brain; prevents stamina fatigue.",
-      vegSources: "Kala chana, rajma, palak, garden cress (halim), jaggery, dates + lemon",
-      nonVegSources: "Lean meats, eggs, fish, kala chana, spinach + Vitamin C pairing",
+      vegSources: "Lentils, chickpeas, kidney beans, spinach, pumpkin seeds + Vitamin C",
+      nonVegSources: "Lean meats, eggs, fish, lentils, spinach + Vitamin C citrus pairing",
     },
     {
       id: "magnesium",
@@ -561,8 +648,8 @@ export function calculateFullBodyNutrition(
       amount: `${magnesiumMg}`,
       unit: "mg",
       bodyFunction: "Cofactor in 300+ reactions: deep sleep, muscle relaxation, and glucose control.",
-      vegSources: "Pumpkin seeds, almonds, cashews, bajra, spinach, black chana, banana",
-      nonVegSources: "Pumpkin seeds, mackerel/salmon, almonds, spinach, bajra, banana",
+      vegSources: "Pumpkin seeds, almonds, cashews, dark chocolate, spinach, black beans, oats",
+      nonVegSources: "Pumpkin seeds, mackerel/salmon, almonds, spinach, black beans, oats",
     },
     {
       id: "zinc",
@@ -571,8 +658,8 @@ export function calculateFullBodyNutrition(
       amount: `${zincMg}`,
       unit: "mg",
       bodyFunction: "Drives immune defense, wound healing, taste sensitivity, and hormone synthesis.",
-      vegSources: "Pumpkin seeds, sesame seeds, roasted chana, cashews, oats, dal",
-      nonVegSources: "Eggs, chicken, fish, pumpkin seeds, roasted chana, cashews",
+      vegSources: "Pumpkin seeds, sesame seeds, chickpeas, lentils, cashews, oats",
+      nonVegSources: "Shellfish, poultry, eggs, fish, pumpkin seeds, chickpeas",
     },
     {
       id: "phosphorus",
@@ -581,8 +668,8 @@ export function calculateFullBodyNutrition(
       amount: `${phosphorusMg}`,
       unit: "mg",
       bodyFunction: "Partners with calcium in bone structure and forms energy molecules (ATP).",
-      vegSources: "Paneer, curd, lentils, peanuts, sunflower seeds, whole wheat, ragi",
-      nonVegSources: "Fish, chicken, eggs, dairy, lentils, peanuts, whole grains",
+      vegSources: "Dairy, tofu, lentils, peanuts, sunflower seeds, whole wheat, quinoa",
+      nonVegSources: "Fish, poultry, eggs, dairy, lentils, sunflower seeds, whole grains",
     },
     {
       id: "potassium",
@@ -591,8 +678,8 @@ export function calculateFullBodyNutrition(
       amount: `${potassiumMg.toLocaleString()}`,
       unit: "mg",
       bodyFunction: "Balances sodium to regulate blood pressure, fluid balance, and nerve impulses.",
-      vegSources: "Coconut water, banana, sweet potato, palak, rajma, tomato, pomegranate",
-      nonVegSources: "Coconut water, fish, banana, sweet potato, spinach, rajma",
+      vegSources: "Coconut water, banana, avocado, sweet potato, spinach, beans, tomatoes",
+      nonVegSources: "Coconut water, salmon, banana, avocado, sweet potato, spinach",
     },
     {
       id: "sodium",
@@ -600,10 +687,10 @@ export function calculateFullBodyNutrition(
       category: "minerals",
       amount: `≤ ${sodiumCapMg.toLocaleString()}`,
       unit: "mg max",
-      note: "≈ 1 tsp iodized/rock salt max",
+      note: "WHO ≤ 5 g salt (~1 tsp) max",
       bodyFunction: "Maintains blood volume and nerve firing; excess raises blood pressure.",
-      vegSources: "Season home meals lightly with iodized or sendha namak; avoid packaged snacks",
-      nonVegSources: "Season home meals lightly; avoid processed/cured meats and packaged snacks",
+      vegSources: "Season whole home meals lightly with iodized salt; avoid ultra-processed foods",
+      nonVegSources: "Season whole home meals lightly; avoid cured/processed meats & snacks",
     },
     {
       id: "selenium",
@@ -612,8 +699,8 @@ export function calculateFullBodyNutrition(
       amount: `${seleniumMcg}`,
       unit: "µg",
       bodyFunction: "Protects thyroid hormone conversion and powers glutathione antioxidants.",
-      vegSources: "Sunflower seeds, whole wheat, brown rice, mushrooms, cashews, curd",
-      nonVegSources: "Fish, whole eggs, chicken, sunflower seeds, whole grains",
+      vegSources: "Brazil nuts (1/day), sunflower seeds, whole wheat, brown rice, mushrooms",
+      nonVegSources: "Fish, whole eggs, poultry, Brazil nuts, sunflower seeds, whole grains",
     },
     {
       id: "iodine",
@@ -622,8 +709,8 @@ export function calculateFullBodyNutrition(
       amount: `${iodineMcg}`,
       unit: "µg",
       bodyFunction: "Essential building block of thyroid hormones regulating metabolic rate.",
-      vegSources: "Iodized salt, milk, curd, paneer, potato with skin",
-      nonVegSources: "Iodized salt, marine fish, eggs, milk, curd",
+      vegSources: "Iodized salt, milk, yogurt, cheese, sea vegetables, baked potato with skin",
+      nonVegSources: "Iodized salt, marine fish, eggs, milk, yogurt",
     },
     {
       id: "copper",
@@ -632,8 +719,8 @@ export function calculateFullBodyNutrition(
       amount: `${copperMg}`,
       unit: "mg",
       bodyFunction: "Assists iron mobilization, connective tissue elasticity, and melanin synthesis.",
-      vegSources: "Cashews, sesame seeds, almonds, chickpeas, dark leafy greens, dark cocoa",
-      nonVegSources: "Cashews, sesame seeds, fish, chickpeas, almonds, greens",
+      vegSources: "Cashews, sesame seeds, almonds, chickpeas, dark leafy greens, cocoa",
+      nonVegSources: "Cashews, sesame seeds, shellfish/fish, chickpeas, almonds, greens",
     },
 
     // HYDRATION & METABOLIC BALANCE (4)
@@ -641,12 +728,18 @@ export function calculateFullBodyNutrition(
       id: "water",
       name: "Daily Total Water",
       category: "hydration",
-      amount: `${waterL}`,
-      unit: `L (${waterGlasses} glasses)`,
-      note: "Add +0.5 L in Indian summer heat",
+      amount: unitSystem === "imperial" ? `${waterFlOz}` : `${waterL}`,
+      unit:
+        unitSystem === "imperial"
+          ? `fl oz (${waterCups} cups · ${waterL} L)`
+          : `L (${waterMl.toLocaleString()} mL · ${waterGlasses} glasses)`,
+      note:
+        unitSystem === "imperial"
+          ? "Add +16 fl oz in hot weather or heavy sweat"
+          : "Add +500 mL in hot weather or heavy sweat",
       bodyFunction: "Regulates body temperature, transports nutrients, lubricates joints, and clears waste.",
-      vegSources: "Plain water, spiced buttermilk (chaas), lemon-rock salt water, coconut water",
-      nonVegSources: "Plain water, spiced buttermilk (chaas), lemon-rock salt water, clear soups",
+      vegSources: "Plain water, spiced buttermilk, lemon-electrolyte water, coconut water, herbal tea",
+      nonVegSources: "Plain water, buttermilk, lemon-electrolyte water, coconut water, clear broths",
     },
     {
       id: "choline",
@@ -655,18 +748,18 @@ export function calculateFullBodyNutrition(
       amount: `${cholineMg}`,
       unit: "mg",
       bodyFunction: "Synthesizes acetylcholine for sharp memory and prevents fat buildup in the liver.",
-      vegSources: "Soya beans/tofu, peanuts, quinoa, broccoli, cauliflower, milk, kidney beans",
-      nonVegSources: "Whole eggs (richest source), fish, chicken, soya, peanuts, broccoli",
+      vegSources: "Soybeans/tofu, peanuts, quinoa, broccoli, cauliflower, milk, kidney beans",
+      nonVegSources: "Whole eggs (richest source), fish, poultry, soy, peanuts, broccoli",
     },
     {
       id: "electrolyte_ratio",
       name: "Potassium : Sodium Ratio",
       category: "hydration",
       amount: "≥ 1.7 : 1",
-      unit: "balance",
+      unit: "WHO balance",
       bodyFunction: "Protects vascular elasticity, prevents water retention, and stops muscle cramps.",
-      vegSources: "High potassium produce (greens, dals, coconut water) + moderate home salt",
-      nonVegSources: "High potassium produce + fresh fish/chicken + moderate home salt",
+      vegSources: "High potassium produce (greens, legumes, coconut water) + moderate home salt",
+      nonVegSources: "High potassium produce + fresh fish/poultry + moderate home salt",
     },
     {
       id: "meal_cadence",
@@ -675,8 +768,8 @@ export function calculateFullBodyNutrition(
       amount: age <= 12 || age >= 80 ? "10–11" : "12",
       unit: "hr overnight",
       bodyFunction: "Allows overnight gut motility clearance, insulin reset, and restorative sleep.",
-      vegSources: "Finish light dinner 2–3 hrs pre-sleep; hydrate on waking before tea/coffee",
-      nonVegSources: "Finish light dinner 2–3 hrs pre-sleep; hydrate on waking before tea/coffee",
+      vegSources: "Finish light dinner 2–3 hrs pre-sleep; hydrate on waking before caffeine",
+      nonVegSources: "Finish light dinner 2–3 hrs pre-sleep; hydrate on waking before caffeine",
     },
   ];
 
@@ -684,17 +777,28 @@ export function calculateFullBodyNutrition(
     epochId: epoch.id,
     epochLabel: epoch.label,
     bmi,
-    bmiStatus,
+    bmiCategory: bmiInfo.category,
+    bmiStatus: bmiInfo.label,
+    bmiMarkerPct,
+    weightDeltaFromHealthyKg,
     idealWeightMinKg,
     idealWeightMaxKg,
+    idealWeightMinLb,
+    idealWeightMaxLb,
     bmrKcal,
+    bmrKj,
     tdeeKcal,
+    tdeeKj,
     targetKcal,
+    targetKj,
     proteinG,
     carbsG,
     fatsG,
     fiberG,
     waterL,
+    waterMl,
+    waterFlOz,
+    waterCups,
     waterGlasses,
     macroSplitPct,
     nutrients,
