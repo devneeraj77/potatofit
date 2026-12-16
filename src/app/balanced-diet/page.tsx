@@ -33,8 +33,8 @@ import type { LifeEpochId } from "@/lib/ideal-ages-data";
 const BALANCED_DIET_NAV: SubpageNavItem[] = [
   { label: "Nutrition Form", href: "#nutrition-calculator", isAnchor: true },
   { label: "Meal Blueprint", href: "#meal-blueprint", isAnchor: true },
+  { label: "Budget Planner", href: "/budget-planner" },
   { label: "BMI Meter", href: "/bmi-meter" },
-  { label: "All Ages Matrix", href: "#all-ages-matrix", isAnchor: true },
   { label: "Ideal Ages (1–120)", href: "/ideal-ages" },
 ];
 

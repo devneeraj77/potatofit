@@ -44,6 +44,11 @@ const GUIDE_LINKS = [
     href: "/bmi-meter",
     desc: "Live WHO Global & Asian-Indian semicircular BMI dial",
   },
+  {
+    label: "Budget Planner (All Bases)",
+    href: "/budget-planner",
+    desc: "Personal, Family member add-ons & Class/Batch meal budgets",
+  },
 ];
 
 export default function PrecisionNavbar({

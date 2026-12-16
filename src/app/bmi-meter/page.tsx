@@ -51,6 +51,7 @@ const QUICK_PRESETS: QuickPreset[] = [
 
 const BMI_METER_NAV: SubpageNavItem[] = [
   { label: "Balanced Diet", href: "/balanced-diet" },
+  { label: "Budget Planner", href: "/budget-planner" },
   { label: "Weight Guide", href: "/weight-guide" },
   { label: "Ideal Ages", href: "/ideal-ages" },
   { label: "Home", href: "/" },

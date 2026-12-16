@@ -527,6 +527,14 @@ export default function Home() {
                   Ideal Ages Atlas (1–120)
                 </Link>
               </li>
+              <li>
+                <Link
+                  href="/budget-planner"
+                  className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors"
+                >
+                  Budget Planner (Personal / Family / Batch)
+                </Link>
+              </li>
             </ul>
           </div>
 
