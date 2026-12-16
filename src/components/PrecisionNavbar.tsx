@@ -47,7 +47,22 @@ const GUIDE_LINKS = [
   {
     label: "Budget Planner (All Bases)",
     href: "/budget-planner",
-    desc: "Personal, Family member add-ons & Class/Batch meal budgets",
+    desc: "Compare Personal, Family & Class/Batch nutrition budgets",
+  },
+  {
+    label: "Personal Budget Page",
+    href: "/budget-planner/personal",
+    desc: "Standalone 1-member daily, weekly & monthly meal budget",
+  },
+  {
+    label: "Family + Add-Ons Page",
+    href: "/budget-planner/family",
+    desc: "Household roster with per-member diet & add-on packs",
+  },
+  {
+    label: "Class / Batch Budget Page",
+    href: "/budget-planner/batch",
+    desc: "Squad, hostel & school member-count volume planner",
   },
 ];
 
@@ -143,10 +158,10 @@ export default function PrecisionNavbar({
           </span>
         </Link>
 
-        {/* Center Links: Fuel Engine, Meal Box, Biometrics, Coaches + Guides */}
+        {/* Center Links: Fuel Engine, Meal Box, Biometrics, Budget Planner + Guides */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#37413B] dark:text-[#CBD5E1]"
+          className="hidden lg:flex items-center gap-5 xl:gap-7 text-sm font-medium text-[#37413B] dark:text-[#CBD5E1]"
         >
           <button
             type="button"
@@ -169,13 +184,12 @@ export default function PrecisionNavbar({
           >
             Biometrics
           </button>
-          <button
-            type="button"
-            onClick={() => scrollToSection("coaches")}
-            className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+          <Link
+            href="/budget-planner"
+            className="hover:text-[#854D0E] dark:hover:text-[#FACC15] transition-colors whitespace-nowrap shrink-0"
           >
-            Coaches
-          </button>
+            Budget Planner
+          </Link>
 
           <div className="relative">
             <button
@@ -328,13 +342,13 @@ export default function PrecisionNavbar({
             >
               Biometrics
             </button>
-            <button
-              type="button"
-              onClick={() => scrollToSection("coaches")}
-              className="text-left py-2 px-2 hover:bg-[#EDF1ED] dark:hover:bg-[#111613] cursor-pointer"
+            <Link
+              href="/budget-planner"
+              onClick={() => setMobileOpen(false)}
+              className="text-left py-2 px-2 hover:bg-[#EDF1ED] dark:hover:bg-[#111613]"
             >
-              Coaches
-            </button>
+              Budget Planner
+            </Link>
           </div>
 
           <div className="pt-3 border-t border-[#D5DDD6] dark:border-[#1E2923] space-y-1">
