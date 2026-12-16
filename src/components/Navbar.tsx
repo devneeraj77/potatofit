@@ -2,9 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname, useRouter } from "next/navigation";
 import { useSession, signOut } from "next-auth/react";
+import UchitatvamLogo from "@/components/UchitatvamLogo";
 import {
   ArrowRight,
   ChevronDown,
@@ -164,21 +164,10 @@ export default function Navbar({
             setGuidesOpen(false);
             setMobileOpen(false);
           }}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg"
+          className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg"
           aria-label="Uchitatvam Home"
         >
-          <Image
-            src="/universal-uchi-logo.svg"
-            alt="Uchitatvam"
-            width={30}
-            height={30}
-            priority
-            referrerPolicy="no-referrer"
-            className="w-7 h-7 object-contain shrink-0"
-          />
-          <span className="font-heading font-bold text-lg tracking-tight text-[#121815] dark:text-white">
-            Uchitatvam
-          </span>
+          <UchitatvamLogo size="sm" variant="dark" />
         </Link>
 
         {/* Zone 2: Clean Single-Line Navigation Links */}

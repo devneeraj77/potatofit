@@ -54,6 +54,7 @@ import {
   type MemberLifeStage,
   type PersonalBudgetConfig,
   type SourcingMode,
+  type SyncedPersonalNutritionTarget,
 } from "@/lib/budget-planner-data";
 import { exportBudgetPlanPdf } from "@/lib/budget-planner-pdf";
 import {
@@ -61,6 +62,13 @@ import {
   type AiBudgetOptimizationPlan,
   type AiOptimizationFocus,
 } from "@/lib/budget-ai-types";
+import {
+  BALANCED_DIET_SYNC_EVENT,
+  BALANCED_DIET_SYNC_KEY,
+  mapBalancedDietToPersonalConfig,
+  readBalancedDietSyncProfile,
+  type SyncedBalancedDietProfile,
+} from "@/lib/balanced-diet-sync";
 
 const BUDGET_STORAGE_KEY = "uchitatvam_budget_planner_v1";
 
@@ -133,6 +141,7 @@ interface PersistedBudgetState {
   batchAddons: string[];
   batchSubgroups: BatchSubgroup[];
   monthlyCapsInr: Record<BudgetPlanBase, number>;
+  syncBalancedDiet: boolean;
 }
 
 const DEFAULT_PERSISTED_STATE: PersistedBudgetState = {
@@ -162,6 +171,7 @@ const DEFAULT_PERSISTED_STATE: PersistedBudgetState = {
     family: 22000,
     batch: 120000,
   },
+  syncBalancedDiet: true,
 };
 
 export default function BudgetPlannerWorkspace({
@@ -181,30 +191,55 @@ export default function BudgetPlannerWorkspace({
   const [aiError, setAiError] = useState<string | null>(null);
   const [aiResult, setAiResult] = useState<AiBudgetOptimizationPlan | null>(null);
   const [aiApplied, setAiApplied] = useState(false);
+  const [syncedDietProfile, setSyncedDietProfile] =
+    useState<SyncedBalancedDietProfile | null>(null);
   const nextIdRef = useRef(1);
   const activeBase: BudgetPlanBase = fixedBase ?? state.planBase;
 
-  // Hydrate persisted state cleanly via microtask to avoid synchronous setState in effect
+  // Hydrate persisted state and Balanced Diet sync profile cleanly via microtask
   useEffect(() => {
     let active = true;
     queueMicrotask(() => {
       if (!active) return;
       try {
         const raw = window.localStorage.getItem(BUDGET_STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw) as Partial<PersistedBudgetState>;
-          if (parsed && typeof parsed === "object") {
-            setState((prev) => ({
-              ...prev,
-              ...parsed,
-              personal: { ...prev.personal, ...(parsed.personal ?? {}) },
-              monthlyCapsInr: {
-                ...prev.monthlyCapsInr,
-                ...(parsed.monthlyCapsInr ?? {}),
-              },
-            }));
-          }
+        const parsed = raw
+          ? (JSON.parse(raw) as Partial<PersistedBudgetState>)
+          : null;
+        const savedDiet = readBalancedDietSyncProfile();
+        if (savedDiet) {
+          setSyncedDietProfile(savedDiet);
         }
+
+        setState((prev) => {
+          const baseState: PersistedBudgetState =
+            parsed && typeof parsed === "object"
+              ? {
+                  ...prev,
+                  ...parsed,
+                  personal: { ...prev.personal, ...(parsed.personal ?? {}) },
+                  monthlyCapsInr: {
+                    ...prev.monthlyCapsInr,
+                    ...(parsed.monthlyCapsInr ?? {}),
+                  },
+                  syncBalancedDiet:
+                    parsed.syncBalancedDiet ?? prev.syncBalancedDiet,
+                }
+              : prev;
+
+          if (savedDiet && baseState.syncBalancedDiet) {
+            const mapped = mapBalancedDietToPersonalConfig(
+              savedDiet,
+              baseState.personal
+            );
+            return {
+              ...baseState,
+              countryId: mapped.countryId,
+              personal: mapped.personal,
+            };
+          }
+          return baseState;
+        });
       } catch {
         // Ignore storage errors
       } finally {
@@ -218,6 +253,41 @@ export default function BudgetPlannerWorkspace({
     };
   }, []);
 
+  // Listen for Balanced Diet profile updates across tabs or navigation
+  useEffect(() => {
+    const handleSyncUpdate = () => {
+      const nextProfile = readBalancedDietSyncProfile();
+      setSyncedDietProfile(nextProfile);
+      if (nextProfile) {
+        setState((prev) => {
+          if (!prev.syncBalancedDiet) return prev;
+          const mapped = mapBalancedDietToPersonalConfig(
+            nextProfile,
+            prev.personal
+          );
+          return {
+            ...prev,
+            countryId: mapped.countryId,
+            personal: mapped.personal,
+          };
+        });
+      }
+    };
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === BALANCED_DIET_SYNC_KEY) {
+        handleSyncUpdate();
+      }
+    };
+
+    window.addEventListener(BALANCED_DIET_SYNC_EVENT, handleSyncUpdate);
+    window.addEventListener("storage", handleStorage);
+    return () => {
+      window.removeEventListener(BALANCED_DIET_SYNC_EVENT, handleSyncUpdate);
+      window.removeEventListener("storage", handleStorage);
+    };
+  }, []);
+
   useEffect(() => {
     if (!hydrated) return;
     try {
@@ -227,10 +297,21 @@ export default function BudgetPlannerWorkspace({
     }
   }, [state, hydrated]);
 
+  const activePersonalSyncTarget: SyncedPersonalNutritionTarget | null = useMemo(() => {
+    if (!syncedDietProfile || !state.syncBalancedDiet) return null;
+    return {
+      targetKcal: syncedDietProfile.targetKcal,
+      proteinG: syncedDietProfile.proteinG,
+      age: syncedDietProfile.age,
+      gender: syncedDietProfile.gender,
+      bmi: syncedDietProfile.bmi,
+    };
+  }, [syncedDietProfile, state.syncBalancedDiet]);
+
   // Calculate all 3 bases simultaneously so both active view and cross-base comparison stay live
   const personalCalc = useMemo(
-    () => calculatePersonalBudget(state.personal),
-    [state.personal]
+    () => calculatePersonalBudget(state.personal, activePersonalSyncTarget),
+    [state.personal, activePersonalSyncTarget]
   );
 
   const familyCalc = useMemo(
@@ -564,6 +645,8 @@ export default function BudgetPlannerWorkspace({
           monthlyCapInr: activeMonthlyCapInr,
           focus: aiFocus,
           userNote: aiNote.trim(),
+          syncedBalancedDiet:
+            activeBase === "personal" ? activePersonalSyncTarget : null,
           personal: state.personal,
           familySourcing: state.familySourcing,
           familyMembers: state.familyMembers,
@@ -1071,6 +1154,84 @@ export default function BudgetPlannerWorkspace({
             {/* BASE 1: PERSONAL CONFIGURATOR */}
             {activeBase === "personal" && (
               <div className="space-y-5">
+                {/* Balanced Diet Sync Status Card (If Set) */}
+                {syncedDietProfile ? (
+                  <div className="p-3.5 rounded-2xl bg-[#FEF9C3]/55 dark:bg-[#18221D] border border-[#D4C300]/70 dark:border-[#f7fe72]/45 space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
+                      <div className="min-w-0">
+                        <span className="text-[11px] font-mono font-bold text-[#854D0E] dark:text-[#f7fe72] block">
+                          {state.syncBalancedDiet
+                            ? "Balanced Diet Sync Active"
+                            : "Balanced Diet Found (Sync Paused)"}
+                        </span>
+                        <p className="text-xs font-semibold text-[#111814] dark:text-white mt-0.5 tabular-nums">
+                          {syncedDietProfile.gender === "male" ? "Male" : "Female"} ·{" "}
+                          {syncedDietProfile.age} yrs · BMI {syncedDietProfile.bmi} ·{" "}
+                          {syncedDietProfile.targetKcal.toLocaleString()} kcal ·{" "}
+                          {syncedDietProfile.proteinG}g P
+                        </p>
+                      </div>
+                      <div className="flex items-center gap-1.5 shrink-0">
+                        <button
+                          type="button"
+                          onClick={() => {
+                            const nextEnabled = !state.syncBalancedDiet;
+                            setState((prev) => {
+                              if (!nextEnabled) {
+                                return { ...prev, syncBalancedDiet: false };
+                              }
+                              const mapped = mapBalancedDietToPersonalConfig(
+                                syncedDietProfile,
+                                prev.personal
+                              );
+                              return {
+                                ...prev,
+                                syncBalancedDiet: true,
+                                countryId: mapped.countryId,
+                                personal: mapped.personal,
+                              };
+                            });
+                          }}
+                          className={`px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                            state.syncBalancedDiet
+                              ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300]"
+                              : "bg-white dark:bg-[#0B0E0C] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/30"
+                          }`}
+                        >
+                          {state.syncBalancedDiet ? "Sync On" : "Enable Sync"}
+                        </button>
+                        <Link
+                          href="/balanced-diet"
+                          className="px-2.5 py-1 rounded-lg text-[11px] font-semibold bg-white dark:bg-[#0B0E0C] text-[#111814] dark:text-white border border-[#D5DDD6] dark:border-[#757761]/30 hover:border-[#854D0E]/50 whitespace-nowrap"
+                        >
+                          Edit Diet
+                        </Link>
+                      </div>
+                    </div>
+                    {state.syncBalancedDiet && (
+                      <p className="text-[11px] text-[#37413B] dark:text-[#CBD2C7] leading-snug">
+                        Calibrating personal meal cost and nutrition targets directly from your{" "}
+                        {syncedDietProfile.dietPreference === "veg"
+                          ? "Vegetarian"
+                          : "Eggetarian / Non-Veg"}{" "}
+                        Balanced Diet profile.
+                      </p>
+                    )}
+                  </div>
+                ) : (
+                  <div className="p-3 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/25 flex items-center justify-between gap-3">
+                    <span className="text-[11px] text-[#58645C] dark:text-[#A0A493]">
+                      No Balanced Diet profile saved yet. Set your age, weight &amp; goal to auto-sync here.
+                    </span>
+                    <Link
+                      href="/balanced-diet"
+                      className="text-[11px] font-bold text-[#854D0E] dark:text-[#f7fe72] hover:underline whitespace-nowrap shrink-0"
+                    >
+                      Set Balanced Diet →
+                    </Link>
+                  </div>
+                )}
+
                 {/* Diet Tier */}
                 <div className="space-y-2">
                   <span className="text-xs font-semibold text-[#37413B] dark:text-[#CBD2C7] block">

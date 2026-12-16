@@ -8,6 +8,7 @@ import type {
   FamilyMember,
   PersonalBudgetConfig,
   SourcingMode,
+  SyncedPersonalNutritionTarget,
 } from "@/lib/budget-planner-data";
 
 export type AiOptimizationFocus =
@@ -44,6 +45,7 @@ export interface AiBudgetOptimizeRequest {
   monthlyCapInr: number;
   focus: AiOptimizationFocus;
   userNote?: string;
+  syncedBalancedDiet?: SyncedPersonalNutritionTarget | null;
   personal: PersonalBudgetConfig;
   familySourcing: SourcingMode;
   familyMembers: FamilyMember[];

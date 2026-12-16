@@ -2,7 +2,7 @@
 
 import React, { useMemo, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
+import UchitatvamLogo from "@/components/UchitatvamLogo";
 import {
   ArrowRight,
   Check,
@@ -431,19 +431,7 @@ export default function Home() {
       <footer className="bg-[#EDF1ED] dark:bg-[#090C0A] text-[#58645C] dark:text-[#94A3B8] transition-colors">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 py-12 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-8 border-b border-[#D5DDD6] dark:border-[#1E2923]">
           <div className="space-y-3">
-            <div className="flex items-center gap-2">
-              <Image
-                src="/universal-uchi-logo.svg"
-                alt="Uchitatvam"
-                width={26}
-                height={26}
-                referrerPolicy="no-referrer"
-                className="w-6 h-6 object-contain"
-              />
-              <span className="font-mono text-sm font-bold tracking-wider text-[#111814] dark:text-[#F8FAFC]">
-                UCHITATVAM
-              </span>
-            </div>
+            <UchitatvamLogo size="md" variant="dark" />
             <p className="text-sm text-[#58645C] dark:text-[#94A3B8] leading-relaxed">
               Precision athletic fuel and biometric telemetry built for Indian
               athletes, runners, and strength lifters.

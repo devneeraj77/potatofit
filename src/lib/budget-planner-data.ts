@@ -482,8 +482,17 @@ function buildCategorySlices(
   }));
 }
 
+export interface SyncedPersonalNutritionTarget {
+  targetKcal: number;
+  proteinG: number;
+  age?: number;
+  gender?: "male" | "female";
+  bmi?: number;
+}
+
 export function calculatePersonalBudget(
-  cfg: PersonalBudgetConfig
+  cfg: PersonalBudgetConfig,
+  syncedDiet?: SyncedPersonalNutritionTarget | null
 ): BudgetPlanCalculation {
   const tier = DIET_TIER_META[cfg.dietTier];
   const sourcing = SOURCING_MODE_META[cfg.sourcingMode];
@@ -498,30 +507,45 @@ export function calculatePersonalBudget(
           ? 1.08
           : 1.15;
 
+  const syncedNutritionScale = syncedDiet
+    ? 0.6 * Math.max(0.55, Math.min(1.55, syncedDiet.targetKcal / tier.baseKcal)) +
+      0.4 * Math.max(0.6, Math.min(1.6, syncedDiet.proteinG / tier.baseProteinG))
+    : null;
+
   const baseFoodDaily =
-    tier.baseDailyInr * sourcing.costFactor * goal.costMultiplier * mealFreqFactor;
+    syncedNutritionScale !== null
+      ? tier.baseDailyInr *
+        sourcing.costFactor *
+        syncedNutritionScale *
+        mealFreqFactor
+      : tier.baseDailyInr * sourcing.costFactor * goal.costMultiplier * mealFreqFactor;
+
+  const baseMealKcal = syncedDiet
+    ? Math.round(syncedDiet.targetKcal)
+    : Math.round(tier.baseKcal * goal.kcalMultiplier);
+  const baseMealProtein = syncedDiet
+    ? Math.round(syncedDiet.proteinG)
+    : Math.round(tier.baseProteinG * goal.proteinMultiplier);
 
   const activeAddons = BUDGET_ADDONS.filter((a) => cfg.addonIds.includes(a.id));
   const addonsDaily = activeAddons.reduce((s, a) => s + a.dailyInrPerPerson, 0);
 
-  const dailyKcal = Math.round(
-    tier.baseKcal * goal.kcalMultiplier +
-      activeAddons.reduce((s, a) => s + a.kcalBonus, 0)
-  );
-  const dailyProteinG = Math.round(
-    tier.baseProteinG * goal.proteinMultiplier +
-      activeAddons.reduce((s, a) => s + a.proteinBonusG, 0)
-  );
+  const dailyKcal =
+    baseMealKcal + activeAddons.reduce((s, a) => s + a.kcalBonus, 0);
+  const dailyProteinG =
+    baseMealProtein + activeAddons.reduce((s, a) => s + a.proteinBonusG, 0);
 
   const dailyNet = baseFoodDaily + addonsDaily;
   const lineItems: LineItemSummary[] = [
     {
       id: "personal-base",
       title: `${tier.label} · ${cfg.mealsPerDay} Meals/Day`,
-      subtitle: `${goal.label} · ${sourcing.label}`,
+      subtitle: syncedDiet
+        ? `${goal.label} · ${sourcing.label} · Synced (${syncedDiet.targetKcal} kcal / ${syncedDiet.proteinG}g P)`
+        : `${goal.label} · ${sourcing.label}`,
       membersRepresented: 1,
-      dailyKcal: Math.round(tier.baseKcal * goal.kcalMultiplier),
-      dailyProteinG: Math.round(tier.baseProteinG * goal.proteinMultiplier),
+      dailyKcal: baseMealKcal,
+      dailyProteinG: baseMealProtein,
       dailyInr: Number(baseFoodDaily.toFixed(2)),
       monthlyInr: Number((baseFoodDaily * 30).toFixed(2)),
     },
@@ -557,7 +581,9 @@ export function calculatePersonalBudget(
     perMemberMonthlyInr: Number((dailyNet * 30).toFixed(2)),
     totalDailyKcal: dailyKcal,
     totalDailyProteinG: dailyProteinG,
-    tierBadgeLabel: "1 Person Plan",
+    tierBadgeLabel: syncedDiet
+      ? "1 Person Plan · Balanced Diet Synced"
+      : "1 Person Plan",
     categories: buildCategorySlices(baseFoodDaily, addonsDaily, cfg.sourcingMode, 1),
     lineItems,
     optimizationTip,

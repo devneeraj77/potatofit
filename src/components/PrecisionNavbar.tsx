@@ -2,7 +2,6 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import Image from "next/image";
 import { useSession, signOut } from "next-auth/react";
 import {
   ArrowRight,
@@ -15,6 +14,7 @@ import {
   X,
 } from "lucide-react";
 import { ThemeToggleQuick } from "@/components/ThemeToggleGlide";
+import UchitatvamLogo from "@/components/UchitatvamLogo";
 
 interface PrecisionNavbarProps {
   syncReadyLabel?: string;
@@ -126,8 +126,8 @@ export default function PrecisionNavbar({
       ref={headerRef}
       className="sticky top-0 z-40 w-full bg-white/90 dark:bg-[#090C0A]/90 backdrop-blur-md border-b border-[#D5DDD6] dark:border-[#1E2923] text-[#111814] dark:text-[#F8FAFC] transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-6">
-        {/* Left: Geometric brand mark + UCHITATVAM // BIOMETRICS */}
+      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-6">
+        {/* Left: Consistent brand mark + wordmark across all pages */}
         <Link
           href="/"
           onClick={(e) => {
@@ -138,24 +138,10 @@ export default function PrecisionNavbar({
               window.scrollTo({ top: 0, behavior: "smooth" });
             }
           }}
-          className="flex items-center gap-2.5 whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15]"
+          className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] rounded-lg"
           aria-label="Uchitatvam Biometrics Home"
         >
-          <Image
-            src="/universal-uchi-logo.svg"
-            alt="Uchitatvam Mark"
-            width={28}
-            height={28}
-            priority
-            referrerPolicy="no-referrer"
-            className="w-7 h-7 object-contain shrink-0"
-          />
-          <span className="font-mono text-xs sm:text-sm font-bold tracking-wider text-[#111814] dark:text-[#F8FAFC]">
-            UCHITATVAM{" "}
-            <span className="text-emerald-700 dark:text-[#10B981] hidden sm:inline">
-              {"//"} BIOMETRICS
-            </span>
-          </span>
+          <UchitatvamLogo size="sm" variant="dark" />
         </Link>
 
         {/* Center Links: Fuel Engine, Meal Box, Biometrics, Budget Planner + Guides */}

@@ -451,10 +451,10 @@ export default function RewardsPage() {
 
       {/* Top Header Navigation */}
       <header className="sticky top-0 z-50 w-full bg-white/90 dark:bg-[#0B0E0C]/90 backdrop-blur-md border-b border-[#757761]/25">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between gap-4">
+        <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center gap-3 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg p-1"
+            className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg shrink-0"
             aria-label="Uchitatvam Home"
           >
             <PotatoFitLogo size="sm" variant="dark" />

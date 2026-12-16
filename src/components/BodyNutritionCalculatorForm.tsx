@@ -1,7 +1,8 @@
 "use client";
 
-import React, { useEffect, useMemo, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import {
   ArrowDown,
   ArrowRight,
@@ -40,6 +41,10 @@ import {
 import type { DietPreference } from "@/lib/balanced-diet-data";
 import type { LifeEpochId } from "@/lib/ideal-ages-data";
 import type { PersonalNutritionPdfSnapshot } from "@/lib/balanced-diet-pdf";
+import {
+  readBalancedDietSyncProfile,
+  saveBalancedDietSyncProfile,
+} from "@/lib/balanced-diet-sync";
 
 interface BodyNutritionCalculatorFormProps {
   dietPreference: DietPreference;
@@ -82,10 +87,13 @@ export default function BodyNutritionCalculatorForm({
   const [activity, setActivity] = useState<ActivityLevelId>("moderate");
   const [goal, setGoal] = useState<NutritionGoalId>("maintain");
 
+  const router = useRouter();
   const [activeTab, setActiveTab] = useState<FilterTabId>("all");
   const [formError, setFormError] = useState<string | null>(null);
   const [justSubmitted, setJustSubmitted] = useState(false);
   const [copiedReport, setCopiedReport] = useState(false);
+  const [hasSavedSync, setHasSavedSync] = useState(false);
+  const hasInteractedRef = useRef(false);
 
   // Sync canonical metric values from whichever unit system is active
   const parsedAge = Math.max(1, Math.min(120, Number(ageInput) || 28));
@@ -106,6 +114,7 @@ export default function BodyNutritionCalculatorForm({
 
   const handleUnitSystemChange = (nextUnit: UnitSystem) => {
     if (nextUnit === unitSystem) return;
+    hasInteractedRef.current = true;
     if (nextUnit === "imperial") {
       const { feet, inches } = cmToFeetInches(parsedHeightCm);
       setHeightFtInput(String(feet));
@@ -120,6 +129,7 @@ export default function BodyNutritionCalculatorForm({
   };
 
   const handleOriginCountryChange = (nextCountry: OriginCountryId) => {
+    hasInteractedRef.current = true;
     setOriginCountry(nextCountry);
     const std = getOriginCountryStandard(nextCountry);
     if (std.defaultUnitSystem !== unitSystem) {
@@ -239,6 +249,86 @@ export default function BodyNutritionCalculatorForm({
     result,
   ]);
 
+  const persistSyncSnapshot = useCallback(() => {
+    saveBalancedDietSyncProfile({
+      age: parsedAge,
+      heightCm: Number(parsedHeightCm.toFixed(1)),
+      weightKg: Number(parsedWeightKg.toFixed(1)),
+      gender,
+      originCountry,
+      unitSystem,
+      activity,
+      goal,
+      dietPreference,
+      epochId: result.epochId,
+      epochLabel: result.epochLabel,
+      bmi: result.bmi,
+      bmiStatus: result.bmiStatus,
+      targetKcal: result.targetKcal,
+      proteinG: result.proteinG,
+      carbsG: result.carbsG,
+      fatsG: result.fatsG,
+      fiberG: result.fiberG,
+      waterL: result.waterL,
+      updatedAt: new Date().toISOString(),
+    });
+    setHasSavedSync(true);
+  }, [
+    parsedAge,
+    parsedHeightCm,
+    parsedWeightKg,
+    gender,
+    originCountry,
+    unitSystem,
+    activity,
+    goal,
+    dietPreference,
+    result.epochId,
+    result.epochLabel,
+    result.bmi,
+    result.bmiStatus,
+    result.targetKcal,
+    result.proteinG,
+    result.carbsG,
+    result.fatsG,
+    result.fiberG,
+    result.waterL,
+  ]);
+
+  // Hydrate previously saved Balanced Diet profile if present
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const saved = readBalancedDietSyncProfile();
+      if (!saved) return;
+      setOriginCountry(saved.originCountry);
+      setUnitSystem(saved.unitSystem);
+      setGender(saved.gender);
+      setAgeInput(String(saved.age));
+      setHeightCmInput(String(Math.round(saved.heightCm)));
+      const { feet, inches } = cmToFeetInches(saved.heightCm);
+      setHeightFtInput(String(feet));
+      setHeightInInput(String(inches));
+      setWeightKgInput(String(Number(saved.weightKg.toFixed(1))));
+      setWeightLbInput(String(kgToLb(saved.weightKg)));
+      setActivity(saved.activity);
+      setGoal(saved.goal);
+      setHasSavedSync(true);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  // Automatically keep synced profile up to date once the user sets or edits metrics
+  useEffect(() => {
+    if (!hasInteractedRef.current) return;
+    queueMicrotask(() => {
+      persistSyncSnapshot();
+    });
+  }, [persistSyncSnapshot]);
+
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const a = Number(ageInput);
@@ -273,6 +363,8 @@ export default function BodyNutritionCalculatorForm({
     }
 
     setFormError(null);
+    hasInteractedRef.current = true;
+    persistSyncSnapshot();
     onSyncToMealPlan(result.epochId, gender);
     setJustSubmitted(true);
     setTimeout(() => setJustSubmitted(false), 2600);
@@ -470,7 +562,10 @@ export default function BodyNutritionCalculatorForm({
                 <button
                   key={item.id}
                   type="button"
-                  onClick={() => setGender(item.id)}
+                  onClick={() => {
+                    hasInteractedRef.current = true;
+                    setGender(item.id);
+                  }}
                   aria-pressed={gender === item.id}
                   className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                     gender === item.id
@@ -506,7 +601,10 @@ export default function BodyNutritionCalculatorForm({
                 min={1}
                 max={120}
                 value={ageInput}
-                onChange={(e) => setAgeInput(e.target.value)}
+                onChange={(e) => {
+                  hasInteractedRef.current = true;
+                  setAgeInput(e.target.value);
+                }}
                 className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
               />
               <input
@@ -515,7 +613,10 @@ export default function BodyNutritionCalculatorForm({
                 min={1}
                 max={120}
                 value={parsedAge}
-                onChange={(e) => setAgeInput(e.target.value)}
+                onChange={(e) => {
+                  hasInteractedRef.current = true;
+                  setAgeInput(e.target.value);
+                }}
                 className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
               />
             </div>
@@ -543,7 +644,10 @@ export default function BodyNutritionCalculatorForm({
                   min={50}
                   max={230}
                   value={heightCmInput}
-                  onChange={(e) => setHeightCmInput(e.target.value)}
+                  onChange={(e) => {
+                    hasInteractedRef.current = true;
+                    setHeightCmInput(e.target.value);
+                  }}
                   className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
                 />
                 <input
@@ -552,7 +656,10 @@ export default function BodyNutritionCalculatorForm({
                   min={50}
                   max={230}
                   value={parsedHeightCm}
-                  onChange={(e) => setHeightCmInput(e.target.value)}
+                  onChange={(e) => {
+                    hasInteractedRef.current = true;
+                    setHeightCmInput(e.target.value);
+                  }}
                   className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                 />
               </div>
@@ -565,7 +672,10 @@ export default function BodyNutritionCalculatorForm({
                     min={1}
                     max={7}
                     value={heightFtInput}
-                    onChange={(e) => setHeightFtInput(e.target.value)}
+                    onChange={(e) => {
+                      hasInteractedRef.current = true;
+                      setHeightFtInput(e.target.value);
+                    }}
                     aria-label="Height feet"
                     className="w-full pl-3 pr-9 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
                   />
@@ -580,7 +690,10 @@ export default function BodyNutritionCalculatorForm({
                     min={0}
                     max={11}
                     value={heightInInput}
-                    onChange={(e) => setHeightInInput(e.target.value)}
+                    onChange={(e) => {
+                      hasInteractedRef.current = true;
+                      setHeightInInput(e.target.value);
+                    }}
                     aria-label="Height inches"
                     className="w-full pl-3 pr-9 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
                   />
@@ -615,7 +728,10 @@ export default function BodyNutritionCalculatorForm({
                   min={7}
                   max={200}
                   value={weightKgInput}
-                  onChange={(e) => setWeightKgInput(e.target.value)}
+                  onChange={(e) => {
+                    hasInteractedRef.current = true;
+                    setWeightKgInput(e.target.value);
+                  }}
                   className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
                 />
                 <input
@@ -624,7 +740,10 @@ export default function BodyNutritionCalculatorForm({
                   min={7}
                   max={200}
                   value={Math.round(parsedWeightKg)}
-                  onChange={(e) => setWeightKgInput(e.target.value)}
+                  onChange={(e) => {
+                    hasInteractedRef.current = true;
+                    setWeightKgInput(e.target.value);
+                  }}
                   className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                 />
               </div>
@@ -637,7 +756,10 @@ export default function BodyNutritionCalculatorForm({
                   min={15}
                   max={440}
                   value={weightLbInput}
-                  onChange={(e) => setWeightLbInput(e.target.value)}
+                  onChange={(e) => {
+                    hasInteractedRef.current = true;
+                    setWeightLbInput(e.target.value);
+                  }}
                   className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
                 />
                 <input
@@ -646,7 +768,10 @@ export default function BodyNutritionCalculatorForm({
                   min={15}
                   max={440}
                   value={Math.round(kgToLb(parsedWeightKg))}
-                  onChange={(e) => setWeightLbInput(e.target.value)}
+                  onChange={(e) => {
+                    hasInteractedRef.current = true;
+                    setWeightLbInput(e.target.value);
+                  }}
                   className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
                 />
               </div>
@@ -705,7 +830,10 @@ export default function BodyNutritionCalculatorForm({
             <select
               id="bd-activity"
               value={activity}
-              onChange={(e) => setActivity(e.target.value as ActivityLevelId)}
+              onChange={(e) => {
+                hasInteractedRef.current = true;
+                setActivity(e.target.value as ActivityLevelId);
+              }}
               className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-xs font-semibold text-[#111814] dark:text-white focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72] cursor-pointer"
             >
               {ACTIVITY_OPTIONS.map((opt) => (
@@ -726,7 +854,10 @@ export default function BodyNutritionCalculatorForm({
                 <button
                   key={g.id}
                   type="button"
-                  onClick={() => setGoal(g.id)}
+                  onClick={() => {
+                    hasInteractedRef.current = true;
+                    setGoal(g.id);
+                  }}
                   className={`px-2.5 py-2 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer text-center ${
                     goal === g.id
                       ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:bg-[#19231D] dark:text-[#f7fe72] dark:border-[#f7fe72]/60"
@@ -757,7 +888,7 @@ export default function BodyNutritionCalculatorForm({
               {justSubmitted ? (
                 <>
                   <Check className="w-4 h-4" />
-                  <span>Calculated &amp; Synced to Meal Plan Below</span>
+                  <span>Calculated &amp; Synced to Meal Plan + Budget</span>
                 </>
               ) : (
                 <>
@@ -766,9 +897,30 @@ export default function BodyNutritionCalculatorForm({
                 </>
               )}
             </button>
+
+            <button
+              type="button"
+              onClick={() => {
+                hasInteractedRef.current = true;
+                persistSyncSnapshot();
+                router.push("/budget-planner/personal");
+              }}
+              className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-[#f7fe72] border border-[#D5DDD6] dark:border-[#757761]/35 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+            >
+              <span>
+                {hasSavedSync
+                  ? "Open Synced Personal Budget"
+                  : "Sync & Open Personal Budget"}
+              </span>
+              <ArrowRight className="w-3.5 h-3.5" />
+            </button>
+
             <p className="text-[11px] text-[#58645C] dark:text-[#A0A493] leading-relaxed text-center">
-              All 34 global WHO / DRI nutrient targets update live in{" "}
-              {unitSystem === "metric" ? "Metric SI" : "US/UK Imperial"} units.
+              {hasSavedSync
+                ? "Synced live to your Personal Budget Planner (if enabled)."
+                : `All 34 global WHO / DRI nutrient targets update live in ${
+                    unitSystem === "metric" ? "Metric SI" : "US/UK Imperial"
+                  } units.`}
             </p>
           </div>
         </form>

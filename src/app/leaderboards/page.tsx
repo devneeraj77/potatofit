@@ -365,12 +365,12 @@ export default function LeaderboardsPage() {
 
         {/* 1. Global Navigation Bar */}
         <header className="sticky top-0 z-50 w-full bg-white/95 dark:bg-[#0B0E0C]/95 backdrop-blur-md border-b border-[#757761]/25 shadow-2xs">
-          <div className="max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 min-h-[3.75rem] sm:h-20 py-2 sm:py-0 flex items-center justify-between gap-2 sm:gap-4">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
             
             {/* Brand Mark */}
             <Link
               href="/"
-              className="flex items-center gap-2 group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg p-0.5 shrink-0"
+              className="flex items-center group focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg shrink-0"
               aria-label="Uchitatvam Home"
             >
               <PotatoFitLogo size="sm" variant="dark" />

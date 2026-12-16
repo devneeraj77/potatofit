@@ -154,6 +154,10 @@ export async function POST(request: NextRequest) {
     typeof body.userNote === "string" ? body.userNote.trim().slice(0, 320) : "";
 
   const currentPersonal = body.personal;
+  const syncedDietTarget =
+    planBase === "personal" && body.syncedBalancedDiet
+      ? body.syncedBalancedDiet
+      : null;
   const currentFamilyMembers: FamilyMember[] = Array.isArray(body.familyMembers)
     ? body.familyMembers.slice(0, 20)
     : [];
@@ -171,7 +175,7 @@ export async function POST(request: NextRequest) {
 
   const baselineCalc =
     planBase === "personal"
-      ? calculatePersonalBudget(currentPersonal)
+      ? calculatePersonalBudget(currentPersonal, syncedDietTarget)
       : planBase === "family"
         ? calculateFamilyBudget(
             currentFamilyMembers,
@@ -230,7 +234,13 @@ Current Personal Config:
 - Sourcing Mode: ${SOURCING_MODE_META[currentPersonal.sourcingMode].label} (${currentPersonal.sourcingMode})
 - Body Goal: ${MEMBER_GOAL_META[currentPersonal.goal].label}
 - Meals/day: ${currentPersonal.mealsPerDay} (allowed values: 2, 3, 4, 6)
-- Active Add-ons: ${currentPersonal.addonIds.join(", ") || "none"}`;
+- Active Add-ons: ${currentPersonal.addonIds.join(", ") || "none"}${
+      syncedDietTarget
+        ? `\n- Synced Balanced Diet Target: ${syncedDietTarget.targetKcal} kcal/day, ${syncedDietTarget.proteinG}g protein/day${
+            syncedDietTarget.age ? `, age ${syncedDietTarget.age}` : ""
+          }${syncedDietTarget.bmi ? `, BMI ${syncedDietTarget.bmi}` : ""}`
+        : ""
+    }`;
   } else if (planBase === "family") {
     const membersDesc = currentFamilyMembers
       .map(
@@ -481,13 +491,16 @@ ${addonCatalogSummary}`;
     // Compute exact deterministic calculator projection from recommended knobs
     let projectedCalc;
     if (planBase === "personal") {
-      projectedCalc = calculatePersonalBudget({
-        ...currentPersonal,
-        sourcingMode: recSourcing,
-        dietTier: recDiet,
-        mealsPerDay: recMeals as 2 | 3 | 4 | 6,
-        addonIds: recAddons,
-      });
+      projectedCalc = calculatePersonalBudget(
+        {
+          ...currentPersonal,
+          sourcingMode: recSourcing,
+          dietTier: recDiet,
+          mealsPerDay: recMeals as 2 | 3 | 4 | 6,
+          addonIds: recAddons,
+        },
+        syncedDietTarget
+      );
     } else if (planBase === "family") {
       const householdAllowed = new Set([
         "nuts_seeds",

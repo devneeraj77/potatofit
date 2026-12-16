@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useCallback, useMemo, useRef, useState } from "react";
+import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Link from "next/link";
 import {
   ArrowRight,
@@ -29,6 +29,10 @@ import {
   type PersonalNutritionPdfSnapshot,
 } from "@/lib/balanced-diet-pdf";
 import type { LifeEpochId } from "@/lib/ideal-ages-data";
+import {
+  readBalancedDietSyncProfile,
+  saveBalancedDietSyncProfile,
+} from "@/lib/balanced-diet-sync";
 
 const BALANCED_DIET_NAV: SubpageNavItem[] = [
   { label: "Nutrition Form", href: "#nutrition-calculator", isAnchor: true },
@@ -47,6 +51,33 @@ export default function BalancedDietPage() {
   const personalSnapshotGetterRef = useRef<
     (() => PersonalNutritionPdfSnapshot) | null
   >(null);
+
+  useEffect(() => {
+    let active = true;
+    queueMicrotask(() => {
+      if (!active) return;
+      const saved = readBalancedDietSyncProfile();
+      if (!saved) return;
+      setDietPref(saved.dietPreference);
+      setSelectedEpochId(saved.epochId);
+      setSexView(saved.gender);
+    });
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const handleDietPrefChange = (nextPref: DietPreference) => {
+    setDietPref(nextPref);
+    const existing = readBalancedDietSyncProfile();
+    if (existing) {
+      saveBalancedDietSyncProfile({
+        ...existing,
+        dietPreference: nextPref,
+        updatedAt: new Date().toISOString(),
+      });
+    }
+  };
 
   const activePlan: BalancedDietAgePlan = useMemo(
     () =>
@@ -214,7 +245,7 @@ export default function BalancedDietPage() {
               <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto">
                 <button
                   type="button"
-                  onClick={() => setDietPref("veg")}
+                  onClick={() => handleDietPrefChange("veg")}
                   className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     dietPref === "veg"
                       ? "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-[#0B0E0C]"
@@ -227,7 +258,7 @@ export default function BalancedDietPage() {
                 </button>
                 <button
                   type="button"
-                  onClick={() => setDietPref("nonveg")}
+                  onClick={() => handleDietPrefChange("nonveg")}
                   className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     dietPref === "nonveg"
                       ? "bg-[#f4e76e] text-[#0B0E0C]"
