@@ -1,6 +1,12 @@
 import type { Metadata, Viewport } from "next";
 import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
+import AuthProvider from "@/components/AuthProvider";
+import { ThemeProvider } from "@/components/ThemeProvider";
+import StructuredData from "@/components/StructuredData";
+import { OfflineIndicator } from "@/components/PWAInstallButton";
+import MobileNotificationPermissionDialog from "@/components/MobileNotificationPermissionDialog";
+import CookieConsentBanner from "@/components/CookieConsentBanner";
 
 const bricolageGrotesque = Bricolage_Grotesque({
   variable: "--font-bricolage",
@@ -29,10 +35,10 @@ export const viewport: Viewport = {
 export const metadata: Metadata = {
   title: "Uchitatvam // Precision Athletic Fuel & Biometrics",
   description:
-    "Uchitatvam - Precision Athletic Fuel & Biometrics. AI-driven nutrition mapped to your nearest vegetable vendors and local grocers. Fuel smart, track daily quests, and compete with athletes worldwide.",
+    "From Couch Uchit to Global Apex. Precision Indian athletic nutrition synced to your wearable biometrics, regional mandi meal boxes, and daily longevity habits.",
   appleWebApp: {
     capable: true,
-    statusBarStyle: "black-translucent",
+    statusBarStyle: "default",
     title: "Uchitatvam",
   },
   icons: {
@@ -63,18 +69,15 @@ export const metadata: Metadata = {
   openGraph: {
     title: "Uchitatvam // Precision Athletic Fuel & Biometrics",
     description:
-      "Uchitatvam - Precision Athletic Fuel & Biometrics. AI-driven nutrition mapped to your nearest vegetable vendors and local grocers. Fuel smart, track daily quests, and compete with athletes worldwide.",
+      "From Couch Uchit to Global Apex. Precision Indian athletic nutrition synced to your wearable biometrics, regional mandi meal boxes, and daily longevity habits.",
   },
 };
 
-import AuthProvider from "@/components/AuthProvider";
-import { ThemeProvider } from "@/components/ThemeProvider";
-import { OfflineIndicator } from "@/components/PWAInstallButton";
-import MobileNotificationPermissionDialog from "@/components/MobileNotificationPermissionDialog";
-import CookieConsentBanner from "@/components/CookieConsentBanner";
-import StructuredData from "@/components/StructuredData";
-
-export default function RootLayout({ children }: { children: React.ReactNode }) {
+export default function RootLayout({
+  children,
+}: {
+  children: React.ReactNode;
+}) {
   return (
     <html
       lang="en"
