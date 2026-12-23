@@ -11,6 +11,20 @@ import {
   type BodyNutritionResult,
   type UnitSystem,
 } from "@/lib/body-nutrition-calculator";
+import {
+  BENTO_TABLE_STYLES,
+  PDF_LAYOUT,
+  PDF_THEME,
+  applyDocumentFooters,
+  drawBentoKpiRow,
+  drawCalloutBox,
+  drawContinuationHeader,
+  drawEditorialHeader,
+  drawSectionHeading,
+  drawStackedRatioBar,
+  getLastTableY,
+  sanitizePdfText,
+} from "@/lib/pdf-theme";
 
 export interface PersonalNutritionPdfSnapshot {
   gender: BiologicalGender;
@@ -35,40 +49,6 @@ export interface ExportBalancedDietPdfOptions {
   personal?: PersonalNutritionPdfSnapshot | null;
 }
 
-/**
- * Converts Unicode punctuation and measurement glyphs into clean ASCII / WinAnsi
- * so standard PDF Helvetica fonts render without missing-glyph boxes.
- */
-function sanitizePdfText(input: string): string {
-  return input
-    .replace(/µg/g, "mcg")
-    .replace(/µ/g, "u")
-    .replace(/²/g, "2")
-    .replace(/≤/g, "<=")
-    .replace(/≥/g, ">=")
-    .replace(/→/g, "->")
-    .replace(/×/g, "x")
-    .replace(/[—–]/g, "-")
-    .replace(/·/g, "|")
-    .replace(/…/g, "...")
-    .replace(/½/g, "1/2")
-    .replace(/⅓/g, "1/3")
-    .replace(/⅔/g, "2/3")
-    .replace(/¼/g, "1/4")
-    .replace(/¾/g, "3/4")
-    .replace(/₹/g, "INR ")
-    .replace(/[“”]/g, '"')
-    .replace(/[‘’]/g, "'")
-    .replace(/[^\x20-\x7E]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function getLastTableY(doc: jsPDF, fallbackY: number): number {
-  const docWithTable = doc as jsPDF & { lastAutoTable?: { finalY?: number } };
-  return docWithTable.lastAutoTable?.finalY ?? fallbackY;
-}
-
 export function exportBalancedDietPdf({
   plan,
   dietPref,
@@ -81,73 +61,47 @@ export function exportBalancedDietPdf({
     format: "a4",
   });
 
-  const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const marginX = 36;
-  const contentWidth = pageWidth - marginX * 2;
+  const marginX = PDF_LAYOUT.marginX;
   const generatedDate = new Date().toISOString().slice(0, 10);
   const dietLabel =
     dietPref === "veg" ? "Vegetarian (Sattvic)" : "Eggetarian / Clean Non-Veg";
+  const sexViewLabel =
+    sexView === "both" ? "Male & Female" : sexView === "male" ? "Male Only" : "Female Only";
 
   const showMale = sexView === "both" || sexView === "male";
   const showFemale = sexView === "both" || sexView === "female";
 
-  // 1. HEADER BANNER
-  doc.setFillColor(11, 14, 12); // #0B0E0C
-  doc.rect(0, 0, pageWidth, 86, "F");
+  // 1. EDITORIAL HEADER
+  let cursorY = drawEditorialHeader(doc, {
+    eyebrow: `${plan.sanskrit} · ${plan.ageRange}`,
+    title: "Balanced Diet & Full-Body Nutrition Report",
+    subtitle: `${plan.english}  |  WHO / DRI Reference Blueprint & Indian Whole-Food Execution`,
+    meta: [
+      { label: "Life Stage", value: `${plan.sanskrit} (${plan.ageRange})` },
+      { label: "Diet Style", value: dietLabel },
+      { label: "Profile View", value: sexViewLabel },
+      { label: "Generated", value: generatedDate },
+    ],
+  });
 
-  doc.setFillColor(234, 179, 8); // #EAB308 accent bar
-  doc.rect(0, 84, pageWidth, 3, "F");
-
-  doc.setTextColor(247, 254, 114); // #f7fe72
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.text(
-    sanitizePdfText(
-      `UCHITATVAM PRECISION NUTRITION ATLAS | ${plan.sanskrit.toUpperCase()} (${plan.ageRange.toUpperCase()})`
-    ),
-    marginX,
-    28
-  );
-
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(17);
-  doc.text("Balanced Diet & Full-Body Nutrition Report", marginX, 50);
-
-  doc.setTextColor(203, 210, 199);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.text(
-    sanitizePdfText(
-      `Diet Style: ${dietLabel}  |  Stage: ${plan.sanskrit} - ${plan.english} (${plan.ageRange})  |  Generated: ${generatedDate}`
-    ),
-    marginX,
-    68
-  );
-
-  let cursorY = 104;
-
-  // 2. PERSONAL BIOMETRIC PROFILE & 4-KPI SUMMARY (if snapshot available)
+  // 2. 4-COLUMN GAP-FREE BENTO KPI STRIP
   if (personal) {
     const { result } = personal;
-    const kpiGap = 8;
-    const kpiW = (contentWidth - kpiGap * 3) / 4;
-    const kpiH = 54;
-
-    const kpis = [
+    cursorY = drawBentoKpiRow(doc, cursorY, [
       {
-        label: "DAILY ENERGY",
+        label: "Daily Energy",
         value: `${result.targetKcal.toLocaleString()} kcal`,
-        sub: `${result.targetKj.toLocaleString()} kJ | BMR ${result.bmrKcal}`,
+        sub: `${result.targetKj.toLocaleString()} kJ | BMR ${result.bmrKcal} kcal`,
+        tone: "accent",
       },
       {
-        label: "MACRO TARGETS",
-        value: `${result.proteinG}g Protein`,
+        label: "Protein & Macros",
+        value: `${result.proteinG} g Protein`,
         sub: `C ${result.carbsG}g | F ${result.fatsG}g | Fiber ${result.fiberG}g`,
       },
       {
-        label: "DAILY HYDRATION",
+        label: "Daily Hydration",
         value:
           personal.unitSystem === "imperial"
             ? `${result.waterFlOz} fl oz`
@@ -156,61 +110,60 @@ export function exportBalancedDietPdf({
           personal.unitSystem === "imperial"
             ? `${result.waterCups} cups (${result.waterL} L)`
             : `${result.waterMl.toLocaleString()} mL (${result.waterGlasses} glasses)`,
+        tone: "sage",
       },
       {
-        label: "BMI & HEALTHY BAND",
+        label: "BMI & Healthy Band",
         value: `${result.bmi.toFixed(1)} kg/m2`,
-        sub: sanitizePdfText(`${result.bmiStatus} | ${personal.idealRangeLabel}`),
+        sub: `${result.bmiStatus} | ${personal.idealRangeLabel}`,
       },
-    ];
+    ]);
+  } else {
+    const primary = showMale ? plan.male : plan.female;
+    cursorY = drawBentoKpiRow(doc, cursorY, [
+      {
+        label: showMale ? "Male Energy Target" : "Female Energy Target",
+        value: `${primary.dailyKcal.toLocaleString()} kcal`,
+        sub: `${primary.proteinG}g Protein | ${primary.carbsG}g Carbs`,
+        tone: "accent",
+      },
+      {
+        label: "Healthy Fats & Fiber",
+        value: `${primary.fatsG} g Fats`,
+        sub: `${primary.fiberG} g Dietary Fiber / day`,
+      },
+      {
+        label: "Daily Hydration",
+        value: `${primary.waterL} L / day`,
+        sub: "Spread evenly across waking hours",
+        tone: "sage",
+      },
+      {
+        label: "Bone & Blood Minerals",
+        value: `${primary.calciumMg} mg Ca`,
+        sub: `Iron ${primary.ironMg} mg / day target`,
+      },
+    ]);
+  }
 
-    kpis.forEach((kpi, idx) => {
-      const x = marginX + idx * (kpiW + kpiGap);
-      doc.setFillColor(246, 248, 246);
-      doc.setDrawColor(209, 218, 211);
-      doc.roundedRect(x, cursorY, kpiW, kpiH, 4, 4, "FD");
+  cursorY += 20;
 
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(7);
-      doc.setTextColor(88, 100, 92);
-      doc.text(kpi.label, x + 8, cursorY + 14);
-
-      doc.setFont("helvetica", "bold");
-      doc.setFontSize(12);
-      doc.setTextColor(17, 24, 20);
-      doc.text(sanitizePdfText(kpi.value), x + 8, cursorY + 31);
-
-      doc.setFont("helvetica", "normal");
-      doc.setFontSize(7.2);
-      doc.setTextColor(75, 85, 78);
-      doc.text(sanitizePdfText(kpi.sub).slice(0, 32), x + 8, cursorY + 45);
-    });
-
-    cursorY += kpiH + 14;
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.setTextColor(17, 24, 20);
-    doc.text("1. Personal Body Profile & Regional Clinical Standard", marginX, cursorY);
-    cursorY += 6;
+  // 3. SECTION 01 — PERSONAL BIOMETRIC PROFILE (WHEN AVAILABLE)
+  if (personal) {
+    const { result } = personal;
+    cursorY = drawSectionHeading(
+      doc,
+      cursorY,
+      "01",
+      "Personal Body Profile & Regional Clinical Standard",
+      `${personal.originCountryName}`
+    );
 
     autoTable(doc, {
+      ...BENTO_TABLE_STYLES,
       startY: cursorY,
-      margin: { left: marginX, right: marginX },
-      theme: "grid",
-      styles: {
-        fontSize: 8.5,
-        cellPadding: 5,
-        textColor: [24, 32, 27],
-        lineColor: [213, 221, 214],
-        lineWidth: 0.5,
-      },
-      headStyles: {
-        fillColor: [18, 24, 21],
-        textColor: [247, 254, 114],
-        fontStyle: "bold",
-      },
-      head: [["Biometric Metric", "Personal Value", "Biometric Metric", "Personal Value"]],
+      margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+      head: [["Biometric Metric", "Personal Value", "Standard & Context", "Value"]],
       body: [
         [
           "Gender & Age",
@@ -233,50 +186,81 @@ export function exportBalancedDietPdf({
           sanitizePdfText(personal.bmiDeltaText),
         ],
         [
-          "Macro Energy Split",
-          sanitizePdfText(
-            `Protein ${result.macroSplitPct.protein}% | Carbs ${result.macroSplitPct.carbs}% | Healthy Fats ${result.macroSplitPct.fats}%`
-          ),
+          "Ideal Weight Band",
+          sanitizePdfText(personal.idealRangeLabel),
           "Unit Standard",
           personal.unitSystem === "imperial"
             ? "US/UK Imperial (ft/in, lb, fl oz)"
             : "SI Metric (cm, kg, L, kJ)",
         ],
+        [
+          "Macro Energy Split",
+          sanitizePdfText(
+            `P ${result.macroSplitPct.protein}% | C ${result.macroSplitPct.carbs}% | F ${result.macroSplitPct.fats}%`
+          ),
+          "BMR (Resting Burn)",
+          `${result.bmrKcal.toLocaleString()} kcal / day`,
+        ],
       ],
       columnStyles: {
-        0: { fontStyle: "bold", fillColor: [245, 247, 245], cellWidth: 92 },
-        2: { fontStyle: "bold", fillColor: [245, 247, 245], cellWidth: 92 },
+        0: { fontStyle: "bold", fillColor: PDF_THEME.canvas, cellWidth: 102 },
+        2: { fontStyle: "bold", fillColor: PDF_THEME.canvas, cellWidth: 102 },
       },
     });
 
-    cursorY = getLastTableY(doc, cursorY + 90) + 16;
+    cursorY = getLastTableY(doc, cursorY + 95) + 12;
+
+    cursorY = drawStackedRatioBar(
+      doc,
+      cursorY,
+      [
+        { label: "Protein", pct: result.macroSplitPct.protein, color: PDF_THEME.accent },
+        { label: "Complex Carbs", pct: result.macroSplitPct.carbs, color: PDF_THEME.ink },
+        { label: "Healthy Fats", pct: result.macroSplitPct.fats, color: PDF_THEME.sage },
+      ],
+      "Personalized Macro Energy Distribution"
+    );
+
+    cursorY += 12;
   }
 
-  // 3. LIFE STAGE MALE & FEMALE DAILY NUTRITIONAL TARGETS
-  const sectionNumStage = personal ? "2" : "1";
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(17, 24, 20);
-  doc.text(
-    sanitizePdfText(
-      `${sectionNumStage}. ${plan.sanskrit} (${plan.english}, ${plan.ageRange}) - Daily Nutritional Targets`
-    ),
-    marginX,
-    cursorY
+  // 4. LIFE-STAGE DAILY NUTRITIONAL TARGETS & PLATE RATIO
+  if (cursorY > pageHeight - 175) {
+    doc.addPage();
+    cursorY = drawContinuationHeader(doc, `Balanced Diet · ${plan.sanskrit} (${plan.ageRange})`);
+  }
+
+  const stageSectionNum = personal ? "02" : "01";
+  cursorY = drawSectionHeading(
+    doc,
+    cursorY,
+    stageSectionNum,
+    `${plan.sanskrit} (${plan.english}, ${plan.ageRange}) — Daily Targets`,
+    "Reference Ranges"
   );
-  cursorY += 12;
 
   doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.5);
-  doc.setTextColor(65, 76, 69);
+  doc.setFontSize(8.2);
+  doc.setTextColor(...PDF_THEME.inkSoft);
   const summaryLines = doc.splitTextToSize(
-    sanitizePdfText(
-      `${plan.summary} Plate Ratio: ${plan.plateRatio.vegetablesFruitsPct}% Vegetables & Fruit | ${plan.plateRatio.proteinPct}% Protein | ${plan.plateRatio.wholeGrainsPct}% Whole Grains | ${plan.plateRatio.healthyFatsPct}% Healthy Fats.`
-    ),
-    contentWidth
-  );
+    sanitizePdfText(plan.summary),
+    doc.internal.pageSize.getWidth() - marginX * 2
+  ) as string[];
   doc.text(summaryLines, marginX, cursorY);
-  cursorY += summaryLines.length * 10 + 6;
+  cursorY += summaryLines.length * 10.5 + 8;
+
+  cursorY = drawStackedRatioBar(
+    doc,
+    cursorY,
+    [
+      { label: "Vegetables & Fruit", pct: plan.plateRatio.vegetablesFruitsPct, color: PDF_THEME.sage },
+      { label: "Whole Grains", pct: plan.plateRatio.wholeGrainsPct, color: PDF_THEME.taupe },
+      { label: "Protein Sources", pct: plan.plateRatio.proteinPct, color: PDF_THEME.accent },
+      { label: "Healthy Fats", pct: plan.plateRatio.healthyFatsPct, color: PDF_THEME.ink },
+    ],
+    "Recommended Balanced Plate Proportion"
+  );
+  cursorY += 6;
 
   const targetHead = [
     "Profile",
@@ -321,54 +305,53 @@ export function exportBalancedDietPdf({
   }
 
   autoTable(doc, {
+    ...BENTO_TABLE_STYLES,
     startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    theme: "grid",
+    margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
     styles: {
-      fontSize: 7.8,
+      ...BENTO_TABLE_STYLES.styles,
+      fontSize: 7.4,
       cellPadding: 4.5,
-      textColor: [24, 32, 27],
-      lineColor: [213, 221, 214],
-      lineWidth: 0.5,
-    },
-    headStyles: {
-      fillColor: [18, 24, 21],
-      textColor: [247, 254, 114],
-      fontStyle: "bold",
     },
     head: [targetHead],
     body: targetRows,
     columnStyles: {
-      0: { fontStyle: "bold", fillColor: [245, 247, 245] },
+      0: { fontStyle: "bold", fillColor: PDF_THEME.canvas, textColor: PDF_THEME.ink },
     },
   });
 
-  cursorY = getLastTableY(doc, cursorY + 60) + 16;
+  cursorY = getLastTableY(doc, cursorY + 60) + 18;
 
-  // 4. FULL-DAY 6-MEAL BALANCED BLUEPRINT
-  if (cursorY > pageHeight - 210) {
+  // 5. FULL-DAY 6-MEAL BALANCED BLUEPRINT
+  if (cursorY > pageHeight - 230) {
     doc.addPage();
-    cursorY = 44;
+    cursorY = drawContinuationHeader(doc, `Balanced Diet · Daily Meal Blueprint`);
   }
 
-  const sectionNumMeals = personal ? "3" : "2";
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(17, 24, 20);
-  doc.text(
-    sanitizePdfText(
-      `${sectionNumMeals}. Full-Day 6-Meal Balanced Blueprint (${dietLabel})`
-    ),
-    marginX,
-    cursorY
+  const mealSectionNum = personal ? "03" : "02";
+  cursorY = drawSectionHeading(
+    doc,
+    cursorY,
+    mealSectionNum,
+    `Full-Day 6-Meal Balanced Blueprint`,
+    dietLabel
   );
-  cursorY += 8;
 
   const mealHead = ["Time & Slot", "Balanced Meal Composition"];
   if (showMale) mealHead.push("Male Portion & Macros");
   if (showFemale) mealHead.push("Female Portion & Macros");
 
+  let totalMaleKcal = 0;
+  let totalMaleProtein = 0;
+  let totalFemaleKcal = 0;
+  let totalFemaleProtein = 0;
+
   const mealBody = plan.meals.map((meal, index) => {
+    totalMaleKcal += meal.maleKcal;
+    totalMaleProtein += meal.maleProteinG;
+    totalFemaleKcal += meal.femaleKcal;
+    totalFemaleProtein += meal.femaleProteinG;
+
     const dish = dietPref === "veg" ? meal.vegMeal : meal.nonVegMeal;
     const row = [
       sanitizePdfText(
@@ -379,109 +362,95 @@ export function exportBalancedDietPdf({
     if (showMale) {
       row.push(
         sanitizePdfText(
-          `${meal.malePortion}\n[${meal.maleKcal} kcal | ${meal.maleProteinG}g Protein]`
+          `${meal.malePortion}\n[${meal.maleKcal} kcal | ${meal.maleProteinG}g P]`
         )
       );
     }
     if (showFemale) {
       row.push(
         sanitizePdfText(
-          `${meal.femalePortion}\n[${meal.femaleKcal} kcal | ${meal.femaleProteinG}g Protein]`
+          `${meal.femalePortion}\n[${meal.femaleKcal} kcal | ${meal.femaleProteinG}g P]`
         )
       );
     }
     return row;
   });
 
-  autoTable(doc, {
-    startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    theme: "striped",
-    styles: {
-      fontSize: 8,
-      cellPadding: 5,
-      textColor: [24, 32, 27],
-      lineColor: [213, 221, 214],
-      lineWidth: 0.4,
-      valign: "top",
-    },
-    headStyles: {
-      fillColor: [18, 24, 21],
-      textColor: [247, 254, 114],
-      fontStyle: "bold",
-    },
-    alternateRowStyles: {
-      fillColor: [247, 249, 247],
-    },
-    head: [mealHead],
-    body: mealBody,
-    columnStyles: {
-      0: { fontStyle: "bold", cellWidth: 108 },
-    },
-  });
-
-  cursorY = getLastTableY(doc, cursorY + 140) + 14;
-
-  // 5. KEY EXECUTION RULES BOX
-  const rulesTextLines = plan.universalRules.map((rule, i) =>
-    doc.splitTextToSize(
-      sanitizePdfText(`${String(i + 1).padStart(2, "0")}. ${rule}`),
-      contentWidth - 20
-    )
-  );
-  const rulesBoxHeight =
-    26 + rulesTextLines.reduce((sum, lines) => sum + lines.length * 10 + 4, 0);
-
-  if (cursorY + rulesBoxHeight > pageHeight - 46) {
-    doc.addPage();
-    cursorY = 44;
+  const mealFootRow = ["DAILY TOTAL", `${plan.meals.length} balanced meal slots`];
+  if (showMale) {
+    mealFootRow.push(`${totalMaleKcal.toLocaleString()} kcal | ${totalMaleProtein}g P`);
+  }
+  if (showFemale) {
+    mealFootRow.push(`${totalFemaleKcal.toLocaleString()} kcal | ${totalFemaleProtein}g P`);
   }
 
-  doc.setFillColor(246, 248, 245);
-  doc.setDrawColor(196, 207, 198);
-  doc.roundedRect(marginX, cursorY, contentWidth, rulesBoxHeight, 5, 5, "FD");
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.setTextColor(133, 77, 14);
-  doc.text(
-    sanitizePdfText(`KEY EXECUTION RULES - ${plan.sanskrit.toUpperCase()} (${plan.ageRange})`),
-    marginX + 10,
-    cursorY + 16
-  );
-
-  let ruleY = cursorY + 30;
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.2);
-  doc.setTextColor(35, 44, 38);
-  rulesTextLines.forEach((lines) => {
-    doc.text(lines, marginX + 10, ruleY);
-    ruleY += lines.length * 10 + 4;
+  autoTable(doc, {
+    ...BENTO_TABLE_STYLES,
+    startY: cursorY,
+    margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+    head: [mealHead],
+    body: mealBody,
+    foot: [mealFootRow],
+    footStyles: {
+      fillColor: PDF_THEME.canvas,
+      textColor: PDF_THEME.ink,
+      fontStyle: "bold",
+      fontSize: 7.8,
+      lineColor: PDF_THEME.hairline,
+      lineWidth: 0.5,
+    },
+    columnStyles: {
+      0: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 108 },
+    },
   });
 
-  cursorY += rulesBoxHeight + 16;
+  cursorY = getLastTableY(doc, cursorY + 140) + 18;
 
-  // 6. COMPLETE 34-NUTRIENT DAILY REQUIREMENTS (WHO / DRI)
+  // 6. KEY EXECUTION RULES
+  if (cursorY > pageHeight - 130) {
+    doc.addPage();
+    cursorY = drawContinuationHeader(doc, `Balanced Diet · Execution Rules`);
+  }
+
+  const rulesSectionNum = personal ? "04" : "03";
+  cursorY = drawSectionHeading(
+    doc,
+    cursorY,
+    rulesSectionNum,
+    `Key Execution Rules & Hydration Protocol`,
+    `${plan.sanskrit} (${plan.ageRange})`
+  );
+
+  cursorY = drawCalloutBox(doc, cursorY, {
+    label: "Daily Adherence Checklist",
+    body: plan.universalRules.map((rule, i) => `${String(i + 1).padStart(2, "0")}. ${rule}`),
+    tone: "neutral",
+  });
+
+  cursorY += 14;
+
+  // 7. COMPLETE 34-NUTRIENT DAILY REQUIREMENTS (WHO / DRI)
   if (personal && personal.result.nutrients.length > 0) {
     doc.addPage();
-    cursorY = 44;
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(12);
-    doc.setTextColor(17, 24, 20);
-    doc.text(
-      `4. Complete Daily Body Requirements (All ${personal.result.nutrients.length} WHO / DRI Nutrients)`,
-      marginX,
-      cursorY
+    cursorY = drawContinuationHeader(
+      doc,
+      `Balanced Diet · All ${personal.result.nutrients.length} WHO / DRI Nutrients`
     );
-    cursorY += 13;
+
+    cursorY = drawSectionHeading(
+      doc,
+      cursorY,
+      "05",
+      `Complete Daily Body Requirements (${personal.result.nutrients.length} Nutrients)`,
+      `${personal.gender === "male" ? "Male" : "Female"} · ${personal.age} yrs`
+    );
 
     doc.setFont("helvetica", "normal");
-    doc.setFontSize(8.3);
-    doc.setTextColor(80, 92, 84);
+    doc.setFontSize(8);
+    doc.setTextColor(...PDF_THEME.muted);
     doc.text(
       sanitizePdfText(
-        `Personalized for ${personal.gender === "male" ? "Male" : "Female"}, Age ${personal.age} yrs, ${personal.heightSummary}, ${personal.weightSummary} | Food Sources: ${dietLabel}`
+        `Calibrated for ${personal.heightSummary}, ${personal.weightSummary} (${personal.originCountryName} / ${personal.originAuthority})  |  Whole-Food Sources: ${dietLabel}`
       ),
       marginX,
       cursorY
@@ -504,63 +473,49 @@ export function exportBalancedDietPdf({
     ]);
 
     autoTable(doc, {
+      ...BENTO_TABLE_STYLES,
       startY: cursorY,
-      margin: { left: marginX, right: marginX, bottom: 40 },
-      theme: "striped",
+      margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin, top: 44 },
       styles: {
-        fontSize: 7.4,
+        ...BENTO_TABLE_STYLES.styles,
+        fontSize: 7.3,
         cellPadding: 4,
-        textColor: [24, 32, 27],
-        lineColor: [213, 221, 214],
-        lineWidth: 0.35,
-        valign: "top",
       },
-      headStyles: {
-        fillColor: [18, 24, 21],
-        textColor: [247, 254, 114],
-        fontStyle: "bold",
-      },
-      alternateRowStyles: {
-        fillColor: [247, 249, 247],
+      didDrawPage: (data) => {
+        if (data.pageNumber > 1 && data.cursor?.y !== undefined) {
+          drawContinuationHeader(
+            doc,
+            `Balanced Diet · All ${personal.result.nutrients.length} WHO / DRI Nutrients`
+          );
+        }
       },
       head: [
-        ["Group", "Nutrient", "Daily Body Need", "Role in Body", "Whole-Food Sources"],
+        ["Group", "Nutrient", "Daily Need", "Role in Body", "Whole-Food Sources"],
       ],
       body: nutrientRows,
       columnStyles: {
-        0: { fontStyle: "bold", cellWidth: 46 },
-        1: { fontStyle: "bold", cellWidth: 96 },
-        2: { fontStyle: "bold", cellWidth: 82 },
-        3: { cellWidth: 148 },
+        0: { fontStyle: "bold", textColor: PDF_THEME.accent, cellWidth: 46 },
+        1: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 96 },
+        2: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 74 },
+        3: { cellWidth: 146 },
       },
     });
   }
 
-  // 7. CONSISTENT FOOTERS ON EVERY PAGE
-  const totalPages = doc.getNumberOfPages();
-  for (let p = 1; p <= totalPages; p += 1) {
-    doc.setPage(p);
-    doc.setDrawColor(213, 221, 214);
-    doc.setLineWidth(0.5);
-    doc.line(marginX, pageHeight - 30, pageWidth - marginX, pageHeight - 30);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
-    doc.setTextColor(100, 112, 104);
-    doc.text(
-      sanitizePdfText(
-        `Uchitatvam Precision Athletic Fuel & Biometrics | Universal Balanced Diet Report | ${generatedDate}`
-      ),
-      marginX,
-      pageHeight - 17
-    );
-    doc.text(
-      `Page ${p} of ${totalPages}`,
-      pageWidth - marginX,
-      pageHeight - 17,
-      { align: "right" }
-    );
+  // Soft informational disclaimer box if room remains on final page
+  const finalY = getLastTableY(doc, cursorY) + 14;
+  if (finalY < pageHeight - 92) {
+    drawCalloutBox(doc, finalY, {
+      label: "Clinical Reference Notice",
+      body: "Values represent population-level WHO / ICMR-NIN / DRI reference estimates for educational meal planning. Consult a registered dietitian or physician for clinical conditions, pregnancy, or therapeutic nutrition.",
+      tone: "sage",
+    });
   }
+
+  applyDocumentFooters(doc, {
+    leftText: `Uchitatvam Precision Athletic Fuel & Biometrics  |  Balanced Diet Report (${plan.sanskrit})`,
+    generatedDate,
+  });
 
   const filename = `uchitatvam-balanced-diet-${plan.epochId}-${dietPref}.pdf`;
   doc.save(filename);

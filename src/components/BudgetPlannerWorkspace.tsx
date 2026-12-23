@@ -534,6 +534,7 @@ export default function BudgetPlannerWorkspace({
       monthlyCapInr: activeMonthlyCapInr,
       planTitle: planMeta.title,
       planSubtitle: planMeta.subtitle,
+      aiPlan: aiResult,
     });
     setPdfExported(true);
     window.setTimeout(() => setPdfExported(false), 2200);

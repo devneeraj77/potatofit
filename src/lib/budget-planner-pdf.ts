@@ -7,6 +7,21 @@ import {
   type BillingCadence,
   type BudgetPlanCalculation,
 } from "@/lib/budget-planner-data";
+import type { AiBudgetOptimizationPlan } from "@/lib/budget-ai-types";
+import {
+  BENTO_TABLE_STYLES,
+  PDF_LAYOUT,
+  PDF_THEME,
+  applyDocumentFooters,
+  drawBentoKpiRow,
+  drawCalloutBox,
+  drawContinuationHeader,
+  drawEditorialHeader,
+  drawSectionHeading,
+  drawStackedRatioBar,
+  getLastTableY,
+  sanitizePdfText,
+} from "@/lib/pdf-theme";
 
 export interface ExportBudgetPdfOptions {
   calc: BudgetPlanCalculation;
@@ -15,32 +30,17 @@ export interface ExportBudgetPdfOptions {
   monthlyCapInr: number;
   planTitle: string;
   planSubtitle: string;
+  aiPlan?: AiBudgetOptimizationPlan | null;
 }
 
-function sanitizePdfText(input: string): string {
-  return input
-    .replace(/µg/g, "mcg")
-    .replace(/µ/g, "u")
-    .replace(/²/g, "2")
-    .replace(/≤/g, "<=")
-    .replace(/≥/g, ">=")
-    .replace(/→/g, "->")
-    .replace(/×/g, "x")
-    .replace(/[—–]/g, "-")
-    .replace(/·/g, "|")
-    .replace(/…/g, "...")
-    .replace(/₹/g, "INR ")
-    .replace(/[“”]/g, '"')
-    .replace(/[‘’]/g, "'")
-    .replace(/[^\x20-\x7E]/g, " ")
-    .replace(/\s+/g, " ")
-    .trim();
-}
-
-function getLastTableY(doc: jsPDF, fallbackY: number): number {
-  const docWithTable = doc as jsPDF & { lastAutoTable?: { finalY?: number } };
-  return docWithTable.lastAutoTable?.finalY ?? fallbackY;
-}
+const SLICE_PALETTE: [number, number, number][] = [
+  PDF_THEME.ink,
+  PDF_THEME.accent,
+  PDF_THEME.sage,
+  PDF_THEME.taupe,
+  PDF_THEME.slate,
+  [184, 174, 160],
+];
 
 export function exportBudgetPlanPdf({
   calc,
@@ -49,6 +49,7 @@ export function exportBudgetPlanPdf({
   monthlyCapInr,
   planTitle,
   planSubtitle,
+  aiPlan,
 }: ExportBudgetPdfOptions): void {
   const doc = new jsPDF({
     orientation: "portrait",
@@ -56,242 +57,350 @@ export function exportBudgetPlanPdf({
     format: "a4",
   });
 
-  const pageWidth = doc.internal.pageSize.getWidth();
   const pageHeight = doc.internal.pageSize.getHeight();
-  const marginX = 36;
-  const contentWidth = pageWidth - marginX * 2;
+  const marginX = PDF_LAYOUT.marginX;
   const generatedDate = new Date().toISOString().slice(0, 10);
   const currencyCfg = COUNTRY_CURRENCY_MAP[countryId] ?? COUNTRY_CURRENCY_MAP.IN;
 
+  const fmt = (inr: number) => formatBudgetMoney(inr, countryId, { pdfSafe: true });
+
   const baseLabel =
     calc.base === "personal"
-      ? "PERSONAL PLAN"
+      ? "Personal Plan"
       : calc.base === "family"
-        ? "FAMILY + ADD-ONS PLAN"
-        : "CLASS / BATCH PLAN";
+        ? "Family + Add-Ons"
+        : "Class / Batch Plan";
 
-  // 1. Header Banner
-  doc.setFillColor(11, 14, 12);
-  doc.rect(0, 0, pageWidth, 88, "F");
-
-  doc.setFillColor(234, 179, 8);
-  doc.rect(0, 86, pageWidth, 3, "F");
-
-  doc.setTextColor(247, 254, 114);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.text(
-    sanitizePdfText(
-      `UCHITATVAM NUTRITION BUDGET PLANNER | ${baseLabel} | ${currencyCfg.countryName.toUpperCase()} (${currencyCfg.currencyCode})`
-    ),
-    marginX,
-    28
-  );
-
-  doc.setTextColor(255, 255, 255);
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(17);
-  doc.text(sanitizePdfText(planTitle), marginX, 50);
-
-  doc.setTextColor(203, 210, 199);
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(9);
-  doc.text(
-    sanitizePdfText(
-      `${planSubtitle} | Billing View: ${cadence.toUpperCase()} | Generated: ${generatedDate}`
-    ),
-    marginX,
-    69
-  );
-
-  let cursorY = 108;
-
-  // 2. 4-Column KPI Summary Strip
-  const kpiGap = 8;
-  const cardWidth = (contentWidth - kpiGap * 3) / 4;
-  const cardHeight = 52;
-
+  const annualNetInr = calc.monthlyNetInr * 12;
+  const monthlyGrossInr = calc.dailyGrossInr * 30;
+  const monthlyDiscountInr = calc.dailyDiscountInr * 30;
   const monthlyDiffInr = monthlyCapInr - calc.monthlyNetInr;
-  const capStatus =
-    monthlyDiffInr >= 0
-      ? `Under Cap by ${formatBudgetMoney(monthlyDiffInr, countryId, { pdfSafe: true })}`
-      : `Over Cap by ${formatBudgetMoney(Math.abs(monthlyDiffInr), countryId, { pdfSafe: true })}`;
+  const isUnderCap = monthlyDiffInr >= 0;
+  const costPer10gProteinInr =
+    calc.totalDailyProteinG > 0 ? (calc.dailyNetInr / calc.totalDailyProteinG) * 10 : 0;
+  const costPer1000KcalInr =
+    calc.totalDailyKcal > 0 ? (calc.dailyNetInr / calc.totalDailyKcal) * 1000 : 0;
 
-  const kpis = [
-    {
-      label: "DAILY TOTAL",
-      value: formatBudgetMoney(calc.dailyNetInr, countryId, { pdfSafe: true }),
-      sub: `${calc.headcount} member${calc.headcount > 1 ? "s" : ""} | ${calc.bulkDiscountPct}% bulk off`,
-    },
-    {
-      label: "MONTHLY TOTAL (30D)",
-      value: formatBudgetMoney(calc.monthlyNetInr, countryId, { pdfSafe: true }),
-      sub: capStatus,
-    },
-    {
-      label: "PER-MEMBER / MONTH",
-      value: formatBudgetMoney(calc.perMemberMonthlyInr, countryId, { pdfSafe: true }),
-      sub: `${formatBudgetMoney(calc.perMemberDailyInr, countryId, { pdfSafe: true })} / day`,
-    },
-    {
-      label: "DAILY NUTRITION OUTPUT",
-      value: `${calc.totalDailyProteinG.toLocaleString()} g Protein`,
-      sub: `${calc.totalDailyKcal.toLocaleString()} kcal/day total`,
-    },
-  ];
-
-  kpis.forEach((kpi, idx) => {
-    const x = marginX + idx * (cardWidth + kpiGap);
-    doc.setFillColor(248, 250, 248);
-    doc.setDrawColor(213, 221, 214);
-    doc.roundedRect(x, cursorY, cardWidth, cardHeight, 4, 4, "FD");
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(7.5);
-    doc.setTextColor(88, 100, 92);
-    doc.text(sanitizePdfText(kpi.label), x + 8, cursorY + 14);
-
-    doc.setFont("helvetica", "bold");
-    doc.setFontSize(11);
-    doc.setTextColor(17, 24, 20);
-    doc.text(sanitizePdfText(kpi.value), x + 8, cursorY + 31);
-
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(7.5);
-    doc.setTextColor(55, 65, 59);
-    doc.text(sanitizePdfText(kpi.sub), x + 8, cursorY + 44, {
-      maxWidth: cardWidth - 14,
-    });
+  // 1. EDITORIAL HEADER
+  let cursorY = drawEditorialHeader(doc, {
+    eyebrow: `Nutrition Budget Report · ${baseLabel}`,
+    title: planTitle,
+    subtitle: `${planSubtitle}  |  Tier: ${calc.tierBadgeLabel}`,
+    meta: [
+      { label: "Plan Scope", value: `${calc.headcount} member${calc.headcount > 1 ? "s" : ""}` },
+      { label: "Region / Currency", value: `${currencyCfg.countryName} (${currencyCfg.currencyCode})` },
+      { label: "Billing View", value: cadence.charAt(0).toUpperCase() + cadence.slice(1) },
+      { label: "Generated", value: generatedDate },
+    ],
   });
 
-  cursorY += cardHeight + 18;
+  // 2. 4-COLUMN GAP-FREE BENTO KPI STRIP
+  cursorY = drawBentoKpiRow(doc, cursorY, [
+    {
+      label: "Daily Net Spend",
+      value: fmt(calc.dailyNetInr),
+      sub: `${fmt(calc.perMemberDailyInr)} / member / day`,
+    },
+    {
+      label: "Monthly Total (30d)",
+      value: fmt(calc.monthlyNetInr),
+      sub: isUnderCap
+        ? `Under cap by ${fmt(monthlyDiffInr)}`
+        : `Over cap by ${fmt(Math.abs(monthlyDiffInr))}`,
+      tone: isUnderCap ? "sage" : "accent",
+    },
+    {
+      label: "Per-Member / Month",
+      value: fmt(calc.perMemberMonthlyInr),
+      sub: `${calc.bulkDiscountPct}% bulk / shared savings`,
+    },
+    {
+      label: "Daily Output",
+      value: `${calc.totalDailyProteinG.toLocaleString()} g P`,
+      sub: `${calc.totalDailyKcal.toLocaleString()} kcal | ${fmt(costPer10gProteinInr)}/10g P`,
+    },
+  ]);
 
-  // 3. Cost Allocation by Category
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(17, 24, 20);
-  doc.text("1. Food & Logistics Cost Allocation Breakdown", marginX, cursorY);
-  cursorY += 8;
+  cursorY += 20;
+
+  // 3. SECTION 01 — COST ALLOCATION BREAKDOWN + BAR CHART
+  cursorY = drawSectionHeading(
+    doc,
+    cursorY,
+    "01",
+    "Food & Logistics Cost Allocation",
+    `Currency: ${currencyCfg.currencyCode}`
+  );
+
+  if (calc.categories.length > 0) {
+    cursorY = drawStackedRatioBar(
+      doc,
+      cursorY,
+      calc.categories.slice(0, 6).map((c, idx) => ({
+        label: c.label.split(",")[0].split("&")[0].trim(),
+        pct: c.sharePct,
+        color: SLICE_PALETTE[idx % SLICE_PALETTE.length],
+      })),
+      "Proportional Spend Distribution"
+    );
+    cursorY += 6;
+  }
 
   autoTable(doc, {
+    ...BENTO_TABLE_STYLES,
     startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    theme: "grid",
-    headStyles: {
-      fillColor: [18, 24, 21],
-      textColor: [247, 254, 114],
-      fontStyle: "bold",
-      fontSize: 8.5,
-    },
-    bodyStyles: {
-      fontSize: 8.5,
-      textColor: [30, 38, 33],
-      cellPadding: 5,
-    },
-    alternateRowStyles: {
-      fillColor: [248, 250, 248],
-    },
-    head: [["Budget Category", "Share %", "Daily Cost", "Weekly Cost", "Monthly Cost (30d)"]],
+    margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+    head: [
+      ["Budget Category", "Share", "Daily", "Weekly (7d)", "Monthly (30d)", "Annual (12m)"],
+    ],
     body: calc.categories.map((cat) => [
       sanitizePdfText(cat.label),
       `${cat.sharePct}%`,
-      formatBudgetMoney(cat.dailyInr, countryId, { pdfSafe: true }),
-      formatBudgetMoney(cat.dailyInr * 7, countryId, { pdfSafe: true }),
-      formatBudgetMoney(cat.monthlyInr, countryId, { pdfSafe: true }),
+      fmt(cat.dailyInr),
+      fmt(cat.dailyInr * 7),
+      fmt(cat.monthlyInr),
+      fmt(cat.monthlyInr * 12),
     ]),
+    foot: [
+      [
+        "TOTAL NET ALLOCATION",
+        "100%",
+        fmt(calc.dailyNetInr),
+        fmt(calc.weeklyNetInr),
+        fmt(calc.monthlyNetInr),
+        fmt(annualNetInr),
+      ],
+    ],
+    footStyles: {
+      fillColor: PDF_THEME.canvas,
+      textColor: PDF_THEME.ink,
+      fontStyle: "bold",
+      fontSize: 7.8,
+      lineColor: PDF_THEME.hairline,
+      lineWidth: 0.5,
+    },
+    columnStyles: {
+      0: { fontStyle: "bold", textColor: PDF_THEME.ink },
+      1: { halign: "right" },
+      2: { halign: "right" },
+      3: { halign: "right" },
+      4: { halign: "right", fontStyle: "bold" },
+      5: { halign: "right" },
+    },
   });
 
-  cursorY = getLastTableY(doc, cursorY + 90) + 18;
+  cursorY = getLastTableY(doc, cursorY + 100) + 18;
 
-  // 4. Member / Group / Add-on Ledger Table
-  if (cursorY > pageHeight - 160) {
+  // 4. SECTION 02 — BUDGET CAP, SAVINGS & EFFICIENCY LEDGER
+  if (cursorY > pageHeight - 170) {
     doc.addPage();
-    cursorY = 42;
+    cursorY = drawContinuationHeader(doc, `Budget Report · ${planTitle}`);
   }
 
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(11);
-  doc.setTextColor(17, 24, 20);
-  doc.text(
-    sanitizePdfText(
-      calc.base === "family"
-        ? "2. Family Members & Add-On Breakdown"
-        : calc.base === "batch"
-          ? "2. Batch Cohorts, Member Splits & Add-On Breakdown"
-          : "2. Personal Meal Plan & Selected Add-Ons"
-    ),
-    marginX,
-    cursorY
+  cursorY = drawSectionHeading(
+    doc,
+    cursorY,
+    "02",
+    "Cap Compliance, Savings & Protein Efficiency",
+    isUnderCap ? "Within Target Cap" : "Above Target Cap"
   );
-  cursorY += 8;
 
   autoTable(doc, {
+    ...BENTO_TABLE_STYLES,
     startY: cursorY,
-    margin: { left: marginX, right: marginX },
-    theme: "grid",
-    headStyles: {
-      fillColor: [18, 24, 21],
-      textColor: [247, 254, 114],
-      fontStyle: "bold",
-      fontSize: 8.5,
+    margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+    head: [["Budget Metric", "Value", "Nutrition & Efficiency Metric", "Value"]],
+    body: [
+      [
+        "Manual Monthly Target Cap",
+        fmt(monthlyCapInr),
+        "Total Daily Protein Output",
+        `${calc.totalDailyProteinG.toLocaleString()} g / day`,
+      ],
+      [
+        "Gross Monthly Baseline",
+        fmt(monthlyGrossInr),
+        "Total Daily Energy Output",
+        `${calc.totalDailyKcal.toLocaleString()} kcal / day`,
+      ],
+      [
+        `Bulk / Shared Discount (${calc.bulkDiscountPct}%)`,
+        `- ${fmt(monthlyDiscountInr)}`,
+        "Cost per 10g Protein",
+        fmt(costPer10gProteinInr),
+      ],
+      [
+        "Net Monthly Projected Spend",
+        fmt(calc.monthlyNetInr),
+        "Cost per 1,000 kcal",
+        fmt(costPer1000KcalInr),
+      ],
+      [
+        isUnderCap ? "Monthly Budget Headroom" : "Monthly Budget Overage",
+        fmt(Math.abs(monthlyDiffInr)),
+        "Annualized Projected Spend",
+        fmt(annualNetInr),
+      ],
+    ],
+    columnStyles: {
+      0: { fontStyle: "bold", fillColor: PDF_THEME.canvas, cellWidth: 148 },
+      1: { halign: "right", fontStyle: "bold", textColor: PDF_THEME.ink },
+      2: { fontStyle: "bold", fillColor: PDF_THEME.canvas, cellWidth: 148 },
+      3: { halign: "right", fontStyle: "bold", textColor: PDF_THEME.ink },
     },
-    bodyStyles: {
-      fontSize: 8.2,
-      textColor: [30, 38, 33],
-      cellPadding: 5,
-    },
-    alternateRowStyles: {
-      fillColor: [248, 250, 248],
-    },
-    head: [["Line Item / Member", "Details", "Members", "Daily Nutrition", "Daily Cost", "Monthly Cost"]],
+  });
+
+  cursorY = getLastTableY(doc, cursorY + 95) + 18;
+
+  // 5. SECTION 03 — MEMBER / COHORT / ADD-ON LEDGER
+  if (cursorY > pageHeight - 160) {
+    doc.addPage();
+    cursorY = drawContinuationHeader(doc, `Budget Report · ${planTitle}`);
+  }
+
+  const ledgerTitle =
+    calc.base === "family"
+      ? "Family Members & Add-On Ledger"
+      : calc.base === "batch"
+        ? "Batch Cohorts, Splits & Add-On Ledger"
+        : "Personal Meal Plan & Add-On Ledger";
+
+  cursorY = drawSectionHeading(
+    doc,
+    cursorY,
+    "03",
+    ledgerTitle,
+    `${calc.lineItems.length} line item${calc.lineItems.length === 1 ? "" : "s"}`
+  );
+
+  autoTable(doc, {
+    ...BENTO_TABLE_STYLES,
+    startY: cursorY,
+    margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+    head: [
+      ["Line Item / Member", "Details", "Qty", "Daily Nutrition", "Daily Cost", "Monthly (30d)"],
+    ],
     body: calc.lineItems.map((item) => [
       sanitizePdfText(item.title),
       sanitizePdfText(item.subtitle),
       String(item.membersRepresented),
       `${item.dailyKcal.toLocaleString()} kcal | ${item.dailyProteinG}g P`,
-      formatBudgetMoney(item.dailyInr, countryId, { pdfSafe: true }),
-      formatBudgetMoney(item.monthlyInr, countryId, { pdfSafe: true }),
+      fmt(item.dailyInr),
+      fmt(item.monthlyInr),
     ]),
+    columnStyles: {
+      0: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 105 },
+      2: { halign: "center", cellWidth: 28 },
+      4: { halign: "right" },
+      5: { halign: "right", fontStyle: "bold" },
+    },
   });
 
-  cursorY = getLastTableY(doc, cursorY + 90) + 18;
+  cursorY = getLastTableY(doc, cursorY + 90) + 16;
 
-  // 5. Optimization & Procurement Note
-  if (cursorY > pageHeight - 90) {
+  // 6. SECTION 04 — PROCUREMENT & EFFICIENCY INSIGHT
+  if (cursorY > pageHeight - 105) {
     doc.addPage();
-    cursorY = 42;
+    cursorY = drawContinuationHeader(doc, `Budget Report · ${planTitle}`);
   }
 
-  doc.setFillColor(254, 249, 195);
-  doc.setDrawColor(212, 195, 0);
-  doc.roundedRect(marginX, cursorY, contentWidth, 56, 4, 4, "FD");
-
-  doc.setFont("helvetica", "bold");
-  doc.setFontSize(9);
-  doc.setTextColor(133, 77, 14);
-  doc.text("Budget Efficiency & Procurement Insight", marginX + 12, cursorY + 18);
-
-  doc.setFont("helvetica", "normal");
-  doc.setFontSize(8.5);
-  doc.setTextColor(30, 38, 33);
-  doc.text(sanitizePdfText(calc.optimizationTip), marginX + 12, cursorY + 34, {
-    maxWidth: contentWidth - 24,
+  cursorY = drawSectionHeading(doc, cursorY, "04", "Procurement & Efficiency Guidance");
+  cursorY = drawCalloutBox(doc, cursorY, {
+    label: "Key Optimization Recommendation",
+    body: calc.optimizationTip,
+    tone: isUnderCap ? "sage" : "accent",
   });
+  cursorY += 18;
 
-  // Page Footers
-  const totalPages = doc.getNumberOfPages();
-  for (let p = 1; p <= totalPages; p++) {
-    doc.setPage(p);
-    doc.setFont("helvetica", "normal");
-    doc.setFontSize(8);
-    doc.setTextColor(110, 120, 114);
-    doc.text(
-      `Uchitatvam Nutrition Budget Planner | Currency: ${currencyCfg.currencyCode} | Generated ${generatedDate}`,
-      marginX,
-      pageHeight - 20
+  // 7. SECTION 05 — OPTIONAL ACTIVE AI OPTIMIZATION STRATEGY
+  if (aiPlan) {
+    if (cursorY > pageHeight - 220) {
+      doc.addPage();
+      cursorY = drawContinuationHeader(doc, `Budget Report · Optimization Strategy`);
+    }
+
+    cursorY = drawSectionHeading(
+      doc,
+      cursorY,
+      "05",
+      "Optimized Budget Strategy & Action Plan",
+      `${aiPlan.projectedMonthlySavingsPct}% projected reduction`
     );
-    doc.text(`Page ${p} of ${totalPages}`, pageWidth - marginX - 52, pageHeight - 20);
+
+    cursorY = drawCalloutBox(doc, cursorY, {
+      label: aiPlan.strategyHeadline,
+      body: [
+        aiPlan.strategySummary,
+        `Baseline: ${fmt(aiPlan.baselineMonthlyInr)}/mo -> Projected: ${fmt(
+          aiPlan.projectedMonthlyInr
+        )}/mo  |  Output: ${aiPlan.projectedDailyProteinG}g Protein & ${aiPlan.projectedDailyKcal.toLocaleString()} kcal/day  |  Status: ${
+          aiPlan.fitsTargetCap ? "Fits Target Cap" : "Near Target Cap"
+        }`,
+      ],
+      tone: aiPlan.fitsTargetCap ? "sage" : "accent",
+    });
+    cursorY += 12;
+
+    if (aiPlan.smartSwaps.length > 0) {
+      autoTable(doc, {
+        ...BENTO_TABLE_STYLES,
+        startY: cursorY,
+        margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+        head: [["Replace Item", "Recommended Swap", "Nutrition Benefit", "Estimated Savings"]],
+        body: aiPlan.smartSwaps.map((s) => [
+          sanitizePdfText(s.replaceItem),
+          sanitizePdfText(s.useInstead),
+          sanitizePdfText(s.nutritionBenefit),
+          sanitizePdfText(s.estimatedSavingsNote),
+        ]),
+        columnStyles: {
+          1: { fontStyle: "bold", textColor: PDF_THEME.ink },
+        },
+      });
+      cursorY = getLastTableY(doc, cursorY + 60) + 12;
+    }
+
+    if (aiPlan.memberAdjustments.length > 0) {
+      if (cursorY > pageHeight - 130) {
+        doc.addPage();
+        cursorY = drawContinuationHeader(doc, `Budget Report · Optimization Strategy`);
+      }
+      autoTable(doc, {
+        ...BENTO_TABLE_STYLES,
+        startY: cursorY,
+        margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+        head: [["Target Member / Cohort", "Adjustment", "Rationale"]],
+        body: aiPlan.memberAdjustments.map((m) => [
+          sanitizePdfText(m.targetLabel),
+          sanitizePdfText(m.changeSummary),
+          sanitizePdfText(m.reason),
+        ]),
+        columnStyles: {
+          0: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 112 },
+        },
+      });
+      cursorY = getLastTableY(doc, cursorY + 50) + 12;
+    }
+
+    if (aiPlan.weeklyActionChecklist.length > 0) {
+      if (cursorY > pageHeight - 110) {
+        doc.addPage();
+        cursorY = drawContinuationHeader(doc, `Budget Report · Weekly Checklist`);
+      }
+      drawCalloutBox(doc, cursorY, {
+        label: "Weekly Procurement & Prep Checklist",
+        body: aiPlan.weeklyActionChecklist.map(
+          (step, i) => `${String(i + 1).padStart(2, "0")}. ${step}`
+        ),
+        tone: "neutral",
+      });
+    }
   }
+
+  applyDocumentFooters(doc, {
+    leftText: `Uchitatvam Precision Nutrition Budget Planner  |  ${currencyCfg.currencyCode}  |  Informational estimate based on regional staple pricing`,
+    generatedDate,
+  });
 
   const filename = `uchitatvam-budget-planner-${calc.base}-${countryId.toLowerCase()}.pdf`;
   doc.save(filename);
