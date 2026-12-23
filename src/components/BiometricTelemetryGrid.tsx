@@ -2,25 +2,15 @@
 
 import React, { useMemo, useState } from "react";
 import Image from "next/image";
-import {
-  Award,
-  Check,
-  Droplets,
-  Minus,
-  Plus,
-  ShieldCheck,
-  TrendingUp,
-} from "lucide-react";
+import { RotateCcw, Plus } from "lucide-react";
 import {
   COMPARISON_MATRIX_ROWS,
   PRECISION_COACHES,
-  type CalibratedMacros,
   type PrecisionCoach,
 } from "@/lib/precision-fuel-data";
+import { useFuelTelemetry } from "@/components/FuelTelemetryContext";
 
 interface BiometricTelemetryGridProps {
-  weightKg: number;
-  calibratedMacros: CalibratedMacros;
   onBookCoach: (coach: PrecisionCoach) => void;
 }
 
@@ -30,13 +20,13 @@ const TRACK_SPLITS = {
     avgPace: "1:18 / 400m",
     burnKcal: 485,
     points: [
-      { label: "Rep 1", paceSec: 79, burn: 60 },
-      { label: "Rep 2", paceSec: 78, burn: 122 },
-      { label: "Rep 3", paceSec: 77, burn: 186 },
-      { label: "Rep 4", paceSec: 76, burn: 252 },
-      { label: "Rep 5", paceSec: 77, burn: 318 },
-      { label: "Rep 6", paceSec: 78, burn: 398 },
-      { label: "Rep 7", paceSec: 75, burn: 485 },
+      { label: "R1", burn: 60 },
+      { label: "R2", burn: 122 },
+      { label: "R3", burn: 186 },
+      { label: "R4", burn: 252 },
+      { label: "R5", burn: 318 },
+      { label: "R6", burn: 398 },
+      { label: "R7", burn: 485 },
     ],
   },
   "1600m": {
@@ -44,34 +34,33 @@ const TRACK_SPLITS = {
     avgPace: "5:52 / 1600m",
     burnKcal: 640,
     points: [
-      { label: "Lap 1", paceSec: 89, burn: 88 },
-      { label: "Lap 2", paceSec: 88, burn: 178 },
-      { label: "Lap 3", paceSec: 88, burn: 270 },
-      { label: "Lap 4", paceSec: 87, burn: 365 },
-      { label: "Lap 5", paceSec: 86, burn: 458 },
-      { label: "Lap 6", paceSec: 85, burn: 550 },
-      { label: "Lap 7", paceSec: 84, burn: 640 },
+      { label: "L1", burn: 88 },
+      { label: "L2", burn: 178 },
+      { label: "L3", burn: 270 },
+      { label: "L4", burn: 365 },
+      { label: "L5", burn: 458 },
+      { label: "L6", burn: 550 },
+      { label: "L7", burn: 640 },
     ],
   },
 };
 
-const PROTEIN_STREAK_DAYS = [
-  { day: "Mon", grams: 142, target: 135 },
-  { day: "Tue", grams: 138, target: 135 },
-  { day: "Wed", grams: 128, target: 135 },
-  { day: "Thu", grams: 146, target: 135 },
-  { day: "Fri", grams: 140, target: 135 },
-  { day: "Sat", grams: 151, target: 135 },
-  { day: "Sun", grams: 136, target: 135 },
+const PROTEIN_STREAK_BASE = [
+  { day: "Mon", mult: 1.05 },
+  { day: "Tue", mult: 1.02 },
+  { day: "Wed", mult: 0.93 },
+  { day: "Thu", mult: 1.08 },
+  { day: "Fri", mult: 1.04 },
+  { day: "Sat", mult: 1.11 },
+  { day: "Sun", mult: 1.01 },
 ];
 
 export default function BiometricTelemetryGrid({
-  weightKg,
-  calibratedMacros,
   onBookCoach,
 }: BiometricTelemetryGridProps) {
+  const { weightKg, calibratedMacros, loggedWaterL, addWaterCup, resetWater } =
+    useFuelTelemetry();
   const [splitMode, setSplitMode] = useState<"400m" | "1600m">("400m");
-  const [loggedWaterL, setLoggedWaterL] = useState(2.5);
 
   const activeSplit = TRACK_SPLITS[splitMode];
   const hydrationPct = Math.min(
@@ -79,7 +68,26 @@ export default function BiometricTelemetryGrid({
     Math.round((loggedWaterL / calibratedMacros.hydrationL) * 100)
   );
 
-  // Build 8-week weight & lean mass trend anchored to user's weightKg
+  const proteinStreakDays = useMemo(() => {
+    const target = calibratedMacros.proteinG;
+    return PROTEIN_STREAK_BASE.map((entry) => ({
+      day: entry.day,
+      grams: Math.round(target * entry.mult),
+      target,
+    }));
+  }, [calibratedMacros.proteinG]);
+
+  const maxProteinBar = Math.max(
+    1,
+    ...proteinStreakDays.map((d) => d.grams),
+    calibratedMacros.proteinG * 1.15
+  );
+  const floorPctFromBottom = Math.min(
+    90,
+    Math.round((calibratedMacros.proteinG / maxProteinBar) * 100)
+  );
+  const daysHit = proteinStreakDays.filter((d) => d.grams >= d.target).length;
+
   const weightTrend = useMemo(() => {
     const offsets = [-1.4, -1.1, -0.9, -0.6, -0.5, -0.3, -0.1, 0];
     return offsets.map((delta, i) => ({
@@ -92,82 +100,67 @@ export default function BiometricTelemetryGrid({
   const minTrendKg = Math.min(...weightTrend.map((p) => p.kg)) - 0.5;
   const maxTrendKg = Math.max(...weightTrend.map((p) => p.kg)) + 0.5;
 
-  const weightPathPoints = weightTrend
-    .map((pt, i) => {
-      const x = 18 + (i / (weightTrend.length - 1)) * 324;
-      const y =
-        104 - ((pt.kg - minTrendKg) / Math.max(0.1, maxTrendKg - minTrendKg)) * 74;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
+  const weightCoords = weightTrend.map((pt, i) => {
+    const x = 18 + (i / (weightTrend.length - 1)) * 324;
+    const y =
+      102 - ((pt.kg - minTrendKg) / Math.max(0.1, maxTrendKg - minTrendKg)) * 72;
+    return { x, y, ...pt };
+  });
+  const weightPathPoints = weightCoords
+    .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
     .join(" ");
 
-  const burnPathPoints = activeSplit.points
-    .map((pt, i) => {
-      const x = 18 + (i / (activeSplit.points.length - 1)) * 324;
-      const y = 104 - (pt.burn / 680) * 78;
-      return `${x.toFixed(1)},${y.toFixed(1)}`;
-    })
+  const burnCoords = activeSplit.points.map((pt, i) => {
+    const x = 18 + (i / (activeSplit.points.length - 1)) * 324;
+    const y = 102 - (pt.burn / 680) * 76;
+    return { x, y, ...pt };
+  });
+  const burnPathPoints = burnCoords
+    .map((p) => `${p.x.toFixed(1)},${p.y.toFixed(1)}`)
     .join(" ");
 
   return (
     <>
-      {/* SECTION 5: Focused Comparison Matrix */}
-      <section
-        aria-labelledby="comparison-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923]"
-      >
-        <div className="space-y-2 mb-8">
-          <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
-            [SYS.03 {"//"} PERFORMANCE BENCHMARK]
+      {/* 02 · Benchmark Matrix */}
+      <section aria-labelledby="comparison-heading" className="space-y-4">
+        <div className="space-y-1">
+          <p className="text-[12px] text-[var(--text-secondary)]">
+            02 · Comparison matrix
           </p>
           <h2
             id="comparison-heading"
-            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
+            className="font-heading text-2xl sm:text-[30px] font-semibold text-[var(--text-primary)]"
           >
-            Why Uchitatvam Beats Generic Diets
+            Difference over generic meal apps
           </h2>
-          <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
-            Built for Indian athletic physiology, daily wearable telemetry, and
-            zero guesswork raw-weight portions.
-          </p>
         </div>
 
-        <div className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm overflow-hidden">
-          <div className="overflow-x-auto">
-            <table className="w-full min-w-[580px] text-left border-collapse">
+        <div className="bento-grid grid-cols-1 overflow-hidden">
+          <div className="bento-cell overflow-x-auto">
+            <table className="w-full min-w-[600px] text-left border-collapse">
               <thead>
-                <tr className="bg-[#EDF1ED] dark:bg-[#0C100D] border-b border-[#D5DDD6] dark:border-[#1E2923] font-mono text-xs uppercase tracking-wider">
-                  <th className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] w-1/4">
-                    Metric / Feature
-                  </th>
-                  <th className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] w-3/8">
-                    Generic Meal Apps
-                  </th>
-                  <th className="py-4 px-5 text-[#854D0E] dark:text-[#FACC15] w-3/8">
-                    Uchitatvam Precision Fuel
+                <tr className="bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] text-[12px] font-medium text-[var(--text-secondary)]">
+                  <th className="py-3.5 px-5 sm:px-7 w-1/4 font-medium">Criterion</th>
+                  <th className="py-3.5 px-5 sm:px-7 w-3/8 font-medium">Generic trackers</th>
+                  <th className="py-3.5 px-5 sm:px-7 w-3/8 font-medium text-[var(--text-primary)]">
+                    Uchitatvam workspace
                   </th>
                 </tr>
               </thead>
-              <tbody className="divide-y divide-[#D5DDD6] dark:divide-[#1E2923] text-sm">
+              <tbody className="divide-y divide-[var(--border-hairline)] text-[14px]">
                 {COMPARISON_MATRIX_ROWS.map((row) => (
                   <tr
                     key={row.metric}
-                    className="hover:bg-[#F5F7F5] dark:hover:bg-[#151C18] transition-colors"
+                    className="hover:bg-[var(--bg-canvas)]/55 transition-colors"
                   >
-                    <td className="py-4 px-5 font-bold text-[#111814] dark:text-[#F8FAFC] whitespace-nowrap">
+                    <td className="py-4 px-5 sm:px-7 font-medium text-[var(--text-primary)] whitespace-nowrap">
                       {row.metric}
                     </td>
-                    <td className="py-4 px-5 text-[#58645C] dark:text-[#94A3B8] leading-relaxed">
-                      <span className="inline-flex items-start gap-2">
-                        <Minus className="w-4 h-4 text-[#94A3B8] dark:text-[#475569] shrink-0 mt-0.5" />
-                        <span>{row.genericApps}</span>
-                      </span>
+                    <td className="py-4 px-5 sm:px-7 text-[var(--text-secondary)] leading-relaxed">
+                      {row.genericApps}
                     </td>
-                    <td className="py-4 px-5 text-[#111814] dark:text-[#F8FAFC] font-medium leading-relaxed">
-                      <span className="inline-flex items-start gap-2">
-                        <Check className="w-4 h-4 text-emerald-700 dark:text-[#10B981] shrink-0 mt-0.5" />
-                        <span>{row.uchitatvamFuel}</span>
-                      </span>
+                    <td className="py-4 px-5 sm:px-7 text-[var(--text-primary)] leading-relaxed">
+                      {row.uchitatvamFuel}
                     </td>
                   </tr>
                 ))}
@@ -177,52 +170,51 @@ export default function BiometricTelemetryGrid({
         </div>
       </section>
 
-      {/* SECTION 6: Streamlined 2x2 Biometric & Habit Telemetry Grid */}
+      {/* 03 · 2x2 Biometric & Adherence Bento */}
       <section
         id="biometrics"
         aria-labelledby="biometrics-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923] scroll-mt-16"
+        className="space-y-4 scroll-mt-20"
       >
-        <div className="space-y-2 mb-8">
-          <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
-            [SYS.04 {"//"} BIOMETRIC &amp; HABIT TELEMETRY]
+        <div className="space-y-1">
+          <p className="text-[12px] text-[var(--text-secondary)]">
+            03 · Biometrics &amp; adherence
           </p>
           <h2
             id="biometrics-heading"
-            className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
+            className="font-heading text-2xl sm:text-[30px] font-semibold text-[var(--text-primary)]"
           >
-            Real-Time Athletic Telemetry &amp; Adherence
+            Training load and weekly rhythm
           </h2>
-          <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
-            Four focused performance modules tracking split-time workload,
-            protein streak discipline, electrolyte hydration, and lean mass
-            trajectory.
-          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {/* Card 1: Split-Time & Workout Load Tracker */}
-          <article className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 flex flex-col justify-between gap-5">
+        <div className="bento-grid grid-cols-1 md:grid-cols-2">
+          {/* Workout Load */}
+          <article className="bento-cell min-w-0 p-5 sm:p-7 flex flex-col justify-between gap-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
-                  01 · WORKOUT LOAD
-                </p>
-                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
-                  Split-Time &amp; Workout Load Tracker
+                <p className="text-[12px] text-[var(--text-secondary)]">Workout load</p>
+                <h3 className="text-[16px] font-semibold text-[var(--text-primary)] mt-0.5">
+                  Split-time energy curve
                 </h3>
               </div>
 
-              <div className="inline-flex border border-[#D5DDD6] dark:border-[#1E2923] bg-[#EDF1ED] dark:bg-[#090C0A] rounded-sm p-0.5">
+              <div
+                role="radiogroup"
+                aria-label="Track distance mode"
+                className="bento-grid grid-cols-2"
+              >
                 {(["400m", "1600m"] as const).map((mode) => (
                   <button
                     key={mode}
                     type="button"
+                    role="radio"
+                    aria-checked={splitMode === mode}
                     onClick={() => setSplitMode(mode)}
-                    className={`px-2.5 py-1 font-mono text-xs font-bold rounded-sm transition-colors cursor-pointer ${
+                    className={`min-h-[34px] px-3 font-mono text-[12px] transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-brand)] ${
                       splitMode === mode
-                        ? "bg-[#FACC15] text-[#090C0A]"
-                        : "text-[#58645C] dark:text-[#94A3B8] hover:text-[#111814] dark:hover:text-[#F8FAFC]"
+                        ? "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] font-medium"
+                        : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                     }`}
                   >
                     {mode}
@@ -231,109 +223,117 @@ export default function BiometricTelemetryGrid({
               </div>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3.5 rounded-sm font-mono">
+            <dl className="grid grid-cols-2 gap-4 py-3 border-y border-[var(--border-hairline)] font-mono">
               <div>
-                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
-                  AVERAGE SPLIT
-                </span>
-                <span className="text-base font-bold text-[#854D0E] dark:text-[#FACC15] tabular-nums">
+                <dt className="text-[11px] text-[var(--text-secondary)]">Average split</dt>
+                <dd className="text-[16px] font-medium text-[var(--text-primary)] tabular-nums mt-0.5">
                   {activeSplit.avgPace}
-                </span>
+                </dd>
               </div>
               <div>
-                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
-                  SESSION BURN
-                </span>
-                <span className="text-base font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
+                <dt className="text-[11px] text-[var(--text-secondary)]">Session burn</dt>
+                <dd className="text-[16px] font-medium text-[var(--accent-brand)] tabular-nums mt-0.5">
                   {activeSplit.burnKcal} kcal
-                </span>
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm">
-              <svg
-                viewBox="0 0 360 120"
-                className="w-full h-32"
-                aria-label={`${activeSplit.label} calorie burn curve`}
-              >
-                {[28, 66, 104].map((y) => (
-                  <line
-                    key={y}
-                    x1="14"
-                    y1={y}
-                    x2="346"
-                    y2={y}
-                    stroke="var(--gauge-track)"
-                    strokeWidth="1"
-                  />
-                ))}
-                <polyline
-                  fill="none"
-                  stroke="#EAB308"
-                  strokeWidth="2.5"
-                  points={burnPathPoints}
+            <svg
+              viewBox="0 0 360 122"
+              className="w-full h-36"
+              role="img"
+              aria-label={`${activeSplit.label} cumulative calorie burn chart`}
+            >
+              {[26, 64, 102].map((y) => (
+                <line
+                  key={y}
+                  x1="14"
+                  y1={y}
+                  x2="346"
+                  y2={y}
+                  stroke="var(--gauge-track)"
+                  strokeWidth="1"
                 />
-                {activeSplit.points.map((pt, i) => {
-                  const x = 18 + (i / (activeSplit.points.length - 1)) * 324;
-                  const y = 104 - (pt.burn / 680) * 78;
-                  return (
-                    <g key={pt.label}>
-                      <circle cx={x} cy={y} r="3.5" fill="#10B981" />
-                      <text
-                        x={x}
-                        y="117"
-                        textAnchor="middle"
-                        fill="var(--gauge-muted)"
-                        fontSize="9"
-                        fontFamily="monospace"
-                      >
-                        {pt.label}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
+              ))}
+              <polyline
+                fill="none"
+                stroke="var(--accent-brand)"
+                strokeWidth="2"
+                points={burnPathPoints}
+              />
+              {burnCoords.map((pt) => (
+                <g key={pt.label}>
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="3"
+                    fill="var(--bg-surface)"
+                    stroke="var(--accent-brand)"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x={pt.x}
+                    y="118"
+                    textAnchor="middle"
+                    fill="var(--gauge-muted)"
+                    fontSize="10"
+                    fontFamily="monospace"
+                  >
+                    {pt.label}
+                  </text>
+                </g>
+              ))}
+            </svg>
           </article>
 
-          {/* Card 2: Protein & Micronutrient Streak */}
-          <article className="min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+          {/* 7-Day Protein Streak */}
+          <article className="bento-cell min-w-0 p-5 sm:p-7 flex flex-col justify-between gap-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
-                  02 · 7-DAY ADHERENCE
-                </p>
-                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
-                  Protein &amp; Micronutrient Streak
+              <div>
+                <p className="text-[12px] text-[var(--text-secondary)]">7-day adherence</p>
+                <h3 className="text-[16px] font-semibold text-[var(--text-primary)] mt-0.5">
+                  Daily protein floor
                 </h3>
               </div>
-              <span className="font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums shrink-0">
-                6 / 7 HIT · 96% AVG
+              <span className="font-mono text-[12px] text-[var(--accent-brand)] tabular-nums">
+                {daysHit} / 7 met
               </span>
             </div>
 
-            <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm space-y-3">
-              <div className="h-40 flex items-end justify-between gap-2.5 pt-4">
-                {PROTEIN_STREAK_DAYS.map((entry) => {
+            <div className="relative pt-4 pb-1">
+              <div className="relative h-36 flex items-end justify-between gap-2.5">
+                <div
+                  className="pointer-events-none absolute inset-x-0 border-t border-dashed border-[var(--accent-brand)] z-10"
+                  style={{ bottom: `calc(${floorPctFromBottom}% + 22px)` }}
+                >
+                  <span className="absolute right-0 -top-5 font-mono text-[10px] text-[var(--accent-brand)] bg-[var(--bg-surface)] px-1 tabular-nums">
+                    {calibratedMacros.proteinG}g
+                  </span>
+                </div>
+
+                {proteinStreakDays.map((entry) => {
                   const hit = entry.grams >= entry.target;
-                  const heightPct = Math.min(100, (entry.grams / 160) * 100);
+                  const heightPct = Math.min(
+                    100,
+                    Math.round((entry.grams / maxProteinBar) * 100)
+                  );
                   return (
                     <div
                       key={entry.day}
                       className="flex-1 flex flex-col items-center gap-1.5 h-full justify-end"
                     >
-                      <span className="font-mono text-[10px] text-[#37413B] dark:text-[#CBD5E1] tabular-nums">
-                        {entry.grams}g
+                      <span className="font-mono text-[11px] text-[var(--text-primary)] tabular-nums">
+                        {entry.grams}
                       </span>
-                      <div className="w-full bg-[#E2E8E3] dark:bg-[#161F1A] h-28 flex items-end rounded-sm overflow-hidden">
+                      <div className="w-full bg-[var(--bg-subtle)] h-28 flex items-end overflow-hidden">
                         <div
-                          className={`w-full transition-all ${
-                            hit ? "bg-[#10B981]" : "bg-[#EAB308]"
+                          className={`w-full transition-all duration-300 ${
+                            hit ? "bg-[var(--text-primary)]" : "bg-[var(--accent-brand)]"
                           }`}
                           style={{ height: `${heightPct}%` }}
                         />
                       </div>
-                      <span className="font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8]">
+                      <span className="font-mono text-[11px] text-[var(--text-secondary)]">
                         {entry.day}
                       </span>
                     </div>
@@ -342,251 +342,231 @@ export default function BiometricTelemetryGrid({
               </div>
             </div>
 
-            <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono text-[#58645C] dark:text-[#94A3B8]">
-              <span>Floor: {calibratedMacros.proteinG}g / day</span>
-              <span className="text-emerald-700 dark:text-[#10B981]">
-                Iron · B12 · Vitamin D3 Verified
-              </span>
+            <div className="flex flex-wrap items-center justify-between gap-2 pt-3 border-t border-[var(--border-hairline)] text-[12px] text-[var(--text-secondary)]">
+              <span className="font-mono tabular-nums">Floor {calibratedMacros.proteinG}g / day</span>
+              <span>Iron · B12 · D3</span>
             </div>
           </article>
 
-          {/* Card 3: Smart Hydration & Electrolyte Alerts */}
-          <article className="min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+          {/* Hydration Log */}
+          <article className="bento-cell min-w-0 p-5 sm:p-7 flex flex-col justify-between gap-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
-                  03 · ELECTROLYTE CADENCE
-                </p>
-                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
-                  Smart Hydration &amp; Electrolyte Alerts
+              <div>
+                <p className="text-[12px] text-[var(--text-secondary)]">Hydration</p>
+                <h3 className="text-[16px] font-semibold text-[var(--text-primary)] mt-0.5">
+                  Fluid &amp; electrolyte log
                 </h3>
               </div>
-              <button
-                type="button"
-                onClick={() =>
-                  setLoggedWaterL((prev) =>
-                    Number(
-                      Math.min(calibratedMacros.hydrationL + 0.5, prev + 0.25).toFixed(2)
-                    )
-                  )
-                }
-                className="inline-flex items-center gap-1 px-3 py-1.5 bg-[#FACC15] hover:bg-[#EAB308] text-[#090C0A] rounded-sm font-mono text-xs font-bold transition-colors cursor-pointer shrink-0"
-              >
-                <Plus className="w-3.5 h-3.5" />
-                <span>250 ml</span>
-              </button>
+              <div className="flex items-center gap-1.5 shrink-0">
+                <button
+                  type="button"
+                  onClick={resetWater}
+                  aria-label="Reset hydration log"
+                  title="Reset hydration log"
+                  className="w-9 h-9 inline-flex items-center justify-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] rounded-none cursor-pointer"
+                >
+                  <RotateCcw className="w-3.5 h-3.5" />
+                </button>
+                <button
+                  type="button"
+                  onClick={addWaterCup}
+                  className="inline-flex items-center gap-1 h-9 px-3 bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] rounded-none font-mono text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap"
+                >
+                  <Plus className="w-3.5 h-3.5" />
+                  <span>250 ml</span>
+                </button>
+              </div>
             </div>
 
-            <div className="space-y-2.5 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm">
+            <div className="space-y-2.5 py-3 border-y border-[var(--border-hairline)]">
               <div className="flex items-baseline justify-between font-mono">
-                <span className="text-xl font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
-                  {loggedWaterL.toFixed(2)} L{" "}
-                  <span className="text-xs font-normal text-[#58645C] dark:text-[#94A3B8]">
-                    / {calibratedMacros.hydrationL} L target
+                <span className="text-xl font-medium text-[var(--text-primary)] tabular-nums">
+                  {loggedWaterL.toFixed(2)} L
+                  <span className="text-[12px] font-normal text-[var(--text-secondary)] ml-1.5">
+                    / {calibratedMacros.hydrationL} L
                   </span>
                 </span>
-                <span className="text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
+                <span className="text-[13px] font-medium text-[var(--accent-brand)] tabular-nums">
                   {hydrationPct}%
                 </span>
               </div>
-              <div className="w-full h-2.5 bg-[#E2E8E3] dark:bg-[#161F1A] rounded-sm overflow-hidden">
+              <div className="w-full h-1.5 bg-[var(--bg-subtle)] overflow-hidden">
                 <div
-                  className="h-full bg-[#10B981] transition-all duration-200"
+                  className="h-full bg-[var(--accent-brand)] transition-all duration-200"
                   style={{ width: `${hydrationPct}%` }}
                 />
               </div>
             </div>
 
-            <ul className="space-y-2 text-xs font-mono">
-              <li className="flex items-center justify-between gap-2 py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
-                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1] min-w-0">
-                  <Droplets className="w-3.5 h-3.5 text-emerald-700 dark:text-[#10B981] shrink-0" />
-                  <span className="truncate">06:30 · Pre-Session 500ml + Rock Salt</span>
+            <ul className="divide-y divide-[var(--border-hairline)] text-[13px]">
+              <li className="flex items-center justify-between gap-2 py-2.5">
+                <span className="text-[var(--text-primary)]">
+                  <span className="font-mono text-[var(--text-secondary)] mr-2">06:30</span>
+                  Pre-session 500ml + rock salt
                 </span>
-                <span className="text-emerald-700 dark:text-[#10B981] shrink-0">DONE</span>
+                <span className="text-[12px] text-[var(--accent-positive)] shrink-0">Done</span>
               </li>
-              <li className="flex items-center justify-between gap-2 py-2 px-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm">
-                <span className="flex items-center gap-2 text-[#37413B] dark:text-[#CBD5E1] min-w-0">
-                  <Droplets className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#FACC15] shrink-0" />
-                  <span className="truncate">16:30 · 750ml + 400mg Sodium / Lemon</span>
+              <li className="flex items-center justify-between gap-2 py-2.5">
+                <span className="text-[var(--text-primary)]">
+                  <span className="font-mono text-[var(--text-secondary)] mr-2">16:30</span>
+                  750ml + 400mg sodium &amp; lemon
                 </span>
-                <span className="text-[#854D0E] dark:text-[#FACC15] shrink-0">NEXT ALERT</span>
+                <span className="text-[12px] text-[var(--accent-brand)] shrink-0">Next</span>
               </li>
             </ul>
           </article>
 
-          {/* Card 4: Weekly Body-Comp & Weight Trend */}
-          <article className="min-w-0 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 flex flex-col justify-between gap-5">
+          {/* Body-Comp Trend */}
+          <article className="bento-cell min-w-0 p-5 sm:p-7 flex flex-col justify-between gap-5">
             <div className="flex flex-wrap items-start justify-between gap-3">
-              <div className="min-w-0">
-                <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
-                  04 · 8-WEEK RECOMPOSITION
-                </p>
-                <h3 className="text-lg font-bold text-[#111814] dark:text-[#F8FAFC] mt-0.5">
-                  Weekly Body-Comp &amp; Weight Trend
+              <div>
+                <p className="text-[12px] text-[var(--text-secondary)]">8-week trend</p>
+                <h3 className="text-[16px] font-semibold text-[var(--text-primary)] mt-0.5">
+                  Weight &amp; lean tissue
                 </h3>
               </div>
-              <span className="inline-flex items-center gap-1 font-mono text-xs font-bold text-emerald-700 dark:text-[#10B981] tabular-nums shrink-0">
-                <TrendingUp className="w-3.5 h-3.5" />
-                <span>+1.8% LEAN MASS</span>
+              <span className="font-mono text-[12px] text-[var(--accent-positive)] tabular-nums">
+                +1.8% lean
               </span>
             </div>
 
-            <div className="grid grid-cols-2 gap-4 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-3.5 rounded-sm font-mono">
+            <dl className="grid grid-cols-2 gap-4 py-3 border-y border-[var(--border-hairline)] font-mono">
               <div>
-                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
-                  CURRENT WEIGHT
-                </span>
-                <span className="text-base font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
+                <dt className="text-[11px] text-[var(--text-secondary)]">Current weight</dt>
+                <dd className="text-[16px] font-medium text-[var(--text-primary)] tabular-nums mt-0.5">
                   {weightKg.toFixed(1)} kg
-                </span>
+                </dd>
               </div>
               <div>
-                <span className="text-[11px] text-[#58645C] dark:text-[#94A3B8] block">
-                  LEAN TISSUE SHARE
-                </span>
-                <span className="text-base font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
+                <dt className="text-[11px] text-[var(--text-secondary)]">Lean share</dt>
+                <dd className="text-[16px] font-medium text-[var(--text-primary)] tabular-nums mt-0.5">
                   {weightTrend[weightTrend.length - 1].leanPct}%
-                </span>
+                </dd>
               </div>
-            </div>
+            </dl>
 
-            <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] p-4 rounded-sm">
-              <svg
-                viewBox="0 0 360 120"
-                className="w-full h-32"
-                aria-label="8-week body weight trend"
-              >
-                {[28, 66, 104].map((y) => (
-                  <line
-                    key={y}
-                    x1="14"
-                    y1={y}
-                    x2="346"
-                    y2={y}
-                    stroke="var(--gauge-track)"
-                    strokeWidth="1"
-                  />
-                ))}
-                <polyline
-                  fill="none"
-                  stroke="#10B981"
-                  strokeWidth="2.5"
-                  points={weightPathPoints}
+            <svg
+              viewBox="0 0 360 122"
+              className="w-full h-36"
+              role="img"
+              aria-label="8-week body weight trajectory"
+            >
+              {[26, 64, 102].map((y) => (
+                <line
+                  key={y}
+                  x1="14"
+                  y1={y}
+                  x2="346"
+                  y2={y}
+                  stroke="var(--gauge-track)"
+                  strokeWidth="1"
                 />
-                {weightTrend.map((pt, i) => {
-                  const x = 18 + (i / (weightTrend.length - 1)) * 324;
-                  const y =
-                    104 -
-                    ((pt.kg - minTrendKg) /
-                      Math.max(0.1, maxTrendKg - minTrendKg)) *
-                      74;
-                  return (
-                    <g key={pt.week}>
-                      <circle cx={x} cy={y} r="3.5" fill="#EAB308" />
-                      <text
-                        x={x}
-                        y="117"
-                        textAnchor="middle"
-                        fill="var(--gauge-muted)"
-                        fontSize="9"
-                        fontFamily="monospace"
-                      >
-                        {pt.week}
-                      </text>
-                    </g>
-                  );
-                })}
-              </svg>
-            </div>
+              ))}
+              <polyline
+                fill="none"
+                stroke="var(--text-primary)"
+                strokeWidth="2"
+                points={weightPathPoints}
+              />
+              {weightCoords.map((pt) => (
+                <g key={pt.week}>
+                  <circle
+                    cx={pt.x}
+                    cy={pt.y}
+                    r="3"
+                    fill="var(--bg-surface)"
+                    stroke="var(--text-primary)"
+                    strokeWidth="1.5"
+                  />
+                  <text
+                    x={pt.x}
+                    y="118"
+                    textAnchor="middle"
+                    fill="var(--gauge-muted)"
+                    fontSize="10"
+                    fontFamily="monospace"
+                  >
+                    {pt.week}
+                  </text>
+                </g>
+              ))}
+            </svg>
           </article>
         </div>
       </section>
 
-      {/* SECTION 7: Certified Performance Coaches (3-Column High-Contrast Cards) */}
+      {/* 04 · Certified Coaches */}
       <section
         id="coaches"
         aria-labelledby="coaches-heading"
-        className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923] scroll-mt-16"
+        className="space-y-4 scroll-mt-20"
       >
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
-          <div className="space-y-2">
-            <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
-              [SYS.05 {"//"} VERIFIED SPECIALISTS]
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
+          <div className="space-y-1">
+            <p className="text-[12px] text-[var(--text-secondary)]">
+              04 · Advisory panel
             </p>
             <h2
               id="coaches-heading"
-              className="text-2xl sm:text-4xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
+              className="font-heading text-2xl sm:text-[30px] font-semibold text-[var(--text-primary)]"
             >
-              Certified Performance Coaches
+              Certified performance coaches
             </h2>
-            <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
-              Work directly with credentialed sports nutritionists and exercise
-              physiologists who audit your wearable telemetry and meal-box
-              macros.
-            </p>
           </div>
-          <div className="flex items-center gap-2 font-mono text-xs text-[#58645C] dark:text-[#94A3B8]">
-            <ShieldCheck className="w-4 h-4 text-emerald-700 dark:text-[#10B981]" />
-            <span>ISSN · CSCS · Ph.D. VERIFIED PANEL</span>
-          </div>
+          <p className="text-[12px] text-[var(--text-secondary)]">
+            ISSN · CSCS · Ph.D. panel
+          </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div className="bento-grid grid-cols-1 md:grid-cols-3">
           {PRECISION_COACHES.map((coach) => (
-            <article
-              key={coach.id}
-              className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm overflow-hidden flex flex-col justify-between"
-            >
+            <article key={coach.id} className="bento-cell flex flex-col justify-between">
               <div>
-                <div className="relative aspect-[4/3] bg-[#EDF1ED] dark:bg-[#090C0A] border-b border-[#D5DDD6] dark:border-[#1E2923] overflow-hidden">
+                <div className="relative aspect-[4/3] bg-[var(--bg-subtle)] border-b border-[var(--border-hairline)] overflow-hidden">
                   <Image
                     src={coach.photo}
                     alt={`${coach.name} — ${coach.role}`}
                     fill
                     sizes="(max-width: 768px) 100vw, 33vw"
+                    referrerPolicy="no-referrer"
                     className="object-cover object-top"
                   />
-                  <div className="absolute inset-x-0 bottom-0 h-20 bg-gradient-to-t from-white dark:from-[#111613] to-transparent" />
                 </div>
 
-                <div className="p-6 space-y-3">
-                  <div className="flex items-center justify-between gap-2 font-mono text-[11px]">
-                    <span className="text-[#854D0E] dark:text-[#FACC15] font-bold tracking-wider">
-                      {coach.badge}
-                    </span>
-                    <span className="text-emerald-700 dark:text-[#10B981] tabular-nums">
-                      {coach.rating.toFixed(2)} ★ ({coach.reviewsCount})
+                <div className="p-5 sm:p-7 space-y-3">
+                  <div className="flex items-center justify-between gap-2 text-[12px] text-[var(--text-secondary)]">
+                    <span>{coach.badge}</span>
+                    <span className="font-mono tabular-nums">
+                      {coach.rating.toFixed(2)} ({coach.reviewsCount})
                     </span>
                   </div>
 
                   <div>
-                    <h3 className="text-xl font-bold text-[#111814] dark:text-[#F8FAFC]">
+                    <h3 className="text-lg font-semibold text-[var(--text-primary)]">
                       {coach.name}
                     </h3>
-                    <p className="font-mono text-xs text-[#58645C] dark:text-[#94A3B8] mt-0.5">
+                    <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
                       {coach.credentials}
                     </p>
                   </div>
 
-                  <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] leading-relaxed">
+                  <p className="text-[14px] text-[var(--text-secondary)] leading-relaxed">
                     {coach.bio}
                   </p>
 
-                  <div className="pt-2 border-t border-[#D5DDD6] dark:border-[#1E2923] flex items-center gap-2 text-xs font-mono text-emerald-700 dark:text-[#10B981]">
-                    <Award className="w-3.5 h-3.5 shrink-0" />
-                    <span>{coach.highlightMetric}</span>
-                  </div>
+                  <p className="pt-3 border-t border-[var(--border-hairline)] text-[12px] font-mono text-[var(--text-primary)]">
+                    {coach.highlightMetric}
+                  </p>
                 </div>
               </div>
 
-              <div className="px-6 pb-6 pt-2">
+              <div className="px-5 sm:px-7 pb-5 sm:pb-7">
                 <button
                   type="button"
                   onClick={() => onBookCoach(coach)}
-                  className="w-full py-2.5 px-4 bg-[#EDF1ED] dark:bg-[#090C0A] hover:bg-[#FACC15] text-[#111814] dark:text-[#F8FAFC] hover:text-[#090C0A] border border-[#C9D3CB] dark:border-[#1E2923] hover:border-[#FACC15] rounded-sm text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                  className="w-full h-10 px-4 bg-[var(--bg-surface)] hover:bg-[var(--accent-action)] text-[var(--text-primary)] hover:text-[var(--accent-action-fg)] border border-[var(--border-hairline)] hover:border-[var(--accent-action)] rounded-none text-[13px] font-medium transition-colors cursor-pointer"
                 >
-                  Book 1-on-1 Audit
+                  Book 1-on-1 audit
                 </button>
               </div>
             </article>

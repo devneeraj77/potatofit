@@ -2,8 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
-import { ArrowRight, Menu, X } from "lucide-react";
-import PotatoFitLogo from "@/components/PotatoFitLogo";
+import { usePathname } from "next/navigation";
+import { Menu, X } from "lucide-react";
+import UchitatvamLogo from "@/components/UchitatvamLogo";
 import { ThemeToggleQuick } from "@/components/ThemeToggleGlide";
 
 export interface SubpageNavItem {
@@ -21,8 +22,9 @@ interface SubpageHeaderProps {
 export default function SubpageHeader({
   navItems,
   ctaHref = "/dashboard",
-  ctaLabel = "Open Dashboard",
+  ctaLabel = "Dashboard",
 }: SubpageHeaderProps) {
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const headerRef = useRef<HTMLElement | null>(null);
 
@@ -56,47 +58,52 @@ export default function SubpageHeader({
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 w-full bg-white/95 dark:bg-[#0B0E0C]/95 backdrop-blur-xl border-b border-[#D5DDD6] dark:border-[#757761]/25 transition-colors"
+      className="sticky top-0 z-40 w-full bg-[var(--bg-surface)]/95 backdrop-blur-md border-b border-[var(--border-hairline)] text-[var(--text-primary)] transition-colors"
     >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3 sm:gap-6">
-        <Link href="/" className="whitespace-nowrap shrink-0 min-w-0">
-          <PotatoFitLogo size="sm" variant="dark" />
+      <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 h-14 sm:h-16 flex items-center justify-between gap-6 lg:gap-8">
+        <Link
+          href="/"
+          className="whitespace-nowrap shrink-0 min-w-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
+        >
+          <UchitatvamLogo size="sm" variant="dark" />
         </Link>
 
         <nav
-          aria-label="Primary subpage navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-6 text-sm font-medium text-[#37413B] dark:text-[#CBD2C7]"
+          aria-label="Subpage navigation"
+          className="hidden lg:flex items-center gap-6 text-[14px] font-medium text-[var(--text-secondary)]"
         >
-          {navItems.map((item) =>
-            item.isAnchor ? (
-              <a
-                key={item.href}
-                href={item.href}
-                className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
-              >
+          {navItems.map((item) => {
+            const isActive = !item.isAnchor && pathname === item.href;
+            const classes = `py-1 border-b transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] ${
+              isActive
+                ? "border-[var(--accent-brand)] text-[var(--text-primary)]"
+                : "border-transparent hover:border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
+            }`;
+            return item.isAnchor ? (
+              <a key={item.href} href={item.href} className={classes}>
                 {item.label}
               </a>
             ) : (
               <Link
                 key={item.href}
                 href={item.href}
-                className="hover:text-[#111814] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+                aria-current={isActive ? "page" : undefined}
+                className={classes}
               >
                 {item.label}
               </Link>
-            )
-          )}
+            );
+          })}
         </nav>
 
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-2.5 shrink-0">
           <ThemeToggleQuick />
 
           <Link
             href={ctaHref}
-            className="hidden sm:inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors whitespace-nowrap shrink-0"
+            className="hidden sm:inline-flex items-center h-9 px-4 rounded-none text-[13px] font-medium bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
           >
-            <span>{ctaLabel}</span>
-            <ArrowRight className="w-3.5 h-3.5" />
+            {ctaLabel}
           </Link>
 
           <button
@@ -104,27 +111,29 @@ export default function SubpageHeader({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
             aria-expanded={menuOpen}
-            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-xl bg-[#F5F7F5] dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/35 text-[#111814] dark:text-white hover:border-[#854D0E]/60 dark:hover:border-[#f7fe72]/60 transition-colors cursor-pointer shrink-0"
+            className="lg:hidden inline-flex items-center justify-center w-9 h-9 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
           >
             {menuOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
           </button>
         </div>
       </div>
 
-      {/* Responsive Mobile & Tablet Drawer */}
       {menuOpen && (
-        <div className="lg:hidden border-t border-[#D5DDD6] dark:border-[#757761]/25 bg-white dark:bg-[#0B0E0C] shadow-xl">
-          <nav
-            aria-label="Mobile navigation"
-            className="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-col gap-1"
-          >
-            {navItems.map((item) =>
-              item.isAnchor ? (
+        <div className="lg:hidden border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] px-4 sm:px-6 py-4 space-y-3">
+          <nav aria-label="Mobile navigation" className="bento-grid grid-cols-1">
+            {navItems.map((item) => {
+              const isActive = !item.isAnchor && pathname === item.href;
+              const cls = `bento-cell px-4 py-3 text-[14px] font-medium transition-colors ${
+                isActive
+                  ? "text-[var(--accent-brand)] bg-[var(--accent-brand-subtle)]"
+                  : "text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
+              }`;
+              return item.isAnchor ? (
                 <a
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="px-3 py-2.5 rounded-xl text-sm font-medium text-[#111814] dark:text-[#F1F5EE] hover:bg-[#EDF1ED] dark:hover:bg-[#121815] transition-colors"
+                  className={cls}
                 >
                   {item.label}
                 </a>
@@ -133,24 +142,22 @@ export default function SubpageHeader({
                   key={item.href}
                   href={item.href}
                   onClick={() => setMenuOpen(false)}
-                  className="px-3 py-2.5 rounded-xl text-sm font-medium text-[#111814] dark:text-[#F1F5EE] hover:bg-[#EDF1ED] dark:hover:bg-[#121815] transition-colors"
+                  aria-current={isActive ? "page" : undefined}
+                  className={cls}
                 >
                   {item.label}
                 </Link>
-              )
-            )}
-
-            <div className="pt-2 mt-1 border-t border-[#E4EAE4] dark:border-[#757761]/20 sm:hidden">
-              <Link
-                href={ctaHref}
-                onClick={() => setMenuOpen(false)}
-                className="w-full inline-flex items-center justify-center gap-1.5 px-4 py-2.5 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors"
-              >
-                <span>{ctaLabel}</span>
-                <ArrowRight className="w-3.5 h-3.5" />
-              </Link>
-            </div>
+              );
+            })}
           </nav>
+
+          <Link
+            href={ctaHref}
+            onClick={() => setMenuOpen(false)}
+            className="sm:hidden w-full h-11 inline-flex items-center justify-center rounded-none text-[13px] font-medium bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+          >
+            {ctaLabel}
+          </Link>
         </div>
       )}
     </header>

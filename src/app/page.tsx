@@ -1,20 +1,9 @@
 "use client";
 
-import React, { useMemo, useState } from "react";
+import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
-import {
-  Activity,
-  ArrowRight,
-  CheckCircle2,
-  Flame,
-  Mail,
-  Scale,
-  ShieldCheck,
-  SlidersHorizontal,
-  Sparkles,
-  Wallet,
-} from "lucide-react";
+import { Minus, Plus } from "lucide-react";
 import PrecisionNavbar from "@/components/PrecisionNavbar";
 import BiometricFuelStudio from "@/components/BiometricFuelStudio";
 import BiometricTelemetryGrid from "@/components/BiometricTelemetryGrid";
@@ -23,74 +12,93 @@ import SignInModal from "@/components/SignInModal";
 import GuidedSessionModal from "@/components/GuidedSessionModal";
 import DashboardView from "@/components/DashboardView";
 import UchitatvamLogo from "@/components/UchitatvamLogo";
-import type { Coach } from "@/components/CoachesGrid";
 import {
-  WEARABLE_SOURCES,
-  calculateAthleteMacros,
-  type ActivityTier,
-  type AthleteGoal,
-  type PrecisionCoach,
-  type WearableSource,
-} from "@/lib/precision-fuel-data";
+  FuelTelemetryProvider,
+  useFuelTelemetry,
+} from "@/components/FuelTelemetryContext";
+import type { Coach } from "@/components/CoachesGrid";
+import type { PrecisionCoach } from "@/lib/precision-fuel-data";
 
-export default function HomePage() {
+const GOALS = [
+  { id: "lean_gain", label: "Lean Gain" },
+  { id: "endurance", label: "Endurance" },
+  { id: "fat_cut", label: "Fat Cut" },
+] as const;
+
+const VOLUMES = [
+  { id: "moderate", label: "Moderate" },
+  { id: "high_volume", label: "High Vol" },
+  { id: "two_a_day", label: "Two-a-Day" },
+] as const;
+
+function UchitatvamHomeContent() {
   const router = useRouter();
+  const {
+    goal,
+    setGoal,
+    weightKg,
+    setWeightKg,
+    heightCm,
+    setHeightCm,
+    activity,
+    setActivity,
+    calibratedMacros,
+    connectedWearables,
+    extraBurnKcal,
+  } = useFuelTelemetry();
 
-  // Quick-Calibrator State
-  const [goal, setGoal] = useState<AthleteGoal>("lean_gain");
-  const [weightKg, setWeightKg] = useState<number>(74);
-  const [heightCm, setHeightCm] = useState<number>(176);
-  const [activity, setActivity] = useState<ActivityTier>("high_volume");
-
-  // Connected Wearables State
-  const [connectedWearables, setConnectedWearables] = useState<
-    WearableSource["id"][]
-  >(["google_fit", "garmin"]);
-
-  // Lead-Capture Briefing State
   const [briefingEmail, setBriefingEmail] = useState("");
+  const [briefingError, setBriefingError] = useState("");
   const [briefingSubmitted, setBriefingSubmitted] = useState(false);
 
-  // Modals & Dashboard Toggle State
   const [isSignInOpen, setIsSignInOpen] = useState(false);
   const [isGuidedOpen, setIsGuidedOpen] = useState(false);
   const [selectedCoach, setSelectedCoach] = useState<Coach | null>(null);
   const [showDashboard, setShowDashboard] = useState(false);
 
-  const extraBurnKcal = useMemo(() => {
-    return WEARABLE_SOURCES.filter((w) =>
-      connectedWearables.includes(w.id)
-    ).reduce((sum, w) => sum + w.activeBurnDelta, 0);
-  }, [connectedWearables]);
-
-  const calibratedMacros = useMemo(
-    () =>
-      calculateAthleteMacros(
-        { goal, weightKg, heightCm, activity },
-        extraBurnKcal
-      ),
-    [goal, weightKg, heightCm, activity, extraBurnKcal]
-  );
-
-  const handleToggleWearable = (id: WearableSource["id"]) => {
-    setConnectedWearables((prev) =>
-      prev.includes(id) ? prev.filter((item) => item !== id) : [...prev, id]
-    );
+  const handleStartFuelPlan = () => {
+    document.getElementById("fuel-engine")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
-  const handleStartFuelPlan = () => {
-    const el = document.getElementById("fuel-engine");
-    if (el) {
-      el.scrollIntoView({ behavior: "smooth", block: "start" });
-    }
+  const handleJumpToMealBox = () => {
+    document.getElementById("meal-box")?.scrollIntoView({ behavior: "smooth", block: "start" });
   };
 
   const handleBriefingSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    if (!briefingEmail.trim()) return;
+    const cleaned = briefingEmail.trim();
+    if (!cleaned || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(cleaned)) {
+      setBriefingError("Enter a valid email address.");
+      return;
+    }
+    setBriefingError("");
     setBriefingSubmitted(true);
     setBriefingEmail("");
   };
+
+  const handleArrowCycle = <T extends string>(
+    e: React.KeyboardEvent,
+    items: readonly { id: T }[],
+    current: T,
+    onChange: (next: T) => void
+  ) => {
+    if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+    e.preventDefault();
+    const idx = items.findIndex((i) => i.id === current);
+    const delta = e.key === "ArrowRight" ? 1 : -1;
+    const nextIdx = (idx + delta + items.length) % items.length;
+    onChange(items[nextIdx].id);
+  };
+
+  const totalMacroKcal = Math.max(
+    1,
+    calibratedMacros.proteinG * 4 +
+      calibratedMacros.carbsG * 4 +
+      calibratedMacros.fatsG * 9
+  );
+  const proteinPct = Math.round(((calibratedMacros.proteinG * 4) / totalMacroKcal) * 100);
+  const carbsPct = Math.round(((calibratedMacros.carbsG * 4) / totalMacroKcal) * 100);
+  const fatsPct = Math.max(0, 100 - proteinPct - carbsPct);
 
   if (showDashboard) {
     return (
@@ -108,159 +116,183 @@ export default function HomePage() {
   }
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#090C0A] text-[#111814] dark:text-[#F8FAFC] transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors">
       <PrecisionNavbar
-        syncReadyLabel="GOOGLE FIT / WATCH READY"
         onOpenSignIn={() => setIsSignInOpen(true)}
         onStartFuelPlan={handleStartFuelPlan}
         onOpenDashboard={() => router.push("/dashboard")}
       />
 
-      <main>
-        {/* SECTION 1: Hero & Quick-Calibrator Instrument */}
-        <section className="max-w-7xl mx-auto px-4 sm:px-6 pt-10 pb-16 sm:pt-14 sm:pb-20 border-b border-[#D5DDD6] dark:border-[#1E2923]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
-            {/* Left 7 Columns: Precision Athletic Headline & Quick Links */}
-            <div className="lg:col-span-7 space-y-6">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#EDF1ED] dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm font-mono text-xs text-emerald-700 dark:text-[#10B981]">
-                <Activity className="w-3.5 h-3.5" />
-                <span>[SYS.01 // PRECISION INDIAN ATHLETIC TELEMETRY]</span>
-              </div>
-
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC] leading-[1.06]">
-                Precision Indian{" "}
-                <span className="text-[#854D0E] dark:text-[#FACC15]">
-                  Athletic Fuel
-                </span>
-                , Synced to Your Biometrics.
-              </h1>
-
-              <p className="text-base sm:text-lg text-[#37413B] dark:text-[#CBD5E1] max-w-2xl leading-relaxed">
-                Dial in your exact calorie, protein, and hydration floor for your
-                training block—then build measured Indian athletic meal boxes and
-                track daily nutrition budgets across Personal, Family, and
-                Class/Batch rosters.
+      <main className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-10 space-y-10 sm:space-y-14">
+        {/* SECTION 1: Balanced Hairline Japanese Bento Hero + Live Calibrator */}
+        <section aria-labelledby="hero-heading" className="bento-grid grid-cols-1 lg:grid-cols-12">
+          {/* Left 7 Columns: Editorial Summary + Navigation Row */}
+          <div className="bento-cell lg:col-span-7 flex flex-col justify-between">
+            <div className="p-5 sm:p-7 lg:p-10 space-y-6">
+              <p className="text-[12px] tracking-wide text-[var(--text-secondary)]">
+                Indian Athletic Fuel · Biometric Nutrition Workspace
               </p>
 
-              {/* Primary Action Row */}
-              <div className="flex flex-wrap items-center gap-3 pt-1">
+              <h1
+                id="hero-heading"
+                className="font-heading font-semibold tracking-[-0.03em] leading-[1.08] text-[var(--text-primary)] text-[clamp(2.1rem,4vw,3.4rem)] max-w-2xl"
+              >
+                Calm, precise Indian nutrition synced to your daily biometrics.
+              </h1>
+
+              <p className="text-[15px] sm:text-[16px] text-[var(--text-secondary)] max-w-xl leading-[1.65]">
+                Calibrate daily calories, protein, and hydration for your training
+                block. Adjustments flow directly into raw-weight Indian meal boxes,
+                wearable load charts, and monthly grocery budgets.
+              </p>
+
+              <div className="flex flex-wrap items-center gap-3 pt-2">
                 <button
                   type="button"
-                  onClick={handleStartFuelPlan}
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-[#FACC15] hover:bg-[#EAB308] text-[#090C0A] rounded-sm text-xs font-bold tracking-wide transition-colors cursor-pointer"
+                  onClick={handleJumpToMealBox}
+                  className="h-11 px-6 bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] rounded-none text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
                 >
-                  <span>Build My Meal Box</span>
-                  <ArrowRight className="w-4 h-4" />
+                  Open Meal Box Studio
                 </button>
-
                 <Link
                   href="/budget-planner"
-                  className="inline-flex items-center gap-2 px-5 py-3 bg-white dark:bg-[#111613] hover:bg-[#EDF1ED] dark:hover:bg-[#19221C] border border-[#D5DDD6] dark:border-[#1E2923] text-[#111814] dark:text-[#F8FAFC] rounded-sm text-xs font-bold tracking-wide transition-colors"
+                  className="h-11 px-5 inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] rounded-none text-[13px] font-medium transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
                 >
-                  <Wallet className="w-4 h-4 text-[#854D0E] dark:text-[#FACC15]" />
-                  <span>Budget Planner</span>
+                  Budget Planner
                 </Link>
-
                 <Link
                   href="/balanced-diet"
-                  className="inline-flex items-center gap-2 px-4 py-3 bg-white dark:bg-[#111613] hover:bg-[#EDF1ED] dark:hover:bg-[#19221C] border border-[#D5DDD6] dark:border-[#1E2923] text-[#37413B] dark:text-[#CBD5E1] rounded-sm text-xs font-semibold transition-colors"
+                  className="h-11 px-4 inline-flex items-center text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] hover:decoration-[var(--accent-brand)] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <span>Balanced Diet (1–120)</span>
+                  Balanced Diet (1–120)
                 </Link>
-
                 <Link
                   href="/bmi-meter"
-                  className="inline-flex items-center gap-2 px-4 py-3 bg-white dark:bg-[#111613] hover:bg-[#EDF1ED] dark:hover:bg-[#19221C] border border-[#D5DDD6] dark:border-[#1E2923] text-[#37413B] dark:text-[#CBD5E1] rounded-sm text-xs font-semibold transition-colors"
+                  className="h-11 px-4 inline-flex items-center text-[13px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] hover:decoration-[var(--accent-brand)] transition-colors whitespace-nowrap shrink-0"
                 >
-                  <Scale className="w-3.5 h-3.5 text-emerald-700 dark:text-[#10B981]" />
-                  <span>BMI Meter</span>
+                  BMI Meter
                 </Link>
-              </div>
-
-              <div className="grid grid-cols-3 gap-4 pt-4 border-t border-[#D5DDD6] dark:border-[#1E2923] font-mono">
-                <div>
-                  <span className="text-xl sm:text-2xl font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
-                    34+
-                  </span>
-                  <span className="block text-[11px] text-[#58645C] dark:text-[#94A3B8]">
-                    MICRO-VERIFIED NUTRIENTS
-                  </span>
-                </div>
-                <div>
-                  <span className="text-xl sm:text-2xl font-bold text-emerald-700 dark:text-[#10B981] tabular-nums">
-                    1–120 yrs
-                  </span>
-                  <span className="block text-[11px] text-[#58645C] dark:text-[#94A3B8]">
-                    LIFESPAN DIET ATLAS
-                  </span>
-                </div>
-                <div>
-                  <span className="text-xl sm:text-2xl font-bold text-[#854D0E] dark:text-[#FACC15] tabular-nums">
-                    4 Streams
-                  </span>
-                  <span className="block text-[11px] text-[#58645C] dark:text-[#94A3B8]">
-                    WEARABLE TELEMETRY
-                  </span>
-                </div>
               </div>
             </div>
 
-            {/* Right 5 Columns: Live Quick-Calibrator Panel */}
-            <div className="lg:col-span-5 bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-5 sm:p-6 space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#1E2923]">
-                <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-[#854D0E] dark:text-[#FACC15]" />
-                  <h2 className="text-sm font-bold uppercase tracking-wide text-[#111814] dark:text-[#F8FAFC]">
-                    Quick Macro Calibrator
-                  </h2>
-                </div>
-                <span className="font-mono text-[11px] text-emerald-700 dark:text-[#10B981]">
-                  LIVE ENGINE
+            {/* Bottom 3-Cell Hairline KPI Strip */}
+            <dl className="grid grid-cols-3 gap-px bg-[var(--border-hairline)] border-t border-[var(--border-hairline)]">
+              <div className="bg-[var(--bg-surface)] p-5 sm:p-6">
+                <dt className="text-[12px] text-[var(--text-secondary)]">
+                  Verified nutrients
+                </dt>
+                <dd className="font-mono text-xl sm:text-2xl font-medium text-[var(--text-primary)] tabular-nums mt-1.5">
+                  34+
+                </dd>
+              </div>
+              <div className="bg-[var(--bg-surface)] p-5 sm:p-6">
+                <dt className="text-[12px] text-[var(--text-secondary)]">
+                  Lifespan atlas
+                </dt>
+                <dd className="font-mono text-xl sm:text-2xl font-medium text-[var(--text-primary)] tabular-nums mt-1.5">
+                  1–120 yrs
+                </dd>
+              </div>
+              <div className="bg-[var(--bg-surface)] p-5 sm:p-6">
+                <dt className="text-[12px] text-[var(--text-secondary)]">
+                  Wearable streams
+                </dt>
+                <dd className="font-mono text-xl sm:text-2xl font-medium text-[var(--accent-brand)] tabular-nums mt-1.5">
+                  {connectedWearables.length}/4 active
+                </dd>
+              </div>
+            </dl>
+          </div>
+
+          {/* Right 5 Columns: Live Quick Macro Calibrator */}
+          <aside
+            aria-label="Live macro calibrator"
+            className="bento-cell lg:col-span-5 flex flex-col justify-between"
+          >
+            {/* Target Readout */}
+            <div className="p-5 sm:p-7 border-b border-[var(--border-hairline)] bg-[var(--bg-canvas)]/55 flex items-end justify-between gap-4">
+              <div>
+                <p className="text-[12px] text-[var(--text-secondary)]">
+                  Daily calibrated target
+                </p>
+                <p className="font-mono text-3xl sm:text-[34px] font-medium leading-none text-[var(--text-primary)] tabular-nums mt-2">
+                  {calibratedMacros.kcal.toLocaleString()}
+                  <span className="text-[13px] font-normal text-[var(--text-secondary)] ml-1.5">
+                    kcal
+                  </span>
+                </p>
+              </div>
+              <p className="font-mono text-[12px] text-[var(--text-secondary)] tabular-nums text-right">
+                +{extraBurnKcal} kcal load
+              </p>
+            </div>
+
+            {/* Calibrator Controls */}
+            <div className="p-5 sm:p-7 space-y-6 flex-1">
+              {/* Training Goal */}
+              <div className="space-y-2">
+                <span className="block text-[12px] text-[var(--text-secondary)]">
+                  Training goal
                 </span>
+                <div
+                  role="radiogroup"
+                  aria-label="Training goal"
+                  onKeyDown={(e) => handleArrowCycle(e, GOALS, goal, setGoal)}
+                  className="bento-grid grid-cols-3"
+                >
+                  {GOALS.map((item) => {
+                    const active = goal === item.id;
+                    return (
+                      <button
+                        key={item.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setGoal(item.id)}
+                        className={`min-h-[40px] px-2 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-brand)] ${
+                          active
+                            ? "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] font-semibold"
+                            : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]/60"
+                        }`}
+                      >
+                        {item.label}
+                      </button>
+                    );
+                  })}
+                </div>
               </div>
 
-              {/* Goal Selector */}
-              <div className="space-y-1.5">
-                <span className="block font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8] uppercase">
-                  Training Objective
-                </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {(
-                    [
-                      { id: "lean_gain", label: "Lean Gain" },
-                      { id: "endurance", label: "Endurance" },
-                      { id: "fat_cut", label: "Fat Cut" },
-                    ] as const
-                  ).map((item) => (
-                    <button
-                      key={item.id}
-                      type="button"
-                      onClick={() => setGoal(item.id)}
-                      className={`py-2 px-2.5 rounded-sm font-mono text-xs font-bold border transition-colors cursor-pointer ${
-                        goal === item.id
-                          ? "bg-[#FACC15] text-[#090C0A] border-[#EAB308]"
-                          : "bg-[#F8FAF8] dark:bg-[#090C0A] text-[#37413B] dark:text-[#CBD5E1] border-[#D5DDD6] dark:border-[#1E2923]"
-                      }`}
-                    >
-                      {item.label}
-                    </button>
-                  ))}
-                </div>
-              </div>
-
-              {/* Weight & Height Inputs */}
-              <div className="grid grid-cols-2 gap-3">
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between font-mono text-[11px]">
+              {/* Weight & Height Sliders */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
                     <label
                       htmlFor="cal-weight"
-                      className="text-[#58645C] dark:text-[#94A3B8]"
+                      className="text-[12px] text-[var(--text-secondary)]"
                     >
-                      WEIGHT (KG)
+                      Weight
                     </label>
-                    <span className="font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
-                      {weightKg} kg
-                    </span>
+                    <div className="inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                      <button
+                        type="button"
+                        aria-label="Decrease weight by 1 kg"
+                        onClick={() => setWeightKg(weightKg - 1)}
+                        className="w-7 h-7 inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      >
+                        <Minus className="w-3 h-3" />
+                      </button>
+                      <span className="font-mono text-[12px] px-2 tabular-nums text-[var(--text-primary)] min-w-[50px] text-center">
+                        {weightKg} kg
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Increase weight by 1 kg"
+                        onClick={() => setWeightKg(weightKg + 1)}
+                        className="w-7 h-7 inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      >
+                        <Plus className="w-3 h-3" />
+                      </button>
+                    </div>
                   </div>
                   <input
                     id="cal-weight"
@@ -269,21 +301,39 @@ export default function HomePage() {
                     max={120}
                     value={weightKg}
                     onChange={(e) => setWeightKg(Number(e.target.value))}
-                    className="w-full accent-[#854D0E] dark:accent-[#FACC15] cursor-pointer"
+                    className="precision-slider"
                   />
                 </div>
 
-                <div className="space-y-1.5">
-                  <div className="flex items-center justify-between font-mono text-[11px]">
+                <div>
+                  <div className="flex items-center justify-between gap-2 mb-1">
                     <label
                       htmlFor="cal-height"
-                      className="text-[#58645C] dark:text-[#94A3B8]"
+                      className="text-[12px] text-[var(--text-secondary)]"
                     >
-                      HEIGHT (CM)
+                      Height
                     </label>
-                    <span className="font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
-                      {heightCm} cm
-                    </span>
+                    <div className="inline-flex items-center border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                      <button
+                        type="button"
+                        aria-label="Decrease height by 1 cm"
+                        onClick={() => setHeightCm(heightCm - 1)}
+                        className="w-7 h-7 inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      >
+                        <Minus className="w-3 h-3" />
+                      </button>
+                      <span className="font-mono text-[12px] px-2 tabular-nums text-[var(--text-primary)] min-w-[56px] text-center">
+                        {heightCm} cm
+                      </span>
+                      <button
+                        type="button"
+                        aria-label="Increase height by 1 cm"
+                        onClick={() => setHeightCm(heightCm + 1)}
+                        className="w-7 h-7 inline-flex items-center justify-center text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
+                      >
+                        <Plus className="w-3 h-3" />
+                      </button>
+                    </div>
                   </div>
                   <input
                     id="cal-height"
@@ -292,234 +342,281 @@ export default function HomePage() {
                     max={205}
                     value={heightCm}
                     onChange={(e) => setHeightCm(Number(e.target.value))}
-                    className="w-full accent-[#854D0E] dark:accent-[#FACC15] cursor-pointer"
+                    className="precision-slider"
                   />
                 </div>
               </div>
 
-              {/* Activity Tier */}
-              <div className="space-y-1.5">
-                <span className="block font-mono text-[11px] text-[#58645C] dark:text-[#94A3B8] uppercase">
-                  Weekly Volume Tier
+              {/* Volume Tier */}
+              <div className="space-y-2">
+                <span className="block text-[12px] text-[var(--text-secondary)]">
+                  Weekly volume
                 </span>
-                <div className="grid grid-cols-3 gap-2">
-                  {(
-                    [
-                      { id: "moderate", label: "Moderate" },
-                      { id: "high_volume", label: "High Vol" },
-                      { id: "two_a_day", label: "Two-a-Day" },
-                    ] as const
-                  ).map((tier) => (
-                    <button
-                      key={tier.id}
-                      type="button"
-                      onClick={() => setActivity(tier.id)}
-                      className={`py-2 px-2 rounded-sm font-mono text-xs font-bold border transition-colors cursor-pointer ${
-                        activity === tier.id
-                          ? "bg-emerald-700 dark:bg-[#10B981] text-white dark:text-[#090C0A] border-emerald-700 dark:border-[#10B981]"
-                          : "bg-[#F8FAF8] dark:bg-[#090C0A] text-[#37413B] dark:text-[#CBD5E1] border-[#D5DDD6] dark:border-[#1E2923]"
-                      }`}
-                    >
-                      {tier.label}
-                    </button>
-                  ))}
+                <div
+                  role="radiogroup"
+                  aria-label="Weekly volume"
+                  onKeyDown={(e) => handleArrowCycle(e, VOLUMES, activity, setActivity)}
+                  className="bento-grid grid-cols-3"
+                >
+                  {VOLUMES.map((tier) => {
+                    const active = activity === tier.id;
+                    return (
+                      <button
+                        key={tier.id}
+                        type="button"
+                        role="radio"
+                        aria-checked={active}
+                        onClick={() => setActivity(tier.id)}
+                        className={`min-h-[40px] px-2 text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-[var(--accent-brand)] ${
+                          active
+                            ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                            : "bg-[var(--bg-surface)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]/60"
+                        }`}
+                      >
+                        {tier.label}
+                      </button>
+                    );
+                  })}
                 </div>
               </div>
 
-              {/* Output Readout */}
-              <div className="bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-4 space-y-3">
-                <div className="flex items-baseline justify-between font-mono">
-                  <span className="text-xs text-[#58645C] dark:text-[#94A3B8] flex items-center gap-1.5">
-                    <Flame className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#FACC15]" />
-                    DAILY CALORIE TARGET
-                  </span>
-                  <span className="text-2xl font-bold text-[#111814] dark:text-[#F8FAFC] tabular-nums">
-                    {calibratedMacros.kcal.toLocaleString()} kcal
-                  </span>
-                </div>
-
-                <div className="grid grid-cols-4 gap-2 pt-2.5 border-t border-[#D5DDD6] dark:border-[#1E2923] font-mono">
+              {/* Clean 4-Column Macro Readout */}
+              <div className="pt-5 border-t border-[var(--border-hairline)] space-y-3">
+                <div className="grid grid-cols-4 gap-3 font-mono">
                   <div>
-                    <span className="text-[10px] text-emerald-700 dark:text-[#10B981] block">
-                      PROTEIN
+                    <span className="text-[11px] text-[var(--accent-brand)] block">
+                      Protein
                     </span>
-                    <span className="text-sm font-bold tabular-nums">
+                    <span className="text-[15px] font-medium tabular-nums text-[var(--text-primary)]">
                       {calibratedMacros.proteinG}g
                     </span>
+                    <span className="block text-[11px] text-[var(--text-secondary)] tabular-nums">
+                      {proteinPct}%
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#854D0E] dark:text-[#FACC15] block">
-                      CARBS
+                    <span className="text-[11px] text-[var(--text-secondary)] block">
+                      Carbs
                     </span>
-                    <span className="text-sm font-bold tabular-nums">
+                    <span className="text-[15px] font-medium tabular-nums text-[var(--text-primary)]">
                       {calibratedMacros.carbsG}g
                     </span>
+                    <span className="block text-[11px] text-[var(--text-secondary)] tabular-nums">
+                      {carbsPct}%
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-[#58645C] dark:text-[#94A3B8] block">
-                      FATS
+                    <span className="text-[11px] text-[var(--text-secondary)] block">
+                      Fats
                     </span>
-                    <span className="text-sm font-bold tabular-nums">
+                    <span className="text-[15px] font-medium tabular-nums text-[var(--text-primary)]">
                       {calibratedMacros.fatsG}g
                     </span>
+                    <span className="block text-[11px] text-[var(--text-secondary)] tabular-nums">
+                      {fatsPct}%
+                    </span>
                   </div>
                   <div>
-                    <span className="text-[10px] text-sky-600 dark:text-[#38BDF8] block">
-                      WATER
+                    <span className="text-[11px] text-[var(--text-secondary)] block">
+                      Water
                     </span>
-                    <span className="text-sm font-bold tabular-nums">
+                    <span className="text-[15px] font-medium tabular-nums text-[var(--text-primary)]">
                       {calibratedMacros.hydrationL}L
+                    </span>
+                    <span className="block text-[11px] text-[var(--text-secondary)]">
+                      daily
                     </span>
                   </div>
                 </div>
-              </div>
 
+                <div className="w-full h-1 flex bg-[var(--bg-subtle)]" aria-hidden="true">
+                  <div
+                    className="h-full bg-[var(--accent-brand)] transition-all duration-200"
+                    style={{ width: `${proteinPct}%` }}
+                  />
+                  <div
+                    className="h-full bg-[var(--text-primary)] transition-all duration-200"
+                    style={{ width: `${carbsPct}%` }}
+                  />
+                  <div
+                    className="h-full bg-[var(--text-secondary)]/55 transition-all duration-200"
+                    style={{ width: `${fatsPct}%` }}
+                  />
+                </div>
+              </div>
+            </div>
+
+            {/* Footer Action Row */}
+            <div className="px-5 sm:px-7 py-3.5 border-t border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-2 text-[12px]">
               <button
                 type="button"
                 onClick={() => setIsGuidedOpen(true)}
-                className="w-full py-2.5 px-4 bg-[#EDF1ED] dark:bg-[#090C0A] hover:bg-[#E2E8E3] dark:hover:bg-[#19221C] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm text-xs font-mono font-semibold text-[#111814] dark:text-[#F8FAFC] flex items-center justify-center gap-2 transition-colors cursor-pointer"
+                className="text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer underline underline-offset-4 decoration-[var(--border-hairline)]"
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#FACC15]" />
-                <span>Launch 5-Min Parasympathetic Reset</span>
+                5-minute recovery reset
+              </button>
+              <button
+                type="button"
+                onClick={handleJumpToMealBox}
+                className="font-medium text-[var(--accent-brand)] hover:underline underline-offset-4 cursor-pointer"
+              >
+                Jump to meal box
               </button>
             </div>
-          </div>
+          </aside>
         </section>
 
-        {/* SECTION 2: Biometric Sync & Meal Box Studio */}
-        <BiometricFuelStudio
-          calibratedMacros={calibratedMacros}
-          connectedWearables={connectedWearables}
-          onToggleWearable={handleToggleWearable}
-          onOpenDashboard={() => setShowDashboard(true)}
-        />
+        {/* SECTION 2: Wearable Sync & Meal Box Studio */}
+        <BiometricFuelStudio onOpenDashboard={() => setShowDashboard(true)} />
 
-        {/* SECTION 3–7: Comparison Matrix, 2x2 Telemetry Grid, and Coaches */}
+        {/* SECTION 3–5: Benchmark Table, 2x2 Telemetry Bento, Coaches */}
         <BiometricTelemetryGrid
-          weightKg={weightKg}
-          calibratedMacros={calibratedMacros}
           onBookCoach={(coach: PrecisionCoach) => setSelectedCoach(coach)}
         />
 
-        {/* SECTION 8: Weekly Protocol & Mandi Briefing Capture */}
+        {/* SECTION 6: Weekly Briefing Lead Capture */}
         <section
           aria-labelledby="briefing-heading"
-          className="max-w-7xl mx-auto px-4 sm:px-6 py-16 border-b border-[#D5DDD6] dark:border-[#1E2923]"
+          className="bento-grid grid-cols-1 lg:grid-cols-12"
         >
-          <div className="bg-white dark:bg-[#111613] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm p-6 sm:p-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
-            <div className="space-y-2 max-w-xl">
-              <p className="font-mono text-xs tracking-wider uppercase text-emerald-700 dark:text-[#10B981]">
-                [SYS.06 // WEEKLY ATHLETIC BRIEFING]
-              </p>
-              <h2
-                id="briefing-heading"
-                className="text-2xl sm:text-3xl font-bold tracking-tight text-[#111814] dark:text-[#F8FAFC]"
-              >
-                Receive Sunday Mandi Fuel &amp; Macro Protocols
-              </h2>
-              <p className="text-sm text-[#37413B] dark:text-[#CBD5E1] leading-relaxed">
-                Get seasonal whole-food Indian protein swaps, marathon gut
-                periodization guides, and weekly grocery budget sheets. Zero spam.
-              </p>
-            </div>
+          <div className="bento-cell lg:col-span-7 p-5 sm:p-7 lg:p-9 space-y-2.5">
+            <p className="text-[12px] text-[var(--text-secondary)]">
+              Weekly briefing
+            </p>
+            <h2
+              id="briefing-heading"
+              className="font-heading text-2xl sm:text-[28px] font-semibold text-[var(--text-primary)]"
+            >
+              Sunday mandi fuel and macro protocols
+            </h2>
+            <p className="text-[14px] sm:text-[15px] text-[var(--text-secondary)] max-w-xl leading-relaxed">
+              Seasonal whole-food Indian protein swaps, endurance gut planning,
+              and printable weekly grocery budget sheets.
+            </p>
+          </div>
 
-            <div className="w-full lg:w-auto lg:min-w-[380px]">
-              {briefingSubmitted ? (
-                <div className="p-4 bg-emerald-50 dark:bg-[#141E18] border border-emerald-600/40 dark:border-[#10B981]/50 rounded-sm flex items-center gap-3 text-xs font-mono text-emerald-800 dark:text-[#10B981]">
-                  <CheckCircle2 className="w-5 h-5 shrink-0" />
-                  <span>
-                    Briefing confirmed. Your first Sunday protocol will arrive
-                    shortly.
-                  </span>
-                </div>
-              ) : (
-                <form
-                  onSubmit={handleBriefingSubmit}
-                  className="flex flex-col sm:flex-row gap-2.5"
-                >
-                  <div className="relative flex-1">
-                    <Mail className="w-4 h-4 text-[#58645C] dark:text-[#94A3B8] absolute left-3.5 top-1/2 -translate-y-1/2" />
-                    <input
-                      type="email"
-                      required
-                      value={briefingEmail}
-                      onChange={(e) => setBriefingEmail(e.target.value)}
-                      placeholder="athlete@domain.com"
-                      aria-label="Email address for weekly protocol"
-                      className="w-full pl-10 pr-3.5 py-3 bg-[#F8FAF8] dark:bg-[#090C0A] border border-[#D5DDD6] dark:border-[#1E2923] rounded-sm text-sm text-[#111814] dark:text-[#F8FAFC] placeholder:text-[#58645C] dark:placeholder:text-[#64748B] focus:outline-none focus:border-[#854D0E] dark:focus:border-[#FACC15]"
-                    />
-                  </div>
+          <div className="bento-cell lg:col-span-5 p-5 sm:p-7 lg:p-9 flex flex-col justify-center gap-3">
+            {briefingSubmitted ? (
+              <div
+                role="status"
+                className="p-4 border border-[var(--accent-brand-border)] bg-[var(--accent-brand-subtle)] text-[13px] font-medium text-[var(--accent-brand)]"
+              >
+                Confirmed. Your first Sunday protocol will arrive shortly.
+              </div>
+            ) : (
+              <form onSubmit={handleBriefingSubmit} noValidate className="space-y-2.5">
+                <div className="flex flex-col sm:flex-row gap-px bg-[var(--border-hairline)] border border-[var(--border-hairline)]">
+                  <input
+                    type="email"
+                    required
+                    value={briefingEmail}
+                    onChange={(e) => {
+                      setBriefingEmail(e.target.value);
+                      if (briefingError) setBriefingError("");
+                    }}
+                    placeholder="athlete@domain.com"
+                    aria-label="Email address for weekly protocol"
+                    aria-invalid={Boolean(briefingError)}
+                    className="flex-1 h-11 px-4 bg-[var(--bg-surface)] text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] rounded-none focus:outline-none focus:ring-2 focus:ring-inset focus:ring-[var(--accent-brand)]"
+                  />
                   <button
                     type="submit"
-                    className="px-5 py-3 bg-[#FACC15] hover:bg-[#EAB308] text-[#090C0A] rounded-sm text-xs font-bold tracking-wide transition-colors cursor-pointer whitespace-nowrap"
+                    className="h-11 px-5 bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] rounded-none text-[13px] font-medium transition-colors cursor-pointer whitespace-nowrap shrink-0"
                   >
-                    Send Briefing →
+                    Subscribe
                   </button>
-                </form>
-              )}
-              <div className="flex items-center gap-2 mt-2.5 text-[11px] font-mono text-[#58645C] dark:text-[#94A3B8]">
-                <ShieldCheck className="w-3.5 h-3.5 text-emerald-700 dark:text-[#10B981]" />
-                <span>Private · Unsubscribe in 1 click</span>
-              </div>
-            </div>
+                </div>
+                {briefingError && (
+                  <p role="alert" className="text-[12px] text-[var(--accent-brand)]">
+                    {briefingError}
+                  </p>
+                )}
+              </form>
+            )}
+            <p className="text-[12px] text-[var(--text-secondary)]">
+              Private · No promotional noise · Unsubscribe in one click
+            </p>
           </div>
         </section>
       </main>
 
-      {/* Footer with consistent UchitatvamLogo */}
-      <footer className="bg-[#EDF1ED] dark:bg-[#090C0A] py-12 text-[#37413B] dark:text-[#94A3B8]">
-        <div className="max-w-7xl mx-auto px-4 sm:px-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-6">
-          <div className="space-y-3">
-            <UchitatvamLogo size="md" variant="dark" subtext="Precision Fuel" />
-            <p className="text-xs max-w-md leading-relaxed">
-              Precision Indian athletic nutrition, lifespan diet charts, and
-              personal/family/batch grocery budget planning.
-            </p>
+      {/* Quiet Bento Footer */}
+      <footer className="border-t border-[var(--border-hairline)] bg-[var(--bg-surface)] text-[var(--text-secondary)] mt-6">
+        <div className="max-w-[1360px] mx-auto px-4 sm:px-6 lg:px-8 py-10">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8 pb-8 border-b border-[var(--border-hairline)]">
+            <div className="lg:col-span-2 space-y-3">
+              <UchitatvamLogo size="md" variant="dark" subtext="Precision Fuel" />
+              <p className="text-[13px] max-w-md leading-relaxed">
+                Calm, structured Indian athletic nutrition synced to wearable
+                biometrics, lifespan diet guides, and daily grocery budgets.
+              </p>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="text-[12px] font-medium text-[var(--text-primary)]">
+                Nutrition tools
+              </h3>
+              <ul className="space-y-1.5 text-[13px]">
+                <li>
+                  <Link href="/balanced-diet" className="hover:text-[var(--text-primary)] transition-colors">
+                    Balanced Diet
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/budget-planner" className="hover:text-[var(--text-primary)] transition-colors">
+                    Budget Planner
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/bmi-meter" className="hover:text-[var(--text-primary)] transition-colors">
+                    BMI Meter
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/weight-guide" className="hover:text-[var(--text-primary)] transition-colors">
+                    Weight Guide
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/ideal-ages" className="hover:text-[var(--text-primary)] transition-colors">
+                    Ideal Ages
+                  </Link>
+                </li>
+              </ul>
+            </div>
+
+            <div className="space-y-2.5">
+              <h3 className="text-[12px] font-medium text-[var(--text-primary)]">
+                Account &amp; policies
+              </h3>
+              <ul className="space-y-1.5 text-[13px]">
+                <li>
+                  <Link href="/dashboard" className="hover:text-[var(--text-primary)] transition-colors">
+                    Athlete Dashboard
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/budget-planner/personal" className="hover:text-[var(--text-primary)] transition-colors">
+                    Personal Budget
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/privacy" className="hover:text-[var(--text-primary)] transition-colors">
+                    Privacy
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/terms" className="hover:text-[var(--text-primary)] transition-colors">
+                    Terms
+                  </Link>
+                </li>
+              </ul>
+            </div>
           </div>
 
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs font-mono">
-            <Link
-              href="/balanced-diet"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              Balanced Diet
-            </Link>
-            <Link
-              href="/budget-planner"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              Budget Planner
-            </Link>
-            <Link
-              href="/bmi-meter"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              BMI Meter
-            </Link>
-            <Link
-              href="/weight-guide"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              Weight Guide
-            </Link>
-            <Link
-              href="/ideal-ages"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              Ideal Ages
-            </Link>
-            <Link
-              href="/privacy"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              Privacy
-            </Link>
-            <Link
-              href="/terms"
-              className="hover:text-[#111814] dark:hover:text-[#FACC15] transition-colors"
-            >
-              Terms
-            </Link>
+          <div className="pt-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-2 text-[12px]">
+            <span>© 2026 Uchitatvam</span>
+            <span className="font-mono">uchitatvam.vercel.app</span>
           </div>
         </div>
       </footer>
@@ -541,5 +638,13 @@ export default function HomePage() {
         onClose={() => setIsGuidedOpen(false)}
       />
     </div>
+  );
+}
+
+export default function HomePage() {
+  return (
+    <FuelTelemetryProvider>
+      <UchitatvamHomeContent />
+    </FuelTelemetryProvider>
   );
 }

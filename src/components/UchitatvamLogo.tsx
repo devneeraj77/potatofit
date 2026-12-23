@@ -44,13 +44,13 @@ export default function PotatoFitLogo({
     variant === "pure-white"
       ? "text-white"
       : variant === "light"
-      ? "text-[#121815] dark:text-[#CBD2C7]"
-      : "text-[#121815] dark:text-white";
+      ? "text-[var(--text-primary)]"
+      : "text-[var(--text-primary)]";
 
   const subtextColor =
     variant === "pure-white"
       ? "text-white/80"
-      : "text-[#7A5A00] dark:text-[#f7fe72]";
+      : "text-[var(--accent-brand)]";
 
   return (
     <div className={`flex items-center gap-2.5 select-none whitespace-nowrap shrink-0 ${className}`}>

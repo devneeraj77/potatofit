@@ -29,9 +29,9 @@ export function ThemeToggleGlide({ className = "", size = "sm" }: ThemeToggleGli
     { id: "light", label: "Light", icon: Sun },
   ] as const;
 
-  const currentTheme = isClient ? (theme || "dark") : "dark";
+  const currentTheme = isClient ? (theme || "light") : "light";
   const activeIndex = options.findIndex((opt) => opt.id === currentTheme);
-  const safeIndex = activeIndex >= 0 ? activeIndex : 1;
+  const safeIndex = activeIndex >= 0 ? activeIndex : 2;
 
   // Direct and deterministic theme switch handler
   const handleSelect = (selectedTheme: "system" | "dark" | "light") => {
@@ -71,16 +71,15 @@ export function ThemeToggleGlide({ className = "", size = "sm" }: ThemeToggleGli
     <div
       role="radiogroup"
       aria-label="Theme mode selector"
-      className={`relative inline-grid grid-cols-3 items-center p-1 rounded-full bg-[#EAEFEA] dark:bg-[#121815] border border-[#757761]/35 shadow-inner select-none transition-colors ${
+      className={`relative inline-grid grid-cols-3 items-center p-0.5 rounded-[2px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] select-none transition-colors ${
         size === "sm" ? "w-52 sm:w-60 h-8" : "w-60 sm:w-68 h-9"
       } ${className}`}
     >
-      {/* Smooth Sliding Glide Pill Indicator with Brand Theme Colors */}
       <div
-        className="absolute top-1 bottom-1 rounded-full bg-[#121815] dark:bg-gradient-to-r dark:from-[#f7fe72] dark:to-[#f4e76e] shadow-md transition-transform duration-300 ease-out pointer-events-none"
+        className="absolute top-0.5 bottom-0.5 rounded-[1px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] transition-transform duration-200 ease-out pointer-events-none"
         style={{
-          width: "calc(33.333% - 2.66px)",
-          left: "1.33px",
+          width: "calc(33.333% - 1.33px)",
+          left: "2px",
           transform: `translateX(${safeIndex * 100}%)`,
         }}
       />
@@ -98,14 +97,14 @@ export function ThemeToggleGlide({ className = "", size = "sm" }: ThemeToggleGli
             aria-label={`${opt.label} theme`}
             title={`Switch to ${opt.label} theme`}
             onClick={() => handleSelect(opt.id)}
-            className={`relative z-10 flex items-center justify-center gap-1.5 rounded-full font-bold transition-all cursor-pointer ${
+            className={`relative z-10 flex items-center justify-center gap-1.5 rounded-[1px] font-medium transition-colors cursor-pointer ${
               isActive
-                ? "text-white dark:text-[#0B0E0C] font-black drop-shadow-xs"
-                : "text-[#505445] hover:text-[#121815] dark:text-[#CBD2C7] dark:hover:text-[#f7fe72]"
-            } ${size === "sm" ? "text-[11px] h-6" : "text-xs h-7"}`}
+                ? "text-[var(--text-primary)] font-semibold"
+                : "text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            } ${size === "sm" ? "text-[11px] h-7" : "text-xs h-8"}`}
           >
-            <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-white dark:text-[#0B0E0C]" : ""}`} />
-            <span className="font-mono text-[10px] uppercase tracking-wider">
+            <Icon className={`w-3.5 h-3.5 shrink-0 ${isActive ? "text-[var(--accent-brand)]" : ""}`} />
+            <span className="font-mono text-[10px] tracking-wide">
               {opt.label}
             </span>
           </button>
@@ -127,7 +126,7 @@ export function ThemeToggleQuick({
 
   const isDark = isClient
     ? (resolvedTheme ?? theme) === "dark"
-    : true;
+    : false;
 
   const toggle = () => {
     const nextTheme = isDark ? "light" : "dark";
@@ -158,19 +157,19 @@ export function ThemeToggleQuick({
       onClick={toggle}
       aria-label={isDark ? "Switch to light mode" : "Switch to dark mode"}
       title={isDark ? "Switch to light mode" : "Switch to dark mode"}
-      className={`inline-flex items-center justify-center gap-1.5 rounded-xl border transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#FACC15] ${
-        showLabel ? "px-3 py-2 text-xs font-semibold" : "p-2"
-      } bg-[#EDF1ED] hover:bg-[#E2E8E2] border-[#C9D3CB] text-[#111814] dark:bg-[#121815] dark:hover:bg-[#19221C] dark:border-[#757761]/35 dark:text-[#f7fe72] ${className}`}
+      className={`inline-flex items-center justify-center gap-1.5 rounded-none border transition-colors cursor-pointer whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] ${
+        showLabel ? "px-3 py-2 text-xs font-medium min-h-[38px]" : "w-9 h-9"
+      } bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-primary)] ${className}`}
     >
       {isDark ? (
         <>
-          <Sun className="w-4 h-4 shrink-0" />
-          {showLabel && <span>Light Mode</span>}
+          <Sun className="w-4 h-4 shrink-0 text-[var(--accent-brand)]" />
+          {showLabel && <span>Light</span>}
         </>
       ) : (
         <>
-          <Moon className="w-4 h-4 shrink-0" />
-          {showLabel && <span>Dark Mode</span>}
+          <Moon className="w-4 h-4 shrink-0 text-[var(--text-primary)]" />
+          {showLabel && <span>Dark</span>}
         </>
       )}
     </button>

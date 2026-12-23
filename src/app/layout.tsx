@@ -1,5 +1,5 @@
 import type { Metadata, Viewport } from "next";
-import { Bricolage_Grotesque, DM_Sans, JetBrains_Mono } from "next/font/google";
+import { Plus_Jakarta_Sans, DM_Sans, JetBrains_Mono } from "next/font/google";
 import "./globals.css";
 import AuthProvider from "@/components/AuthProvider";
 import { ThemeProvider } from "@/components/ThemeProvider";
@@ -8,34 +8,40 @@ import { OfflineIndicator } from "@/components/PWAInstallButton";
 import MobileNotificationPermissionDialog from "@/components/MobileNotificationPermissionDialog";
 import CookieConsentBanner from "@/components/CookieConsentBanner";
 
-const bricolageGrotesque = Bricolage_Grotesque({
-  variable: "--font-bricolage",
+const plusJakartaSans = Plus_Jakarta_Sans({
+  variable: "--font-plus-jakarta",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700", "800"],
   display: "swap",
 });
 
 const dmSans = DM_Sans({
   variable: "--font-dm-sans",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 const jetbrainsMono = JetBrains_Mono({
   variable: "--font-jetbrains-mono",
   subsets: ["latin"],
+  weight: ["400", "500", "600", "700"],
   display: "swap",
 });
 
 export const viewport: Viewport = {
-  themeColor: "#090C0A",
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: "#F5F4F1" },
+    { media: "(prefers-color-scheme: dark)", color: "#151412" },
+  ],
   width: "device-width",
   initialScale: 1,
 };
 
 export const metadata: Metadata = {
-  title: "Uchitatvam // Precision Athletic Fuel & Biometrics",
+  title: "Uchitatvam — Precision Indian Athletic Fuel & Biometrics",
   description:
-    "From Couch Uchit to Global Apex. Precision Indian athletic nutrition synced to your wearable biometrics, regional mandi meal boxes, and daily longevity habits.",
+    "Precision Indian athletic nutrition synced to your wearable biometrics, regional mandi meal boxes, lifespan diet atlas, and daily nutrition budgets.",
   appleWebApp: {
     capable: true,
     statusBarStyle: "default",
@@ -67,9 +73,9 @@ export const metadata: Metadata = {
   },
   manifest: "/site.webmanifest",
   openGraph: {
-    title: "Uchitatvam // Precision Athletic Fuel & Biometrics",
+    title: "Uchitatvam — Precision Indian Athletic Fuel & Biometrics",
     description:
-      "From Couch Uchit to Global Apex. Precision Indian athletic nutrition synced to your wearable biometrics, regional mandi meal boxes, and daily longevity habits.",
+      "Precision Indian athletic nutrition synced to your wearable biometrics, regional mandi meal boxes, lifespan diet atlas, and daily nutrition budgets.",
   },
 };
 
@@ -82,7 +88,7 @@ export default function RootLayout({
     <html
       lang="en"
       suppressHydrationWarning
-      className={`${bricolageGrotesque.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
+      className={`${plusJakartaSans.variable} ${dmSans.variable} ${jetbrainsMono.variable} h-full antialiased`}
     >
       <head>
         <link rel="icon" href="/favicon.ico" sizes="any" />
@@ -92,10 +98,10 @@ export default function RootLayout({
         <link rel="manifest" href="/site.webmanifest" />
         <StructuredData />
       </head>
-      <body className="min-h-full flex flex-col bg-[#F5F7F5] dark:bg-[#090C0A] text-[#111814] dark:text-[#F8FAFC] transition-colors">
+      <body className="min-h-full flex flex-col bg-[var(--bg-canvas)] text-[var(--text-primary)] transition-colors">
         <ThemeProvider
           attribute="class"
-          defaultTheme="dark"
+          defaultTheme="light"
           enableSystem={true}
           disableTransitionOnChange={false}
         >
