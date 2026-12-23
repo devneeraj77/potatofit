@@ -33,7 +33,7 @@ export interface ArenaToast {
   userNewRank?: number;
   actionLabel?: string;
   actionType?: "open_tiers" | "retake_rank" | "claim_perk";
-  duration?: number; // ms, default 6500
+  duration?: number;
 }
 
 interface ArenaToastContextValue {
@@ -85,17 +85,15 @@ export function ArenaToastProvider({
   const [isHistoryOpen, setIsHistoryOpen] = useState(false);
   const [hasShownInitialProximity, setHasShownInitialProximity] = useState(false);
 
-  // Add a toast
   const addToast = useCallback((toastData: Omit<ArenaToast, "id" | "timestamp">) => {
     const id = `toast_${Date.now()}_${Math.random().toString(36).substring(2, 7)}`;
     const timestamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
     const newToast: ArenaToast = { ...toastData, id, timestamp };
 
-    setToasts((prev) => [newToast, ...prev.slice(0, 3)]); // Keep up to 4 active onscreen
-    setHistory((prev) => [newToast, ...prev.slice(0, 19)]); // Store 20 in notification drawer
+    setToasts((prev) => [newToast, ...prev.slice(0, 3)]);
+    setHistory((prev) => [newToast, ...prev.slice(0, 19)]);
     setUnreadCount((prev) => prev + 1);
 
-    // Subtle audio/haptic feedback
     if (typeof window !== "undefined" && "vibrate" in navigator) {
       try {
         navigator.vibrate(50);
@@ -105,7 +103,6 @@ export function ArenaToastProvider({
     }
   }, []);
 
-  // Remove toast
   const removeToast = useCallback((id: string) => {
     setToasts((prev) => prev.filter((t) => t.id !== id));
   }, []);
@@ -115,7 +112,6 @@ export function ArenaToastProvider({
     setUnreadCount(0);
   }, []);
 
-  // Simulation: Rival overtakes David Kim in the leaderboard
   const simulateRivalOvertake = useCallback(() => {
     const rivals = [
       { name: "Kabir Mehta", handle: "@kabir_lift", location: "Greater Kailash", volume: "3,800kg" },
@@ -131,8 +127,8 @@ export function ArenaToastProvider({
 
     addToast({
       type: "rank_surpassed",
-      title: "Rival Passed You on the Leaderboard!",
-      message: `${rival.name} just logged a massive session (+180 XP) and claimed Rank #${userRank}. You dropped to #${droppedRank}!`,
+      title: "Rival passed you on the leaderboard",
+      message: `${rival.name} logged a session (+180 XP) and claimed Rank #${userRank}. You moved to #${droppedRank}.`,
       rivalName: rival.name,
       rivalRank: userRank,
       userOldRank: userRank,
@@ -143,15 +139,13 @@ export function ArenaToastProvider({
     });
   }, [addToast, onUserRankDrop, userRank]);
 
-  // Simulation: Proximity to next tier milestone
   const simulateTierProximity = useCallback(() => {
-    // Distance to Emerald Titan (10,000 XP)
     const xpLeft = Math.max(80, 10000 - userXp);
 
     addToast({
       type: "tier_proximity",
-      title: "Approaching Emerald Titan Tier!",
-      message: `You are only ${xpLeft.toLocaleString()} XP away from unlocking Emerald Titan! Next perk: ₹500 Organic Farm Direct credit & Emerald Halo.`,
+      title: "Approaching Emerald Titan Tier",
+      message: `You are ${xpLeft.toLocaleString()} XP away from unlocking Emerald Titan. Next perk: ₹500 Organic Farm Direct credit.`,
       tierId: "emerald",
       targetTierName: "Emerald Titan",
       xpRemaining: xpLeft,
@@ -161,12 +155,11 @@ export function ArenaToastProvider({
     });
   }, [addToast, userXp]);
 
-  // Simulation: Unlocking new tier
   const simulateTierUnlocked = useCallback(() => {
     addToast({
       type: "tier_unlocked",
-      title: "🎉 New Reward Tier Unlocked!",
-      message: "Congratulations! You have officially breached the qualification threshold for Emerald Titan. Your digital voucher is ready to claim.",
+      title: "New Reward Tier Unlocked",
+      message: "You reached the qualification threshold for Emerald Titan. Your digital voucher is ready to claim.",
       tierId: "emerald",
       targetTierName: "Emerald Titan",
       actionLabel: "Claim Digital Voucher",
@@ -176,16 +169,14 @@ export function ArenaToastProvider({
     fireBadgeEquipGlint();
   }, [addToast]);
 
-  // Gentle initial proximity check on mount (after 3.5s delay so page loads gracefully)
   useEffect(() => {
     if (hasShownInitialProximity) return;
     const timer = setTimeout(() => {
-      // If user is within 1,600 XP of 10,000 XP milestone
       if (userXp >= 8000 && userXp < 10000) {
         addToast({
           type: "tier_proximity",
-          title: "Tier Milestone Within Reach",
-          message: `You're within ${(10000 - userXp).toLocaleString()} XP of Emerald Titan. Keep up your Kirana meal logs & compound sets!`,
+          title: "Tier milestone within reach",
+          message: `You are within ${(10000 - userXp).toLocaleString()} XP of Emerald Titan. Keep up your meal logs and compound sets.`,
           tierId: "emerald",
           targetTierName: "Emerald Titan",
           xpRemaining: 10000 - userXp,
@@ -200,7 +191,6 @@ export function ArenaToastProvider({
     return () => clearTimeout(timer);
   }, [addToast, hasShownInitialProximity, userXp]);
 
-  // Handler for toast action click
   const handleAction = (toast: ArenaToast) => {
     removeToast(toast.id);
     if (toast.actionType === "open_tiers" || toast.actionType === "claim_perk") {
@@ -235,7 +225,7 @@ export function ArenaToastProvider({
       <aside
         aria-label="Arena Notifications"
         aria-live="polite"
-        className="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-3 w-[calc(100vw-1.5rem)] sm:w-[420px] max-w-full pointer-events-none"
+        className="fixed top-20 right-3 sm:right-6 z-50 flex flex-col gap-2.5 w-[calc(100vw-1.5rem)] sm:w-[390px] max-w-full pointer-events-none"
       >
         {toasts.map((toast) => (
           <ToastCard
@@ -264,9 +254,6 @@ export function ArenaToastProvider({
   );
 }
 
-// -------------------------------------------------------------
-// Individual Interactive Toast Card
-// -------------------------------------------------------------
 interface ToastCardProps {
   toast: ArenaToast;
   onDismiss: () => void;
@@ -278,14 +265,12 @@ function ToastCard({ toast, onDismiss, onAction }: ToastCardProps) {
   const [isPaused, setIsPaused] = useState(false);
   const duration = toast.duration || 6500;
 
-  // Trigger onDismiss cleanly in an effect when progress reaches 0
   useEffect(() => {
     if (progress <= 0) {
       onDismiss();
     }
   }, [progress, onDismiss]);
 
-  // Progress countdown interval
   useEffect(() => {
     if (isPaused) return;
     const interval = 50;
@@ -306,105 +291,89 @@ function ToastCard({ toast, onDismiss, onAction }: ToastCardProps) {
     <article
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
-      className={`pointer-events-auto relative w-full rounded-2xl sm:rounded-3xl p-4 sm:p-5 shadow-2xl transition-all duration-300 animate-in slide-in-from-top-4 sm:slide-in-from-right-4 overflow-hidden border backdrop-blur-xl ${
+      className={`pointer-events-auto relative w-full rounded-none p-4 sm:p-5 bg-[var(--bg-surface)] text-[var(--text-primary)] border overflow-hidden transition-colors ${
         isRival
-          ? "bg-gradient-to-br from-[#1C0F0A] via-[#140B07] to-[#0A0503] border-amber-500/40 text-amber-50"
-          : isTierUnlock
-          ? "bg-gradient-to-br from-[#18201A] via-[#141A16] to-[#121815] border-[#f7fe72]/50 text-white"
-          : "bg-gradient-to-br from-[#121815] via-[#0B0E0C] to-[#121815] border-[#757761]/40 text-[#E2E7DE]"
+          ? "border-[var(--accent-brand-border)]"
+          : "border-[var(--border-hairline)]"
       }`}
     >
-      {/* Subtle ambient light sweep */}
-      <div
-        className={`absolute -top-12 -right-12 w-36 h-36 rounded-full blur-2xl pointer-events-none opacity-40 ${
-          isRival ? "bg-amber-500" : isTierUnlock ? "bg-[#f4e76e]" : "bg-[#f7fe72]"
-        }`}
-      />
-
-      <div className="relative z-10 flex items-start justify-between gap-3">
+      <div className="flex items-start justify-between gap-3">
         {/* Left Icon Badge */}
         <div className="shrink-0 pt-0.5">
           {isRival ? (
-            <div className="w-10 h-10 rounded-2xl bg-amber-500/20 text-amber-400 border border-amber-500/40 flex items-center justify-center shadow-inner">
-              <AlertTriangle className="w-5 h-5 text-amber-400 animate-bounce" />
+            <div className="w-9 h-9 rounded-[2px] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)] flex items-center justify-center">
+              <AlertTriangle className="w-4 h-4" />
             </div>
           ) : isTierUnlock ? (
-            <CanvasBadge tier="emerald" emblem="trophy" size={42} interactive={false} />
+            <CanvasBadge tier="emerald" emblem="trophy" size={38} interactive={false} />
           ) : isTierProximity && toast.tierId ? (
-            <CanvasBadge tier={toast.tierId} emblem="shield" size={42} interactive={false} />
+            <CanvasBadge tier={toast.tierId} emblem="shield" size={38} interactive={false} />
           ) : (
-            <div className="w-10 h-10 rounded-2xl bg-[#757761]/20 text-[#f7fe72] border border-[#757761]/30 flex items-center justify-center">
-              <Sparkles className="w-5 h-5 text-[#f7fe72]" />
+            <div className="w-9 h-9 rounded-[2px] bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)] flex items-center justify-center">
+              <Sparkles className="w-4 h-4" />
             </div>
           )}
         </div>
 
         {/* Content body */}
-        <div className="flex-1 min-w-0 pr-2">
+        <div className="flex-1 min-w-0 pr-1">
           <div className="flex items-center gap-2 mb-1">
             <span
-              className={`text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full ${
+              className={`text-[10px] font-mono uppercase tracking-[0.1em] px-1.5 py-0.5 rounded-[2px] border ${
                 isRival
-                  ? "bg-amber-500/20 text-amber-300 border border-amber-500/30"
+                  ? "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)]"
                   : isTierUnlock
-                  ? "bg-[#f7fe72]/20 text-[#f7fe72] border border-[#f7fe72]/40"
-                  : "bg-[#757761]/20 text-[#f7fe72] border border-[#757761]/30"
+                  ? "bg-[var(--accent-positive-subtle)] text-[var(--accent-positive)] border-[var(--border-hairline)]"
+                  : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)]"
               }`}
             >
-              {isRival ? "RIVAL ALERT" : isTierUnlock ? "TIER PROMOTION" : "TIER PROXIMITY"}
+              {isRival ? "Rival Alert" : isTierUnlock ? "Tier Promotion" : "Tier Proximity"}
             </span>
-            <span className="text-[10px] text-[#A0A594] font-mono">{toast.timestamp}</span>
+            <span className="text-[10px] text-[var(--text-secondary)] font-mono tabular-nums">
+              {toast.timestamp}
+            </span>
           </div>
 
-          <h4 className="text-sm font-black text-white tracking-tight leading-snug">
+          <h4 className="text-[13px] font-semibold text-[var(--text-primary)] tracking-tight leading-snug">
             {toast.title}
           </h4>
 
-          <p className="text-xs text-[#CBD2C7]/90 mt-1 leading-relaxed">
+          <p className="text-xs text-[var(--text-secondary)] mt-1 leading-relaxed">
             {toast.message}
           </p>
 
-          {/* Tier Proximity Mini Bar */}
           {isTierProximity && toast.xpRemaining !== undefined && (
-            <div className="mt-2.5 p-2 rounded-xl bg-black/40 border border-[#757761]/25 space-y-1">
-              <div className="flex items-center justify-between text-[10px] font-mono">
-                <span className="text-[#A0A594]">Distance to {toast.targetTierName}</span>
-                <span className="text-[#f7fe72] font-bold">{toast.xpRemaining.toLocaleString()} XP to go</span>
+            <div className="mt-2.5 p-2.5 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-1.5">
+              <div className="flex items-center justify-between text-[11px] font-mono tabular-nums">
+                <span className="text-[var(--text-secondary)]">Distance to {toast.targetTierName}</span>
+                <span className="text-[var(--accent-brand)] font-medium">{toast.xpRemaining.toLocaleString()} XP</span>
               </div>
-              <div className="w-full h-1.5 bg-[#0B0E0C] rounded-full overflow-hidden">
-                <div
-                  className="h-full bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] rounded-full"
-                  style={{ width: "85%" }}
-                />
+              <div className="w-full h-1 bg-[var(--bg-subtle)] overflow-hidden">
+                <div className="h-full bg-[var(--accent-brand)]" style={{ width: "85%" }} />
               </div>
             </div>
           )}
 
-          {/* Action Button */}
           {toast.actionLabel && (
             <div className="mt-3 flex items-center gap-2">
               <button
                 type="button"
                 onClick={onAction}
-                className={`px-3.5 py-1.5 rounded-xl text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-md ${
-                  isRival
-                    ? "bg-gradient-to-r from-amber-500 via-amber-400 to-yellow-500 hover:from-amber-400 hover:to-yellow-300 text-[#0B0E0C] font-black"
-                    : "bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 text-[#0B0E0C] font-black shadow-lg shadow-[#f7fe72]/20"
-                }`}
+                className="px-3 py-1.5 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
               >
                 {isRival ? (
                   <Dumbbell className="w-3.5 h-3.5" />
                 ) : (
-                  <Award className="w-3.5 h-3.5 text-[#0B0E0C]" />
+                  <Award className="w-3.5 h-3.5" />
                 )}
                 <span>{toast.actionLabel}</span>
-                <ChevronRight className="w-3 h-3 stroke-[3]" />
+                <ChevronRight className="w-3 h-3" />
               </button>
 
               <button
                 type="button"
                 onClick={onDismiss}
-                className="px-2.5 py-1.5 text-xs text-[#A0A594] hover:text-white rounded-lg hover:bg-white/5 transition-colors cursor-pointer"
+                className="px-2.5 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
               >
                 Dismiss
               </button>
@@ -412,25 +381,20 @@ function ToastCard({ toast, onDismiss, onAction }: ToastCardProps) {
           )}
         </div>
 
-        {/* Close Button */}
         <button
           type="button"
           onClick={onDismiss}
-          className="p-1 rounded-lg text-[#A0A594] hover:text-white hover:bg-white/10 transition-colors cursor-pointer shrink-0"
+          className="p-1 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0"
           aria-label="Dismiss toast"
         >
           <X className="w-4 h-4" />
         </button>
       </div>
 
-      {/* Auto-dismiss countdown bar */}
-      <div className="absolute bottom-0 left-0 right-0 h-1 bg-white/10">
+      {/* Auto-dismiss countdown hairline */}
+      <div className="absolute bottom-0 left-0 right-0 h-[2px] bg-[var(--bg-subtle)]">
         <div
-          className={`h-full transition-all linear ${
-            isRival
-              ? "bg-gradient-to-r from-amber-500 to-yellow-400"
-              : "bg-gradient-to-r from-[#f7fe72] to-[#f4e76e]"
-          }`}
+          className="h-full bg-[var(--accent-brand)] transition-all linear"
           style={{ width: `${progress}%` }}
         />
       </div>
@@ -438,9 +402,6 @@ function ToastCard({ toast, onDismiss, onAction }: ToastCardProps) {
   );
 }
 
-// -------------------------------------------------------------
-// Notification History Slide-over Drawer
-// -------------------------------------------------------------
 interface NotificationHistoryDrawerProps {
   history: ArenaToast[];
   onClose: () => void;
@@ -456,110 +417,121 @@ function NotificationHistoryDrawer({
   onSimulateRival,
   onSimulateProximity,
 }: NotificationHistoryDrawerProps) {
+  useEffect(() => {
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [onClose]);
+
   return (
     <div
       role="dialog"
       aria-modal="true"
       aria-label="Notification Center"
-      className="fixed inset-0 z-50 flex justify-end bg-black/60 backdrop-blur-xs animate-in fade-in duration-200"
+      className="fixed inset-0 z-50 flex justify-end bg-[#1F1E1C]/50 backdrop-blur-[2px] animate-in fade-in duration-150"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
     >
-      <div
-        className="w-full max-w-md h-full bg-[#0B1510] text-white border-l border-white/10 shadow-2xl flex flex-col animate-in slide-in-from-right duration-200"
-      >
+      <div className="w-full max-w-md h-full bg-[var(--bg-surface)] text-[var(--text-primary)] border-l border-[var(--border-hairline)] flex flex-col">
         {/* Drawer Header */}
-        <div className="p-5 border-b border-white/10 flex items-center justify-between">
-          <div className="flex items-center gap-2.5">
-            <div className="w-8 h-8 rounded-xl bg-[#757761]/20 text-[#f7fe72] flex items-center justify-center border border-[#757761]/30">
-              <Bell className="w-4 h-4 text-[#f7fe72]" />
+        <div className="p-5 border-b border-[var(--border-hairline)] flex items-center justify-between">
+          <div className="flex items-center gap-3">
+            <div className="w-8 h-8 rounded-[2px] bg-[var(--bg-canvas)] text-[var(--accent-brand)] flex items-center justify-center border border-[var(--border-hairline)]">
+              <Bell className="w-4 h-4" />
             </div>
             <div>
-              <h3 className="font-black text-base text-white">Arena Notification Center</h3>
-              <p className="text-[11px] text-[#A0A594]">Rival alerts &amp; tier qualification log</p>
+              <h3 className="font-semibold text-sm text-[var(--text-primary)]">Notification Center</h3>
+              <p className="text-[11px] text-[var(--text-secondary)]">Rival alerts &amp; tier qualification log</p>
             </div>
           </div>
 
           <button
+            type="button"
             onClick={onClose}
-            className="p-2 rounded-xl text-[#A0A594] hover:text-white hover:bg-white/10"
+            aria-label="Close notifications"
+            className="p-1.5 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] cursor-pointer"
           >
-            <X className="w-5 h-5" />
+            <X className="w-4 h-4" />
           </button>
         </div>
 
-        {/* Live Simulation Controls */}
-        <div className="p-4 bg-black/30 border-b border-white/5 space-y-2">
-          <span className="text-[10px] font-mono uppercase tracking-wider text-[#A0A594] block font-bold">
-            Simulate Arena Events (Testing)
+        {/* Simulation Controls */}
+        <div className="p-4 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] space-y-2">
+          <span className="text-[10px] font-mono uppercase tracking-[0.1em] text-[var(--text-secondary)] block">
+            Test Notifications
           </span>
           <div className="grid grid-cols-2 gap-2">
             <button
+              type="button"
               onClick={onSimulateRival}
-              className="px-3 py-2 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+              className="px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] hover:bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)] hover:border-[var(--accent-brand-border)] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+              <AlertTriangle className="w-3.5 h-3.5" />
               <span>Rival Overtake</span>
             </button>
 
             <button
+              type="button"
               onClick={onSimulateProximity}
-              className="px-3 py-2 rounded-xl bg-[#757761]/20 hover:bg-[#757761]/30 text-[#f7fe72] border border-[#757761]/30 text-xs font-bold flex items-center justify-center gap-1.5 transition-all active:scale-95 cursor-pointer"
+              className="px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] border border-[var(--border-hairline)] text-xs font-medium flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
             >
-              <Sparkles className="w-3.5 h-3.5 text-[#f7fe72]" />
+              <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
               <span>Tier Proximity</span>
             </button>
           </div>
         </div>
 
         {/* History List */}
-        <div className="flex-1 overflow-y-auto p-4 space-y-3">
+        <div className="flex-1 overflow-y-auto p-4 space-y-2.5">
           {history.length === 0 ? (
-            <div className="text-center py-12 text-[#757761] space-y-2">
-              <Bell className="w-8 h-8 mx-auto text-[#757761] opacity-60" />
-              <p className="text-xs">No notifications yet. You are holding your ground!</p>
+            <div className="text-center py-12 text-[var(--text-secondary)] space-y-2">
+              <Bell className="w-6 h-6 mx-auto opacity-50" />
+              <p className="text-xs">No notifications yet. You are holding your ground.</p>
             </div>
           ) : (
             history.map((item) => (
               <div
                 key={item.id}
-                className={`p-3.5 rounded-2xl border text-xs space-y-1.5 ${
+                className={`p-3.5 rounded-none border text-xs space-y-1 ${
                   item.type === "rank_surpassed"
-                    ? "bg-amber-950/20 border-amber-500/30 text-amber-100"
-                    : "bg-white/[0.03] border-white/10 text-[#E2E7DE]"
+                    ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)]"
+                    : "bg-[var(--bg-canvas)] border-[var(--border-hairline)]"
                 }`}
               >
-                <div className="flex items-center justify-between text-[10px] text-[#A0A594] font-mono">
-                  <span
-                    className={`font-bold uppercase ${
-                      item.type === "rank_surpassed" ? "text-amber-400" : "text-[#f7fe72]"
-                    }`}
-                  >
+                <div className="flex items-center justify-between text-[10px] text-[var(--text-secondary)] font-mono tabular-nums">
+                  <span className="uppercase text-[var(--accent-brand)]">
                     {item.type.replace("_", " ")}
                   </span>
                   <span>{item.timestamp}</span>
                 </div>
-                <h5 className="font-bold text-white text-sm">{item.title}</h5>
-                <p className="text-[#CBD2C7] leading-snug">{item.message}</p>
+                <h5 className="font-medium text-[var(--text-primary)] text-[13px]">{item.title}</h5>
+                <p className="text-[var(--text-secondary)] leading-relaxed">{item.message}</p>
               </div>
             ))
           )}
         </div>
 
         {/* Footer */}
-        <div className="p-4 bg-black/40 border-t border-white/10 flex items-center justify-between">
+        <div className="p-4 bg-[var(--bg-canvas)] border-t border-[var(--border-hairline)] flex items-center justify-between">
           <button
+            type="button"
             onClick={() => {
               if (onOpenTiersModal) onOpenTiersModal();
               onClose();
             }}
-            className="text-xs font-bold text-[#f7fe72] hover:underline flex items-center gap-1 cursor-pointer"
+            className="text-xs font-medium text-[var(--accent-brand)] hover:underline flex items-center gap-1.5 cursor-pointer"
           >
-            <Trophy className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <Trophy className="w-3.5 h-3.5" />
             <span>Open Reward Tiers</span>
           </button>
 
           <button
+            type="button"
             onClick={onClose}
-            className="px-4 py-2 rounded-xl bg-white/10 hover:bg-white/15 text-xs font-semibold text-white cursor-pointer"
+            className="px-4 py-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-primary)] cursor-pointer"
           >
             Close
           </button>
@@ -569,9 +541,6 @@ function NotificationHistoryDrawer({
   );
 }
 
-// -------------------------------------------------------------
-// Notification Bell Trigger Button (For Header navigation)
-// -------------------------------------------------------------
 interface ArenaNotificationBellProps {
   className?: string;
 }
@@ -583,13 +552,13 @@ export function ArenaNotificationBell({ className = "" }: ArenaNotificationBellP
     <button
       type="button"
       onClick={() => setIsHistoryOpen(true)}
-      className={`relative p-2 rounded-xl bg-white/10 hover:bg-white/15 border border-white/10 text-[#CBD2C7] hover:text-white transition-colors cursor-pointer ${className}`}
+      className={`relative p-2 rounded-[2px] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer ${className}`}
       title="Open Arena Notifications"
       aria-label="Open notifications"
     >
-      <Bell className="w-4 h-4 text-[#f7fe72]" />
+      <Bell className="w-4 h-4" />
       {unreadCount > 0 && (
-        <span className="absolute -top-1 -right-1 min-w-[18px] h-[18px] px-1 rounded-full bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] text-[#0B0E0C] font-black text-[10px] flex items-center justify-center shadow-md animate-pulse">
+        <span className="absolute -top-1 -right-1 min-w-[16px] h-[16px] px-1 rounded-[2px] bg-[var(--accent-brand)] text-white font-mono font-medium text-[10px] tabular-nums flex items-center justify-center">
           {unreadCount}
         </span>
       )}
@@ -597,14 +566,10 @@ export function ArenaNotificationBell({ className = "" }: ArenaNotificationBellP
   );
 }
 
-// -------------------------------------------------------------
-// Interactive Rival Watcher Widget (For placing in the Leaderboards)
-// -------------------------------------------------------------
 export function ArenaRivalWatchWidget() {
   const { simulateRivalOvertake, simulateTierProximity, simulateTierUnlocked } = useArenaToast();
   const [autoSimulate, setAutoSimulate] = useState(false);
 
-  // Background recurring simulation every 45s when toggled on
   useEffect(() => {
     if (!autoSimulate) return;
     const interval = setInterval(() => {
@@ -617,54 +582,58 @@ export function ArenaRivalWatchWidget() {
   }, [autoSimulate, simulateRivalOvertake, simulateTierProximity]);
 
   return (
-    <div className="p-4 sm:p-5 rounded-3xl bg-[#121815] border border-[#757761]/35 text-white shadow-md space-y-3">
+    <div className="p-5 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] space-y-3">
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
         <div className="flex items-center gap-2">
-          <div className="w-2.5 h-2.5 rounded-full bg-[#f7fe72] animate-pulse" />
-          <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#f7fe72]">
-            Live Rival Watch &amp; Toast Simulator
+          <span className="w-2 h-2 bg-[var(--accent-brand)]" />
+          <span className="text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--text-primary)]">
+            Live Rival Watch &amp; Notification Simulator
           </span>
         </div>
 
         <button
+          type="button"
           onClick={() => setAutoSimulate(!autoSimulate)}
-          className={`px-2.5 py-1 rounded-full text-[10px] font-mono font-bold transition-all cursor-pointer flex items-center gap-1 w-fit ${
+          className={`px-2.5 py-1 rounded-[2px] text-[10px] font-mono uppercase tracking-[0.06em] transition-colors cursor-pointer flex items-center gap-1.5 w-fit border ${
             autoSimulate
-              ? "bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] text-[#0B0E0C] font-black shadow-xs"
-              : "bg-white/10 text-[#CBD2C7] hover:bg-white/20"
+              ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-action)]"
+              : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
           }`}
         >
           <RotateCcw className={`w-3 h-3 ${autoSimulate ? "animate-spin" : ""}`} />
-          <span>{autoSimulate ? "Live Alerts Active (45s)" : "Auto-Simulate Off"}</span>
+          <span>{autoSimulate ? "Auto-Alerts On (45s)" : "Auto-Simulate Off"}</span>
         </button>
       </div>
 
-      <p className="text-xs text-[#A0A594] leading-relaxed">
-        Test instant push toast notifications for when you are nearing a reward tier or when South Delhi contenders pass you in rank.
+      <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
+        Preview instant toast notifications for reward tier milestones and leaderboard rank changes.
       </p>
 
       <div className="flex flex-wrap items-center gap-2 pt-1">
         <button
+          type="button"
           onClick={simulateRivalOvertake}
-          className="px-3 py-1.5 rounded-xl bg-amber-500/20 hover:bg-amber-500/30 border border-amber-500/40 text-amber-200 text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-xs"
+          className="px-3 py-1.5 rounded-[2px] bg-[var(--accent-brand-subtle)] hover:opacity-90 border border-[var(--accent-brand-border)] text-[var(--accent-brand)] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
         >
-          <AlertTriangle className="w-3.5 h-3.5 text-amber-400" />
+          <AlertTriangle className="w-3.5 h-3.5" />
           <span>Trigger &ldquo;Rival Passed You&rdquo;</span>
         </button>
 
         <button
+          type="button"
           onClick={simulateTierProximity}
-          className="px-3 py-1.5 rounded-xl bg-[#757761]/20 hover:bg-[#757761]/30 border border-[#757761]/40 text-[#f7fe72] text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5 shadow-xs"
+          className="px-3 py-1.5 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
         >
-          <Sparkles className="w-3.5 h-3.5 text-[#f7fe72]" />
+          <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
           <span>Trigger &ldquo;Tier Proximity&rdquo;</span>
         </button>
 
         <button
+          type="button"
           onClick={simulateTierUnlocked}
-          className="px-3 py-1.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs font-bold transition-all active:scale-95 cursor-pointer flex items-center gap-1.5"
+          className="px-3 py-1.5 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-medium transition-colors cursor-pointer flex items-center gap-1.5"
         >
-          <CheckCircle2 className="w-3.5 h-3.5 text-[#f7fe72]" />
+          <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-positive)]" />
           <span>Trigger &ldquo;Tier Unlocked&rdquo;</span>
         </button>
       </div>

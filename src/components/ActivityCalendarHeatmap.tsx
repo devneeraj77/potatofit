@@ -272,18 +272,18 @@ export default function ActivityCalendarHeatmap() {
       1: "#223B2A", // Dark forest
       2: "#335C3B", // Mid green
       3: "#52944E", // Vibrant athletic goal green
-      4: "#f7fe72", // Electric neon gold/lime
+      4: "#B44C3B", // Electric neon gold/lime
     };
 
     const burnScale = d3
       .scaleThreshold<number, string>()
       .domain([350, 600, 750, 950])
-      .range(["#161D19", "#223B2A", "#335C3B", "#52944E", "#f7fe72"]);
+      .range(["#161D19", "#223B2A", "#335C3B", "#52944E", "#B44C3B"]);
 
     const stepsScale = d3
       .scaleThreshold<number, string>()
       .domain([5000, 8000, 10000, 13500])
-      .range(["#161D19", "#223B2A", "#335C3B", "#52944E", "#f7fe72"]);
+      .range(["#161D19", "#223B2A", "#335C3B", "#52944E", "#B44C3B"]);
 
     return { intensityColors, burnScale, stepsScale };
   }, []);
@@ -399,10 +399,10 @@ export default function ActivityCalendarHeatmap() {
           return "#ffffff"; // Selected ring
         }
         if (d.goalSuperMet && activeFilter === "all") {
-          return "#f7fe72"; // Goal surpassed highlight
+          return "#B44C3B"; // Goal surpassed highlight
         }
         if (d.goalMet && activeFilter === "goals_met") {
-          return "#f7fe72";
+          return "#B44C3B";
         }
         return "#757761";
       })
@@ -447,7 +447,7 @@ export default function ActivityCalendarHeatmap() {
         d3.select(this)
           .attr("stroke", () => {
             if (selectedDay?.dateString === d.dateString) return "#ffffff";
-            if (d.goalSuperMet) return "#f7fe72";
+            if (d.goalSuperMet) return "#B44C3B";
             return "#757761";
           })
           .attr("stroke-width", () => (selectedDay?.dateString === d.dateString ? 2 : d.goalSuperMet ? 1.25 : 0.5))
@@ -469,16 +469,16 @@ export default function ActivityCalendarHeatmap() {
     <section
       id="activity-heatmap-module"
       aria-label="Annual Activity Consistency Heatmap"
-      className="bg-[#121815] rounded-3xl border border-[#757761]/30 shadow-2xl p-5 sm:p-7 mb-8 transition-all scroll-mt-20 sm:scroll-mt-24"
+      className="bg-[var(--bg-surface)] rounded-none border border-[var(--border-hairline)] shadow-2xl p-5 sm:p-7 mb-8 transition-all scroll-mt-20 sm:scroll-mt-24"
     >
       {/* 1. Header Row: Title, Provider Source, & Interactive Controls */}
-      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[#757761]/25">
+      <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)]">
         <div className="space-y-1">
           <div className="flex items-center gap-2 flex-wrap">
-            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#f7fe72] bg-[#757761]/20 border border-[#757761]/35 px-2.5 py-0.5 rounded">
+            <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-brand)] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] px-2.5 py-0.5 rounded">
               D3.js Consistency Engine
             </span>
-            <span className="text-xs text-[#A0A493] font-mono">
+            <span className="text-xs text-[var(--text-secondary)] font-mono">
               365 Days • 52-Week Chronology
             </span>
             {hasAnyConnected && (
@@ -489,11 +489,11 @@ export default function ActivityCalendarHeatmap() {
             )}
           </div>
 
-          <h2 className="text-xl sm:text-2xl font-black text-white tracking-tight flex items-center gap-2.5">
-            <Calendar className="w-5 h-5 text-[#f7fe72]" />
+          <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)] tracking-tight flex items-center gap-2.5">
+            <Calendar className="w-5 h-5 text-[var(--accent-brand)]" />
             <span>Dharana · Focus &amp; Activity Consistency Heatmap</span>
           </h2>
-          <p className="text-xs text-[#A0A493]">
+          <p className="text-xs text-[var(--text-secondary)]">
             High-density temporal matrix rendering training frequency, Prana energy burn, and daily Dharana focus achievement across the year.
           </p>
         </div>
@@ -505,22 +505,22 @@ export default function ActivityCalendarHeatmap() {
             <Dropdown>
               <Button
                 variant="secondary"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[#E2E7DE] bg-[#0B0E0C] hover:bg-black/60 border border-[#757761]/40 rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] bg-[var(--bg-canvas)] hover:bg-black/60 border border-[var(--border-hairline)] rounded-[2px] cursor-pointer"
                 aria-label="Select Metric"
               >
                 {metricMode === "intensity" ? (
-                  <Zap className="w-3.5 h-3.5 text-[#f7fe72]" />
+                  <Zap className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 ) : metricMode === "burn" ? (
-                  <Flame className="w-3.5 h-3.5 text-[#f7fe72]" />
+                  <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 ) : (
-                  <Footprints className="w-3.5 h-3.5 text-[#f7fe72]" />
+                  <Footprints className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 )}
                 <span>
                   {metricMode === "intensity" ? "Dharana Goals" : metricMode === "burn" ? "Prana (kcal)" : "Steps"}
                 </span>
-                <ChevronDown className="w-3 h-3 text-[#A0A594]" />
+                <ChevronDown className="w-3 h-3 text-[var(--text-secondary)]" />
               </Button>
-              <Dropdown.Popover className="min-w-[180px] z-[70] p-1.5 bg-[#121815]/95 backdrop-blur-xl border border-[#757761]/40 rounded-2xl shadow-2xl">
+              <Dropdown.Popover className="min-w-[180px] z-[70] p-1.5 bg-[var(--bg-surface)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-none shadow-2xl">
                 <Dropdown.Menu
                   aria-label="Select Metric"
                   selectionMode="single"
@@ -531,26 +531,26 @@ export default function ActivityCalendarHeatmap() {
                   }}
                   className="space-y-1 outline-none"
                 >
-                  <Dropdown.Item id="intensity" textValue="Dharana Goals" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="intensity" textValue="Dharana Goals" className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]">
                     <div className="flex items-center gap-2">
-                      <Zap className="w-3.5 h-3.5 text-[#f7fe72]" />
+                      <Zap className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                       <Label className="text-xs font-semibold">Dharana Goals</Label>
                     </div>
-                    {metricMode === "intensity" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {metricMode === "intensity" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
-                  <Dropdown.Item id="burn" textValue="Prana (kcal)" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="burn" textValue="Prana (kcal)" className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]">
                     <div className="flex items-center gap-2">
-                      <Flame className="w-3.5 h-3.5 text-[#f7fe72]" />
+                      <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                       <Label className="text-xs font-semibold">Prana (kcal)</Label>
                     </div>
-                    {metricMode === "burn" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {metricMode === "burn" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
-                  <Dropdown.Item id="steps" textValue="Steps" className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="steps" textValue="Steps" className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]">
                     <div className="flex items-center gap-2">
-                      <Footprints className="w-3.5 h-3.5 text-[#f7fe72]" />
+                      <Footprints className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                       <Label className="text-xs font-semibold">Steps</Label>
                     </div>
-                    {metricMode === "steps" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {metricMode === "steps" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown.Popover>
@@ -565,7 +565,7 @@ export default function ActivityCalendarHeatmap() {
               className="w-auto"
             >
               <Tabs.ListContainer className="p-0 bg-transparent">
-                <Tabs.List aria-label="Metric Mode" className="flex items-center gap-1 p-1 bg-[#0B0E0C] border border-[#757761]/35 rounded-xl">
+                <Tabs.List aria-label="Metric Mode" className="flex items-center gap-1 p-1 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[2px]">
                   <Tabs.Tab id="intensity" className="cursor-pointer">
                     <Zap className="w-3.5 h-3.5" />
                     <span>Dharana Goals</span>
@@ -591,41 +591,41 @@ export default function ActivityCalendarHeatmap() {
       {/* 2. Four KPI Metric Cards: Consistency Rate, Streaks, Volume */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 my-5">
         {/* Metric 1: Goals Met Consistency */}
-        <div className="bg-[#0B0E0C] rounded-2xl p-4 border border-[#757761]/25 space-y-1">
-          <div className="flex items-center justify-between text-[#A0A493]">
+        <div className="bg-[var(--bg-canvas)] rounded-none p-4 border border-[var(--border-hairline)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--text-secondary)]">
             <span className="text-[10px] font-bold uppercase tracking-wider font-mono">
               Dharana · Annual Goal Success
             </span>
-            <Target className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <Target className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
           </div>
           <div className="flex items-baseline gap-1.5">
-            <span className="text-2xl font-black font-mono text-[#f7fe72] tabular-nums">
+            <span className="text-2xl font-black font-mono text-[var(--accent-brand)] tabular-nums">
               {consistencyStats.goalsMetCount}
             </span>
-            <span className="text-xs text-[#A0A493] font-mono">/ 365 days</span>
+            <span className="text-xs text-[var(--text-secondary)] font-mono">/ 365 days</span>
           </div>
-          <div className="flex items-center gap-1.5 text-[11px] text-[#CBD2C7]">
+          <div className="flex items-center gap-1.5 text-[11px] text-[var(--text-secondary)]">
             <span className="font-mono font-bold text-emerald-400">
               {consistencyStats.goalsMetPercentage}%
             </span>
-            <span className="text-[#757761]">·</span>
+            <span className="text-[var(--text-secondary)]">·</span>
             <span>consistency rate</span>
           </div>
         </div>
 
         {/* Metric 2: Current Streak */}
-        <div className="bg-[#0B0E0C] rounded-2xl p-4 border border-[#757761]/25 space-y-1">
-          <div className="flex items-center justify-between text-[#A0A493]">
+        <div className="bg-[var(--bg-canvas)] rounded-none p-4 border border-[var(--border-hairline)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--text-secondary)]">
             <span className="text-[10px] font-bold uppercase tracking-wider font-mono">
               Current Streak
             </span>
-            <Flame className="w-3.5 h-3.5 text-[#f7fe72] fill-[#f7fe72]" />
+            <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-[var(--accent-brand)]" />
           </div>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black font-mono text-white tabular-nums">
+            <span className="text-2xl font-black font-mono text-[var(--text-primary)] tabular-nums">
               {consistencyStats.currentStreak}
             </span>
-            <span className="text-xs text-[#757761] font-mono">days active</span>
+            <span className="text-xs text-[var(--text-secondary)] font-mono">days active</span>
           </div>
           <span className="text-[11px] font-semibold text-emerald-400 block font-mono">
             ● Unbroken streak ongoing
@@ -633,39 +633,39 @@ export default function ActivityCalendarHeatmap() {
         </div>
 
         {/* Metric 3: Longest Streak */}
-        <div className="bg-[#0B0E0C] rounded-2xl p-4 border border-[#757761]/25 space-y-1">
-          <div className="flex items-center justify-between text-[#A0A493]">
+        <div className="bg-[var(--bg-canvas)] rounded-none p-4 border border-[var(--border-hairline)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--text-secondary)]">
             <span className="text-[10px] font-bold uppercase tracking-wider font-mono">
               Longest Streak
             </span>
-            <Trophy className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <Trophy className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
           </div>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black font-mono text-white tabular-nums">
+            <span className="text-2xl font-black font-mono text-[var(--text-primary)] tabular-nums">
               {consistencyStats.longestStreak}
             </span>
-            <span className="text-xs text-[#757761] font-mono">days</span>
+            <span className="text-xs text-[var(--text-secondary)] font-mono">days</span>
           </div>
-          <span className="text-[11px] text-[#A0A493] block">
+          <span className="text-[11px] text-[var(--text-secondary)] block">
             Personal best training block
           </span>
         </div>
 
         {/* Metric 4: Total Annual Energy Burn */}
-        <div className="bg-[#0B0E0C] rounded-2xl p-4 border border-[#757761]/25 space-y-1">
-          <div className="flex items-center justify-between text-[#A0A493]">
+        <div className="bg-[var(--bg-canvas)] rounded-none p-4 border border-[var(--border-hairline)] space-y-1">
+          <div className="flex items-center justify-between text-[var(--text-secondary)]">
             <span className="text-[10px] font-bold uppercase tracking-wider font-mono">
               Cumulative 365d Burn
             </span>
-            <Sparkles className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
           </div>
           <div className="flex items-baseline gap-1">
-            <span className="text-2xl font-black font-mono text-white tabular-nums">
+            <span className="text-2xl font-black font-mono text-[var(--text-primary)] tabular-nums">
               {(consistencyStats.totalBurn / 1000).toFixed(0)}k
             </span>
-            <span className="text-xs text-[#757761] font-mono">kcal total</span>
+            <span className="text-xs text-[var(--text-secondary)] font-mono">kcal total</span>
           </div>
-          <span className="text-[11px] text-[#A0A493] block font-mono">
+          <span className="text-[11px] text-[var(--text-secondary)] block font-mono">
             ~{Math.round(consistencyStats.totalBurn / 365)} kcal/day avg
           </span>
         </div>
@@ -674,8 +674,8 @@ export default function ActivityCalendarHeatmap() {
       {/* 3. Filter Controls: HeroUI Dropdown on Mobile + Tabs on Desktop */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-4">
         <div className="flex items-center gap-2">
-          <span className="px-1 py-1 text-[11px] font-mono font-bold text-[#757761] uppercase flex items-center gap-1 shrink-0">
-            <Filter className="w-3 h-3 text-[#f7fe72]" />
+          <span className="px-1 py-1 text-[11px] font-mono font-bold text-[var(--text-secondary)] uppercase flex items-center gap-1 shrink-0">
+            <Filter className="w-3 h-3 text-[var(--accent-brand)]" />
             <span>Filter:</span>
           </span>
 
@@ -684,7 +684,7 @@ export default function ActivityCalendarHeatmap() {
             <Dropdown>
               <Button
                 variant="secondary"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[#E2E7DE] bg-[#0B0E0C] hover:bg-black/60 border border-[#757761]/40 rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] bg-[var(--bg-canvas)] hover:bg-black/60 border border-[var(--border-hairline)] rounded-[2px] cursor-pointer"
                 aria-label="Filter Activity Days"
               >
                 <span>
@@ -696,9 +696,9 @@ export default function ActivityCalendarHeatmap() {
                     ? `Peak Days >120% (${consistencyStats.peakDays}d)`
                     : "Rest & Mobility"}
                 </span>
-                <ChevronDown className="w-3 h-3 text-[#A0A594]" />
+                <ChevronDown className="w-3 h-3 text-[var(--text-secondary)]" />
               </Button>
-              <Dropdown.Popover className="min-w-[220px] z-[70] p-1.5 bg-[#121815]/95 backdrop-blur-xl border border-[#757761]/40 rounded-2xl shadow-2xl">
+              <Dropdown.Popover className="min-w-[220px] z-[70] p-1.5 bg-[var(--bg-surface)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-none shadow-2xl">
                 <Dropdown.Menu
                   aria-label="Filter Activity Days"
                   selectionMode="single"
@@ -712,37 +712,37 @@ export default function ActivityCalendarHeatmap() {
                   <Dropdown.Item
                     id="all"
                     textValue="All Activity (365d)"
-                    className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
+                    className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]"
                   >
                     <Label className="text-xs font-semibold">All Activity (365d)</Label>
-                    {activeFilter === "all" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {activeFilter === "all" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="goals_met"
                     textValue={`Goals Met (${consistencyStats.goalsMetCount}d)`}
-                    className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
+                    className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]"
                   >
                     <Label className="text-xs font-semibold">Goals Met ({consistencyStats.goalsMetCount}d)</Label>
-                    {activeFilter === "goals_met" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {activeFilter === "goals_met" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="peak"
                     textValue={`Peak Days >120% (${consistencyStats.peakDays}d)`}
-                    className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
+                    className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]"
                   >
                     <Label className="text-xs font-semibold">Peak Days &gt;120% ({consistencyStats.peakDays}d)</Label>
-                    {activeFilter === "peak" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {activeFilter === "peak" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="recovery"
                     textValue="Rest & Mobility"
-                    className="flex items-center justify-between p-2 rounded-xl text-xs font-semibold hover:bg-white/10 transition-colors cursor-pointer outline-none data-[selected=true]:bg-[#f7fe72]/15 data-[selected=true]:text-[#f7fe72]"
+                    className="flex items-center justify-between p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none data-[selected=true]:bg-[var(--accent-brand-subtle)] data-[selected=true]:text-[var(--accent-brand)]"
                   >
                     <Label className="text-xs font-semibold">Rest &amp; Mobility</Label>
-                    {activeFilter === "recovery" && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                    {activeFilter === "recovery" && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                   </Dropdown.Item>
                 </Dropdown.Menu>
               </Dropdown.Popover>
@@ -757,7 +757,7 @@ export default function ActivityCalendarHeatmap() {
               className="w-auto"
             >
               <Tabs.ListContainer className="p-0 bg-transparent">
-                <Tabs.List aria-label="Activity Filter" className="flex items-center gap-1.5 p-1 bg-[#0B0E0C] border border-[#757761]/35 rounded-xl">
+                <Tabs.List aria-label="Activity Filter" className="flex items-center gap-1.5 p-1 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[2px]">
                   <Tabs.Tab id="all" className="cursor-pointer">
                     <span>All Activity (365d)</span>
                     <Tabs.Indicator />
@@ -780,8 +780,8 @@ export default function ActivityCalendarHeatmap() {
           </div>
         </div>
 
-        <div className="flex items-center gap-2 text-xs text-[#A0A493] font-mono">
-          <Info className="w-3.5 h-3.5 text-[#f7fe72] shrink-0" />
+        <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)] font-mono">
+          <Info className="w-3.5 h-3.5 text-[var(--accent-brand)] shrink-0" />
           <span>Click any cell to inspect day workout session</span>
         </div>
       </div>
@@ -789,7 +789,7 @@ export default function ActivityCalendarHeatmap() {
       {/* 4. D3 Calendar Heatmap Canvas with Tooltip */}
       <div
         ref={containerRef}
-        className="relative bg-[#0B0E0C] rounded-2xl border border-[#757761]/30 p-4 sm:p-5 overflow-x-auto shadow-inner"
+        className="relative bg-[var(--bg-canvas)] rounded-none border border-[var(--border-hairline)] p-4 sm:p-5 overflow-x-auto shadow-inner"
       >
         <div className="min-w-[760px]">
           <svg ref={svgRef} className="w-full" />
@@ -805,13 +805,13 @@ export default function ActivityCalendarHeatmap() {
               transform: "translate(-50%, -100%)",
             }}
           >
-            <div className="bg-[#0B0E0C]/95 backdrop-blur-md border border-[#757761]/50 rounded-xl p-3 shadow-2xl text-xs space-y-1.5 min-w-[220px]">
-              <div className="flex items-center justify-between border-b border-[#757761]/30 pb-1">
-                <span className="font-mono font-bold text-white text-[11px]">
+            <div className="bg-[var(--bg-canvas)] backdrop-blur-md border border-[var(--border-hairline)] rounded-[2px] p-3 shadow-2xl text-xs space-y-1.5 min-w-[220px]">
+              <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-1">
+                <span className="font-mono font-bold text-[var(--text-primary)] text-[11px]">
                   {hoveredDay.day.dayLabel}
                 </span>
                 {hoveredDay.day.goalSuperMet ? (
-                  <span className="text-[9px] font-mono font-black uppercase text-[#0B0E0C] bg-[#f7fe72] px-1 py-0.2 rounded">
+                  <span className="text-[9px] font-mono font-black uppercase text-[var(--accent-action-fg)] bg-[var(--accent-action)] px-1 py-0.2 rounded">
                     Peak Day
                   </span>
                 ) : hoveredDay.day.goalMet ? (
@@ -819,33 +819,33 @@ export default function ActivityCalendarHeatmap() {
                     Goal Met
                   </span>
                 ) : (
-                  <span className="text-[9px] font-mono text-[#A0A493]">
+                  <span className="text-[9px] font-mono text-[var(--text-secondary)]">
                     Rest/Recovery
                   </span>
                 )}
               </div>
 
-              <div className="text-[#f7fe72] font-semibold truncate flex items-center gap-1">
-                <Zap className="w-3 h-3 text-[#f7fe72] shrink-0" />
+              <div className="text-[var(--accent-brand)] font-semibold truncate flex items-center gap-1">
+                <Zap className="w-3 h-3 text-[var(--accent-brand)] shrink-0" />
                 <span>{hoveredDay.day.workoutTitle}</span>
               </div>
 
-              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[#757761]/25 text-[11px] font-mono">
+              <div className="grid grid-cols-2 gap-2 pt-1 border-t border-[var(--border-hairline)] text-[11px] font-mono">
                 <div>
-                  <span className="text-[#757761] block text-[10px]">Active Burn</span>
-                  <span className="font-bold text-white">
+                  <span className="text-[var(--text-secondary)] block text-[10px]">Active Burn</span>
+                  <span className="font-bold text-[var(--text-primary)]">
                     {hoveredDay.day.activeBurnKcal} kcal
                   </span>
-                  <span className="text-[9px] text-[#A0A493] block">
+                  <span className="text-[9px] text-[var(--text-secondary)] block">
                     {Math.round((hoveredDay.day.activeBurnKcal / targetBurn) * 100)}% of goal
                   </span>
                 </div>
                 <div>
-                  <span className="text-[#757761] block text-[10px]">Locomotion</span>
-                  <span className="font-bold text-white">
+                  <span className="text-[var(--text-secondary)] block text-[10px]">Locomotion</span>
+                  <span className="font-bold text-[var(--text-primary)]">
                     {hoveredDay.day.steps.toLocaleString()}
                   </span>
-                  <span className="text-[9px] text-[#A0A493] block">
+                  <span className="text-[9px] text-[var(--text-secondary)] block">
                     {Math.round((hoveredDay.day.steps / targetSteps) * 100)}% of goal
                   </span>
                 </div>
@@ -855,27 +855,27 @@ export default function ActivityCalendarHeatmap() {
         )}
 
         {/* Heatmap Legend */}
-        <div className="mt-4 pt-3 border-t border-[#757761]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
-          <div className="flex items-center gap-2 text-[#A0A493] font-mono text-[11px]">
+        <div className="mt-4 pt-3 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs">
+          <div className="flex items-center gap-2 text-[var(--text-secondary)] font-mono text-[11px]">
             <span>Less</span>
             <div className="flex items-center gap-1">
-              <span className="w-3 h-3 rounded-xs bg-[#161D19] border border-[#757761]/30" title="Rest / Level 0" />
+              <span className="w-3 h-3 rounded-xs bg-[#161D19] border border-[var(--border-hairline)]" title="Rest / Level 0" />
               <span className="w-3 h-3 rounded-xs bg-[#223B2A]" title="Light / Level 1" />
               <span className="w-3 h-3 rounded-xs bg-[#335C3B]" title="Moderate / Level 2" />
               <span className="w-3 h-3 rounded-xs bg-[#52944E]" title="Goal Met / Level 3" />
-              <span className="w-3 h-3 rounded-xs bg-[#f7fe72] shadow-[0_0_4px_#f7fe72]" title="Goal Surpassed / Level 4" />
+              <span className="w-3 h-3 rounded-xs bg-[var(--accent-action)] shadow-[0_0_4px_#B44C3B]" title="Goal Surpassed / Level 4" />
             </div>
             <span>More</span>
           </div>
 
-          <div className="flex items-center gap-4 text-[11px] font-mono text-[#CBD2C7] flex-wrap">
+          <div className="flex items-center gap-4 text-[11px] font-mono text-[var(--text-secondary)] flex-wrap">
             <span className="flex items-center gap-1.5">
               <span className="w-3 h-3 rounded-xs bg-[#52944E]" />
               <span>Goal Met (≥{targetBurn} kcal / {targetSteps.toLocaleString()} steps)</span>
             </span>
             <span className="flex items-center gap-1.5">
-              <span className="w-3 h-3 rounded-xs bg-[#f7fe72] border border-[#f7fe72]" />
-              <span className="text-[#f7fe72] font-bold">★ Surpassed (≥120% Target)</span>
+              <span className="w-3 h-3 rounded-xs bg-[var(--accent-action)] border border-[var(--accent-brand-border)]" />
+              <span className="text-[var(--accent-brand)] font-bold">★ Surpassed (≥120% Target)</span>
             </span>
           </div>
         </div>
@@ -883,14 +883,14 @@ export default function ActivityCalendarHeatmap() {
 
       {/* 5. Selected Day Deep-Dive Card */}
       {selectedDay && (
-        <div className="mt-5 p-5 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all">
+        <div className="mt-5 p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex flex-col md:flex-row md:items-center justify-between gap-5 transition-all">
           <div className="flex items-start sm:items-center gap-3.5">
-            <div className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border ${
+            <div className={`w-12 h-12 rounded-[2px] flex items-center justify-center shrink-0 border ${
               selectedDay.goalSuperMet
-                ? "bg-[#f7fe72]/20 border-[#f7fe72] text-[#f7fe72]"
+                ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)] text-[var(--accent-brand)]"
                 : selectedDay.goalMet
                 ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-400"
-                : "bg-[#757761]/20 border-[#757761]/30 text-[#A0A493]"
+                : "bg-[var(--bg-subtle)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
             }`}>
               {selectedDay.goalMet ? (
                 <CheckCircle2 className="w-6 h-6 stroke-[2.2]" />
@@ -901,14 +901,14 @@ export default function ActivityCalendarHeatmap() {
 
             <div>
               <div className="flex items-center gap-2 flex-wrap">
-                <span className="text-xs font-mono font-bold text-[#A0A493]">
+                <span className="text-xs font-mono font-bold text-[var(--text-secondary)]">
                   Selected Session Log
                 </span>
-                <span className="text-white font-mono font-bold text-xs">
+                <span className="text-[var(--text-primary)] font-mono font-bold text-xs">
                   {selectedDay.dayLabel}
                 </span>
                 {selectedDay.goalSuperMet && (
-                  <span className="text-[10px] font-black text-[#0B0E0C] bg-[#f7fe72] px-1.5 py-0.2 rounded font-mono">
+                  <span className="text-[10px] font-black text-[var(--accent-action-fg)] bg-[var(--accent-action)] px-1.5 py-0.2 rounded font-mono">
                     PEAK DAY (120%+)
                   </span>
                 )}
@@ -919,37 +919,37 @@ export default function ActivityCalendarHeatmap() {
                 )}
               </div>
 
-              <h4 className="text-base font-bold text-white mt-0.5 flex items-center gap-2">
+              <h4 className="text-base font-bold text-[var(--text-primary)] mt-0.5 flex items-center gap-2">
                 <span>{selectedDay.workoutTitle}</span>
               </h4>
-              <p className="text-xs text-[#A0A493] mt-0.5">
-                Category: <strong className="text-[#CBD2C7]">{selectedDay.workoutCategory}</strong> · Verified via {primaryProvider?.name || "Direct Telemetry Wearable Sync"}.
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
+                Category: <strong className="text-[var(--text-secondary)]">{selectedDay.workoutCategory}</strong> · Verified via {primaryProvider?.name || "Direct Telemetry Wearable Sync"}.
               </p>
             </div>
           </div>
 
           {/* Quick Metrics of the selected day */}
           <div className="flex items-center gap-3 text-xs font-mono flex-wrap">
-            <div className="bg-[#121815] px-3.5 py-2 rounded-xl border border-[#757761]/30">
-              <span className="text-[#A0A493] block text-[10px] uppercase font-bold">Active Burn</span>
+            <div className="bg-[var(--bg-surface)] px-3.5 py-2 rounded-[2px] border border-[var(--border-hairline)]">
+              <span className="text-[var(--text-secondary)] block text-[10px] uppercase font-bold">Active Burn</span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-sm font-bold text-white tabular-nums">
+                <span className="text-sm font-bold text-[var(--text-primary)] tabular-nums">
                   +{selectedDay.activeBurnKcal}
                 </span>
-                <span className="text-[10px] text-[#757761]">kcal</span>
+                <span className="text-[10px] text-[var(--text-secondary)]">kcal</span>
               </div>
               <span className={`text-[10px] font-semibold block ${selectedDay.activeBurnKcal >= targetBurn ? "text-emerald-400" : "text-amber-400"}`}>
                 {Math.round((selectedDay.activeBurnKcal / targetBurn) * 100)}% of {targetBurn}
               </span>
             </div>
 
-            <div className="bg-[#121815] px-3.5 py-2 rounded-xl border border-[#757761]/30">
-              <span className="text-[#A0A493] block text-[10px] uppercase font-bold">Locomotion</span>
+            <div className="bg-[var(--bg-surface)] px-3.5 py-2 rounded-[2px] border border-[var(--border-hairline)]">
+              <span className="text-[var(--text-secondary)] block text-[10px] uppercase font-bold">Locomotion</span>
               <div className="flex items-baseline gap-1 mt-0.5">
-                <span className="text-sm font-bold text-white tabular-nums">
+                <span className="text-sm font-bold text-[var(--text-primary)] tabular-nums">
                   {selectedDay.steps.toLocaleString()}
                 </span>
-                <span className="text-[10px] text-[#757761]">steps</span>
+                <span className="text-[10px] text-[var(--text-secondary)]">steps</span>
               </div>
               <span className={`text-[10px] font-semibold block ${selectedDay.steps >= targetSteps ? "text-emerald-400" : "text-amber-400"}`}>
                 {Math.round((selectedDay.steps / targetSteps) * 100)}% of 10k
@@ -962,7 +962,7 @@ export default function ActivityCalendarHeatmap() {
                 // Reset to latest day
                 setSelectedDay(yearData[yearData.length - 1]);
               }}
-              className="px-3 py-2 bg-[#121815] hover:bg-[#181f1b] border border-[#757761]/30 hover:border-[#f7fe72] text-[#A0A493] hover:text-[#f7fe72] rounded-xl text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 self-center"
+              className="px-3 py-2 bg-[var(--bg-surface)] hover:bg-[#181f1b] border border-[var(--border-hairline)] hover:border-[var(--accent-brand)] text-[var(--text-secondary)] hover:text-[var(--accent-brand)] rounded-[2px] text-xs font-bold transition-colors cursor-pointer flex items-center gap-1.5 self-center"
               title="Jump to today's latest session"
             >
               <RotateCcw className="w-3.5 h-3.5" />

@@ -138,16 +138,16 @@ export default function MediaManagementPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
               Content &amp; Design Assets
             </span>
-            <span className="text-xs text-[#757761]">·</span>
-            <span className="text-xs font-mono text-[#34d399]">Media CDN</span>
+            <span className="text-xs text-[var(--text-secondary)]">·</span>
+            <span className="text-xs font-mono text-[var(--accent-positive)]">Media CDN</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
             Media &amp; Asset Library
           </h1>
-          <p className="text-xs text-[#505445] dark:text-[#CBD2C7]">
+          <p className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">
             Upload, manage, and copy public URLs for article headers, protocol graphics, brand marks, and badges.
           </p>
         </div>
@@ -155,7 +155,7 @@ export default function MediaManagementPage() {
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Add Media URL</span>
@@ -163,24 +163,24 @@ export default function MediaManagementPage() {
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#757761] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-secondary)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search assets by title or url..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+            className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="w-3.5 h-3.5 text-[#757761]" />
+          <Filter className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
+            className="px-2.5 py-1.5 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)]"
           >
             <option value="all">All Categories</option>
             <option value="Articles">Articles</option>
@@ -196,10 +196,10 @@ export default function MediaManagementPage() {
         {filteredAssets.map((asset) => (
           <div
             key={asset.id}
-            className="rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25 overflow-hidden flex flex-col justify-between hover:border-[#f7fe72]/50 transition-all shadow-xs"
+            className="rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] overflow-hidden flex flex-col justify-between hover:border-[var(--accent-brand)] transition-all shadow-xs"
           >
             {/* Image Preview Box */}
-            <div className="relative h-44 bg-[#141A16] overflow-hidden group">
+            <div className="relative h-44 bg-[var(--bg-surface)] overflow-hidden group">
               <img
                 src={asset.url}
                 alt={asset.title}
@@ -208,10 +208,10 @@ export default function MediaManagementPage() {
                   (e.target as HTMLElement).style.display = "none";
                 }}
               />
-              <span className="absolute top-2.5 left-2.5 text-[10px] font-mono uppercase bg-black/70 backdrop-blur-xs text-[#f7fe72] border border-[#757761]/40 px-2 py-0.5 rounded font-bold">
+              <span className="absolute top-2.5 left-2.5 text-[10px] font-mono uppercase bg-black/70 backdrop-blur-xs text-[var(--accent-brand)] border border-[var(--border-hairline)] px-2 py-0.5 rounded font-bold">
                 {asset.category}
               </span>
-              <span className="absolute top-2.5 right-2.5 text-[10px] font-mono bg-black/70 backdrop-blur-xs text-[#A0A493] px-2 py-0.5 rounded">
+              <span className="absolute top-2.5 right-2.5 text-[10px] font-mono bg-black/70 backdrop-blur-xs text-[var(--text-secondary)] px-2 py-0.5 rounded">
                 {asset.size}
               </span>
             </div>
@@ -219,28 +219,28 @@ export default function MediaManagementPage() {
             {/* Info and Actions */}
             <div className="p-4 space-y-3">
               <div>
-                <h3 className="text-xs font-bold text-[#121815] dark:text-white truncate" title={asset.title}>
+                <h3 className="text-xs font-bold text-[var(--text-primary)] dark:text-white truncate" title={asset.title}>
                   {asset.title}
                 </h3>
-                <div className="text-[10px] font-mono text-[#757761] mt-0.5">
+                <div className="text-[10px] font-mono text-[var(--text-secondary)] mt-0.5">
                   {asset.dimensions} • {asset.uploadedAt}
                 </div>
               </div>
 
-              <div className="flex items-center gap-1.5 pt-2 border-t border-[#757761]/15">
+              <div className="flex items-center gap-1.5 pt-2 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   onClick={() => handleCopy(asset.id, asset.url)}
-                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-mono bg-[#F4F6F5] dark:bg-[#141A16] hover:bg-[#EAEFEA] dark:hover:bg-[#1B231D] text-[#121815] dark:text-white border border-[#757761]/25 transition-colors"
+                  className="flex-1 inline-flex items-center justify-center gap-1.5 py-1.5 px-2.5 rounded-lg text-xs font-mono bg-[#F4F6F5] dark:bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] dark:hover:bg-[#1B231D] text-[var(--text-primary)] dark:text-white border border-[var(--border-hairline)] transition-colors"
                 >
                   {copiedId === asset.id ? (
                     <>
-                      <Check className="w-3.5 h-3.5 text-[#34d399]" />
-                      <span className="text-[#34d399]">Copied!</span>
+                      <Check className="w-3.5 h-3.5 text-[var(--accent-positive)]" />
+                      <span className="text-[var(--accent-positive)]">Copied!</span>
                     </>
                   ) : (
                     <>
-                      <Copy className="w-3.5 h-3.5 text-[#757761]" />
+                      <Copy className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                       <span>Copy URL</span>
                     </>
                   )}
@@ -250,7 +250,7 @@ export default function MediaManagementPage() {
                   href={asset.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="p-1.5 rounded-lg text-[#757761] hover:text-white hover:bg-[#757761]/20 transition-colors"
+                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                   title="View Image in New Tab"
                 >
                   <ExternalLink className="w-3.5 h-3.5" />
@@ -259,7 +259,7 @@ export default function MediaManagementPage() {
                 <button
                   type="button"
                   onClick={() => handleDelete(asset.id)}
-                  className="p-1.5 rounded-lg text-[#757761] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                  className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-red-400 hover:bg-red-500/10 transition-colors"
                   title="Delete Asset"
                 >
                   <Trash2 className="w-3.5 h-3.5" />
@@ -273,16 +273,16 @@ export default function MediaManagementPage() {
       {/* Modal: Add Asset */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-md rounded-3xl bg-[#0E1310] border border-[#757761]/35 p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#757761]/25">
+          <div className="w-full max-w-md rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#f7fe72]" />
-                <h3 className="text-base font-bold text-white">Register Media Asset</h3>
+                <Sparkles className="w-4 h-4 text-[var(--accent-brand)]" />
+                <h3 className="text-base font-bold text-[var(--text-primary)]">Register Media Asset</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="p-1 text-[#757761] hover:text-white rounded-lg"
+                className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg"
               >
                 ✕
               </button>
@@ -290,36 +290,36 @@ export default function MediaManagementPage() {
 
             <form onSubmit={handleAddAsset} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Asset Title</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Asset Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Iron Rich Local Vegetables"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Public Image URL</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Public Image URL</label>
                 <input
                   type="url"
                   required
                   placeholder="https://images.unsplash.com/..."
                   value={newUrl}
                   onChange={(e) => setNewUrl(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white font-mono placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-mono placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">Category</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">Category</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as "Articles" | "Badges" | "Protocols" | "Logos")}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                   >
                     <option value="Articles">Articles</option>
                     <option value="Protocols">Protocols</option>
@@ -329,27 +329,27 @@ export default function MediaManagementPage() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">Dimensions</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">Dimensions</label>
                   <input
                     type="text"
                     value={newDim}
                     onChange={(e) => setNewDim(e.target.value)}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white font-mono focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-mono focus:outline-none focus:border-[var(--accent-brand-border)]"
                   />
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#757761]/25">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3 py-2 rounded-xl text-xs text-[#A0A493] hover:text-white"
+                  className="px-3 py-2 rounded-[2px] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors cursor-pointer"
                 >
                   Save Asset
                 </button>

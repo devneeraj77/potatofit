@@ -564,7 +564,7 @@ export default function BiometricTelemetryGrid({
                 <button
                   type="button"
                   onClick={() => onBookCoach(coach)}
-                  className="w-full h-10 px-4 bg-[var(--bg-surface)] hover:bg-[var(--accent-action)] text-[var(--text-primary)] hover:text-[var(--accent-action-fg)] border border-[var(--border-hairline)] hover:border-[var(--accent-action)] rounded-none text-[13px] font-medium transition-colors cursor-pointer"
+                  className="w-full h-10 px-4 bg-[var(--bg-surface)] hover:bg-[var(--accent-action)] text-[var(--accent-action-fg)] hover:text-[var(--accent-action-fg)] border border-[var(--border-hairline)] hover:border-[var(--accent-action)] rounded-none text-[13px] font-medium transition-colors cursor-pointer"
                 >
                   Book 1-on-1 audit
                 </button>

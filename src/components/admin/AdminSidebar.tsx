@@ -261,7 +261,7 @@ export function AdminSidebar() {
       {/* Main Sidebar Component (HeroUI Pro Anatomy) */}
       <aside
         data-state={isCollapsed ? "collapsed" : "expanded"}
-        className={`fixed md:sticky top-0 inset-y-0 left-0 z-50 h-screen max-h-screen bg-[#EAEFEA] dark:bg-[#0B0E0C] border-r border-[#757761]/25 flex flex-col overflow-hidden transition-all duration-200 ease-in-out ${
+        className={`fixed md:sticky top-0 inset-y-0 left-0 z-50 h-screen max-h-screen bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] border-r border-[var(--border-hairline)] flex flex-col overflow-hidden transition-all duration-200 ease-in-out ${
           isCollapsed ? "md:w-18" : "md:w-64"
         } ${
           isMobileOpen
@@ -272,16 +272,16 @@ export function AdminSidebar() {
         {/* =================================================================== */}
         {/* SIDEBAR HEADER (Fixed at top, never scrolls)                         */}
         {/* =================================================================== */}
-        <div className="shrink-0 h-16 px-4 border-b border-[#757761]/20 bg-[#EAEFEA] dark:bg-[#0B0E0C] flex items-center justify-between z-10">
+        <div className="shrink-0 h-16 px-4 border-b border-[var(--border-hairline)] bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] flex items-center justify-between z-10">
           {!isCollapsed ? (
             <div className="flex items-center justify-between w-full">
               <div className="flex items-center gap-2.5 min-w-0">
                 <PotatoFitLogo size="sm" variant="dark" />
                 <div className="flex items-center gap-1.5 min-w-0">
-                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1A231D] text-[#f7fe72] border border-[#757761]/30 font-semibold truncate">
+                  <span className="text-[10px] font-mono uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1A231D] text-[var(--accent-brand)] border border-[var(--border-hairline)] font-semibold truncate">
                     Ops Center
                   </span>
-                  <span className="text-[10px] font-mono text-[#757761]">v2.6</span>
+                  <span className="text-[10px] font-mono text-[var(--text-secondary)]">v2.6</span>
                 </div>
               </div>
 
@@ -289,7 +289,7 @@ export function AdminSidebar() {
               <button
                 type="button"
                 onClick={toggleSidebar}
-                className="hidden md:flex p-1.5 rounded-lg text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72] hover:bg-[#757761]/15 transition-colors cursor-pointer"
+                className="hidden md:flex p-1.5 rounded-lg text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
                 title="Collapse Sidebar (Cmd+B)"
               >
                 <PanelLeftClose className="w-4 h-4" />
@@ -299,7 +299,7 @@ export function AdminSidebar() {
               <button
                 type="button"
                 onClick={() => setIsMobileOpen(false)}
-                className="md:hidden p-1.5 rounded-lg text-[#A0A493] hover:text-white"
+                className="md:hidden p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -310,7 +310,7 @@ export function AdminSidebar() {
               <button
                 type="button"
                 onClick={toggleSidebar}
-                className="p-2 rounded-xl text-[#505445] dark:text-[#f7fe72] hover:bg-[#757761]/20 transition-colors cursor-pointer"
+                className="p-2 rounded-[2px] text-[#505445] dark:text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
                 title="Expand Sidebar (Cmd+B)"
               >
                 <PanelLeft className="w-5 h-5" />
@@ -327,7 +327,7 @@ export function AdminSidebar() {
             <div key={section.title} className="space-y-1">
               {/* Section Header (Hidden in collapsed mode) */}
               {!isCollapsed && (
-                <div className="px-3 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-[#757761] font-semibold">
+                <div className="px-3 pt-1 pb-1 text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)] font-semibold">
                   {section.title}
                 </div>
               )}
@@ -346,18 +346,18 @@ export function AdminSidebar() {
                       title={isCollapsed ? item.label : undefined}
                       className={`group relative flex items-center ${
                         isCollapsed ? "justify-center px-2 py-2.5" : "justify-between px-3 py-2"
-                      } rounded-xl text-xs font-medium transition-all ${
+                      } rounded-[2px] text-xs font-medium transition-all ${
                         active
-                          ? "bg-[#18211C] text-[#f7fe72] border border-[#757761]/40 font-semibold shadow-xs"
-                          : "text-[#505445] dark:text-[#CBD2C7] hover:bg-[#757761]/15 hover:text-[#121815] dark:hover:text-white"
+                          ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)] font-semibold shadow-xs"
+                          : "text-[#505445] dark:text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                       }`}
                     >
                       <div className="flex items-center gap-2.5 min-w-0">
                         <Icon
                           className={`w-4 h-4 shrink-0 transition-transform ${
                             active
-                              ? "text-[#f7fe72]"
-                              : "text-[#757761] group-hover:text-[#121815] dark:group-hover:text-white"
+                              ? "text-[var(--accent-brand)]"
+                              : "text-[var(--text-secondary)] group-hover:text-[var(--text-primary)] dark:group-hover:text-[var(--text-primary)]"
                           }`}
                         />
                         {!isCollapsed && (
@@ -369,11 +369,11 @@ export function AdminSidebar() {
                       {!isCollapsed && (
                         <div>
                           {item.badge ? (
-                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[#141A16] text-[#34d399] border border-[#34d399]/30">
+                            <span className="text-[9px] font-mono px-1.5 py-0.2 rounded bg-[var(--bg-surface)] text-[var(--accent-positive)] border border-[var(--border-hairline)]">
                               {item.badge}
                             </span>
                           ) : active ? (
-                            <span className="w-1.5 h-1.5 rounded-full bg-[#f7fe72]" />
+                            <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-action)]" />
                           ) : null}
                         </div>
                       )}
@@ -386,13 +386,13 @@ export function AdminSidebar() {
 
           {/* Quick Terminal CLI Info (Expanded only) */}
           {!isCollapsed && (
-            <div className="p-3 mx-1 rounded-xl bg-white/70 dark:bg-[#141A16] border border-[#757761]/25 text-xs space-y-1.5 mt-2">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[#121815] dark:text-white">
-                <Terminal className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <div className="p-3 mx-1 rounded-[2px] bg-white/70 dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs space-y-1.5 mt-2">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono font-semibold text-[var(--text-primary)] dark:text-white">
+                <Terminal className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 <span>CLI Automation</span>
               </div>
-              <p className="text-[10px] text-[#505445] dark:text-[#A0A493] leading-relaxed">
-                Run <code className="px-1 py-0.5 rounded bg-black/20 text-[#f7fe72] font-mono">npm run admin:manage</code> for shell tasks.
+              <p className="text-[10px] text-[#505445] dark:text-[var(--text-secondary)] leading-relaxed">
+                Run <code className="px-1 py-0.5 rounded bg-[var(--bg-canvas)] text-[var(--accent-brand)] font-mono">npm run admin:manage</code> for shell tasks.
               </p>
             </div>
           )}
@@ -402,7 +402,7 @@ export function AdminSidebar() {
         {/* SIDEBAR FOOTER (HeroUI Compact with User Menu - ALWAYS FIXED!)     */}
         {/* =================================================================== */}
         <div
-          className={`shrink-0 border-t border-[#757761]/20 bg-[#E2E8E2]/90 dark:bg-[#0E1310] backdrop-blur-md z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_12px_rgba(0,0,0,0.4)] ${
+          className={`shrink-0 border-t border-[var(--border-hairline)] bg-[#E2E8E2]/90 dark:bg-[var(--bg-canvas)] backdrop-blur-md z-10 shadow-[0_-4px_12px_rgba(0,0,0,0.06)] dark:shadow-[0_-4px_12px_rgba(0,0,0,0.4)] ${
             isCollapsed ? "p-2 space-y-2 flex flex-col items-center" : "p-3.5 space-y-2.5"
           }`}
         >
@@ -411,29 +411,29 @@ export function AdminSidebar() {
               {/* Admin Profile Details */}
               <div className="flex items-center justify-between gap-2">
                 <div className="flex items-center gap-2.5 min-w-0">
-                  <div className="w-8 h-8 rounded-full bg-[#1F2922] border border-[#757761]/35 flex items-center justify-center text-[#f7fe72] font-bold text-xs shrink-0 shadow-xs">
+                  <div className="w-8 h-8 rounded-full bg-[#1F2922] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--accent-brand)] font-bold text-xs shrink-0 shadow-xs">
                     {userName.charAt(0)}
                   </div>
                   <div className="min-w-0">
-                    <div className="text-xs font-semibold text-[#121815] dark:text-white truncate">
+                    <div className="text-xs font-semibold text-[var(--text-primary)] dark:text-white truncate">
                       {userName}
                     </div>
-                    <div className="text-[10px] font-mono text-[#757761] truncate">
+                    <div className="text-[10px] font-mono text-[var(--text-secondary)] truncate">
                       {userEmail}
                     </div>
                   </div>
                 </div>
 
-                <span className="text-[10px] font-mono uppercase bg-[#18211C] text-[#f7fe72] border border-[#757761]/30 px-1.5 py-0.5 rounded font-bold shrink-0">
+                <span className="text-[10px] font-mono uppercase bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)] px-1.5 py-0.5 rounded font-bold shrink-0">
                   {userRole === "super_admin" ? "Super" : "Admin"}
                 </span>
               </div>
 
               {/* Utility Actions */}
-              <div className="flex items-center justify-between pt-1 border-t border-[#757761]/15">
+              <div className="flex items-center justify-between pt-1 border-t border-[var(--border-hairline)]">
                 <Link
                   href="/"
-                  className="inline-flex items-center gap-1 text-[11px] text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors"
+                  className="inline-flex items-center gap-1 text-[11px] text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors"
                 >
                   <span>Live Website</span>
                   <ExternalLink className="w-3 h-3" />
@@ -442,7 +442,7 @@ export function AdminSidebar() {
                 <button
                   type="button"
                   onClick={() => signOut({ callbackUrl: "/" })}
-                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] text-[#757761] hover:text-red-400 hover:bg-red-950/20 transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[11px] text-[var(--text-secondary)] hover:text-red-400 hover:bg-red-950/20 transition-colors cursor-pointer"
                   title="Sign Out of Admin Console"
                 >
                   <span>Sign Out</span>
@@ -454,7 +454,7 @@ export function AdminSidebar() {
             /* Collapsed Rail Footer with User Tooltip */
             <>
               <div
-                className="w-8 h-8 rounded-full bg-[#1F2922] border border-[#757761]/35 flex items-center justify-center text-[#f7fe72] font-bold text-xs shrink-0 cursor-default"
+                className="w-8 h-8 rounded-full bg-[#1F2922] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--accent-brand)] font-bold text-xs shrink-0 cursor-default"
                 title={`${userName} (${userRole}) - ${userEmail}`}
               >
                 {userName.charAt(0)}
@@ -463,7 +463,7 @@ export function AdminSidebar() {
               <button
                 type="button"
                 onClick={() => signOut({ callbackUrl: "/" })}
-                className="p-2 rounded-xl text-[#757761] hover:text-red-400 hover:bg-red-950/20 transition-colors cursor-pointer"
+                className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-red-400 hover:bg-red-950/20 transition-colors cursor-pointer"
                 title="Sign Out"
               >
                 <LogOut className="w-4 h-4" />
@@ -484,17 +484,17 @@ export function AdminMobileHeader() {
   const { toggleMobile } = useSidebar();
 
   return (
-    <div className="md:hidden flex items-center justify-between px-4 py-3 bg-[#EAEFEA] dark:bg-[#0E1310] border-b border-[#757761]/25 z-40 sticky top-0">
+    <div className="md:hidden flex items-center justify-between px-4 py-3 bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] z-40 sticky top-0">
       <div className="flex items-center gap-2">
         <PotatoFitLogo size="sm" variant="dark" />
-        <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[#1D2520] text-[#f7fe72] border border-[#757761]/35">
+        <span className="text-[11px] font-mono font-bold uppercase tracking-wider px-1.5 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)]">
           Admin
         </span>
       </div>
       <button
         type="button"
         onClick={toggleMobile}
-        className="p-2 rounded-lg text-[#121815] dark:text-white hover:bg-[#757761]/20 transition-colors"
+        className="p-2 rounded-lg text-[var(--text-primary)] dark:text-white hover:bg-[var(--bg-subtle)] transition-colors"
         aria-label="Toggle admin navigation"
       >
         <Menu className="w-5 h-5" />

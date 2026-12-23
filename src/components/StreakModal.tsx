@@ -1,6 +1,6 @@
 "use client";
 
-import React from "react";
+import React, { useEffect } from "react";
 import { X, Flame, Award, Check } from "lucide-react";
 
 interface StreakModalProps {
@@ -9,6 +9,15 @@ interface StreakModalProps {
 }
 
 export default function StreakModal({ isOpen, onClose }: StreakModalProps) {
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") onClose();
+    };
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [isOpen, onClose]);
+
   if (!isOpen) return null;
 
   const daysOfWeek = [
@@ -22,86 +31,99 @@ export default function StreakModal({ isOpen, onClose }: StreakModalProps) {
   ];
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm animate-in fade-in duration-200">
-      <div className="relative w-full max-w-md bg-[#121815] rounded-3xl p-6 sm:p-7 shadow-2xl border border-[#757761]/40 overflow-hidden text-white">
-        
-        {/* Close button */}
-        <button
-          onClick={onClose}
-          className="absolute top-5 right-5 p-2 rounded-full text-[#A0A493] hover:text-white hover:bg-white/10 transition-colors cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
+    <div
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F1E1C]/50 backdrop-blur-[2px] animate-in fade-in duration-150"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+    >
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="streak-modal-title"
+        className="relative w-full max-w-md bg-[var(--bg-surface)] text-[var(--text-primary)] rounded-none border border-[var(--border-hairline)] overflow-hidden"
+      >
+        <div className="flex items-start justify-between gap-4 p-5 sm:p-6 border-b border-[var(--border-hairline)]">
+          <div className="flex items-center gap-3">
+            <div className="w-10 h-10 rounded-[2px] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] flex items-center justify-center border border-[var(--accent-brand-border)] shrink-0">
+              <Flame className="w-5 h-5" />
+            </div>
+            <div>
+              <p className="text-[11px] font-mono uppercase tracking-[0.12em] text-[var(--accent-brand)]">
+                Active Habit Streak
+              </p>
+              <h3 id="streak-modal-title" className="text-xl font-semibold tracking-tight text-[var(--text-primary)] leading-tight mt-0.5">
+                12 Consecutive Days
+              </h3>
+            </div>
+          </div>
 
-        {/* Flame Header Icon */}
-        <div className="flex items-center gap-3 mb-4">
-          <div className="w-12 h-12 rounded-2xl bg-[#757761]/20 text-[#f7fe72] flex items-center justify-center border border-[#757761]/40">
-            <Flame className="w-7 h-7 fill-[#f7fe72] text-[#f7fe72]" />
-          </div>
-          <div>
-            <span className="text-xs font-bold text-[#f7fe72] uppercase tracking-wider font-mono">
-              ACTIVE HABIT STREAK
-            </span>
-            <h3 className="text-2xl font-black text-white leading-tight">
-              12 Consecutive Days
-            </h3>
-          </div>
+          <button
+            type="button"
+            onClick={onClose}
+            aria-label="Close streak modal"
+            className="p-1.5 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer"
+          >
+            <X className="w-4 h-4" />
+          </button>
         </div>
 
-        <p className="text-xs text-[#A0A493] leading-relaxed mb-5">
-          You have recorded at least one biometric session, workout, or guided breathwork flow every day since October 11.
-        </p>
+        <div className="p-5 sm:p-6 space-y-5">
+          <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed">
+            You have recorded at least one biometric session, workout, or guided breathwork flow every day since October 11.
+          </p>
 
-        {/* Weekly Adherence Strip */}
-        <div className="p-4 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 mb-5">
-          <div className="flex items-center justify-between text-xs font-semibold text-[#CBD2C7] mb-3">
-            <span>This Week&#39;s Protocol Adherence</span>
-            <span className="text-[#f7fe72] font-bold font-mono">100% Target Met</span>
-          </div>
+          {/* Weekly Adherence Strip */}
+          <div className="p-4 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+            <div className="flex items-center justify-between text-xs mb-3">
+              <span className="text-[var(--text-secondary)]">This week&#39;s protocol adherence</span>
+              <span className="text-[var(--accent-positive)] font-mono font-medium tabular-nums">100% Target</span>
+            </div>
 
-          <div className="grid grid-cols-7 gap-1.5 text-center">
-            {daysOfWeek.map((d, i) => (
-              <div
-                key={i}
-                className={`py-2 px-1 rounded-xl flex flex-col items-center gap-1 ${
-                  d.status === "completed"
-                    ? "bg-[#757761]/30 text-[#f7fe72] border border-[#757761]/50"
-                    : d.status === "today"
-                    ? "bg-[#f7fe72]/15 text-[#f7fe72] border border-[#f7fe72] ring-2 ring-[#f7fe72]/30"
-                    : "bg-[#121815] text-[#757761] border border-[#757761]/30"
-                }`}
-              >
-                <span className="text-[10px] font-bold">{d.day}</span>
-                <div className="w-5 h-5 rounded-full flex items-center justify-center">
-                  {d.status === "completed" ? (
-                    <Check className="w-3.5 h-3.5 stroke-[3] text-[#f7fe72]" />
-                  ) : (
-                    <Flame className="w-3.5 h-3.5 text-[#f7fe72] fill-[#f7fe72]" />
-                  )}
+            <div className="grid grid-cols-7 gap-1.5 text-center">
+              {daysOfWeek.map((d) => (
+                <div
+                  key={d.day}
+                  className={`py-2 px-1 rounded-[2px] flex flex-col items-center gap-1 border ${
+                    d.status === "completed"
+                      ? "bg-[var(--accent-positive-subtle)] text-[var(--accent-positive)] border-[var(--border-hairline)]"
+                      : "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)]"
+                  }`}
+                >
+                  <span className="text-[10px] font-mono uppercase">{d.day}</span>
+                  <div className="w-4 h-4 flex items-center justify-center">
+                    {d.status === "completed" ? (
+                      <Check className="w-3.5 h-3.5" />
+                    ) : (
+                      <Flame className="w-3.5 h-3.5" />
+                    )}
+                  </div>
                 </div>
-              </div>
-            ))}
+              ))}
+            </div>
           </div>
+
+          {/* Milestone Card */}
+          <div className="p-3.5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center gap-3">
+            <div className="w-9 h-9 rounded-[2px] bg-[var(--bg-surface)] text-[var(--accent-brand)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0">
+              <Award className="w-4 h-4" />
+            </div>
+            <div>
+              <p className="text-xs font-medium text-[var(--text-primary)]">Next milestone: 14-Day Vanguard</p>
+              <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">
+                2 days remaining to unlock the mobility masterclass.
+              </p>
+            </div>
+          </div>
+
+          <button
+            type="button"
+            onClick={onClose}
+            className="w-full py-2.5 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] font-medium text-xs tracking-wide cursor-pointer transition-colors"
+          >
+            Continue Today
+          </button>
         </div>
-
-        {/* Milestone Card */}
-        <div className="p-3.5 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 flex items-center gap-3 mb-6">
-          <div className="w-10 h-10 rounded-xl bg-[#757761]/20 text-[#f7fe72] border border-[#757761]/40 flex items-center justify-center shrink-0">
-            <Award className="w-5 h-5 text-[#f7fe72]" />
-          </div>
-          <div>
-            <span className="text-xs font-bold text-white">Next Milestone: 14-Day Vanguard</span>
-            <p className="text-[11px] text-[#A0A493] mt-0.5">2 days remaining to unlock exclusive mobility masterclass.</p>
-          </div>
-        </div>
-
-        <button
-          onClick={onClose}
-          className="w-full py-3 rounded-full bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 text-[#0B0E0C] font-black text-xs tracking-wide cursor-pointer transition-all shadow-md active:scale-95"
-        >
-          Keep Moving Today
-        </button>
-
       </div>
     </div>
   );

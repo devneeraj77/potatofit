@@ -150,7 +150,7 @@ export default function Navbar({
   return (
     <header
       ref={headerRef}
-      className="sticky top-0 z-40 w-full border-b border-[#757761]/25 bg-[#F4F6F5]/95 dark:bg-[#0B0E0C]/95 backdrop-blur-md text-[#121815] dark:text-[#E2E7DE] transition-colors"
+      className="sticky top-0 z-40 w-full border-b border-[var(--border-hairline)] bg-[#F4F6F5]/95 dark:bg-[var(--bg-canvas)] backdrop-blur-md text-[var(--text-primary)] dark:text-[var(--text-primary)] transition-colors"
     >
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-8">
         {/* Zone 1: Brand Wordmark */}
@@ -164,7 +164,7 @@ export default function Navbar({
             setGuidesOpen(false);
             setMobileOpen(false);
           }}
-          className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg"
+          className="flex items-center whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-lg"
           aria-label="Uchitatvam Home"
         >
           <UchitatvamLogo size="sm" variant="dark" />
@@ -173,12 +173,12 @@ export default function Navbar({
         {/* Zone 2: Clean Single-Line Navigation Links */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#505445] dark:text-[#CBD2C7]"
+          className="hidden lg:flex items-center gap-7 text-sm font-medium text-[#505445] dark:text-[var(--text-secondary)]"
         >
           <Link
             href="/#fuel-engine"
             onClick={(e) => handleAnchorClick(e, "/#fuel-engine")}
-            className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors whitespace-nowrap shrink-0"
           >
             Fuel Engine
           </Link>
@@ -186,7 +186,7 @@ export default function Navbar({
           <Link
             href="/#meal-box"
             onClick={(e) => handleAnchorClick(e, "/#meal-box")}
-            className="hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+            className="hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors whitespace-nowrap shrink-0"
           >
             Meal Box
           </Link>
@@ -199,8 +199,8 @@ export default function Navbar({
               aria-expanded={guidesOpen}
               className={`inline-flex items-center gap-1 transition-colors cursor-pointer whitespace-nowrap shrink-0 ${
                 guidesOpen || isGuideActive
-                  ? "text-[#121815] dark:text-[#f7fe72] font-semibold"
-                  : "hover:text-[#121815] dark:hover:text-[#f7fe72]"
+                  ? "text-[var(--text-primary)] dark:text-[var(--accent-brand)] font-semibold"
+                  : "hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)]"
               }`}
             >
               <span>Guides</span>
@@ -212,7 +212,7 @@ export default function Navbar({
             </button>
 
             {guidesOpen && (
-              <div className="absolute left-0 top-full mt-3 w-72 rounded-xl border border-[#757761]/30 bg-white dark:bg-[#121815] shadow-lg p-1.5 z-50">
+              <div className="absolute left-0 top-full mt-3 w-72 rounded-[2px] border border-[var(--border-hairline)] bg-white dark:bg-[var(--bg-surface)] shadow-lg p-1.5 z-50">
                 {GUIDE_LINKS.map((item) => {
                   const active = pathname === item.href;
                   return (
@@ -222,12 +222,12 @@ export default function Navbar({
                       onClick={() => setGuidesOpen(false)}
                       className={`block rounded-lg px-3 py-2.5 transition-colors ${
                         active
-                          ? "bg-[#EAEFEA] dark:bg-[#1A241E] text-[#121815] dark:text-[#f7fe72]"
-                          : "hover:bg-[#F4F6F5] dark:hover:bg-white/5 text-[#121815] dark:text-white"
+                          ? "bg-[var(--bg-subtle)] dark:bg-[#1A241E] text-[var(--text-primary)] dark:text-[var(--accent-brand)]"
+                          : "hover:bg-[#F4F6F5] dark:hover:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-white"
                       }`}
                     >
                       <div className="text-xs font-semibold">{item.label}</div>
-                      <div className="text-[11px] text-[#505445] dark:text-[#A0A493] mt-0.5 leading-snug">
+                      <div className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)] mt-0.5 leading-snug">
                         {item.description}
                       </div>
                     </Link>
@@ -242,8 +242,8 @@ export default function Navbar({
             onClick={() => setGuidesOpen(false)}
             className={`transition-colors whitespace-nowrap shrink-0 ${
               pathname === "/leaderboards"
-                ? "text-[#121815] dark:text-[#f7fe72] font-semibold"
-                : "hover:text-[#121815] dark:hover:text-[#f7fe72]"
+                ? "text-[var(--text-primary)] dark:text-[var(--accent-brand)] font-semibold"
+                : "hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)]"
             }`}
           >
             Leaderboards
@@ -254,8 +254,8 @@ export default function Navbar({
             onClick={() => setGuidesOpen(false)}
             className={`transition-colors whitespace-nowrap shrink-0 ${
               pathname === "/rewards"
-                ? "text-[#121815] dark:text-[#f7fe72] font-semibold"
-                : "hover:text-[#121815] dark:hover:text-[#f7fe72]"
+                ? "text-[var(--text-primary)] dark:text-[var(--accent-brand)] font-semibold"
+                : "hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)]"
             }`}
           >
             Rewards
@@ -268,7 +268,7 @@ export default function Navbar({
             <div className="hidden sm:flex items-center gap-2.5">
               <Link
                 href="/admin"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 text-xs font-medium text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors whitespace-nowrap shrink-0"
                 title="Admin Control Center"
               >
                 <Shield className="w-3.5 h-3.5" />
@@ -278,7 +278,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={handleDashboard}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-semibold bg-[var(--accent-action)] text-[var(--accent-action-fg)] text-[var(--accent-action-fg)] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
               >
                 <User className="w-3.5 h-3.5" />
                 <span>Dashboard</span>
@@ -287,7 +287,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={handleFullSignOut}
-                className="p-2 rounded-lg text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
+                className="p-2 rounded-lg text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-white hover:bg-black/5 dark:hover:bg-white/5 transition-colors cursor-pointer"
                 title="Sign Out"
                 aria-label="Sign Out"
               >
@@ -299,7 +299,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={handleSignIn}
-                className="text-sm font-medium text-[#505445] dark:text-[#CBD2C7] hover:text-[#121815] dark:hover:text-white transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="text-sm font-medium text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 Sign In
               </button>
@@ -307,7 +307,7 @@ export default function Navbar({
               <button
                 type="button"
                 onClick={handleTrial}
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-lg text-xs font-bold bg-[var(--accent-action)] text-[var(--accent-action-fg)] text-[var(--accent-action-fg)] hover:opacity-90 transition-opacity cursor-pointer whitespace-nowrap shrink-0"
               >
                 <span>Start Trial</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -319,7 +319,7 @@ export default function Navbar({
           <button
             type="button"
             onClick={() => setMobileOpen((v) => !v)}
-            className="lg:hidden p-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
+            className="lg:hidden p-2 rounded-lg text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/10 transition-colors cursor-pointer"
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
           >
@@ -334,40 +334,40 @@ export default function Navbar({
 
       {/* Standard Full-Width Mobile Navigation Drawer */}
       {mobileOpen && (
-        <div className="lg:hidden border-t border-[#757761]/25 bg-[#F4F6F5] dark:bg-[#0B0E0C] px-4 sm:px-6 py-4 space-y-4">
+        <div className="lg:hidden border-t border-[var(--border-hairline)] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] px-4 sm:px-6 py-4 space-y-4">
           <div className="flex flex-col space-y-1 text-sm font-medium">
             <Link
               href="/#fuel-engine"
               onClick={(e) => handleAnchorClick(e, "/#fuel-engine")}
-              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+              className="py-2 px-2 rounded-lg text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/5"
             >
               Fuel Engine
             </Link>
             <Link
               href="/#meal-box"
               onClick={(e) => handleAnchorClick(e, "/#meal-box")}
-              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+              className="py-2 px-2 rounded-lg text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/5"
             >
               Meal Box
             </Link>
             <Link
               href="/leaderboards"
               onClick={() => setMobileOpen(false)}
-              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+              className="py-2 px-2 rounded-lg text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/5"
             >
               Leaderboards
             </Link>
             <Link
               href="/rewards"
               onClick={() => setMobileOpen(false)}
-              className="py-2 px-2 rounded-lg text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+              className="py-2 px-2 rounded-lg text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/5"
             >
               Rewards
             </Link>
           </div>
 
-          <div className="pt-3 border-t border-[#757761]/20 space-y-1">
-            <p className="px-2 pb-1 text-xs font-mono text-[#505445] dark:text-[#A0A493]">
+          <div className="pt-3 border-t border-[var(--border-hairline)] space-y-1">
+            <p className="px-2 pb-1 text-xs font-mono text-[#505445] dark:text-[var(--text-secondary)]">
               Health &amp; Diet Guides
             </p>
             {GUIDE_LINKS.map((item) => (
@@ -375,20 +375,20 @@ export default function Navbar({
                 key={item.href}
                 href={item.href}
                 onClick={() => setMobileOpen(false)}
-                className="block py-2 px-2 rounded-lg text-sm font-medium text-[#121815] dark:text-[#E2E7DE] hover:bg-black/5 dark:hover:bg-white/5"
+                className="block py-2 px-2 rounded-lg text-sm font-medium text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-black/5 dark:hover:bg-white/5"
               >
                 {item.label}
               </Link>
             ))}
           </div>
 
-          <div className="pt-3 border-t border-[#757761]/20 flex flex-col gap-2">
+          <div className="pt-3 border-t border-[var(--border-hairline)] flex flex-col gap-2">
             {session?.user ? (
               <>
                 <button
                   type="button"
                   onClick={handleDashboard}
-                  className="w-full py-2.5 px-4 rounded-lg text-xs font-bold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] cursor-pointer"
+                  className="w-full py-2.5 px-4 rounded-lg text-xs font-bold bg-[var(--accent-action)] text-[var(--accent-action-fg)] text-[var(--accent-action-fg)] cursor-pointer"
                 >
                   Open Dashboard
                 </button>
@@ -396,7 +396,7 @@ export default function Navbar({
                   <Link
                     href="/admin"
                     onClick={() => setMobileOpen(false)}
-                    className="text-xs font-medium text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72]"
+                    className="text-xs font-medium text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)]"
                   >
                     Admin Control Center
                   </Link>
@@ -414,14 +414,14 @@ export default function Navbar({
                 <button
                   type="button"
                   onClick={handleSignIn}
-                  className="py-2.5 px-4 rounded-lg text-xs font-semibold border border-[#757761]/35 text-[#121815] dark:text-white cursor-pointer"
+                  className="py-2.5 px-4 rounded-lg text-xs font-semibold border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white cursor-pointer"
                 >
                   Sign In
                 </button>
                 <button
                   type="button"
                   onClick={handleTrial}
-                  className="py-2.5 px-4 rounded-lg text-xs font-bold bg-[#121815] text-white dark:bg-[#f7fe72] dark:text-[#0B0E0C] cursor-pointer"
+                  className="py-2.5 px-4 rounded-lg text-xs font-bold bg-[var(--accent-action)] text-[var(--accent-action-fg)] text-[var(--accent-action-fg)] cursor-pointer"
                 >
                   Start Trial
                 </button>

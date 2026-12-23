@@ -205,7 +205,6 @@ export default function SocialAuthButtons({
         return;
       }
 
-      // Open the OAuth provider's authorization URL directly in a popup (never a container route)
       const popup = window.open(data.url, "oauth_popup", "width=600,height=700");
       if (!popup) {
         setActiveProvider(null);
@@ -220,7 +219,6 @@ export default function SocialAuthButtons({
         stopPolling();
         popupRef.current = null;
 
-        // Re-check status in case a COOP header severed window.opener
         try {
           await finalizeSocialSession();
         } catch {
@@ -236,7 +234,7 @@ export default function SocialAuthButtons({
   };
 
   return (
-    <div className="space-y-3">
+    <div className="space-y-2.5">
       <div className="grid grid-cols-1 gap-2">
         {PROVIDERS.map((item) => {
           const isBusy = activeProvider === item.id;
@@ -246,10 +244,10 @@ export default function SocialAuthButtons({
               type="button"
               disabled={disabled || activeProvider !== null}
               onClick={() => handleSocialConnect(item.id)}
-              className="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 bg-[#090C0A] hover:bg-[#17201B] disabled:opacity-60 border border-[#1E2923] hover:border-[#FACC15]/50 rounded-sm text-xs font-semibold text-[#F8FAFC] transition-colors cursor-pointer"
+              className="w-full flex items-center justify-center gap-2.5 px-4 py-2.5 bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] disabled:opacity-55 border border-[var(--border-hairline)] hover:border-[var(--text-primary)] rounded-[2px] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               {isBusy ? (
-                <Loader2 className="w-4 h-4 animate-spin text-[#FACC15]" />
+                <Loader2 className="w-4 h-4 animate-spin text-[var(--accent-brand)]" />
               ) : (
                 item.icon
               )}
@@ -262,15 +260,15 @@ export default function SocialAuthButtons({
       {error && (
         <div
           role="alert"
-          className="p-3 bg-[#1A140B] border border-amber-500/40 rounded-sm text-xs text-amber-200 space-y-1.5"
+          className="p-3 bg-[var(--accent-brand-subtle)] border border-[var(--accent-brand-border)] rounded-[2px] text-xs text-[var(--text-primary)] space-y-1.5"
         >
           <div className="flex items-start gap-2">
-            <AlertCircle className="w-4 h-4 text-amber-400 shrink-0 mt-0.5" />
+            <AlertCircle className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
             <span className="leading-relaxed">{error}</span>
           </div>
           {callbackHint && (
-            <p className="font-mono text-[11px] text-[#94A3B8] break-all pl-6">
-              Callback URL: <span className="text-[#FACC15]">{callbackHint}</span>
+            <p className="font-mono text-[11px] text-[var(--text-secondary)] break-all pl-6">
+              Callback URL: <span className="text-[var(--accent-brand)]">{callbackHint}</span>
             </p>
           )}
         </div>

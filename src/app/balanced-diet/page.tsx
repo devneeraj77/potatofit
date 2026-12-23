@@ -148,27 +148,27 @@ export default function BalancedDietPage() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-[var(--text-primary)] selection:bg-[var(--accent-brand-subtle)] selection:text-[var(--text-primary)] transition-colors">
       <SubpageHeader navItems={BALANCED_DIET_NAV} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-12 sm:space-y-14">
         {/* Intro Header */}
         <section className="space-y-4 max-w-4xl">
-          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[#58645C] dark:text-[#A0A493]">
+          <p className="text-xs font-mono uppercase tracking-[0.18em] text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
             Universal Ahara Standard · Ages 1 to 120 Years · Male &amp; Female Balanced Diet Meals
           </p>
-          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111814] dark:text-white leading-[1.1]">
+          <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary)] dark:text-white leading-[1.1]">
             Balanced Diet Meals for{" "}
-            <span className="text-[#854D0E] dark:text-[#f7fe72]">All Ideal Ages</span>
+            <span className="text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">All Ideal Ages</span>
           </h1>
-          <p className="text-sm sm:text-base text-[#37413B] dark:text-[#CBD2C7] leading-relaxed max-w-3xl">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed max-w-3xl">
             Complete full-day balanced Indian whole-food meal plans calibrated
             separately for both Male and Female physiology across every human
             life stage from age 1 to 120. Switch between Vegetarian Sattvic and
             Eggetarian/Non-Veg options, compare exact Male vs. Female portion
             sizes, and download a printable Thali plate reference card.
           </p>
-          <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+          <div className="pt-1 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
             <span>Personal 34-Nutrient Body Form</span>
             <span>·</span>
             <span>8 Universal Age Stages (1–120 yrs)</span>
@@ -201,10 +201,10 @@ export default function BalancedDietPage() {
                   key={plan.epochId}
                   type="button"
                   onClick={() => setSelectedEpochId(plan.epochId)}
-                  className={`px-3.5 py-2 rounded-xl text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
+                  className={`px-3.5 py-2 rounded-[2px] text-xs font-bold transition-colors cursor-pointer border whitespace-nowrap shrink-0 ${
                     isSelected
-                      ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
-                      : "bg-white dark:bg-[#121815] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/30 hover:border-[#854D0E]/60 dark:hover:border-[#f7fe72]/60"
+                      ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)] dark:border-[var(--accent-brand-border)]"
+                      : "bg-white dark:bg-[var(--bg-surface)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:border-[var(--accent-brand)] dark:hover:border-[var(--accent-brand)]"
                   }`}
                 >
                   {plan.ageRange} · {plan.sanskrit}
@@ -214,10 +214,10 @@ export default function BalancedDietPage() {
           </div>
 
           {/* Filter & Utility Toolbar */}
-          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 pt-2 border-t border-[#D5DDD6] dark:border-[#757761]/20">
+          <div className="flex flex-col xl:flex-row xl:items-center justify-between gap-3.5 pt-2 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
             <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center gap-2.5 w-full xl:w-auto">
               {/* Sex View Mode */}
-              <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto">
+              <div className="grid grid-cols-3 sm:inline-flex items-center gap-1 p-1 rounded-[2px] bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] w-full sm:w-auto">
                 {(
                   [
                     { id: "both", label: "Compare Male & Female", shortLabel: "Both" },
@@ -231,8 +231,8 @@ export default function BalancedDietPage() {
                     onClick={() => setSexView(mode.id)}
                     className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap text-center ${
                       sexView === mode.id
-                        ? "bg-[#f7fe72] text-[#0B0E0C]"
-                        : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                        ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                        : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                     }`}
                   >
                     <span className="sm:hidden">{mode.shortLabel}</span>
@@ -242,14 +242,14 @@ export default function BalancedDietPage() {
               </div>
 
               {/* Veg vs Non-Veg Preference */}
-              <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto">
+              <div className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-[2px] bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] w-full sm:w-auto">
                 <button
                   type="button"
                   onClick={() => handleDietPrefChange("veg")}
                   className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     dietPref === "veg"
-                      ? "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-[#0B0E0C]"
-                      : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                      ? "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <Leaf className="w-3.5 h-3.5 shrink-0" />
@@ -261,8 +261,8 @@ export default function BalancedDietPage() {
                   onClick={() => handleDietPrefChange("nonveg")}
                   className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                     dietPref === "nonveg"
-                      ? "bg-[#f4e76e] text-[#0B0E0C]"
-                      : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                      ? "bg-[var(--accent-brand)] text-[var(--text-primary)]"
+                      : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                   }`}
                 >
                   <Utensils className="w-3.5 h-3.5 shrink-0" />
@@ -276,7 +276,7 @@ export default function BalancedDietPage() {
               <button
                 type="button"
                 onClick={handleDownloadPdf}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {pdfExported ? (
                   <>
@@ -294,16 +294,16 @@ export default function BalancedDietPage() {
               <button
                 type="button"
                 onClick={handleCopyMealPlan}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-semibold bg-white hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-surface)] dark:hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] dark:text-white border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {copied ? (
                   <>
-                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
-                    <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Meal Plan</span>
+                    <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[var(--accent-brand)]" />
+                    <span className="text-emerald-700 dark:text-[var(--accent-brand)]">Copied Meal Plan</span>
                   </>
                 ) : (
                   <>
-                    <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                    <Copy className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                     <span>Copy Meal Plan</span>
                   </>
                 )}
@@ -315,14 +315,14 @@ export default function BalancedDietPage() {
         {/* Active Age Stage Overview & Male vs Female Daily Macro Cards */}
         <section className="space-y-6">
           <div className="space-y-1.5">
-            <p className="text-xs font-mono text-[#854D0E] dark:text-[#f4e76e]">
+            <p className="text-xs font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
               Active Stage · {activePlan.ageRange} · {activePlan.sanskrit} (
               {activePlan.english})
             </p>
-            <h2 className="text-2xl sm:text-3xl font-bold text-[#111814] dark:text-white tracking-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] dark:text-white tracking-tight">
               Male vs. Female Daily Nutritional Targets ({activePlan.ageRange})
             </h2>
-            <p className="text-sm text-[#37413B] dark:text-[#CBD2C7] max-w-3xl leading-relaxed">
+            <p className="text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] max-w-3xl leading-relaxed">
               {activePlan.summary}
             </p>
           </div>
@@ -333,15 +333,15 @@ export default function BalancedDietPage() {
             } gap-6`}
           >
             {showMale && (
-              <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 sm:p-7 space-y-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#D5DDD6] dark:border-[#757761]/20">
+              <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 sm:p-7 space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
                   <div>
-                    <p className="text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f7fe72]">
+                    <p className="text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                       Male Reference Target · {activePlan.ageRange}
                     </p>
-                    <h3 className="text-2xl sm:text-3xl font-mono font-bold text-[#111814] dark:text-white tabular-nums mt-1">
+                    <h3 className="text-2xl sm:text-3xl font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums mt-1">
                       {activePlan.male.dailyKcal.toLocaleString()} kcal
-                      <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-2">
+                      <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-2">
                         / day
                       </span>
                     </h3>
@@ -354,31 +354,31 @@ export default function BalancedDietPage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-left">
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Protein
                     </span>
-                    <span className="text-base font-mono font-bold text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums">
                       {activePlan.male.proteinG}g
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Carbs
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.male.carbsG}g
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Fats
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.male.fatsG}g
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Fiber
                     </span>
                     <span className="text-base font-mono font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
@@ -386,28 +386,28 @@ export default function BalancedDietPage() {
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Calcium
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.male.calciumMg}mg
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Iron
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.male.ironMg}mg
                     </span>
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#D5DDD6] dark:border-[#757761]/20 space-y-1.5">
-                  <p className="text-xs font-mono text-[#854D0E] dark:text-[#f4e76e]">
+                <div className="pt-4 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] space-y-1.5">
+                  <p className="text-xs font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                     Priority Micronutrients: {activePlan.male.keyMicronutrients}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                     {activePlan.male.physiologicalFocus}
                   </p>
                 </div>
@@ -415,15 +415,15 @@ export default function BalancedDietPage() {
             )}
 
             {showFemale && (
-              <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 sm:p-7 space-y-5">
-                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[#D5DDD6] dark:border-[#757761]/20">
+              <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 sm:p-7 space-y-5">
+                <div className="flex flex-wrap items-baseline justify-between gap-2 pb-4 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
                   <div>
                     <p className="text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                       Female Reference Target · {activePlan.ageRange}
                     </p>
-                    <h3 className="text-2xl sm:text-3xl font-mono font-bold text-[#111814] dark:text-white tabular-nums mt-1">
+                    <h3 className="text-2xl sm:text-3xl font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums mt-1">
                       {activePlan.female.dailyKcal.toLocaleString()} kcal
-                      <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-2">
+                      <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-2">
                         / day
                       </span>
                     </h3>
@@ -436,7 +436,7 @@ export default function BalancedDietPage() {
 
                 <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-4 text-left">
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Protein
                     </span>
                     <span className="text-base font-mono font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
@@ -444,23 +444,23 @@ export default function BalancedDietPage() {
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Carbs
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.female.carbsG}g
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Fats
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.female.fatsG}g
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Fiber
                     </span>
                     <span className="text-base font-mono font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
@@ -468,15 +468,15 @@ export default function BalancedDietPage() {
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Calcium
                     </span>
-                    <span className="text-base font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                    <span className="text-base font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                       {activePlan.female.calciumMg}mg
                     </span>
                   </div>
                   <div>
-                    <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Iron
                     </span>
                     <span className="text-base font-mono font-bold text-amber-700 dark:text-amber-300 tabular-nums">
@@ -485,12 +485,12 @@ export default function BalancedDietPage() {
                   </div>
                 </div>
 
-                <div className="pt-4 border-t border-[#D5DDD6] dark:border-[#757761]/20 space-y-1.5">
+                <div className="pt-4 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] space-y-1.5">
                   <p className="text-xs font-mono text-emerald-700 dark:text-emerald-300">
                     Priority Micronutrients:{" "}
                     {activePlan.female.keyMicronutrients}
                   </p>
-                  <p className="text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                     {activePlan.female.physiologicalFocus}
                   </p>
                 </div>
@@ -501,18 +501,18 @@ export default function BalancedDietPage() {
 
         {/* Full-Day 6-Meal Balanced Blueprint */}
         <section id="meal-blueprint" className="scroll-mt-24 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D5DDD6] dark:border-[#757761]/25 pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] pb-5">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f4e76e]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                 <Clock className="w-3.5 h-3.5" />
                 <span>Full-Day Meal Architecture</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#111814] dark:text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] dark:text-white tracking-tight">
                 6-Meal Balanced Diet Blueprint ({activePlan.sanskrit} ·{" "}
                 {activePlan.ageRange})
               </h2>
             </div>
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Showing:{" "}
               {dietPref === "veg"
                 ? "Vegetarian (Sattvic Whole Food)"
@@ -520,29 +520,29 @@ export default function BalancedDietPage() {
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 divide-y divide-[#E4EAE4] dark:divide-[#757761]/20 overflow-hidden">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] divide-y divide-[#E4EAE4] dark:divide-[var(--border-hairline)] overflow-hidden">
             {activePlan.meals.map((meal, index) => {
               const dish = dietPref === "veg" ? meal.vegMeal : meal.nonVegMeal;
               return (
                 <div
                   key={meal.id}
-                  className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start hover:bg-[#F8FAF8] dark:hover:bg-[#161F1A]/60 transition-colors"
+                  className="p-5 sm:p-6 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start hover:bg-[var(--bg-canvas)] dark:hover:bg-[#161F1A]/60 transition-colors"
                 >
                   {/* Time & Meal Slot */}
                   <div className="lg:col-span-3 space-y-1">
                     <div className="flex items-center gap-2 text-xs font-mono">
-                      <span className="text-[#854D0E] dark:text-[#f7fe72] font-bold tabular-nums">
+                      <span className="text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-bold tabular-nums">
                         {String(index + 1).padStart(2, "0")}
                       </span>
-                      <span className="text-[#8B968E] dark:text-[#757761]">·</span>
-                      <span className="text-[#111814] dark:text-white font-semibold tabular-nums">
+                      <span className="text-[#8B968E] dark:text-[var(--text-secondary)]">·</span>
+                      <span className="text-[var(--text-primary)] dark:text-white font-semibold tabular-nums">
                         {meal.timing}
                       </span>
                     </div>
-                    <h3 className="text-base font-bold text-[#111814] dark:text-white">
+                    <h3 className="text-base font-bold text-[var(--text-primary)] dark:text-white">
                       {meal.slotName}
                     </h3>
-                    <p className="text-xs text-[#58645C] dark:text-[#A0A493]">{meal.plateRole}</p>
+                    <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">{meal.plateRole}</p>
                   </div>
 
                   {/* Balanced Dish Composition */}
@@ -551,10 +551,10 @@ export default function BalancedDietPage() {
                       sexView === "both" ? "lg:col-span-4" : "lg:col-span-5"
                     } space-y-1`}
                   >
-                    <span className="text-[11px] font-mono uppercase tracking-wider text-[#58645C] dark:text-[#A0A493] block">
+                    <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                       Balanced Meal Composition
                     </span>
-                    <p className="text-sm text-[#111814] dark:text-[#F1F5EE] leading-relaxed">
+                    <p className="text-sm text-[var(--text-primary)] dark:text-[var(--text-primary)] leading-relaxed">
                       {dish}
                     </p>
                   </div>
@@ -570,12 +570,12 @@ export default function BalancedDietPage() {
                     {showMale && (
                       <div className="space-y-1">
                         <div className="flex items-center justify-between gap-2 text-xs font-mono">
-                          <span className="text-[#854D0E] dark:text-[#f7fe72] font-bold">Male</span>
-                          <span className="text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
+                          <span className="text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-bold">Male</span>
+                          <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                             {meal.maleKcal} kcal · {meal.maleProteinG}g P
                           </span>
                         </div>
-                        <p className="text-xs text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+                        <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                           {meal.malePortion}
                         </p>
                       </div>
@@ -587,11 +587,11 @@ export default function BalancedDietPage() {
                           <span className="text-emerald-700 dark:text-emerald-300 font-bold">
                             Female
                           </span>
-                          <span className="text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
+                          <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                             {meal.femaleKcal} kcal · {meal.femaleProteinG}g P
                           </span>
                         </div>
-                        <p className="text-xs text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+                        <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                           {meal.femalePortion}
                         </p>
                       </div>
@@ -603,18 +603,18 @@ export default function BalancedDietPage() {
           </div>
 
           {/* Age-Stage Universal Nutrition Principles */}
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 space-y-3">
-            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f4e76e]">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 space-y-3">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
               <ShieldCheck className="w-4 h-4 shrink-0" />
               <span>
                 Key Execution Rules for {activePlan.sanskrit} (
                 {activePlan.ageRange})
               </span>
             </div>
-            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+            <ul className="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
               {activePlan.universalRules.map((rule, idx) => (
                 <li key={idx} className="flex items-start gap-2.5">
-                  <span className="font-mono text-xs text-[#854D0E] dark:text-[#f7fe72] mt-0.5 shrink-0 tabular-nums">
+                  <span className="font-mono text-xs text-[var(--accent-brand)] dark:text-[var(--accent-brand)] mt-0.5 shrink-0 tabular-nums">
                     {String(idx + 1).padStart(2, "0")}
                   </span>
                   <span>{rule}</span>
@@ -636,25 +636,25 @@ export default function BalancedDietPage() {
 
         {/* All Ideal Ages (1 to 120) Male vs Female Balanced Diet Matrix */}
         <section id="all-ages-matrix" className="scroll-mt-24 space-y-6">
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[#D5DDD6] dark:border-[#757761]/25 pb-5">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] pb-5">
             <div className="space-y-1">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f4e76e]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                 <Table2 className="w-3.5 h-3.5" />
                 <span>Complete Lifespan Overview</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl font-bold text-[#111814] dark:text-white tracking-tight">
+              <h2 className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] dark:text-white tracking-tight">
                 All Ideal Ages (1–120) · Male &amp; Female Daily Diet Matrix
               </h2>
             </div>
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Click any age bracket row to open its full 6-meal plan above
             </p>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 overflow-hidden">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-[#EDF1ED] dark:bg-[#0F1411] border-b border-[#D5DDD6] dark:border-[#757761]/30 text-[11px] font-mono uppercase tracking-wider text-[#58645C] dark:text-[#A0A493]">
+                <thead className="bg-[var(--bg-subtle)] dark:bg-[#0F1411] border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   <tr>
                     <th className="py-3.5 px-4 whitespace-nowrap">Age Stage</th>
                     <th className="py-3.5 px-4 whitespace-nowrap">
@@ -677,7 +677,7 @@ export default function BalancedDietPage() {
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[#757761]/15 text-xs">
+                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[var(--border-hairline)] text-xs">
                   {BALANCED_DIET_BY_AGE.map((plan) => {
                     const isSelected = plan.epochId === activePlan.epochId;
                     return (
@@ -686,26 +686,26 @@ export default function BalancedDietPage() {
                         onClick={() => setSelectedEpochId(plan.epochId)}
                         className={`cursor-pointer transition-colors ${
                           isSelected
-                            ? "bg-[#FEF9C3]/60 dark:bg-[#f7fe72]/10"
-                            : "hover:bg-[#F8FAF8] dark:hover:bg-[#19221D]/70"
+                            ? "bg-[var(--accent-brand-subtle)] dark:bg-[var(--accent-brand-subtle)]"
+                            : "hover:bg-[var(--bg-canvas)] dark:hover:bg-[var(--bg-subtle)]"
                         }`}
                       >
                         <td className="py-3.5 px-4 whitespace-nowrap">
                           <span
                             className={`font-bold ${
                               isSelected
-                                ? "text-[#854D0E] dark:text-[#f7fe72]"
-                                : "text-[#111814] dark:text-white"
+                                ? "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]"
+                                : "text-[var(--text-primary)] dark:text-white"
                             }`}
                           >
                             {plan.sanskrit}
                           </span>
-                          <span className="text-[#8B968E] dark:text-[#757761]"> · </span>
-                          <span className="font-mono text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
+                          <span className="text-[#8B968E] dark:text-[var(--text-secondary)]"> · </span>
+                          <span className="font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                             {plan.ageRange}
                           </span>
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-[#854D0E] dark:text-[#f7fe72] tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-4 font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums whitespace-nowrap">
                           {plan.male.dailyKcal.toLocaleString()} kcal ·{" "}
                           {plan.male.proteinG}g
                         </td>
@@ -716,13 +716,13 @@ export default function BalancedDietPage() {
                         <td className="py-3.5 px-4 font-mono text-sky-700 dark:text-sky-300 tabular-nums whitespace-nowrap">
                           {plan.male.waterL} L / {plan.female.waterL} L
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-[#37413B] dark:text-[#CBD2C7] tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-4 font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                           {plan.male.calciumMg} / {plan.female.calciumMg} mg
                         </td>
                         <td className="py-3.5 px-4 font-mono text-amber-700 dark:text-amber-300 tabular-nums whitespace-nowrap">
                           {plan.male.ironMg} / {plan.female.ironMg} mg
                         </td>
-                        <td className="py-3.5 px-4 font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-4 font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                           {plan.plateRatio.vegetablesFruitsPct}% ·{" "}
                           {plan.plateRatio.proteinPct}% ·{" "}
                           {plan.plateRatio.wholeGrainsPct}% ·{" "}
@@ -739,16 +739,16 @@ export default function BalancedDietPage() {
 
         {/* Cross-Navigation to Companion Reference Pages */}
         <section className="grid grid-cols-1 md:grid-cols-3 gap-6 pb-8">
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 flex flex-col justify-between gap-4">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f7fe72]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                 <Scale className="w-3.5 h-3.5" />
                 <span>WHO Global &amp; Asian Dial</span>
               </div>
-              <h3 className="text-lg font-bold text-[#111814] dark:text-white">
+              <h3 className="text-lg font-bold text-[var(--text-primary)] dark:text-white">
                 Precision BMI Meter
               </h3>
-              <p className="text-xs sm:text-sm text-[#58645C] dark:text-[#A0A493] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                 Inspect your live semicircular BMI dial, BMI Prime, Ponderal
                 Index, and height-calibrated WHO weight zones in Metric or
                 Imperial units.
@@ -756,53 +756,53 @@ export default function BalancedDietPage() {
             </div>
             <Link
               href="/bmi-meter"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#854D0E] dark:text-[#f7fe72] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] hover:underline whitespace-nowrap"
             >
               <span>Open BMI Meter</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 flex flex-col justify-between gap-4">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
-              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f4e76e]">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                 <Scale className="w-3.5 h-3.5" />
                 <span>Personalized Body Weight</span>
               </div>
-              <h3 className="text-lg font-bold text-[#111814] dark:text-white">
+              <h3 className="text-lg font-bold text-[var(--text-primary)] dark:text-white">
                 Ideal Weight by Height &amp; Age (kg)
               </h3>
-              <p className="text-xs sm:text-sm text-[#58645C] dark:text-[#A0A493] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                 Calculate custom target weight in kg for your exact height,
                 frame, and age with tailored daily exercise frequency.
               </p>
             </div>
             <Link
               href="/weight-guide"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#854D0E] dark:text-[#f7fe72] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] hover:underline whitespace-nowrap"
             >
               <span>Open Weight Calculator</span>
               <ArrowRight className="w-3.5 h-3.5" />
             </Link>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-6 flex flex-col justify-between gap-4">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 flex flex-col justify-between gap-4">
             <div className="space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-emerald-700 dark:text-emerald-300">
                 <Table2 className="w-3.5 h-3.5" />
                 <span>Universal 1–120 Lifespan Charts</span>
               </div>
-              <h3 className="text-lg font-bold text-[#111814] dark:text-white">
+              <h3 className="text-lg font-bold text-[var(--text-primary)] dark:text-white">
                 Ideal Ages Canvas Atlas (1–120 Years)
               </h3>
-              <p className="text-xs sm:text-sm text-[#58645C] dark:text-[#A0A493] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                 Download high-resolution static HTML5 Canvas charts of universal
                 weight, Prana calories, sleep, and vitality from age 1 to 120.
               </p>
             </div>
             <Link
               href="/ideal-ages"
-              className="inline-flex items-center gap-1.5 text-xs font-bold text-[#854D0E] dark:text-[#f7fe72] hover:underline whitespace-nowrap"
+              className="inline-flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] hover:underline whitespace-nowrap"
             >
               <span>Open Ideal Ages Atlas</span>
               <ArrowRight className="w-3.5 h-3.5" />

@@ -25,13 +25,13 @@ export function fireTierUnlockConfetti() {
   fire(0.25, {
     spread: 30,
     startVelocity: 55,
-    colors: ["#f7fe72", "#f4e76e", "#ffffff"],
+    colors: ["#f7fe72", "#B44C3B", "#ffffff"],
   });
 
   // 2. High-density electric cyber-lime & solar gold ribbons
   fire(0.2, {
     spread: 60,
-    colors: ["#f7fe72", "#f4e76e", "#757761"],
+    colors: ["#f7fe72", "#B44C3B", "#757761"],
   });
 
   // 3. Wide field dispersion
@@ -39,7 +39,7 @@ export function fireTierUnlockConfetti() {
     spread: 100,
     decay: 0.91,
     scalar: 0.9,
-    colors: ["#f7fe72", "#f4e76e", "#757761", "#FFFFFF"],
+    colors: ["#f7fe72", "#B44C3B", "#757761", "#FFFFFF"],
   });
 
   // 4. Heavy gravity particles
@@ -49,14 +49,14 @@ export function fireTierUnlockConfetti() {
     decay: 0.92,
     scalar: 1.2,
     shapes: ["star"],
-    colors: ["#f7fe72", "#f4e76e", "#ffffff"],
+    colors: ["#f7fe72", "#B44C3B", "#ffffff"],
   });
 
   // 5. High altitude pop
   fire(0.1, {
     spread: 130,
     startVelocity: 45,
-    colors: ["#f7fe72", "#f4e76e", "#ffffff"],
+    colors: ["#f7fe72", "#B44C3B", "#ffffff"],
   });
 }
 
@@ -71,7 +71,7 @@ export function fireBadgeEquipGlint() {
     angle: 60,
     spread: 55,
     origin: { x: 0.1, y: 0.7 },
-    colors: ["#f7fe72", "#f4e76e", "#757761"],
+    colors: ["#f7fe72", "#B44C3B", "#757761"],
     zIndex: 9999,
   });
 
@@ -80,7 +80,7 @@ export function fireBadgeEquipGlint() {
     angle: 120,
     spread: 55,
     origin: { x: 0.9, y: 0.7 },
-    colors: ["#f7fe72", "#f4e76e", "#757761"],
+    colors: ["#f7fe72", "#B44C3B", "#757761"],
     zIndex: 9999,
   });
 }

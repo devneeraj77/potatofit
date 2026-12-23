@@ -41,7 +41,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       shortLabel: "Healthy",
       minBmi: 18.5,
       maxBmi: 25.0,
-      color: "#10B981",
+      color: "#3D6B4F",
       textClass: "text-emerald-700 dark:text-emerald-300",
       clinicalNote: "18.5–24.9 kg/m² — optimal cardiometabolic & longevity range (WHO Global).",
     },
@@ -51,8 +51,8 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       shortLabel: "Over",
       minBmi: 25.0,
       maxBmi: 30.0,
-      color: "#F7FE72",
-      textClass: "text-[#854D0E] dark:text-[#f7fe72]",
+      color: "#B44C3B",
+      textClass: "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]",
       clinicalNote: "25.0–29.9 kg/m² — elevated body mass; combine high-protein deficit with daily steps.",
     },
     {
@@ -93,7 +93,7 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       shortLabel: "Healthy",
       minBmi: 18.5,
       maxBmi: 23.0,
-      color: "#10B981",
+      color: "#3D6B4F",
       textClass: "text-emerald-700 dark:text-emerald-300",
       clinicalNote: "18.5–22.9 kg/m² — optimal Asian / Indian WHO metabolic cutoff range.",
     },
@@ -103,8 +103,8 @@ export const BMI_ZONES_BY_STANDARD: Record<BmiStandardId, BmiZoneSpec[]> = {
       shortLabel: "At Risk",
       minBmi: 23.0,
       maxBmi: 25.0,
-      color: "#F7FE72",
-      textClass: "text-[#854D0E] dark:text-[#f7fe72]",
+      color: "#B44C3B",
+      textClass: "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]",
       clinicalNote: "23.0–24.9 kg/m² — early visceral-fat risk threshold for South Asian physiology.",
     },
     {
@@ -430,7 +430,7 @@ export default function BmiMeterGauge({
 
       {/* Zone Legend Strip (Full Size Only) */}
       {size === "full" && (
-        <div className="w-full pt-3 mt-1 border-t border-[#D5DDD6] dark:border-[#757761]/20 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] font-mono">
+        <div className="w-full pt-3 mt-1 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-x-4 gap-y-2 text-[11px] font-mono">
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5">
             {zones.map((z) => {
               const isCurrent = z.id === activeZone.id;
@@ -439,8 +439,8 @@ export default function BmiMeterGauge({
                   key={z.id}
                   className={`flex items-center gap-1.5 ${
                     isCurrent
-                      ? "text-[#111814] dark:text-white font-bold"
-                      : "text-[#58645C] dark:text-[#A0A493]"
+                      ? "text-[var(--text-primary)] dark:text-white font-bold"
+                      : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
                   }`}
                 >
                   <span
@@ -453,9 +453,9 @@ export default function BmiMeterGauge({
               );
             })}
           </div>
-          <span className="text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
+          <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
             BMI Prime:{" "}
-            <strong className="text-[#111814] dark:text-white">
+            <strong className="text-[var(--text-primary)] dark:text-white">
               {bmiPrime.toFixed(2)}
             </strong>
           </span>

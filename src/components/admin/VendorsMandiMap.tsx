@@ -55,7 +55,7 @@ function createVendorIcon(vendor: MapVendor, isSelected: boolean): L.DivIcon {
 
 const userLocationIcon = L.divIcon({
   className: "uchitatvam-user-marker",
-  html: `<div style="width:26px;height:26px;border-radius:9999px;background:#0B0E0C;border:3px solid #f7fe72;box-shadow:0 0 0 5px rgba(247,254,114,0.28);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:9999px;background:#f7fe72;"></div></div>`,
+  html: `<div style="width:26px;height:26px;border-radius:9999px;background:#1F1E1C;border:3px solid #B44C3B;box-shadow:0 0 0 5px rgba(247,254,114,0.28);display:flex;align-items:center;justify-content:center;"><div style="width:8px;height:8px;border-radius:9999px;background:#B44C3B;"></div></div>`,
   iconSize: [26, 26],
   iconAnchor: [13, 13],
   popupAnchor: [0, -14],
@@ -268,13 +268,13 @@ export default function VendorsMandiMap({
   };
 
   return (
-    <div className="bg-white dark:bg-[#111210] border border-gray-200 dark:border-white/[0.08] rounded-2xl overflow-hidden shadow-sm">
+    <div className="bg-white dark:bg-[#111210] border border-gray-200 dark:border-white/[0.08] rounded-none overflow-hidden shadow-sm">
       {/* Map Control Header */}
       <div className="p-4 sm:p-5 border-b border-gray-200 dark:border-white/[0.08] space-y-4">
         <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono text-gray-500 dark:text-[#9a9d88]">
-              <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-[#f7fe72]" />
+              <Layers className="w-3.5 h-3.5 text-emerald-600 dark:text-[var(--accent-brand)]" />
               <span>Spatial Mandi Intelligence</span>
               <span>·</span>
               <span>{mandiHubs.length} Mandi Hubs</span>
@@ -288,8 +288,8 @@ export default function VendorsMandiMap({
 
           {/* Saved User Location Controls */}
           <div className="flex flex-wrap items-center gap-2">
-            <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-white/[0.05] border border-gray-200 dark:border-white/[0.1] rounded-xl px-2.5 py-1.5 text-xs">
-              <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-[#f7fe72] shrink-0" />
+            <div className="flex items-center gap-1.5 bg-gray-100 dark:bg-white/[0.05] border border-gray-200 dark:border-white/[0.1] rounded-[2px] px-2.5 py-1.5 text-xs">
+              <MapPin className="w-3.5 h-3.5 text-emerald-600 dark:text-[var(--accent-brand)] shrink-0" />
               <label htmlFor="saved-location-select" className="sr-only">
                 Saved User Location
               </label>
@@ -327,18 +327,18 @@ export default function VendorsMandiMap({
             <button
               type="button"
               onClick={handleUseBrowserGps}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-800 dark:text-white border border-gray-200 dark:border-white/[0.1] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-800 dark:text-white border border-gray-200 dark:border-white/[0.1] transition-colors cursor-pointer"
             >
-              <LocateFixed className="w-3.5 h-3.5 text-emerald-600 dark:text-[#f7fe72]" />
+              <LocateFixed className="w-3.5 h-3.5 text-emerald-600 dark:text-[var(--accent-brand)]" />
               <span>Use GPS</span>
             </button>
 
             <button
               type="button"
               onClick={() => setIsPickingPin((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
                 isPickingPin
-                  ? "bg-[#f7fe72] text-[#0B0E0C] border-[#f7fe72]"
+                  ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)]"
                   : "bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-800 dark:text-white border-gray-200 dark:border-white/[0.1]"
               }`}
             >
@@ -349,7 +349,7 @@ export default function VendorsMandiMap({
             <button
               type="button"
               onClick={() => setFocusCoords(null)}
-              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-700 dark:text-[#d0d3c3] border border-gray-200 dark:border-white/[0.1] transition-colors cursor-pointer"
+              className="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-700 dark:text-[#d0d3c3] border border-gray-200 dark:border-white/[0.1] transition-colors cursor-pointer"
             >
               <Navigation className="w-3.5 h-3.5" />
               <span>Fit All</span>
@@ -363,7 +363,7 @@ export default function VendorsMandiMap({
             <button
               type="button"
               onClick={() => setShowMandiHubs((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
                 showMandiHubs
                   ? "bg-emerald-50 dark:bg-emerald-500/15 text-emerald-800 dark:text-emerald-300 border-emerald-300 dark:border-emerald-500/40"
                   : "bg-transparent text-gray-500 dark:text-[#7c806a] border-gray-200 dark:border-white/[0.08]"
@@ -376,7 +376,7 @@ export default function VendorsMandiMap({
             <button
               type="button"
               onClick={() => setShowVerifiedOrganic((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
                 showVerifiedOrganic
                   ? "bg-amber-50 dark:bg-amber-500/15 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40"
                   : "bg-transparent text-gray-500 dark:text-[#7c806a] border-gray-200 dark:border-white/[0.08]"
@@ -389,7 +389,7 @@ export default function VendorsMandiMap({
             <button
               type="button"
               onClick={() => setShowOtherVendors((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
                 showOtherVendors
                   ? "bg-indigo-50 dark:bg-indigo-500/15 text-indigo-800 dark:text-indigo-300 border-indigo-300 dark:border-indigo-500/40"
                   : "bg-transparent text-gray-500 dark:text-[#7c806a] border-gray-200 dark:border-white/[0.08]"
@@ -402,9 +402,9 @@ export default function VendorsMandiMap({
             <button
               type="button"
               onClick={() => setShowConcentration((v) => !v)}
-              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold border transition-colors cursor-pointer ${
+              className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold border transition-colors cursor-pointer ${
                 showConcentration
-                  ? "bg-[#f7fe72]/25 dark:bg-[#f7fe72]/15 text-gray-900 dark:text-[#f7fe72] border-[#b7bf2d] dark:border-[#f7fe72]/40"
+                  ? "bg-[var(--accent-brand-subtle)] dark:bg-[var(--accent-brand-subtle)] text-gray-900 dark:text-[var(--accent-brand)] border-[#b7bf2d] dark:border-[var(--accent-brand-border)]"
                   : "bg-transparent text-gray-500 dark:text-[#7c806a] border-gray-200 dark:border-white/[0.08]"
               }`}
             >
@@ -413,7 +413,7 @@ export default function VendorsMandiMap({
           </div>
 
           {gpsStatus && (
-            <span className="text-xs font-mono text-emerald-600 dark:text-[#f7fe72]">
+            <span className="text-xs font-mono text-emerald-600 dark:text-[var(--accent-brand)]">
               {gpsStatus}
             </span>
           )}
@@ -449,7 +449,7 @@ export default function VendorsMandiMap({
                       radius={cluster.radiusMeters}
                       pathOptions={{
                         color: "#10b981",
-                        fillColor: "#f7fe72",
+                        fillColor: "#B44C3B",
                         fillOpacity: Math.min(0.32, 0.12 + cluster.count * 0.05),
                         weight: 1.5,
                         dashArray: "4 4",
@@ -653,13 +653,13 @@ export default function VendorsMandiMap({
       <div className="p-4 bg-gray-50/80 dark:bg-[#0D0F0C] border-t border-gray-200 dark:border-white/[0.08]">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 mb-3">
           <div className="flex items-center gap-2 text-xs font-bold text-gray-900 dark:text-white">
-            <Footprints className="w-4 h-4 text-emerald-600 dark:text-[#f7fe72]" />
+            <Footprints className="w-4 h-4 text-emerald-600 dark:text-[var(--accent-brand)]" />
             <span>Walking Distance from {userLocation.label}</span>
           </div>
           {selectedVendor && selectedWalkMetrics && (
             <span className="text-xs font-mono text-gray-600 dark:text-[#a8ab96] tabular-nums">
               Selected: <strong className="text-gray-900 dark:text-white">{selectedVendor.name}</strong> ·{" "}
-              <strong className="text-emerald-700 dark:text-[#f7fe72]">
+              <strong className="text-emerald-700 dark:text-[var(--accent-brand)]">
                 {selectedWalkMetrics.formattedDistance}
               </strong>{" "}
               ({selectedWalkMetrics.formattedTime})
@@ -678,17 +678,17 @@ export default function VendorsMandiMap({
                   onSelectVendor(hub.id);
                   setFocusCoords([hub.lat, hub.lng]);
                 }}
-                className={`text-left rounded-xl p-3 border transition-all cursor-pointer ${
+                className={`text-left rounded-[2px] p-3 border transition-all cursor-pointer ${
                   isSelected
-                    ? "bg-emerald-50/90 dark:bg-emerald-500/15 border-emerald-400 dark:border-[#f7fe72]/60"
-                    : "bg-white dark:bg-[#141713] border-gray-200 dark:border-white/[0.08] hover:border-emerald-300 dark:hover:border-white/20"
+                    ? "bg-emerald-50/90 dark:bg-emerald-500/15 border-emerald-400 dark:border-[var(--accent-brand-border)]"
+                    : "bg-white dark:bg-[#141713] border-gray-200 dark:border-white/[0.08] hover:border-emerald-300 dark:hover:border-[var(--border-hairline)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2">
                   <p className="text-xs font-bold text-gray-900 dark:text-white truncate">
                     {hub.name}
                   </p>
-                  <span className="text-[11px] font-mono font-bold text-emerald-700 dark:text-[#f7fe72] shrink-0 tabular-nums">
+                  <span className="text-[11px] font-mono font-bold text-emerald-700 dark:text-[var(--accent-brand)] shrink-0 tabular-nums">
                     {walk.formattedDistance}
                   </span>
                 </div>

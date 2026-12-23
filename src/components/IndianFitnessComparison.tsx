@@ -250,18 +250,18 @@ export default function IndianFitnessComparison() {
       className="py-12 sm:py-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full scroll-mt-20 sm:scroll-mt-24"
     >
       {/* 1. Sanskrit Header & Brand Identity Manifesto */}
-      <div className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#18201A] via-[#141A16] to-[#0B0E0C] border border-[#757761]/35 p-6 sm:p-10 shadow-2xl mb-12">
+      <div className="relative overflow-hidden rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-10 shadow-2xl mb-12">
         {/* Subtle Ambient Glow */}
-        <div className="absolute top-0 right-0 w-96 h-96 bg-[#f7fe72]/10 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[#757761]/15 rounded-full blur-3xl pointer-events-none" />
+        <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--accent-brand-subtle)] rounded-full hidden pointer-events-none" />
+        <div className="absolute bottom-0 left-0 w-80 h-80 bg-[var(--bg-canvas)] rounded-full hidden pointer-events-none" />
 
         <div className="relative z-10 space-y-6">
           {/* Sacred Sanskrit Shloka Ribbon */}
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#f7fe72]/10 border border-[#f7fe72]/30 text-[#f7fe72] text-xs sm:text-sm font-serif tracking-wide shadow-xs">
-            <Sparkles className="w-4 h-4 text-[#f7fe72]" />
+          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[var(--accent-brand-subtle)] border border-[var(--accent-brand-border)] text-[var(--accent-brand)] text-xs sm:text-sm font-serif tracking-wide shadow-xs">
+            <Sparkles className="w-4 h-4 text-[var(--accent-brand)]" />
             <span className="font-bold tracking-wider">॥ शरीरमाद्यं खलु धर्मसाधनम् ॥</span>
             <span className="text-white/40 hidden md:inline">·</span>
-            <span className="text-[#CBD2C7] text-xs font-sans hidden md:inline">
+            <span className="text-[var(--text-secondary)] text-xs font-sans hidden md:inline">
               &quot;The body is the primary and sacred vessel for all purpose and duty.&quot;
             </span>
           </div>
@@ -269,34 +269,34 @@ export default function IndianFitnessComparison() {
           <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-6">
             <div className="max-w-3xl space-y-3">
               <div className="flex items-center gap-2">
-                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[#f7fe72] bg-[#757761]/25 px-2.5 py-0.5 rounded">
+                <span className="text-xs font-mono font-bold uppercase tracking-widest text-[var(--accent-brand)] bg-[var(--bg-subtle)] px-2.5 py-0.5 rounded">
                   BHARATIYA VYAYAMA &amp; BIO-SCIENCE
                 </span>
-                <span className="text-xs text-[#A0A493] font-mono">
+                <span className="text-xs text-[var(--text-secondary)] font-mono">
                   Authentic Indian Fitness Re-engineered
                 </span>
               </div>
 
-              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-white tracking-tight leading-tight">
-                Why <span className="text-[#f7fe72]">Uchitatvam (उचितत्वम्)</span> Beats Every Western Fitness App.
+              <h2 className="text-2xl sm:text-4xl lg:text-5xl font-black text-[var(--text-primary)] tracking-tight leading-tight">
+                Why <span className="text-[var(--accent-brand)]">Uchitatvam (उचितत्वम्)</span> Beats Every Western Fitness App.
               </h2>
 
-              <p className="text-sm sm:text-base text-[#A0A493] leading-relaxed">
-                For decades, modern fitness sold us expensive imported whey, synthetic supplements, and sterile gym machines that caused joint stiffness and burnout. <strong className="text-white font-semibold">Uchitatvam</strong> restores the timeless power of the Indian Akhada, hyper-local Mandi nutrition (Sattu, Sprouts &amp; Pulses), and Pranayama breathwork—upgraded with modern D3 telemetry and global Arena tournaments.
+              <p className="text-sm sm:text-base text-[var(--text-secondary)] leading-relaxed">
+                For decades, modern fitness sold us expensive imported whey, synthetic supplements, and sterile gym machines that caused joint stiffness and burnout. <strong className="text-[var(--text-primary)] font-semibold">Uchitatvam</strong> restores the timeless power of the Indian Akhada, hyper-local Mandi nutrition (Sattu, Sprouts &amp; Pulses), and Pranayama breathwork—upgraded with modern D3 telemetry and global Arena tournaments.
               </p>
             </div>
 
             {/* Quick Core Pill: Sanskrit Meaning of Uchitatvam */}
-            <div className="bg-[#0B0E0C]/80 backdrop-blur-md border border-[#757761]/35 rounded-2xl p-4 sm:p-5 shrink-0 max-w-sm space-y-2">
+            <div className="bg-[var(--bg-canvas)] backdrop-blur-md border border-[var(--border-hairline)] rounded-none p-4 sm:p-5 shrink-0 max-w-sm space-y-2">
               <div className="flex items-center justify-between text-xs font-mono">
-                <span className="text-[#f7fe72] font-bold">उचितत्वम् • UCHITATVAM</span>
-                <span className="text-[#757761]">Gita 6.17</span>
+                <span className="text-[var(--accent-brand)] font-bold">उचितत्वम् • UCHITATVAM</span>
+                <span className="text-[var(--text-secondary)]">Gita 6.17</span>
               </div>
-              <p className="text-xs text-[#CBD2C7] italic">
+              <p className="text-xs text-[var(--text-secondary)] italic">
                 &quot;युक्तचेष्टस्य कर्मसु — Optimal, proportionate, and harmonious action in training, nutrition, and rest.&quot;
               </p>
-              <div className="flex items-center gap-2 pt-1 border-t border-[#757761]/20 text-[11px] font-mono text-[#A0A493]">
-                <span className="w-2 h-2 rounded-full bg-[#f7fe72] animate-pulse" />
+              <div className="flex items-center gap-2 pt-1 border-t border-[var(--border-hairline)] text-[11px] font-mono text-[var(--text-secondary)]">
+                <span className="w-2 h-2 rounded-full bg-[var(--accent-action)] animate-pulse" />
                 <span>Zero Western corporate fluff · 100% Indian soul</span>
               </div>
             </div>
@@ -305,14 +305,14 @@ export default function IndianFitnessComparison() {
       </div>
 
       {/* 2. Interactive Head-to-Head Comparison Matrix */}
-      <div className="bg-[#121815] rounded-3xl border border-[#757761]/30 p-5 sm:p-8 shadow-2xl mb-12 space-y-6">
-        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#757761]/25">
+      <div className="bg-[var(--bg-surface)] rounded-none border border-[var(--border-hairline)] p-5 sm:p-8 shadow-2xl mb-12 space-y-6">
+        <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
           <div className="space-y-1">
-            <h3 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
-              <Scale className="w-5 h-5 text-[#f7fe72]" />
+            <h3 className="text-xl sm:text-2xl font-black text-[var(--text-primary)] flex items-center gap-2.5">
+              <Scale className="w-5 h-5 text-[var(--accent-brand)]" />
               <span>Head-to-Head Benchmark: The Real Comparison</span>
             </h3>
-            <p className="text-xs text-[#A0A493]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Examine how Uchitatvam fundamentally outperforms standard commercial apps, studio subscriptions, and generic calorie trackers.
             </p>
           </div>
@@ -323,7 +323,7 @@ export default function IndianFitnessComparison() {
             <Dropdown>
               <Button
                 variant="secondary"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[#E2E7DE] bg-[#0B0E0C] hover:bg-black/60 border border-[#757761]/40 rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] bg-[var(--bg-canvas)] hover:bg-black/60 border border-[var(--border-hairline)] rounded-[2px] cursor-pointer"
                 aria-label="Filter Comparison Category"
               >
                 <span>
@@ -339,9 +339,9 @@ export default function IndianFitnessComparison() {
                     ? "Artha (Cost Savings)"
                     : "Dharma (Philosophy)"}
                 </span>
-                <ChevronRight className="w-3.5 h-3.5 text-[#A0A594] rotate-90" />
+                <ChevronRight className="w-3.5 h-3.5 text-[var(--text-secondary)] rotate-90" />
               </Button>
-              <Dropdown.Popover className="min-w-[200px] z-[70] p-1.5 bg-[#121815]/95 backdrop-blur-xl border border-[#757761]/40 rounded-2xl shadow-2xl">
+              <Dropdown.Popover className="min-w-[200px] z-[70] p-1.5 bg-[var(--bg-surface)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-none shadow-2xl">
                 <Dropdown.Menu
                   aria-label="Select Comparison Category"
                   selectionMode="single"
@@ -354,22 +354,22 @@ export default function IndianFitnessComparison() {
                   }}
                   className="space-y-1 outline-none"
                 >
-                  <Dropdown.Item id="all" textValue="All Dimensions" className="p-2 rounded-xl text-xs font-semibold hover:bg-white/10 cursor-pointer outline-none data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="all" textValue="All Dimensions" className="p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer outline-none data-[selected=true]:text-[var(--accent-brand)]">
                     <Label>All Dimensions (5)</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="nutrition" textValue="Ahara (Nutrition)" className="p-2 rounded-xl text-xs font-semibold hover:bg-white/10 cursor-pointer outline-none data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="nutrition" textValue="Ahara (Nutrition)" className="p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer outline-none data-[selected=true]:text-[var(--accent-brand)]">
                     <Label>Ahara (Nutrition)</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="training" textValue="Vyayama (Movement)" className="p-2 rounded-xl text-xs font-semibold hover:bg-white/10 cursor-pointer outline-none data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="training" textValue="Vyayama (Movement)" className="p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer outline-none data-[selected=true]:text-[var(--accent-brand)]">
                     <Label>Vyayama (Movement)</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="recovery" textValue="Prana (Recovery)" className="p-2 rounded-xl text-xs font-semibold hover:bg-white/10 cursor-pointer outline-none data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="recovery" textValue="Prana (Recovery)" className="p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer outline-none data-[selected=true]:text-[var(--accent-brand)]">
                     <Label>Prana (Recovery)</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="cost" textValue="Artha (Cost Savings)" className="p-2 rounded-xl text-xs font-semibold hover:bg-white/10 cursor-pointer outline-none data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="cost" textValue="Artha (Cost Savings)" className="p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer outline-none data-[selected=true]:text-[var(--accent-brand)]">
                     <Label>Artha (Cost Savings)</Label>
                   </Dropdown.Item>
-                  <Dropdown.Item id="philosophy" textValue="Dharma (Philosophy)" className="p-2 rounded-xl text-xs font-semibold hover:bg-white/10 cursor-pointer outline-none data-[selected=true]:text-[#f7fe72]">
+                  <Dropdown.Item id="philosophy" textValue="Dharma (Philosophy)" className="p-2 rounded-[2px] text-xs font-semibold hover:bg-[var(--bg-subtle)] cursor-pointer outline-none data-[selected=true]:text-[var(--accent-brand)]">
                     <Label>Dharma (Philosophy)</Label>
                   </Dropdown.Item>
                 </Dropdown.Menu>
@@ -378,11 +378,11 @@ export default function IndianFitnessComparison() {
           </div>
 
           {/* Desktop Filter Pills */}
-          <div className="hidden sm:flex items-center gap-1.5 p-1 bg-[#0B0E0C] border border-[#757761]/35 rounded-xl text-xs">
+          <div className="hidden sm:flex items-center gap-1.5 p-1 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[2px] text-xs">
             <button
               onClick={() => setActiveCategory("all")}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeCategory === "all" ? "bg-[#f7fe72] text-[#0B0E0C] font-bold" : "text-[#A0A493] hover:text-white"
+                activeCategory === "all" ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold" : "text-[var(--text-secondary)] hover:text-white"
               }`}
             >
               All (5)
@@ -390,7 +390,7 @@ export default function IndianFitnessComparison() {
             <button
               onClick={() => setActiveCategory("nutrition")}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeCategory === "nutrition" ? "bg-[#f7fe72] text-[#0B0E0C] font-bold" : "text-[#A0A493] hover:text-white"
+                activeCategory === "nutrition" ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold" : "text-[var(--text-secondary)] hover:text-white"
               }`}
             >
               Ahara (Diet)
@@ -398,7 +398,7 @@ export default function IndianFitnessComparison() {
             <button
               onClick={() => setActiveCategory("training")}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeCategory === "training" ? "bg-[#f7fe72] text-[#0B0E0C] font-bold" : "text-[#A0A493] hover:text-white"
+                activeCategory === "training" ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold" : "text-[var(--text-secondary)] hover:text-white"
               }`}
             >
               Vyayama (Strength)
@@ -406,7 +406,7 @@ export default function IndianFitnessComparison() {
             <button
               onClick={() => setActiveCategory("recovery")}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeCategory === "recovery" ? "bg-[#f7fe72] text-[#0B0E0C] font-bold" : "text-[#A0A493] hover:text-white"
+                activeCategory === "recovery" ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold" : "text-[var(--text-secondary)] hover:text-white"
               }`}
             >
               Prana (Breath)
@@ -414,7 +414,7 @@ export default function IndianFitnessComparison() {
             <button
               onClick={() => setActiveCategory("cost")}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeCategory === "cost" ? "bg-[#f7fe72] text-[#0B0E0C] font-bold" : "text-[#A0A493] hover:text-white"
+                activeCategory === "cost" ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold" : "text-[var(--text-secondary)] hover:text-white"
               }`}
             >
               Artha (Cost)
@@ -422,7 +422,7 @@ export default function IndianFitnessComparison() {
             <button
               onClick={() => setActiveCategory("philosophy")}
               className={`px-3 py-1.5 rounded-lg font-semibold transition-all cursor-pointer ${
-                activeCategory === "philosophy" ? "bg-[#f7fe72] text-[#0B0E0C] font-bold" : "text-[#A0A493] hover:text-white"
+                activeCategory === "philosophy" ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold" : "text-[var(--text-secondary)] hover:text-white"
               }`}
             >
               Dharma
@@ -435,52 +435,52 @@ export default function IndianFitnessComparison() {
           {filteredComparison.map((item, idx) => (
             <div
               key={idx}
-              className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 hover:border-[#f7fe72]/40 transition-all"
+              className="grid grid-cols-1 lg:grid-cols-12 gap-4 p-4 sm:p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] hover:border-[var(--accent-brand)] transition-all"
             >
               {/* Dimension Label */}
               <div className="lg:col-span-3 space-y-1">
-                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#f7fe72] bg-[#757761]/20 px-2 py-0.5 rounded">
+                <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-brand)] bg-[var(--bg-subtle)] px-2 py-0.5 rounded">
                   {item.uchitatvamWay.badge}
                 </span>
-                <h4 className="text-sm sm:text-base font-bold text-white mt-1">
+                <h4 className="text-sm sm:text-base font-bold text-[var(--text-primary)] mt-1">
                   {item.dimension}
                 </h4>
               </div>
 
               {/* The Uchitatvam Way (Superior Indian Approach) */}
-              <div className="lg:col-span-5 p-4 rounded-xl bg-gradient-to-br from-[#18201A] to-[#121815] border border-[#f7fe72]/30 space-y-2 relative overflow-hidden">
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#f7fe72]">
-                  <Check className="w-4 h-4 text-[#f7fe72] shrink-0" />
+              <div className="lg:col-span-5 p-4 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] space-y-2 relative overflow-hidden">
+                <div className="flex items-center gap-1.5 text-xs font-bold text-[var(--accent-brand)]">
+                  <Check className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
                   <span>UCHITATVAM BHARATIYA PROTOCOL</span>
                 </div>
-                <h5 className="text-sm font-bold text-white">
+                <h5 className="text-sm font-bold text-[var(--text-primary)]">
                   {item.uchitatvamWay.title}
                 </h5>
-                <p className="text-xs text-[#CBD2C7] leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   {item.uchitatvamWay.description}
                 </p>
-                <div className="pt-2 border-t border-[#757761]/25 flex items-center gap-1.5 text-[11px] font-mono text-[#f7fe72]">
-                  <Sparkles className="w-3 h-3 text-[#f7fe72] shrink-0" />
+                <div className="pt-2 border-t border-[var(--border-hairline)] flex items-center gap-1.5 text-[11px] font-mono text-[var(--accent-brand)]">
+                  <Sparkles className="w-3 h-3 text-[var(--accent-brand)] shrink-0" />
                   <span>{item.uchitatvamWay.highlight}</span>
                 </div>
               </div>
 
               {/* Standard Western Fitness Apps */}
-              <div className="lg:col-span-4 p-4 rounded-xl bg-white/5 border border-white/10 space-y-2 opacity-80 hover:opacity-100 transition-opacity">
-                <div className="flex items-center justify-between text-xs font-bold text-[#A0A493]">
+              <div className="lg:col-span-4 p-4 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-2 opacity-80 hover:opacity-100 transition-opacity">
+                <div className="flex items-center justify-between text-xs font-bold text-[var(--text-secondary)]">
                   <div className="flex items-center gap-1.5 text-rose-400">
                     <X className="w-4 h-4 text-rose-400 shrink-0" />
                     <span>OTHER APPS &amp; COMMERCIAL GYMS</span>
                   </div>
-                  <span className="text-[10px] text-[#757761] font-mono">{item.westernAppsWay.example}</span>
+                  <span className="text-[10px] text-[var(--text-secondary)] font-mono">{item.westernAppsWay.example}</span>
                 </div>
                 <h5 className="text-sm font-semibold text-white/90">
                   {item.westernAppsWay.title}
                 </h5>
-                <p className="text-xs text-[#A0A493] leading-relaxed">
+                <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                   {item.westernAppsWay.description}
                 </p>
-                <div className="pt-2 border-t border-white/10 text-[11px] font-mono text-rose-300">
+                <div className="pt-2 border-t border-[var(--border-hairline)] text-[11px] font-mono text-rose-300">
                   ⚠️ {item.westernAppsWay.drawback}
                 </div>
               </div>
@@ -490,29 +490,29 @@ export default function IndianFitnessComparison() {
       </div>
 
       {/* 3. Interactive Bharatiya Vyayama & Akhada Movement Studio */}
-      <div className="bg-[#121815] rounded-3xl border border-[#757761]/30 p-5 sm:p-8 shadow-2xl space-y-8">
-        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#757761]/25">
+      <div className="bg-[var(--bg-surface)] rounded-none border border-[var(--border-hairline)] p-5 sm:p-8 shadow-2xl space-y-8">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[#f7fe72] bg-[#757761]/20 px-2 py-0.5 rounded">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-[var(--accent-brand)] bg-[var(--bg-subtle)] px-2 py-0.5 rounded">
                 INTERACTIVE AKHADA STUDIO
               </span>
-              <span className="text-xs text-[#A0A493] font-mono">
+              <span className="text-xs text-[var(--text-secondary)] font-mono">
                 Pehlwan Biomechanical Movement Guide
               </span>
             </div>
-            <h3 className="text-xl sm:text-2xl font-black text-white flex items-center gap-2.5">
-              <Dumbbell className="w-5 h-5 text-[#f7fe72]" />
+            <h3 className="text-xl sm:text-2xl font-black text-[var(--text-primary)] flex items-center gap-2.5">
+              <Dumbbell className="w-5 h-5 text-[var(--accent-brand)]" />
               <span>Explore Traditional Indian Movement Arts</span>
             </h3>
-            <p className="text-xs text-[#A0A493]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Select a sacred Vyayama exercise below to inspect ancient Sanskrit root lore, modern biomechanical joint benefits, and guided cadence rhythm.
             </p>
           </div>
 
           <div className="flex items-center gap-2">
-            <span className="text-xs font-mono text-[#CBD2C7] bg-[#0B0E0C] px-3 py-1.5 rounded-xl border border-[#757761]/30">
-              Completed Reps: <strong className="text-[#f7fe72] text-sm">{repCount}</strong>
+            <span className="text-xs font-mono text-[var(--text-secondary)] bg-[var(--bg-canvas)] px-3 py-1.5 rounded-[2px] border border-[var(--border-hairline)]">
+              Completed Reps: <strong className="text-[var(--accent-brand)] text-sm">{repCount}</strong>
             </span>
           </div>
         </div>
@@ -525,46 +525,46 @@ export default function IndianFitnessComparison() {
               <button
                 key={movement.id}
                 onClick={() => handleSelectMovement(movement)}
-                className={`p-3.5 rounded-2xl text-left border transition-all cursor-pointer relative ${
+                className={`p-3.5 rounded-none text-left border transition-all cursor-pointer relative ${
                   isSelected
-                    ? "bg-gradient-to-b from-[#18201A] to-[#121815] border-[#f7fe72] shadow-[0_0_15px_rgba(247,254,114,0.15)] ring-1 ring-[#f7fe72]"
-                    : "bg-[#0B0E0C] border-[#757761]/30 hover:border-[#757761]/60 hover:bg-[#151c18]"
+                    ? "bg-[var(--bg-surface)] border-[var(--accent-brand-border)] shadow-none ring-1 ring-[var(--accent-brand)]"
+                    : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:border-[var(--border-hairline)] hover:bg-[#151c18]"
                 }`}
               >
                 <div className="flex items-center justify-between">
-                  <span className={`text-sm font-bold font-serif ${isSelected ? "text-[#f7fe72]" : "text-white"}`}>
+                  <span className={`text-sm font-bold font-serif ${isSelected ? "text-[var(--accent-brand)]" : "text-[var(--text-primary)]"}`}>
                     {movement.sanskrit}
                   </span>
-                  {isSelected && <span className="w-2 h-2 rounded-full bg-[#f7fe72] animate-ping" />}
+                  {isSelected && <span className="w-2 h-2 rounded-full bg-[var(--accent-action)] animate-ping" />}
                 </div>
-                <div className="text-xs font-bold text-white mt-1">{movement.transliteration}</div>
-                <div className="text-[11px] text-[#A0A493] truncate mt-0.5">{movement.englishTitle}</div>
+                <div className="text-xs font-bold text-[var(--text-primary)] mt-1">{movement.transliteration}</div>
+                <div className="text-[11px] text-[var(--text-secondary)] truncate mt-0.5">{movement.englishTitle}</div>
               </button>
             );
           })}
         </div>
 
         {/* Active Movement Deep-Dive Showcase */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-7 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 p-5 sm:p-7 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
           {/* Left Column: Sanskrit Shloka & Ancient Lineage */}
           <div className="lg:col-span-6 space-y-4">
             <div className="space-y-2">
               <div className="flex items-center gap-2">
-                <span className="text-2xl sm:text-3xl font-black font-serif text-[#f7fe72]">
+                <span className="text-2xl sm:text-3xl font-black font-serif text-[var(--accent-brand)]">
                   {selectedMovement.sanskrit}
                 </span>
-                <span className="text-lg font-bold text-white">
+                <span className="text-lg font-bold text-[var(--text-primary)]">
                   ({selectedMovement.transliteration})
                 </span>
               </div>
-              <h4 className="text-base font-bold text-[#CBD2C7]">
+              <h4 className="text-base font-bold text-[var(--text-secondary)]">
                 {selectedMovement.englishTitle}
               </h4>
             </div>
 
             {/* Sacred Sanskrit Shloka */}
-            <div className="p-4 rounded-xl bg-[#18201A] border border-[#f7fe72]/30 text-xs sm:text-sm font-serif text-[#f7fe72] space-y-1">
-              <div className="text-[10px] font-mono uppercase text-[#A0A493] tracking-wider">
+            <div className="p-4 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] text-xs sm:text-sm font-serif text-[var(--accent-brand)] space-y-1">
+              <div className="text-[10px] font-mono uppercase text-[var(--text-secondary)] tracking-wider">
                 Ancient Classical Shloka
               </div>
               <p className="leading-relaxed font-bold">
@@ -572,8 +572,8 @@ export default function IndianFitnessComparison() {
               </p>
             </div>
 
-            <div className="space-y-1.5 text-xs text-[#CBD2C7]">
-              <span className="font-mono text-[11px] font-bold text-[#f7fe72] uppercase block">
+            <div className="space-y-1.5 text-xs text-[var(--text-secondary)]">
+              <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] uppercase block">
                 Historical Akhada Lineage:
               </span>
               <p className="leading-relaxed">
@@ -582,12 +582,12 @@ export default function IndianFitnessComparison() {
             </div>
 
             {/* Sattu Fuel Pairing */}
-            <div className="p-3.5 rounded-xl bg-black/40 border border-[#757761]/30 space-y-1 text-xs">
-              <div className="flex items-center gap-1.5 font-bold text-[#f7fe72]">
-                <Leaf className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <div className="p-3.5 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-1 text-xs">
+              <div className="flex items-center gap-1.5 font-bold text-[var(--accent-brand)]">
+                <Leaf className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 <span>Bharatiya Ahara Pairing:</span>
               </div>
-              <p className="text-[#A0A493] text-[11px] leading-relaxed">
+              <p className="text-[var(--text-secondary)] text-[11px] leading-relaxed">
                 {selectedMovement.sattuFuelPairing}
               </p>
             </div>
@@ -597,24 +597,24 @@ export default function IndianFitnessComparison() {
           <div className="lg:col-span-6 space-y-4 flex flex-col justify-between">
             <div className="space-y-3">
               <div className="space-y-1 text-xs">
-                <span className="font-mono text-[11px] font-bold text-[#f7fe72] uppercase block">
+                <span className="font-mono text-[11px] font-bold text-[var(--accent-brand)] uppercase block">
                   Biomechanical Impact &amp; Joint Longevity:
                 </span>
-                <p className="text-[#CBD2C7] leading-relaxed">
+                <p className="text-[var(--text-secondary)] leading-relaxed">
                   {selectedMovement.biomechanics}
                 </p>
               </div>
 
               {/* Target Musculoskeletal Chains */}
               <div className="space-y-1.5">
-                <span className="font-mono text-[10px] text-[#A0A493] uppercase font-bold">
+                <span className="font-mono text-[10px] text-[var(--text-secondary)] uppercase font-bold">
                   Activated Myofascial Chains:
                 </span>
                 <div className="flex flex-wrap gap-1.5">
                   {selectedMovement.targetMuscles.map((muscle, idx) => (
                     <span
                       key={idx}
-                      className="px-2 py-0.5 rounded-lg bg-[#18201A] border border-[#757761]/30 text-[11px] font-mono text-[#CBD2C7]"
+                      className="px-2 py-0.5 rounded-lg bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[11px] font-mono text-[var(--text-secondary)]"
                     >
                       {muscle}
                     </span>
@@ -623,28 +623,28 @@ export default function IndianFitnessComparison() {
               </div>
 
               {/* Contrast vs Western Gym Equipment */}
-              <div className="p-3 rounded-xl bg-white/5 border border-white/10 text-xs space-y-1">
+              <div className="p-3 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs space-y-1">
                 <span className="font-mono text-[10px] text-rose-400 uppercase font-bold block">
                   Contrast vs. Commercial Gym Machine:
                 </span>
-                <p className="text-[#A0A493] text-[11px]">
+                <p className="text-[var(--text-secondary)] text-[11px]">
                   {selectedMovement.modernWesternEquivalent}
                 </p>
               </div>
             </div>
 
             {/* Interactive Cadence Rhythm Box */}
-            <div className="p-4 rounded-2xl bg-gradient-to-r from-[#18201A] to-[#121815] border border-[#f7fe72]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2 shadow-lg">
+            <div className="p-4 rounded-none bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] flex flex-col sm:flex-row sm:items-center justify-between gap-4 mt-2 shadow-lg">
               <div className="space-y-1">
-                <div className="text-[11px] font-mono text-[#A0A493] uppercase flex items-center gap-1.5">
-                  <Flame className="w-3.5 h-3.5 text-[#f7fe72]" />
+                <div className="text-[11px] font-mono text-[var(--text-secondary)] uppercase flex items-center gap-1.5">
+                  <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                   <span>Cadence Rhythm Pacer</span>
                 </div>
-                <div className="text-lg font-black font-mono text-white flex items-baseline gap-2">
-                  <span className="text-3xl text-[#f7fe72]">{currentCadenceSec}s</span>
-                  <span className="text-xs text-[#A0A493]">/ repetition cycle</span>
+                <div className="text-lg font-black font-mono text-[var(--text-primary)] flex items-baseline gap-2">
+                  <span className="text-3xl text-[var(--accent-brand)]">{currentCadenceSec}s</span>
+                  <span className="text-xs text-[var(--text-secondary)]">/ repetition cycle</span>
                 </div>
-                <p className="text-[10px] text-[#CBD2C7]">
+                <p className="text-[10px] text-[var(--text-secondary)]">
                   {selectedMovement.repCadence}
                 </p>
               </div>
@@ -653,7 +653,7 @@ export default function IndianFitnessComparison() {
                 <button
                   type="button"
                   onClick={() => setIsPacing(!isPacing)}
-                  className="px-4 py-2 rounded-xl text-xs font-black text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e8ef63] transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(247,254,114,0.3)] cursor-pointer active:scale-95"
+                  className="px-4 py-2 rounded-[2px] text-xs font-black text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-all flex items-center gap-1.5 shadow-[0_0_12px_rgba(247,254,114,0.3)] cursor-pointer active:scale-95"
                 >
                   {isPacing ? <Pause className="w-4 h-4" /> : <Play className="w-4 h-4" />}
                   <span>{isPacing ? "Pause Cadence" : "Start Cadence Pacer"}</span>
@@ -665,7 +665,7 @@ export default function IndianFitnessComparison() {
                     setCurrentCadenceSec(selectedMovement.secondsPerCycle);
                     setRepCount(0);
                   }}
-                  className="p-2 rounded-xl bg-white/10 hover:bg-white/20 text-[#CBD2C7] transition-all cursor-pointer"
+                  className="p-2 rounded-[2px] bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] transition-all cursor-pointer"
                   title="Reset counter"
                 >
                   <RotateCcw className="w-4 h-4" />
@@ -676,39 +676,39 @@ export default function IndianFitnessComparison() {
         </div>
 
         {/* 4. Real Annual Financial & Vitality Value Calculator */}
-        <div className="p-5 sm:p-7 rounded-2xl bg-gradient-to-br from-[#18201A] via-[#121815] to-[#0B0E0C] border border-[#757761]/35 grid grid-cols-1 md:grid-cols-3 gap-6 text-center sm:text-left">
+        <div className="p-5 sm:p-7 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] grid grid-cols-1 md:grid-cols-3 gap-6 text-center sm:text-left">
           <div className="space-y-1 md:col-span-1">
-            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[#f7fe72] bg-[#757761]/25 px-2 py-0.5 rounded">
+            <span className="text-[10px] font-mono font-bold uppercase tracking-wider text-[var(--accent-brand)] bg-[var(--bg-subtle)] px-2 py-0.5 rounded">
               FINANCIAL SOVEREIGNTY
             </span>
-            <h4 className="text-lg font-bold text-white">The ₹87,000 Annual Savings</h4>
-            <p className="text-xs text-[#A0A493]">
+            <h4 className="text-lg font-bold text-[var(--text-primary)]">The ₹87,000 Annual Savings</h4>
+            <p className="text-xs text-[var(--text-secondary)]">
               Ditch imported synthetic powders and paywalled apps. Fuel cleanly on real Indian whole foods and open protocols.
             </p>
           </div>
 
           {/* Uchitatvam Annual Cost */}
-          <div className="p-4 rounded-xl bg-[#0B0E0C] border border-[#f7fe72]/30 space-y-1">
-            <span className="text-[11px] font-mono font-bold text-[#f7fe72] uppercase block">
+          <div className="p-4 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] space-y-1">
+            <span className="text-[11px] font-mono font-bold text-[var(--accent-brand)] uppercase block">
               The Uchitatvam Way
             </span>
-            <div className="text-2xl font-black font-mono text-[#f7fe72]">
-              ₹14,400 <span className="text-xs font-normal text-[#A0A493]">/ year</span>
+            <div className="text-2xl font-black font-mono text-[var(--accent-brand)]">
+              ₹14,400 <span className="text-xs font-normal text-[var(--text-secondary)]">/ year</span>
             </div>
-            <p className="text-[11px] text-[#CBD2C7] leading-relaxed">
+            <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
               Mandi Sattu + Kirana Dal + Seasonal Fruits + Open Uchitatvam Platform Protocols.
             </p>
           </div>
 
           {/* Western Commercial Gym Annual Cost */}
-          <div className="p-4 rounded-xl bg-white/5 border border-white/10 space-y-1">
+          <div className="p-4 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-1">
             <span className="text-[11px] font-mono font-bold text-rose-400 uppercase block">
               Western Commercial Gyms
             </span>
-            <div className="text-2xl font-black font-mono text-white/80">
-              ₹102,000 <span className="text-xs font-normal text-[#757761]">/ year</span>
+            <div className="text-2xl font-black font-mono text-[var(--text-secondary)]">
+              ₹102,000 <span className="text-xs font-normal text-[var(--text-secondary)]">/ year</span>
             </div>
-            <p className="text-[11px] text-[#A0A493] leading-relaxed">
+            <p className="text-[11px] text-[var(--text-secondary)] leading-relaxed">
               Commercial studio fees + imported whey tubs + paid app subscriptions + pre-workouts.
             </p>
           </div>

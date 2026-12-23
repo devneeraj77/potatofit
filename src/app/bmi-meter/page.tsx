@@ -294,21 +294,21 @@ function BmiMeterContent() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-[var(--text-primary)] selection:bg-[var(--accent-brand-subtle)] selection:text-[var(--text-primary)] transition-colors">
       <SubpageHeader navItems={BMI_METER_NAV} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12 space-y-10">
         {/* Page Heading & Toolbar */}
-        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[#D5DDD6] dark:border-[#757761]/25 pb-6">
+        <section className="flex flex-col lg:flex-row lg:items-end justify-between gap-6 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] pb-6">
           <div className="space-y-2 max-w-3xl">
-            <div className="flex items-center gap-2 text-xs font-mono text-[#854D0E] dark:text-[#f7fe72]">
+            <div className="flex items-center gap-2 text-xs font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
               <Scale className="w-3.5 h-3.5" />
               <span>WHO Global &amp; Asian-Indian Biometric Standard</span>
             </div>
-            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[#111814] dark:text-white leading-[1.08]">
-              Precision <span className="text-[#854D0E] dark:text-[#f7fe72]">BMI Meter</span>
+            <h1 className="text-3xl sm:text-5xl font-semibold tracking-tight text-[var(--text-primary)] dark:text-white leading-[1.08]">
+              Precision <span className="text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">BMI Meter</span>
             </h1>
-            <p className="text-sm sm:text-base text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+            <p className="text-sm sm:text-base text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
               Dial in your height, weight, age, and unit standard to inspect
               your live Body Mass Index gauge, BMI Prime ratio, Ponderal Index,
               and exact healthy weight band across every WHO classification.
@@ -320,7 +320,7 @@ function BmiMeterContent() {
             <div
               role="group"
               aria-label="Measurement Unit Standard"
-              className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto"
+              className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-[2px] bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] w-full sm:w-auto"
             >
               <button
                 type="button"
@@ -328,8 +328,8 @@ function BmiMeterContent() {
                 aria-pressed={unitSystem === "metric"}
                 className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   unitSystem === "metric"
-                    ? "bg-[#f7fe72] text-[#0B0E0C]"
-                    : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                    ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                    : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                 }`}
               >
                 <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -342,8 +342,8 @@ function BmiMeterContent() {
                 aria-pressed={unitSystem === "imperial"}
                 className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   unitSystem === "imperial"
-                    ? "bg-[#f7fe72] text-[#0B0E0C]"
-                    : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                    ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                    : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                 }`}
               >
                 <span className="sm:hidden">Imperial</span>
@@ -354,16 +354,16 @@ function BmiMeterContent() {
             <button
               type="button"
               onClick={handleCopyReport}
-              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-semibold bg-white hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-surface)] dark:hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] dark:text-white border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {copied ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
-                  <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Summary</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[var(--accent-brand)]" />
+                  <span className="text-emerald-700 dark:text-[var(--accent-brand)]">Copied Summary</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                  <Copy className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                   <span>Copy Report</span>
                 </>
               )}
@@ -374,19 +374,19 @@ function BmiMeterContent() {
         {/* Asymmetric Split Instrument Console */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
           {/* LEFT 5 COLS: Biometric Controls */}
-          <div className="lg:col-span-5 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 flex flex-col justify-between gap-6">
+          <div className="lg:col-span-5 min-w-0 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 sm:p-6 flex flex-col justify-between gap-6">
             <div className="space-y-5">
-              <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#757761]/20">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
                 <div className="flex items-center gap-2">
-                  <SlidersHorizontal className="w-4 h-4 text-[#854D0E] dark:text-[#f7fe72]" />
-                  <h2 className="text-sm font-bold text-[#111814] dark:text-white">
+                  <SlidersHorizontal className="w-4 h-4 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
+                  <h2 className="text-sm font-bold text-[var(--text-primary)] dark:text-white">
                     Calibrate Body Inputs
                   </h2>
                 </div>
                 <button
                   type="button"
                   onClick={handleReset}
-                  className="inline-flex items-center gap-1 text-xs font-mono text-[#58645C] dark:text-[#A0A493] hover:text-[#111814] dark:hover:text-white transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                 >
                   <RotateCcw className="w-3 h-3" />
                   <span>Reset</span>
@@ -398,11 +398,11 @@ function BmiMeterContent() {
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor="bmi-origin-country"
-                    className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                    className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
                   >
                     Origin Country
                   </label>
-                  <span className="text-[11px] font-mono text-[#854D0E] dark:text-[#f7fe72] truncate">
+                  <span className="text-[11px] font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)] truncate">
                     {countrySpec.authority}
                   </span>
                 </div>
@@ -412,7 +412,7 @@ function BmiMeterContent() {
                   onChange={(e) =>
                     handleOriginCountryChange(e.target.value as OriginCountryId)
                   }
-                  className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-xs font-semibold text-[#111814] dark:text-white focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72] cursor-pointer"
+                  className="w-full px-3.5 py-2.5 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-xs font-semibold text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)] cursor-pointer"
                 >
                   {ORIGIN_COUNTRIES.map((c) => (
                     <option key={c.id} value={c.id}>
@@ -420,14 +420,14 @@ function BmiMeterContent() {
                     </option>
                   ))}
                 </select>
-                <p className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] leading-snug">
+                <p className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-snug">
                   {countrySpec.bmiStandardLabel}
                 </p>
               </div>
 
               {/* Gender */}
               <div className="space-y-2">
-                <span className="block text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+                <span className="block text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   Gender
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -442,10 +442,10 @@ function BmiMeterContent() {
                       type="button"
                       onClick={() => setGender(item.id)}
                       aria-pressed={gender === item.id}
-                      className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                      className={`py-2.5 px-4 rounded-[2px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                         gender === item.id
-                          ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:bg-[#19231D] dark:text-[#f7fe72] dark:border-[#f7fe72]/70"
-                          : "bg-[#F8FAF8] dark:bg-[#0B0E0C] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/30 hover:text-[#111814] dark:hover:text-white"
+                          ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)] dark:bg-[#19231D] dark:text-[var(--accent-brand)] dark:border-[var(--accent-brand-border)]"
+                          : "bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {item.label}
@@ -459,11 +459,11 @@ function BmiMeterContent() {
                 <div className="flex items-center justify-between">
                   <label
                     htmlFor="bmi-age"
-                    className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                    className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
                   >
                     Age (1–120 years)
                   </label>
-                  <span className="text-xs font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                  <span className="text-xs font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                     {parsedAge} yrs · {metrics.epoch.label}
                   </span>
                 </div>
@@ -475,7 +475,7 @@ function BmiMeterContent() {
                     max={120}
                     value={ageInput}
                     onChange={(e) => setAgeInput(e.target.value)}
-                    className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                    className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                   />
                   <input
                     type="range"
@@ -484,7 +484,7 @@ function BmiMeterContent() {
                     max={120}
                     value={parsedAge}
                     onChange={(e) => setAgeInput(e.target.value)}
-                    className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                    className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                   />
                 </div>
               </div>
@@ -494,11 +494,11 @@ function BmiMeterContent() {
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor={unitSystem === "metric" ? "bmi-h-cm" : "bmi-h-ft"}
-                    className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                    className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
                   >
                     Height ({unitSystem === "metric" ? "cm" : "ft / in"})
                   </label>
-                  <span className="text-xs font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                  <span className="text-xs font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                     {displayHeight}
                   </span>
                 </div>
@@ -511,7 +511,7 @@ function BmiMeterContent() {
                       max={230}
                       value={heightCmInput}
                       onChange={(e) => setHeightCmInput(e.target.value)}
-                      className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                      className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                     />
                     <input
                       type="range"
@@ -520,7 +520,7 @@ function BmiMeterContent() {
                       max={230}
                       value={Math.round(parsedHeightCm)}
                       onChange={(e) => setHeightCmInput(e.target.value)}
-                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                     />
                   </div>
                 ) : (
@@ -534,9 +534,9 @@ function BmiMeterContent() {
                         value={heightFtInput}
                         onChange={(e) => setHeightFtInput(e.target.value)}
                         aria-label="Height feet"
-                        className="w-full pl-3 pr-9 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                        className="w-full pl-3 pr-9 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                       />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#58645C] dark:text-[#A0A493] pointer-events-none">
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] pointer-events-none">
                         ft
                       </span>
                     </div>
@@ -549,9 +549,9 @@ function BmiMeterContent() {
                         value={heightInInput}
                         onChange={(e) => setHeightInInput(e.target.value)}
                         aria-label="Height inches"
-                        className="w-full pl-3 pr-9 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                        className="w-full pl-3 pr-9 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                       />
-                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#58645C] dark:text-[#A0A493] pointer-events-none">
+                      <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] pointer-events-none">
                         in
                       </span>
                     </div>
@@ -564,11 +564,11 @@ function BmiMeterContent() {
                 <div className="flex items-center justify-between gap-2">
                   <label
                     htmlFor={unitSystem === "metric" ? "bmi-w-kg" : "bmi-w-lb"}
-                    className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                    className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
                   >
                     Weight ({unitSystem === "metric" ? "kg" : "lb"})
                   </label>
-                  <span className="text-xs font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+                  <span className="text-xs font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                     {displayWeight}
                   </span>
                 </div>
@@ -582,7 +582,7 @@ function BmiMeterContent() {
                       max={200}
                       value={weightKgInput}
                       onChange={(e) => setWeightKgInput(e.target.value)}
-                      className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                      className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                     />
                     <input
                       type="range"
@@ -591,7 +591,7 @@ function BmiMeterContent() {
                       max={200}
                       value={Math.round(parsedWeightKg)}
                       onChange={(e) => setWeightKgInput(e.target.value)}
-                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                     />
                   </div>
                 ) : (
@@ -604,7 +604,7 @@ function BmiMeterContent() {
                       max={440}
                       value={weightLbInput}
                       onChange={(e) => setWeightLbInput(e.target.value)}
-                      className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                      className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                     />
                     <input
                       type="range"
@@ -613,7 +613,7 @@ function BmiMeterContent() {
                       max={440}
                       value={Math.round(kgToLb(parsedWeightKg))}
                       onChange={(e) => setWeightLbInput(e.target.value)}
-                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                      className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                     />
                   </div>
                 )}
@@ -621,8 +621,8 @@ function BmiMeterContent() {
             </div>
 
             {/* Quick Presets */}
-            <div className="pt-4 border-t border-[#D5DDD6] dark:border-[#757761]/20 space-y-2">
-              <span className="block text-[11px] font-mono text-[#58645C] dark:text-[#A0A493]">
+            <div className="pt-4 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] space-y-2">
+              <span className="block text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                 Quick Calibration Presets
               </span>
               <div className="grid grid-cols-2 gap-2">
@@ -631,7 +631,7 @@ function BmiMeterContent() {
                     key={preset.id}
                     type="button"
                     onClick={() => applyPreset(preset)}
-                    className="px-3 py-2 rounded-xl bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19231D] border border-[#D5DDD6] dark:border-[#757761]/30 hover:border-[#854D0E]/50 dark:hover:border-[#f7fe72]/50 text-xs font-mono text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white transition-colors cursor-pointer text-left truncate"
+                    className="px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[#19231D] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:border-[var(--accent-brand)] dark:hover:border-[var(--accent-brand)] text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)] transition-colors cursor-pointer text-left truncate"
                   >
                     {preset.label}
                   </button>
@@ -641,17 +641,17 @@ function BmiMeterContent() {
           </div>
 
           {/* RIGHT 7 COLS: Main Semicircular BMI Meter Stage */}
-          <div className="lg:col-span-7 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-8 flex flex-col justify-between gap-6">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#D5DDD6] dark:border-[#757761]/20">
+          <div className="lg:col-span-7 min-w-0 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 sm:p-8 flex flex-col justify-between gap-6">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
               <div>
-                <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+                <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   {countrySpec.name} · {countrySpec.authority}
                 </p>
-                <h2 className="text-lg font-bold text-[#111814] dark:text-white mt-0.5">
+                <h2 className="text-lg font-bold text-[var(--text-primary)] dark:text-white mt-0.5">
                   {countrySpec.bmiStandardLabel}
                 </h2>
               </div>
-              <span className="text-xs font-mono text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
+              <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 Formula:{" "}
                 {unitSystem === "imperial"
                   ? "703 × weight(lb) / height(in)²"
@@ -669,32 +669,32 @@ function BmiMeterContent() {
             </div>
 
             {/* Clinical Guidance Banner */}
-            <div className="rounded-2xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-1.5">
+            <div className="rounded-none bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-1.5">
               <div className="flex items-center gap-2 text-xs font-mono">
-                <ShieldCheck className="w-4 h-4 text-[#854D0E] dark:text-[#f7fe72] shrink-0" />
+                <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] dark:text-[var(--accent-brand)] shrink-0" />
                 <span className={`font-bold ${metrics.activeZone.textClass}`}>
                   {metrics.activeZone.label}
                 </span>
-                <span className="text-[#8B968E] dark:text-[#757761]">·</span>
-                <span className="text-[#58645C] dark:text-[#A0A493] tabular-nums">
+                <span className="text-[#8B968E] dark:text-[var(--text-secondary)]">·</span>
+                <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                   {metrics.bmi.toFixed(1)} kg/m²
                 </span>
               </div>
-              <p className="text-xs sm:text-sm text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
                 {deltaMessage} {metrics.activeZone.clinicalNote}
               </p>
             </div>
 
             {/* Footer Action Strip */}
-            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[#D5DDD6] dark:border-[#757761]/20">
-              <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <div className="flex flex-wrap items-center justify-between gap-3 pt-2 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
+              <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                 {parsedAge < 18
                   ? "Pediatric note: Ages under 18 use growth-adjusted healthy weight bounds."
                   : "Adult clinical reference: Pair BMI with waist circumference & body fat %."}
               </span>
               <Link
                 href="/balanced-diet#nutrition-calculator"
-                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] text-xs font-bold transition-colors whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] text-xs font-bold transition-colors whitespace-nowrap shrink-0"
               >
                 <span>Open 34-Nutrient Diet Plan</span>
                 <ArrowRight className="w-3.5 h-3.5" />
@@ -708,15 +708,15 @@ function BmiMeterContent() {
           aria-label="Secondary Biometric Indices"
           className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4"
         >
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 space-y-1.5">
-            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] block">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1.5">
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
               Healthy Weight Band
             </span>
             <p className="text-2xl font-mono font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
               {formatWeight(metrics.healthyMinKg)} –{" "}
               {formatWeight(metrics.healthyMaxKg)}
             </p>
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
               BMI {metrics.lowerHealthyBmi}–{metrics.upperHealthyBmi} kg/m² at{" "}
               {unitSystem === "imperial"
                 ? formatHeightFeetInches(parsedHeightCm)
@@ -724,17 +724,17 @@ function BmiMeterContent() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 space-y-1.5">
-            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] block">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1.5">
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
               BMI Prime Ratio
             </span>
-            <p className="text-2xl font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+            <p className="text-2xl font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
               {metrics.bmiPrime.toFixed(2)}
-              <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-1.5">
+              <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1.5">
                 ratio
               </span>
             </p>
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               {metrics.bmiPrime < 0.74
                 ? "Below 0.74 (underweight zone)"
                 : metrics.bmiPrime <= 1.0
@@ -743,29 +743,29 @@ function BmiMeterContent() {
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 space-y-1.5">
-            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] block">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1.5">
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
               Ponderal Index (Corpulence)
             </span>
-            <p className="text-2xl font-mono font-bold text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
+            <p className="text-2xl font-mono font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums">
               {metrics.ponderalIndex.toFixed(1)}
-              <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-1.5">
+              <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1.5">
                 kg/m³
               </span>
             </p>
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Height-cubed index · Normal 11.0–14.0 kg/m³
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 space-y-1.5">
-            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] block">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1.5">
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
               Ideal Weight Reference
             </span>
             <p className="text-2xl font-mono font-bold text-sky-700 dark:text-sky-300 tabular-nums">
               {formatWeight(metrics.healthyMidKg)}
             </p>
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
               WHO midpoint · Devine Ref: {formatWeight(metrics.devineKg)}
             </p>
           </div>
@@ -775,13 +775,13 @@ function BmiMeterContent() {
         <section className="space-y-4">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <h2 className="text-xl sm:text-2xl font-bold text-[#111814] dark:text-white tracking-tight">
+              <h2 className="text-xl sm:text-2xl font-bold text-[var(--text-primary)] dark:text-white tracking-tight">
                 {countrySpec.name} ({countrySpec.authority}) BMI Zones for Your
                 Height
               </h2>
-              <p className="text-xs sm:text-sm text-[#58645C] dark:text-[#A0A493]">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                 Exact weight thresholds calculated for{" "}
-                <span className="font-mono text-[#111814] dark:text-white tabular-nums">
+                <span className="font-mono text-[var(--text-primary)] dark:text-white tabular-nums">
                   {displayHeight}
                 </span>
                 . {countrySpec.dietaryFocusNote}
@@ -789,10 +789,10 @@ function BmiMeterContent() {
             </div>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 overflow-hidden">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="bg-[#EDF1ED] dark:bg-[#0F1411] border-b border-[#D5DDD6] dark:border-[#757761]/30 text-[11px] font-mono uppercase tracking-wider text-[#58645C] dark:text-[#A0A493]">
+                <thead className="bg-[var(--bg-subtle)] dark:bg-[#0F1411] border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   <tr>
                     <th className="py-3.5 px-5 whitespace-nowrap">
                       Classification
@@ -806,7 +806,7 @@ function BmiMeterContent() {
                     <th className="py-3.5 px-5">Clinical Interpretation</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[#757761]/15 text-xs">
+                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[var(--border-hairline)] text-xs">
                   {zones.map((zone, idx) => {
                     const isCurrent = zone.id === metrics.activeZone.id;
                     const minWKg = zone.minBmi * metrics.heightM * metrics.heightM;
@@ -829,8 +829,8 @@ function BmiMeterContent() {
                         key={zone.id}
                         className={
                           isCurrent
-                            ? "bg-[#FEF9C3]/60 dark:bg-[#f7fe72]/10"
-                            : "hover:bg-[#F8FAF8] dark:hover:bg-[#161F1A]/60 transition-colors"
+                            ? "bg-[var(--accent-brand-subtle)] dark:bg-[var(--accent-brand-subtle)]"
+                            : "hover:bg-[var(--bg-canvas)] dark:hover:bg-[#161F1A]/60 transition-colors"
                         }
                       >
                         <td className="py-3.5 px-5 font-bold whitespace-nowrap">
@@ -843,26 +843,26 @@ function BmiMeterContent() {
                             <span
                               className={
                                 isCurrent
-                                  ? "text-[#854D0E] dark:text-[#f7fe72]"
-                                  : "text-[#111814] dark:text-white"
+                                  ? "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]"
+                                  : "text-[var(--text-primary)] dark:text-white"
                               }
                             >
                               {zone.label}
                             </span>
                             {isCurrent && (
-                              <span className="font-mono text-[10px] text-[#854D0E] dark:text-[#f7fe72]">
+                              <span className="font-mono text-[10px] text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
                                 (Current)
                               </span>
                             )}
                           </div>
                         </td>
-                        <td className="py-3.5 px-5 font-mono text-[#37413B] dark:text-[#CBD2C7] tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-5 font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums whitespace-nowrap">
                           {bmiRangeText}
                         </td>
-                        <td className="py-3.5 px-5 font-mono font-bold text-[#111814] dark:text-white tabular-nums whitespace-nowrap">
+                        <td className="py-3.5 px-5 font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums whitespace-nowrap">
                           {weightRangeText}
                         </td>
-                        <td className="py-3.5 px-5 text-[#58645C] dark:text-[#A0A493] leading-relaxed min-w-[260px]">
+                        <td className="py-3.5 px-5 text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed min-w-[260px]">
                           {zone.clinicalNote}
                         </td>
                       </tr>
@@ -882,7 +882,7 @@ export default function BmiMeterPage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#58645C] dark:text-[#A0A493] flex items-center justify-center font-mono text-xs">
+        <div className="min-h-screen bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] flex items-center justify-center font-mono text-xs">
           Loading Precision BMI Meter...
         </div>
       }

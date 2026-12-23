@@ -570,7 +570,7 @@ export default function JsonLdSchemaBuilder({
       {/* Toast Notification */}
       {feedbackMsg && (
         <div
-          className={`p-3.5 rounded-2xl text-xs font-semibold flex items-center justify-between border ${
+          className={`p-3.5 rounded-none text-xs font-semibold flex items-center justify-between border ${
             feedbackMsg.type === "success"
               ? "bg-emerald-500/10 border-emerald-500/30 text-emerald-400"
               : "bg-red-500/10 border-red-500/30 text-red-400"
@@ -587,7 +587,7 @@ export default function JsonLdSchemaBuilder({
           <button
             type="button"
             onClick={() => setFeedbackMsg(null)}
-            className="text-white/60 hover:text-white"
+            className="text-white/60 hover:text-[var(--text-primary)]"
           >
             <X className="w-3.5 h-3.5" />
           </button>
@@ -595,18 +595,18 @@ export default function JsonLdSchemaBuilder({
       )}
 
       {/* Header Banner */}
-      <div className="p-6 rounded-3xl bg-gradient-to-r from-[#0E1310] via-[#121815] to-[#0E1310] border border-[#f7fe72]/30 space-y-4">
+      <div className="p-6 rounded-none bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] space-y-4">
         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
           <div className="space-y-1">
             <div className="flex items-center gap-2">
-              <span className="p-1.5 rounded-xl bg-[#f7fe72]/15 text-[#f7fe72]">
+              <span className="p-1.5 rounded-[2px] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)]">
                 <Braces className="w-5 h-5" />
               </span>
-              <h2 className="text-base sm:text-lg font-black text-white tracking-tight">
+              <h2 className="text-base sm:text-lg font-black text-[var(--text-primary)] tracking-tight">
                 JSON-LD Schema Builder &amp; Root Metadata Injector
               </h2>
             </div>
-            <p className="text-xs text-[#CBD2C7] leading-relaxed max-w-3xl">
+            <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-3xl">
               Construct, calibrate, and automatically snippet Schema.org structured data directly into the platform&apos;s root metadata (`&lt;StructuredData&gt;`). Supports both <strong>Static Pages</strong> (protected by Dev Mode safety lock) and <strong>Dynamic Route Templates</strong> with token variables for Google Rich Results and AI search bot comprehension.
             </p>
           </div>
@@ -615,7 +615,7 @@ export default function JsonLdSchemaBuilder({
             <button
               type="button"
               onClick={() => handleOpenCreate("WebApplication")}
-              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs cursor-pointer"
+              className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs cursor-pointer"
             >
               <Plus className="w-4 h-4" />
               <span>Build New Schema</span>
@@ -624,24 +624,24 @@ export default function JsonLdSchemaBuilder({
         </div>
 
         {/* Stats Grid */}
-        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[#757761]/20">
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <div className="text-[10px] font-mono text-[#A0A493]">Active In Root</div>
-            <div className="text-lg font-black text-[#34d399] font-mono">
+        <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 pt-2 border-t border-[var(--border-hairline)]">
+          <div className="p-3 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+            <div className="text-[10px] font-mono text-[var(--text-secondary)]">Active In Root</div>
+            <div className="text-lg font-black text-[var(--accent-positive)] font-mono">
               {activeCount} / {schemas.length}
             </div>
-            <div className="text-[9px] text-[#34d399] font-mono">● Auto-injected in &lt;head&gt;</div>
+            <div className="text-[9px] text-[var(--accent-positive)] font-mono">● Auto-injected in &lt;head&gt;</div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <div className="text-[10px] font-mono text-[#A0A493]">Platform Global</div>
-            <div className="text-lg font-black text-[#f7fe72] font-mono">{globalCount}</div>
-            <div className="text-[9px] text-[#A0A493] font-mono">Applies to all platform routes</div>
+          <div className="p-3 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+            <div className="text-[10px] font-mono text-[var(--text-secondary)]">Platform Global</div>
+            <div className="text-lg font-black text-[var(--accent-brand)] font-mono">{globalCount}</div>
+            <div className="text-[9px] text-[var(--text-secondary)] font-mono">Applies to all platform routes</div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <div className="text-[10px] font-mono text-[#A0A493]">Static Page Schemas</div>
-            <div className="text-lg font-black text-white font-mono flex items-center gap-1.5">
+          <div className="p-3 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+            <div className="text-[10px] font-mono text-[var(--text-secondary)]">Static Page Schemas</div>
+            <div className="text-lg font-black text-[var(--text-primary)] font-mono flex items-center gap-1.5">
               <span>{staticCount}</span>
               {devModeEnabled ? (
                 <span className="text-[10px] text-emerald-400 font-sans font-medium flex items-center gap-0.5">
@@ -653,11 +653,11 @@ export default function JsonLdSchemaBuilder({
                 </span>
               )}
             </div>
-            <div className="text-[9px] text-[#A0A493] font-mono">/, /rewards, /leaderboards</div>
+            <div className="text-[9px] text-[var(--text-secondary)] font-mono">/, /rewards, /leaderboards</div>
           </div>
 
-          <div className="p-3 rounded-2xl bg-white/5 border border-white/10">
-            <div className="text-[10px] font-mono text-[#A0A493]">Dynamic Route Schemas</div>
+          <div className="p-3 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+            <div className="text-[10px] font-mono text-[var(--text-secondary)]">Dynamic Route Schemas</div>
             <div className="text-lg font-black text-sky-400 font-mono">{dynamicCount}</div>
             <div className="text-[9px] text-sky-400 font-mono">/blog/[slug], /protocols/[id]</div>
           </div>
@@ -665,21 +665,21 @@ export default function JsonLdSchemaBuilder({
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="p-4 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
+      <div className="p-4 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs flex flex-col md:flex-row items-center justify-between gap-4">
         <div className="relative w-full md:w-80">
-          <Search className="w-4 h-4 text-[#757761] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-secondary)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search schemas by name, route, or type..."
             value={search}
             onChange={(e) => setSearch(e.target.value)}
-            className="w-full pl-9 pr-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+            className="w-full pl-9 pr-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
           />
         </div>
 
         <div className="flex flex-wrap items-center gap-3 w-full md:w-auto">
           {/* Scope Filter */}
-          <div className="flex items-center gap-1.5 text-xs text-[#505445] dark:text-[#A0A493]">
+          <div className="flex items-center gap-1.5 text-xs text-[#505445] dark:text-[var(--text-secondary)]">
             <Layers className="w-3.5 h-3.5" />
             <span>Scope:</span>
             <select
@@ -687,7 +687,7 @@ export default function JsonLdSchemaBuilder({
               onChange={(e) =>
                 setFilterScope(e.target.value as "all" | "global" | "static" | "dynamic")
               }
-              className="px-2.5 py-1.5 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+              className="px-2.5 py-1.5 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
             >
               <option value="all">All Scopes</option>
               <option value="global">Global (Platform-Wide)</option>
@@ -697,13 +697,13 @@ export default function JsonLdSchemaBuilder({
           </div>
 
           {/* Type Filter */}
-          <div className="flex items-center gap-1.5 text-xs text-[#505445] dark:text-[#A0A493]">
+          <div className="flex items-center gap-1.5 text-xs text-[#505445] dark:text-[var(--text-secondary)]">
             <Tag className="w-3.5 h-3.5" />
             <span>Type:</span>
             <select
               value={filterType}
               onChange={(e) => setFilterType(e.target.value)}
-              className="px-2.5 py-1.5 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+              className="px-2.5 py-1.5 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
             >
               <option value="all">All Types</option>
               <option value="WebApplication">WebApplication</option>
@@ -725,15 +725,15 @@ export default function JsonLdSchemaBuilder({
       {/* Schema Cards Grid */}
       <div className="space-y-4">
         {filteredSchemas.length === 0 ? (
-          <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#0E1310] border border-[#757761]/25 space-y-3">
-            <Braces className="w-8 h-8 text-[#757761] mx-auto" />
-            <p className="text-sm font-semibold text-[#121815] dark:text-white">
+          <div className="p-12 text-center rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-3">
+            <Braces className="w-8 h-8 text-[var(--text-secondary)] mx-auto" />
+            <p className="text-sm font-semibold text-[var(--text-primary)] dark:text-white">
               No schema snippets found matching your filters.
             </p>
             <button
               type="button"
               onClick={() => handleOpenCreate("WebApplication")}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create New Schema</span>
@@ -747,22 +747,22 @@ export default function JsonLdSchemaBuilder({
             return (
               <div
                 key={snippet.id}
-                className={`p-5 rounded-3xl bg-white dark:bg-[#0E1310] border transition-all ${
+                className={`p-5 rounded-none bg-white dark:bg-[var(--bg-canvas)] border transition-all ${
                   snippet.enabled
-                    ? "border-[#757761]/30 hover:border-[#f7fe72]/50 shadow-xs"
-                    : "border-[#757761]/15 opacity-70"
+                    ? "border-[var(--border-hairline)] hover:border-[var(--accent-brand)] shadow-xs"
+                    : "border-[var(--border-hairline)] opacity-70"
                 }`}
               >
                 {/* Header Row */}
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                   <div className="space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="font-bold text-sm text-[#121815] dark:text-white">
+                      <span className="font-bold text-sm text-[var(--text-primary)] dark:text-white">
                         {snippet.name}
                       </span>
 
                       {/* Type Badge */}
-                      <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold uppercase bg-[#f7fe72]/15 text-[#7A5A00] dark:text-[#f7fe72] border border-[#f7fe72]/30">
+                      <span className="px-2 py-0.5 rounded-lg text-[10px] font-mono font-bold uppercase bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] dark:text-[var(--accent-brand)] border border-[var(--accent-brand-border)]">
                         {snippet.type}
                       </span>
 
@@ -795,7 +795,7 @@ export default function JsonLdSchemaBuilder({
                       )}
                     </div>
 
-                    <p className="text-xs text-[#505445] dark:text-[#A0A493]">
+                    <p className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">
                       {snippet.description || "JSON-LD structured data definition for search crawlers."}
                     </p>
                   </div>
@@ -806,10 +806,10 @@ export default function JsonLdSchemaBuilder({
                     <button
                       type="button"
                       onClick={() => handleToggleSchema(snippet)}
-                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-all cursor-pointer ${
+                      className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold transition-all cursor-pointer ${
                         snippet.enabled
                           ? "bg-emerald-500/15 text-emerald-400 border border-emerald-500/30 hover:bg-emerald-500/25"
-                          : "bg-white/5 text-[#757761] border border-white/10 hover:text-white"
+                          : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
                       }`}
                       title={
                         snippet.enabled
@@ -824,7 +824,7 @@ export default function JsonLdSchemaBuilder({
                         </>
                       ) : (
                         <>
-                          <AlertCircle className="w-3.5 h-3.5 text-[#757761]" />
+                          <AlertCircle className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                           <span>Disabled (Draft)</span>
                         </>
                       )}
@@ -834,7 +834,7 @@ export default function JsonLdSchemaBuilder({
                     <button
                       type="button"
                       onClick={() => handleCopyJson(snippet)}
-                      className="p-2 rounded-xl text-[#CBD2C7] hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                       title="Copy JSON-LD markup"
                     >
                       {copiedId === snippet.id ? (
@@ -848,7 +848,7 @@ export default function JsonLdSchemaBuilder({
                     <button
                       type="button"
                       onClick={() => handleOpenEdit(snippet)}
-                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors cursor-pointer"
+                      className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors cursor-pointer"
                     >
                       <Edit className="w-3.5 h-3.5" />
                       <span>Edit</span>
@@ -858,7 +858,7 @@ export default function JsonLdSchemaBuilder({
                     <button
                       type="button"
                       onClick={() => handleDuplicate(snippet)}
-                      className="p-2 rounded-xl text-[#757761] hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                       title="Duplicate schema snippet"
                     >
                       <Layers className="w-4 h-4" />
@@ -868,7 +868,7 @@ export default function JsonLdSchemaBuilder({
                     <button
                       type="button"
                       onClick={() => handleDeleteSchema(snippet)}
-                      className="p-2 rounded-xl text-[#757761] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                      className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-red-400 hover:bg-red-500/10 transition-colors"
                       title="Delete schema snippet"
                     >
                       <Trash2 className="w-4 h-4" />
@@ -878,7 +878,7 @@ export default function JsonLdSchemaBuilder({
                     <button
                       type="button"
                       onClick={() => setExpandedId(isExpanded ? null : snippet.id)}
-                      className="p-2 rounded-xl text-[#757761] hover:text-white hover:bg-white/10 transition-colors"
+                      className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                       title={isExpanded ? "Collapse preview" : "View JSON markup"}
                     >
                       {isExpanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -888,12 +888,12 @@ export default function JsonLdSchemaBuilder({
 
                 {/* Collapsible JSON Preview */}
                 {isExpanded && (
-                  <div className="mt-4 pt-4 border-t border-[#757761]/20 space-y-2 animate-in fade-in duration-150">
-                    <div className="flex items-center justify-between text-[11px] font-mono text-[#A0A493]">
+                  <div className="mt-4 pt-4 border-t border-[var(--border-hairline)] space-y-2 animate-in fade-in duration-150">
+                    <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-secondary)]">
                       <span>JSON-LD Output Preview:</span>
                       <span>Target: {snippet.targetPath}</span>
                     </div>
-                    <pre className="p-4 rounded-2xl bg-[#080B09] border border-[#757761]/30 text-emerald-400 font-mono text-[11px] overflow-x-auto max-h-72">
+                    <pre className="p-4 rounded-none bg-[#080B09] border border-[var(--border-hairline)] text-emerald-400 font-mono text-[11px] overflow-x-auto max-h-72">
                       <code>{snippet.jsonContent}</code>
                     </pre>
                   </div>
@@ -909,18 +909,18 @@ export default function JsonLdSchemaBuilder({
       {/* ========================================================================= */}
       {isBuilderOpen && builderSnippet && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-md overflow-y-auto">
-          <div className="relative w-full max-w-4xl p-6 sm:p-8 rounded-3xl bg-[#0E1310] border-2 border-[#f7fe72]/50 shadow-2xl text-white space-y-6 my-8">
+          <div className="relative w-full max-w-4xl p-6 sm:p-8 rounded-none bg-[var(--bg-canvas)] border-2 border-[var(--accent-brand-border)] shadow-2xl text-[var(--text-primary)] space-y-6 my-8">
             {/* Header */}
-            <div className="flex items-center justify-between pb-4 border-b border-[#757761]/25">
+            <div className="flex items-center justify-between pb-4 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2.5">
-                <div className="p-2 rounded-xl bg-[#f7fe72]/20 text-[#f7fe72]">
+                <div className="p-2 rounded-[2px] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)]">
                   <Code2 className="w-5 h-5" />
                 </div>
                 <div>
-                  <h3 className="text-lg font-black text-white">
+                  <h3 className="text-lg font-black text-[var(--text-primary)]">
                     {builderSnippet.id ? "Edit JSON-LD Schema Snippet" : "Build New Schema Snippet"}
                   </h3>
-                  <p className="text-xs text-[#A0A493]">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     Configure structured data properties and automatic injection into the platform root metadata.
                   </p>
                 </div>
@@ -929,7 +929,7 @@ export default function JsonLdSchemaBuilder({
               <button
                 type="button"
                 onClick={() => setIsBuilderOpen(false)}
-                className="p-2 rounded-xl text-[#757761] hover:text-white hover:bg-white/10"
+                className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)]"
               >
                 <X className="w-5 h-5" />
               </button>
@@ -937,7 +937,7 @@ export default function JsonLdSchemaBuilder({
 
             {/* Dev Mode Safety Lock Notice for Static Pages */}
             {builderSnippet.targetType === "static" && !devModeEnabled && (
-              <div className="p-4 rounded-2xl bg-amber-500/10 border border-amber-500/40 text-amber-300 text-xs flex items-center justify-between gap-3">
+              <div className="p-4 rounded-none bg-amber-500/10 border border-amber-500/40 text-amber-300 text-xs flex items-center justify-between gap-3">
                 <div className="flex items-center gap-2">
                   <Lock className="w-4 h-4 text-amber-400 shrink-0" />
                   <span>
@@ -950,7 +950,7 @@ export default function JsonLdSchemaBuilder({
                     onClick={async () => {
                       await onToggleDevMode();
                     }}
-                    className="px-3 py-1.5 rounded-xl text-xs font-bold bg-amber-400 text-black hover:bg-amber-300 transition-colors shrink-0"
+                    className="px-3 py-1.5 rounded-[2px] text-xs font-bold bg-amber-400 text-black hover:bg-amber-300 transition-colors shrink-0"
                   >
                     Enable Dev Mode
                   </button>
@@ -960,7 +960,7 @@ export default function JsonLdSchemaBuilder({
 
             {/* Preset Templates Quick Switcher */}
             <div>
-              <label className="block text-xs font-mono text-[#A0A493] mb-1.5">
+              <label className="block text-xs font-mono text-[var(--text-secondary)] mb-1.5">
                 Quick Template Presets (Auto-populates Schema.org structure):
               </label>
               <div className="flex flex-wrap gap-1.5">
@@ -983,10 +983,10 @@ export default function JsonLdSchemaBuilder({
                     key={type}
                     type="button"
                     onClick={() => handleSelectPreset(type)}
-                    className={`px-2.5 py-1 rounded-xl text-[11px] font-mono font-semibold transition-all cursor-pointer ${
+                    className={`px-2.5 py-1 rounded-[2px] text-[11px] font-mono font-semibold transition-all cursor-pointer ${
                       builderSnippet.type === type
-                        ? "bg-[#f7fe72] text-[#0B0E0C] font-bold shadow-xs"
-                        : "bg-white/5 text-[#CBD2C7] border border-white/10 hover:bg-white/15"
+                        ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold shadow-xs"
+                        : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)]"
                     }`}
                   >
                     {type}
@@ -998,7 +998,7 @@ export default function JsonLdSchemaBuilder({
             {/* Form Fields: Name, Scope, Target Path */}
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs">
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Schema Name</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Schema Name</label>
                 <input
                   type="text"
                   value={builderSnippet.name}
@@ -1006,12 +1006,12 @@ export default function JsonLdSchemaBuilder({
                     setBuilderSnippet({ ...builderSnippet, name: e.target.value })
                   }
                   placeholder="e.g. Dynamic Sports Science Article"
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
 
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Target Scope</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Target Scope</label>
                 <select
                   value={builderSnippet.targetType}
                   onChange={(e) => {
@@ -1028,7 +1028,7 @@ export default function JsonLdSchemaBuilder({
                       targetPath: defaultPath,
                     });
                   }}
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white focus:outline-none"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] focus:outline-none"
                 >
                   <option value="global">Global (Platform Root)</option>
                   <option value="static">Static Page (Protected by Dev Mode)</option>
@@ -1037,7 +1037,7 @@ export default function JsonLdSchemaBuilder({
               </div>
 
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Target Route Path</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Target Route Path</label>
                 <input
                   type="text"
                   value={builderSnippet.targetPath}
@@ -1051,14 +1051,14 @@ export default function JsonLdSchemaBuilder({
                       ? "/, /rewards, /leaderboards"
                       : "/blog/[slug], /protocols/[id]"
                   }
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white font-mono focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-mono focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
             </div>
 
             {/* Template Variables Helper */}
             <div>
-              <div className="flex items-center justify-between text-[11px] font-mono text-[#A0A493] mb-1.5">
+              <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-secondary)] mb-1.5">
                 <span>Available Dynamic Tokens (Click token to append to code):</span>
                 <span>Auto-replaced at runtime</span>
               </div>
@@ -1068,7 +1068,7 @@ export default function JsonLdSchemaBuilder({
                     key={token}
                     type="button"
                     onClick={() => handleInsertToken(token)}
-                    className="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-[#f7fe72]/10 text-[#f7fe72] border border-[#f7fe72]/20 hover:bg-[#f7fe72]/25 cursor-pointer"
+                    className="px-2 py-0.5 rounded-lg text-[10px] font-mono bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)] hover:bg-[var(--accent-brand-subtle)] cursor-pointer"
                   >
                     {token}
                   </button>
@@ -1079,8 +1079,8 @@ export default function JsonLdSchemaBuilder({
             {/* Code Editor */}
             <div className="space-y-2">
               <div className="flex items-center justify-between text-xs">
-                <span className="font-mono text-[#A0A493] flex items-center gap-1.5">
-                  <FileCode className="w-3.5 h-3.5 text-[#f7fe72]" />
+                <span className="font-mono text-[var(--text-secondary)] flex items-center gap-1.5">
+                  <FileCode className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                   <span>JSON-LD Code Editor:</span>
                 </span>
 
@@ -1088,7 +1088,7 @@ export default function JsonLdSchemaBuilder({
                   <button
                     type="button"
                     onClick={handleFormatJson}
-                    className="text-[11px] font-mono text-[#f7fe72] hover:underline"
+                    className="text-[11px] font-mono text-[var(--accent-brand)] hover:underline"
                   >
                     Format JSON
                   </button>
@@ -1103,17 +1103,17 @@ export default function JsonLdSchemaBuilder({
                   setBuilderSnippet({ ...builderSnippet, jsonContent: val });
                   validateJson(val);
                 }}
-                className="w-full p-4 rounded-2xl bg-[#080B09] border border-[#757761]/40 text-emerald-400 font-mono text-xs focus:outline-none focus:border-[#f7fe72] leading-relaxed"
+                className="w-full p-4 rounded-none bg-[#080B09] border border-[var(--border-hairline)] text-emerald-400 font-mono text-xs focus:outline-none focus:border-[var(--accent-brand-border)] leading-relaxed"
               />
 
               {/* Validation Status Indicator */}
               {jsonError ? (
-                <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2 font-mono">
+                <div className="p-3 rounded-[2px] bg-red-500/10 border border-red-500/30 text-red-400 text-xs flex items-center gap-2 font-mono">
                   <AlertCircle className="w-4 h-4 shrink-0" />
                   <span>Syntax Error: {jsonError}</span>
                 </div>
               ) : (
-                <div className="p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 font-mono">
+                <div className="p-3 rounded-[2px] bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs flex items-center gap-2 font-mono">
                   <CheckCircle2 className="w-4 h-4 shrink-0" />
                   <span>Valid JSON-LD Schema ✓ (Ready to inject in platform root metadata)</span>
                 </div>
@@ -1121,16 +1121,16 @@ export default function JsonLdSchemaBuilder({
             </div>
 
             {/* Footer Actions */}
-            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[#757761]/25">
+            <div className="flex flex-col sm:flex-row items-center justify-between gap-4 pt-4 border-t border-[var(--border-hairline)]">
               <div className="flex items-center gap-2">
-                <label className="flex items-center gap-2 text-xs text-[#CBD2C7] cursor-pointer">
+                <label className="flex items-center gap-2 text-xs text-[var(--text-secondary)] cursor-pointer">
                   <input
                     type="checkbox"
                     checked={builderSnippet.enabled}
                     onChange={(e) =>
                       setBuilderSnippet({ ...builderSnippet, enabled: e.target.checked })
                     }
-                    className="rounded border-[#757761] text-[#f7fe72] focus:ring-0"
+                    className="rounded border-[var(--border-hairline)] text-[var(--accent-brand)] focus:ring-0"
                   />
                   <span>Inject into platform root metadata immediately</span>
                 </label>
@@ -1140,7 +1140,7 @@ export default function JsonLdSchemaBuilder({
                 <button
                   type="button"
                   onClick={() => setIsBuilderOpen(false)}
-                  className="px-4 py-2.5 rounded-xl text-xs font-semibold text-[#CBD2C7] hover:text-white hover:bg-white/10 transition-colors w-full sm:w-auto"
+                  className="px-4 py-2.5 rounded-[2px] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors w-full sm:w-auto"
                 >
                   Cancel
                 </button>
@@ -1149,7 +1149,7 @@ export default function JsonLdSchemaBuilder({
                   type="button"
                   disabled={isSaving || Boolean(jsonError)}
                   onClick={handleSaveSchema}
-                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs w-full sm:w-auto cursor-pointer disabled:opacity-50"
+                  className="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs w-full sm:w-auto cursor-pointer disabled:opacity-50"
                 >
                   {isSaving ? (
                     <RefreshCw className="w-4 h-4 animate-spin" />

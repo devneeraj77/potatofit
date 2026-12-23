@@ -195,7 +195,7 @@ export default function BiometricFuelStudio({
             <p className="text-[12px] text-[#F5F4F1]/80">
               Regional Indian preparation
             </p>
-            <p className="text-[15px] font-medium text-white mt-0.5">
+            <p className="text-[15px] font-medium text-[var(--text-primary)] mt-0.5">
               Raw-weight verified · Zero seed-oil gravy fillers
             </p>
           </div>

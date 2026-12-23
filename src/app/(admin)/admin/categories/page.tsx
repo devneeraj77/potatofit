@@ -16,10 +16,10 @@ import {
 import { BlogCategory } from "@/lib/blog-store";
 
 const COLOR_SWATCHES = [
-  "#f7fe72", // Uchitatvam Cyber Lime
+  "#B44C3B", // Uchitatvam Cyber Lime
   "#60a5fa", // Circadian Blue
   "#f87171", // Kinematics Red
-  "#34d399", // Mandi Emerald
+  "#3D6B4F", // Mandi Emerald
   "#fbbf24", // VO2 Amber
   "#a78bfa", // Recovery Violet
   "#f472b6", // Hypertrophy Pink
@@ -35,7 +35,7 @@ export default function AdminCategoriesPage() {
   // Form State
   const [name, setName] = useState("");
   const [slug, setSlug] = useState("");
-  const [color, setColor] = useState("#f7fe72");
+  const [color, setColor] = useState("#B44C3B");
   const [description, setDescription] = useState("");
   const [errorMsg, setErrorMsg] = useState("");
   const [successMsg, setSuccessMsg] = useState("");
@@ -80,7 +80,7 @@ export default function AdminCategoriesPage() {
     setEditingCategory(null);
     setName("");
     setSlug("");
-    setColor("#f7fe72");
+    setColor("#B44C3B");
     setDescription("");
     setErrorMsg("");
     setModalOpen(true);
@@ -90,7 +90,7 @@ export default function AdminCategoriesPage() {
     setEditingCategory(cat);
     setName(cat.name);
     setSlug(cat.slug);
-    setColor(cat.color || "#f7fe72");
+    setColor(cat.color || "#B44C3B");
     setDescription(cat.description || "");
     setErrorMsg("");
     setModalOpen(true);
@@ -191,19 +191,19 @@ export default function AdminCategoriesPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#757761]/25">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
               Taxonomy Architecture
             </span>
-            <span className="text-xs text-[#757761]">·</span>
-            <span className="text-xs text-[#A0A493]">Uchitatvam Protocols</span>
+            <span className="text-xs text-[var(--text-secondary)]">·</span>
+            <span className="text-xs text-[var(--text-secondary)]">Uchitatvam Protocols</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
             Performance Categories
           </h1>
-          <p className="text-xs sm:text-sm text-[#505445] dark:text-[#A0A493] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#505445] dark:text-[var(--text-secondary)] mt-0.5">
             Organize athletic protocols, circadian sleep guides, and localized mandi nutrient mappings.
           </p>
         </div>
@@ -211,7 +211,7 @@ export default function AdminCategoriesPage() {
         <button
           type="button"
           onClick={openCreateModal}
-          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs shrink-0 cursor-pointer"
+          className="inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs shrink-0 cursor-pointer"
         >
           <Plus className="w-4 h-4" />
           <span>Add New Category</span>
@@ -219,7 +219,7 @@ export default function AdminCategoriesPage() {
       </div>
 
       {successMsg && (
-        <div className="p-3.5 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-[2px] bg-emerald-500/10 border border-emerald-500/30 text-emerald-600 dark:text-emerald-400 text-xs flex items-center gap-2">
           <CheckCircle2 className="w-4 h-4 shrink-0" />
           <span>{successMsg}</span>
         </div>
@@ -228,16 +228,16 @@ export default function AdminCategoriesPage() {
       {/* Categories Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
         {loading ? (
-          <div className="col-span-full py-12 text-center text-[#757761]">
+          <div className="col-span-full py-12 text-center text-[var(--text-secondary)]">
             Loading categories...
           </div>
         ) : categories.length === 0 ? (
           <div className="col-span-full py-12 text-center space-y-3">
-            <p className="text-sm text-[#757761]">No categories found.</p>
+            <p className="text-sm text-[var(--text-secondary)]">No categories found.</p>
             <button
               type="button"
               onClick={openCreateModal}
-              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72]"
+              className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)]"
             >
               <Plus className="w-3.5 h-3.5" />
               <span>Create Category</span>
@@ -247,7 +247,7 @@ export default function AdminCategoriesPage() {
           categories.map((cat) => (
             <div
               key={cat.id}
-              className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 hover:border-[#757761]/50 transition-all shadow-xs flex flex-col justify-between"
+              className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--border-hairline)] transition-all shadow-xs flex flex-col justify-between"
             >
               <div className="space-y-3">
                 {/* Color Dot & Post Count */}
@@ -255,13 +255,13 @@ export default function AdminCategoriesPage() {
                   <div className="flex items-center gap-2">
                     <span
                       className="w-3.5 h-3.5 rounded-full shadow-xs"
-                      style={{ backgroundColor: cat.color || "#f7fe72" }}
+                      style={{ backgroundColor: cat.color || "#B44C3B" }}
                     />
-                    <span className="font-mono text-xs text-[#757761]">
+                    <span className="font-mono text-xs text-[var(--text-secondary)]">
                       /{cat.slug}
                     </span>
                   </div>
-                  <div className="flex items-center gap-1 text-[11px] font-mono text-[#505445] dark:text-[#A0A493]">
+                  <div className="flex items-center gap-1 text-[11px] font-mono text-[#505445] dark:text-[var(--text-secondary)]">
                     <FileText className="w-3 h-3" />
                     <span>{cat.postCount || 0} articles</span>
                   </div>
@@ -269,25 +269,25 @@ export default function AdminCategoriesPage() {
 
                 {/* Name & Description */}
                 <div>
-                  <h3 className="text-base font-bold text-[#121815] dark:text-white">
+                  <h3 className="text-base font-bold text-[var(--text-primary)] dark:text-white">
                     {cat.name}
                   </h3>
-                  <p className="text-xs text-[#505445] dark:text-[#A0A493] mt-1 leading-relaxed line-clamp-2">
+                  <p className="text-xs text-[#505445] dark:text-[var(--text-secondary)] mt-1 leading-relaxed line-clamp-2">
                     {cat.description || "No description provided."}
                   </p>
                 </div>
               </div>
 
               {/* Card Footer Actions */}
-              <div className="flex items-center justify-between pt-4 border-t border-[#757761]/15 mt-4">
-                <span className="text-[10px] font-mono text-[#757761]">
+              <div className="flex items-center justify-between pt-4 border-t border-[var(--border-hairline)] mt-4">
+                <span className="text-[10px] font-mono text-[var(--text-secondary)]">
                   ID: {cat.id}
                 </span>
                 <div className="flex items-center gap-1.5">
                   <button
                     type="button"
                     onClick={() => openEditModal(cat)}
-                    className="p-1.5 rounded-lg text-[#505445] dark:text-[#CBD2C7] hover:text-[#121815] dark:hover:text-[#f7fe72] hover:bg-[#757761]/15 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
                     title="Edit Category"
                   >
                     <Edit className="w-3.5 h-3.5" />
@@ -295,7 +295,7 @@ export default function AdminCategoriesPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(cat.id, cat.name)}
-                    className="p-1.5 rounded-lg text-[#757761] hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
+                    className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-red-500 hover:bg-red-500/10 transition-colors cursor-pointer"
                     title="Delete Category"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -310,25 +310,25 @@ export default function AdminCategoriesPage() {
       {/* Category Create/Edit Modal */}
       {modalOpen && (
         <div className="fixed inset-0 z-50 bg-black/60 backdrop-blur-xs flex items-center justify-center p-4 animate-in fade-in">
-          <div className="w-full max-w-lg rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/35 p-6 shadow-2xl space-y-5">
-            <div className="flex items-center justify-between pb-3 border-b border-[#757761]/25">
+          <div className="w-full max-w-lg rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-6 shadow-2xl space-y-5">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2">
-                <Tags className="w-4 h-4 text-[#f7fe72]" />
-                <h3 className="text-base font-bold text-[#121815] dark:text-white">
+                <Tags className="w-4 h-4 text-[var(--accent-brand)]" />
+                <h3 className="text-base font-bold text-[var(--text-primary)] dark:text-white">
                   {editingCategory ? "Edit Category" : "Create New Category"}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setModalOpen(false)}
-                className="p-1.5 rounded-lg text-[#757761] hover:text-white transition-colors"
+                className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
               >
                 <X className="w-4 h-4" />
               </button>
             </div>
 
             {errorMsg && (
-              <div className="p-3 rounded-xl bg-red-500/10 border border-red-500/30 text-red-500 text-xs flex items-center gap-2">
+              <div className="p-3 rounded-[2px] bg-red-500/10 border border-red-500/30 text-red-500 text-xs flex items-center gap-2">
                 <AlertCircle className="w-4 h-4 shrink-0" />
                 <span>{errorMsg}</span>
               </div>
@@ -336,7 +336,7 @@ export default function AdminCategoriesPage() {
 
             <form onSubmit={handleSubmit} className="space-y-4 text-xs">
               <div>
-                <label className="block font-mono font-semibold text-[#505445] dark:text-[#A0A493] mb-1">
+                <label className="block font-mono font-semibold text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                   Category Name *
                 </label>
                 <input
@@ -344,12 +344,12 @@ export default function AdminCategoriesPage() {
                   placeholder="e.g., Precision Athletic Fuel"
                   value={name}
                   onChange={(e) => handleNameChange(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
 
               <div>
-                <label className="block font-mono font-semibold text-[#505445] dark:text-[#A0A493] mb-1">
+                <label className="block font-mono font-semibold text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                   URL Slug
                 </label>
                 <input
@@ -357,13 +357,13 @@ export default function AdminCategoriesPage() {
                   placeholder="e.g., athletic-fuel"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-[#121815] dark:text-white font-mono focus:outline-none"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white font-mono focus:outline-none"
                 />
               </div>
 
               {/* Color Swatch Picker */}
               <div>
-                <label className="block font-mono font-semibold text-[#505445] dark:text-[#A0A493] mb-1.5">
+                <label className="block font-mono font-semibold text-[#505445] dark:text-[var(--text-secondary)] mb-1.5">
                   Theme Accent Color
                 </label>
                 <div className="flex items-center gap-2.5">
@@ -395,7 +395,7 @@ export default function AdminCategoriesPage() {
               </div>
 
               <div>
-                <label className="block font-mono font-semibold text-[#505445] dark:text-[#A0A493] mb-1">
+                <label className="block font-mono font-semibold text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                   Description
                 </label>
                 <textarea
@@ -403,22 +403,22 @@ export default function AdminCategoriesPage() {
                   placeholder="Outline the scientific or nutritional focus of this category..."
                   value={description}
                   onChange={(e) => setDescription(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
                 />
               </div>
 
-              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[#757761]/20">
+              <div className="flex items-center justify-end gap-2.5 pt-3 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   onClick={() => setModalOpen(false)}
-                  className="px-3.5 py-2 rounded-xl text-[#505445] dark:text-[#CBD2C7] hover:bg-[#757761]/15 transition-colors cursor-pointer"
+                  className="px-3.5 py-2 rounded-[2px] text-[#505445] dark:text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
                   disabled={submitting}
-                  className="px-4 py-2 rounded-xl font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors cursor-pointer disabled:opacity-50"
+                  className="px-4 py-2 rounded-[2px] font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors cursor-pointer disabled:opacity-50"
                 >
                   {submitting
                     ? "Saving..."

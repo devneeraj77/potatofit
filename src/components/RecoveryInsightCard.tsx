@@ -161,21 +161,21 @@ export default function RecoveryInsightCard({
 
   return (
     <div
-      className={`w-full bg-[#121815] border border-[#757761]/35 rounded-3xl p-5 sm:p-7 text-white shadow-2xl relative overflow-hidden mb-8 transition-all ${className}`}
+      className={`w-full bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-none p-5 sm:p-7 text-[var(--text-primary)] shadow-2xl relative overflow-hidden mb-8 transition-all ${className}`}
     >
       {/* Background ambient gradient glow */}
-      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[#f7fe72]/5 rounded-full blur-3xl pointer-events-none" />
-      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-emerald-500/5 rounded-full blur-3xl pointer-events-none" />
+      <div className="absolute top-0 right-1/4 w-96 h-96 bg-[var(--accent-brand-subtle)] rounded-full hidden pointer-events-none" />
+      <div className="absolute bottom-0 left-1/3 w-80 h-80 bg-emerald-500/5 rounded-full hidden pointer-events-none" />
 
       {/* Header Row: Title, Readiness Gauge & Simulator Toggle */}
-      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[#757761]/25 relative z-10">
+      <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-5 border-b border-[var(--border-hairline)] relative z-10">
         <div className="flex items-start sm:items-center gap-3">
-          <div className="w-11 h-11 rounded-2xl bg-[#757761]/20 border border-[#757761]/40 flex items-center justify-center text-[#f7fe72] shrink-0 shadow-xs">
-            <Sparkles className="w-6 h-6 text-[#f7fe72]" />
+          <div className="w-11 h-11 rounded-none bg-[var(--bg-subtle)] border border-[var(--border-hairline)] flex items-center justify-center text-[var(--accent-brand)] shrink-0 shadow-xs">
+            <Sparkles className="w-6 h-6 text-[var(--accent-brand)]" />
           </div>
           <div>
             <div className="flex items-center gap-2 flex-wrap">
-              <h2 className="text-lg sm:text-xl font-black text-white tracking-tight">
+              <h2 className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight">
                 Svastha · Wellness Insight &amp; Adaptive Prescription
               </h2>
               <span
@@ -184,7 +184,7 @@ export default function RecoveryInsightCard({
                 {status.level.toUpperCase()}
               </span>
             </div>
-            <p className="text-xs sm:text-sm text-[#A0A493] mt-0.5">
+            <p className="text-xs sm:text-sm text-[var(--text-secondary)] mt-0.5">
               Bio-harmonic synthesis of your recent {trainingTonnageKg.toLocaleString()} kg Vyayama volume, {activeBurnKcal} kcal Prana burn, and {sleepHours}h sleep architecture.
             </p>
           </div>
@@ -195,36 +195,36 @@ export default function RecoveryInsightCard({
           <button
             type="button"
             onClick={() => setIsSimulating(!isSimulating)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-white/5 hover:bg-white/10 border border-[#757761]/35 text-xs font-semibold text-[#CBD2C7] hover:text-white transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors cursor-pointer"
             title="Adjust metrics to simulate insights"
           >
-            <Sliders className="w-3.5 h-3.5 text-[#f7fe72]" />
+            <Sliders className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
             <span>{isSimulating ? "Close Metrics" : "Simulate Metrics"}</span>
           </button>
 
           {/* Readiness Score Gauge */}
-          <div className="flex items-center gap-3 bg-[#0B0E0C] border border-[#757761]/30 py-1.5 px-3 rounded-2xl shadow-inner">
+          <div className="flex items-center gap-3 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] py-1.5 px-3 rounded-none shadow-inner">
             <div className="relative w-11 h-11 shrink-0 flex items-center justify-center">
               <svg className="w-11 h-11 -rotate-90 transform" viewBox="0 0 36 36">
                 <path
-                  className="text-[#757761]/25 stroke-current stroke-[3.5] fill-none"
+                  className="text-[var(--text-secondary)]/25 stroke-current stroke-[3.5] fill-none"
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
                 <path
                   className={`stroke-current stroke-[3.5] stroke-linecap-round fill-none transition-all duration-700 ${
-                    recoveryScore >= 80 ? "text-emerald-400" : recoveryScore >= 60 ? "text-[#f7fe72]" : "text-rose-400"
+                    recoveryScore >= 80 ? "text-emerald-400" : recoveryScore >= 60 ? "text-[var(--accent-brand)]" : "text-rose-400"
                   }`}
                   strokeDasharray={`${recoveryScore}, 100`}
                   d="M18 2.0845 a 15.9155 15.9155 0 0 1 0 31.831 a 15.9155 15.9155 0 0 1 0 -31.831"
                 />
               </svg>
-              <span className="absolute text-xs font-black text-white font-mono">
+              <span className="absolute text-xs font-black text-[var(--text-primary)] font-mono">
                 {recoveryScore}%
               </span>
             </div>
             <div className="flex flex-col text-left">
-              <span className="text-[10px] text-slate-400 font-mono uppercase font-bold">Svastha</span>
-              <span className="text-xs font-bold text-white leading-none">Readiness</span>
+              <span className="text-[10px] text-[var(--text-secondary)] font-mono uppercase font-bold">Svastha</span>
+              <span className="text-xs font-bold text-[var(--text-primary)] leading-none">Readiness</span>
             </div>
           </div>
         </div>
@@ -232,20 +232,20 @@ export default function RecoveryInsightCard({
 
       {/* Tracker Connection Gate Banner */}
       {!isTrackerConnected && (
-        <div className="mt-4 p-4 rounded-2xl bg-[#0B0E0C] border border-[#f7fe72]/30 text-white text-xs space-y-3 animate-in fade-in duration-200">
+        <div className="mt-4 p-4 rounded-none bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] text-[var(--text-primary)] text-xs space-y-3 animate-in fade-in duration-200">
           <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
             <div className="flex items-center gap-2">
               <span className="w-2.5 h-2.5 rounded-full bg-amber-400 animate-ping shrink-0" />
-              <span className="font-bold text-[#f7fe72] uppercase font-mono tracking-wider text-[11px]">
+              <span className="font-bold text-[var(--accent-brand)] uppercase font-mono tracking-wider text-[11px]">
                 CHOOSE YOUR FITNESS APP (1 APP SUPPLIES ALL METRICS)
               </span>
             </div>
-            <span className="text-[11px] text-[#f7fe72] font-semibold">
+            <span className="text-[11px] text-[var(--accent-brand)] font-semibold">
               Only 1 app needed
             </span>
           </div>
 
-          <p className="text-slate-300 text-xs">
+          <p className="text-[var(--text-secondary)] text-xs">
             Pick whichever app you use daily. A single app streams all your sleep architecture, HRV recovery, and workout volume without needing secondary devices.
           </p>
 
@@ -253,7 +253,7 @@ export default function RecoveryInsightCard({
             <button
               type="button"
               onClick={() => connectProvider("googlefit")}
-              className="px-3 py-1.5 rounded-xl bg-[#4285F4]/20 hover:bg-[#4285F4]/30 border border-[#4285F4]/40 text-[#4285F4] text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-[2px] bg-[#4285F4]/20 hover:bg-[#4285F4]/30 border border-[#4285F4]/40 text-[#4285F4] text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
             >
               <span className="w-2 h-2 rounded-full bg-[#4285F4]" />
               <span>Use Google Fit</span>
@@ -262,7 +262,7 @@ export default function RecoveryInsightCard({
             <button
               type="button"
               onClick={() => connectProvider("applehealth")}
-              className="px-3 py-1.5 rounded-xl bg-[#FA2D48]/20 hover:bg-[#FA2D48]/30 border border-[#FA2D48]/40 text-[#FA2D48] text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-[2px] bg-[#FA2D48]/20 hover:bg-[#FA2D48]/30 border border-[#FA2D48]/40 text-[#FA2D48] text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
             >
               <span className="w-2 h-2 rounded-full bg-[#FA2D48]" />
               <span>Use Apple Health</span>
@@ -271,7 +271,7 @@ export default function RecoveryInsightCard({
             <button
               type="button"
               onClick={() => connectProvider("strava")}
-              className="px-3 py-1.5 rounded-xl bg-[#FC4C02]/20 hover:bg-[#FC4C02]/30 border border-[#FC4C02]/40 text-[#FC4C02] text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-[2px] bg-[#FC4C02]/20 hover:bg-[#FC4C02]/30 border border-[#FC4C02]/40 text-[#FC4C02] text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
             >
               <span className="w-2 h-2 rounded-full bg-[#FC4C02]" />
               <span>Use Strava</span>
@@ -280,7 +280,7 @@ export default function RecoveryInsightCard({
             <button
               type="button"
               onClick={() => connectProvider("whoop")}
-              className="px-3 py-1.5 rounded-xl bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
+              className="px-3 py-1.5 rounded-[2px] bg-emerald-500/20 hover:bg-emerald-500/30 border border-emerald-500/40 text-emerald-400 text-xs font-bold transition-all hover:scale-102 cursor-pointer flex items-center gap-1.5"
             >
               <span className="w-2 h-2 rounded-full bg-emerald-400" />
               <span>Use Whoop</span>
@@ -290,11 +290,11 @@ export default function RecoveryInsightCard({
       )}
 
       {isTrackerConnected && (
-        <div className="mt-4 p-3 rounded-xl bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono animate-in fade-in duration-200">
+        <div className="mt-4 p-3 rounded-[2px] bg-emerald-500/10 border border-emerald-500/25 text-emerald-300 text-xs flex flex-col sm:flex-row sm:items-center justify-between gap-2 font-mono animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
             <span className="w-2 h-2 rounded-full bg-emerald-400" />
             <span>
-              Live Biometrics Active: All data streamed from <strong className="text-white font-sans">{primaryProvider?.name || "Fitness App"}</strong> ({hrvMs}ms HRV • {sleepHours}h Sleep • +{activeBurnKcal} kcal Burn)
+              Live Biometrics Active: All data streamed from <strong className="text-[var(--text-primary)] font-sans">{primaryProvider?.name || "Fitness App"}</strong> ({hrvMs}ms HRV • {sleepHours}h Sleep • +{activeBurnKcal} kcal Burn)
             </span>
           </div>
           <span className="text-[10px] text-emerald-400 font-bold px-2 py-0.5 rounded bg-emerald-500/20 border border-emerald-500/30 self-start sm:self-auto">
@@ -305,7 +305,7 @@ export default function RecoveryInsightCard({
 
       {/* Applied Banner Feedback */}
       {appliedNotice && (
-        <div className="mt-4 p-3 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-between animate-in fade-in duration-200">
+        <div className="mt-4 p-3 rounded-[2px] bg-emerald-500/20 border border-emerald-500/40 text-emerald-300 text-xs font-semibold flex items-center justify-between animate-in fade-in duration-200">
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-400 shrink-0" />
             <span>{appliedNotice}</span>
@@ -316,9 +316,9 @@ export default function RecoveryInsightCard({
 
       {/* Metric Simulation Sliders Drawer */}
       {isSimulating && (
-        <div className="mt-4 p-4 rounded-2xl bg-[#0B0E0C] border border-[#757761]/40 text-xs space-y-4 animate-in slide-in-from-top-3 duration-200">
+        <div className="mt-4 p-4 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs space-y-4 animate-in slide-in-from-top-3 duration-200">
           <div className="flex items-center justify-between">
-            <span className="font-bold text-[#f7fe72] uppercase tracking-wider text-[11px] font-mono">
+            <span className="font-bold text-[var(--accent-brand)] uppercase tracking-wider text-[11px] font-mono">
               BIOMETRIC &amp; TRAINING VOLUME SIMULATOR
             </span>
             <button
@@ -329,7 +329,7 @@ export default function RecoveryInsightCard({
                 setCustomActiveBurnKcal(null);
                 setTrainingTonnageKg(21600);
               }}
-              className="text-[11px] text-slate-400 hover:text-white flex items-center gap-1 cursor-pointer"
+              className="text-[11px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] flex items-center gap-1 cursor-pointer"
             >
               <RefreshCw className="w-3 h-3" />
               <span>Reset Defaults</span>
@@ -338,9 +338,9 @@ export default function RecoveryInsightCard({
 
           <div className="grid grid-cols-1 sm:grid-cols-3 gap-4">
             <div>
-              <div className="flex justify-between text-slate-300 mb-1">
+              <div className="flex justify-between text-[var(--text-secondary)] mb-1">
                 <span>Sleep Duration</span>
-                <span className="font-mono text-white font-bold">{sleepHours} hrs</span>
+                <span className="font-mono text-[var(--text-primary)] font-bold">{sleepHours} hrs</span>
               </div>
               <input
                 type="range"
@@ -349,14 +349,14 @@ export default function RecoveryInsightCard({
                 step="0.1"
                 value={sleepHours}
                 onChange={(e) => setCustomSleepHours(parseFloat(e.target.value))}
-                className="w-full accent-[#f7fe72] cursor-pointer"
+                className="w-full accent-[#B44C3B] cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-slate-300 mb-1">
+              <div className="flex justify-between text-[var(--text-secondary)] mb-1">
                 <span>Deep Sleep Share</span>
-                <span className="font-mono text-white font-bold">{deepSleepPercent}%</span>
+                <span className="font-mono text-[var(--text-primary)] font-bold">{deepSleepPercent}%</span>
               </div>
               <input
                 type="range"
@@ -365,14 +365,14 @@ export default function RecoveryInsightCard({
                 step="1"
                 value={deepSleepPercent}
                 onChange={(e) => setCustomDeepSleepPercent(parseInt(e.target.value, 10))}
-                className="w-full accent-[#f7fe72] cursor-pointer"
+                className="w-full accent-[#B44C3B] cursor-pointer"
               />
             </div>
 
             <div>
-              <div className="flex justify-between text-slate-300 mb-1">
+              <div className="flex justify-between text-[var(--text-secondary)] mb-1">
                 <span>HRV Baseline</span>
-                <span className="font-mono text-white font-bold">{hrvMs} ms</span>
+                <span className="font-mono text-[var(--text-primary)] font-bold">{hrvMs} ms</span>
               </div>
               <input
                 type="range"
@@ -381,7 +381,7 @@ export default function RecoveryInsightCard({
                 step="1"
                 value={hrvMs}
                 onChange={(e) => setCustomHrvMs(parseInt(e.target.value, 10))}
-                className="w-full accent-[#f7fe72] cursor-pointer"
+                className="w-full accent-[#B44C3B] cursor-pointer"
               />
             </div>
           </div>
@@ -389,10 +389,10 @@ export default function RecoveryInsightCard({
       )}
 
       {/* Synthesis Summary Bar */}
-      <div className="mt-4 p-3.5 rounded-2xl bg-white/[0.03] border border-white/10 text-xs sm:text-sm text-slate-300 flex items-start gap-2.5">
-        <Activity className="w-4 h-4 text-[#f7fe72] shrink-0 mt-0.5" />
+      <div className="mt-4 p-3.5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs sm:text-sm text-[var(--text-secondary)] flex items-start gap-2.5">
+        <Activity className="w-4 h-4 text-[var(--accent-brand)] shrink-0 mt-0.5" />
         <p className="leading-relaxed">
-          <strong className="text-white">Physiological Synthesis: </strong>
+          <strong className="text-[var(--text-primary)]">Physiological Synthesis: </strong>
           {status.summary}
         </p>
       </div>
@@ -401,14 +401,14 @@ export default function RecoveryInsightCard({
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-5 mt-5">
         
         {/* Column 1: Specific Nutrition Adjustments */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 flex flex-col justify-between space-y-4">
+        <div className="p-4 sm:p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2">
-                <span className="p-1.5 rounded-lg bg-[#f7fe72]/20 text-[#f7fe72]">
+                <span className="p-1.5 rounded-lg bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)]">
                   <Utensils className="w-4 h-4" />
                 </span>
-                <h3 className="font-black text-white text-sm sm:text-base">
+                <h3 className="font-black text-[var(--text-primary)] text-sm sm:text-base">
                   Prescribed Nutrition Adjustments
                 </h3>
               </div>
@@ -418,39 +418,39 @@ export default function RecoveryInsightCard({
             </div>
 
             <div className="space-y-3 mt-3.5 text-xs sm:text-sm">
-              <div className="flex items-start gap-2 text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f7fe72] mt-2 shrink-0" />
+              <div className="flex items-start gap-2 text-[var(--text-secondary)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-action)] mt-2 shrink-0" />
                 <div>
-                  <strong className="text-white">Nitrogen &amp; Muscle Repair: </strong>
+                  <strong className="text-[var(--text-primary)]">Nitrogen &amp; Muscle Repair: </strong>
                   <span>{status.nutritionAdjustments.proteinAdvice}</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 text-slate-300">
-                <span className="w-1.5 h-1.5 rounded-full bg-[#f7fe72] mt-2 shrink-0" />
+              <div className="flex items-start gap-2 text-[var(--text-secondary)]">
+                <span className="w-1.5 h-1.5 rounded-full bg-[var(--accent-action)] mt-2 shrink-0" />
                 <div>
-                  <strong className="text-white">Carbohydrate Strategy: </strong>
+                  <strong className="text-[var(--text-primary)]">Carbohydrate Strategy: </strong>
                   <span>{status.nutritionAdjustments.carbAdvice}</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 text-slate-300">
+              <div className="flex items-start gap-2 text-[var(--text-secondary)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-2 shrink-0" />
                 <div>
-                  <strong className="text-white">Hydration &amp; Osmolality: </strong>
+                  <strong className="text-[var(--text-primary)]">Hydration &amp; Osmolality: </strong>
                   <span>{status.nutritionAdjustments.hydrationAdvice}</span>
                 </div>
               </div>
 
               {/* Recommended Hyper-Local Whole-Food Plate */}
-              <div className="p-3 rounded-xl bg-white/[0.04] border border-white/10 text-xs">
-                <span className="text-[10px] uppercase font-mono font-bold text-[#f7fe72] block mb-1">
+              <div className="p-3 rounded-[2px] bg-white/[0.04] border border-[var(--border-hairline)] text-xs">
+                <span className="text-[10px] uppercase font-mono font-bold text-[var(--accent-brand)] block mb-1">
                   RECOMMENDED HYPER-LOCAL FUEL
                 </span>
-                <p className="font-bold text-white text-sm">
+                <p className="font-bold text-[var(--text-primary)] text-sm">
                   {status.nutritionAdjustments.suggestedMeal}
                 </p>
-                <p className="text-[11px] text-slate-400 mt-1">
+                <p className="text-[11px] text-[var(--text-secondary)] mt-1">
                   Engineered to compensate for today&apos;s {trainingTonnageKg.toLocaleString()}kg session volume and replenish glycogen depleted in Block 2.
                 </p>
               </div>
@@ -460,7 +460,7 @@ export default function RecoveryInsightCard({
           <button
             type="button"
             onClick={handleApplyDiet}
-            className="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 active:scale-98 text-[#0B0E0C] text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 shadow-md shadow-[#f7fe72]/15 cursor-pointer"
+            className="w-full py-2.5 px-4 rounded-[2px] bg-[var(--accent-action)] hover:brightness-110 active:scale-98 text-[var(--accent-action-fg)] text-xs sm:text-sm font-black transition-all flex items-center justify-center gap-1.5 shadow-md shadow-none cursor-pointer"
           >
             <CheckCircle2 className="w-4 h-4" />
             <span>Apply Macros to Today&apos;s Diet Plan</span>
@@ -468,14 +468,14 @@ export default function RecoveryInsightCard({
         </div>
 
         {/* Column 2: Specific Recovery & Protocol Adjustments */}
-        <div className="p-4 sm:p-5 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 flex flex-col justify-between space-y-4">
+        <div className="p-4 sm:p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex flex-col justify-between space-y-4">
           <div>
-            <div className="flex items-center justify-between pb-2 border-b border-white/10">
+            <div className="flex items-center justify-between pb-2 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2">
                 <span className="p-1.5 rounded-lg bg-purple-500/20 text-purple-400">
                   <Moon className="w-4 h-4" />
                 </span>
-                <h3 className="font-black text-white text-sm sm:text-base">
+                <h3 className="font-black text-[var(--text-primary)] text-sm sm:text-base">
                   Prescribed Recovery Protocols
                 </h3>
               </div>
@@ -485,37 +485,37 @@ export default function RecoveryInsightCard({
             </div>
 
             <div className="space-y-3 mt-3.5 text-xs sm:text-sm">
-              <div className="flex items-start gap-2 text-slate-300">
+              <div className="flex items-start gap-2 text-[var(--text-secondary)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0" />
                 <div>
-                  <strong className="text-white">Training Intensity Prescription: </strong>
+                  <strong className="text-[var(--text-primary)]">Training Intensity Prescription: </strong>
                   <span>{status.recoveryAdjustments.trainingAdvice}</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 text-slate-300">
+              <div className="flex items-start gap-2 text-[var(--text-secondary)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0" />
                 <div>
-                  <strong className="text-white">Autonomic Nervous Reset: </strong>
+                  <strong className="text-[var(--text-primary)]">Autonomic Nervous Reset: </strong>
                   <span>{status.recoveryAdjustments.breathworkAdvice}</span>
                 </div>
               </div>
 
-              <div className="flex items-start gap-2 text-slate-300">
+              <div className="flex items-start gap-2 text-[var(--text-secondary)]">
                 <span className="w-1.5 h-1.5 rounded-full bg-purple-400 mt-2 shrink-0" />
                 <div>
-                  <strong className="text-white">Sleep Window Architecture: </strong>
+                  <strong className="text-[var(--text-primary)]">Sleep Window Architecture: </strong>
                   <span>{status.recoveryAdjustments.sleepWindowAdvice}</span>
                 </div>
               </div>
 
               {/* Box Breathing Quick Launch Card */}
-              <div className="p-3 rounded-xl bg-purple-500/10 border border-purple-500/25 text-xs flex items-center justify-between">
+              <div className="p-3 rounded-[2px] bg-purple-500/10 border border-purple-500/25 text-xs flex items-center justify-between">
                 <div>
                   <span className="text-[10px] uppercase font-mono font-bold text-purple-300 block">
                     RECOMMENDED PARASYMPATHETIC FLOW
                   </span>
-                  <p className="font-bold text-white text-xs sm:text-sm mt-0.5">
+                  <p className="font-bold text-[var(--text-primary)] text-xs sm:text-sm mt-0.5">
                     4-4-4-4 Box Breathing Visualizer (5 min)
                   </p>
                 </div>
@@ -538,7 +538,7 @@ export default function RecoveryInsightCard({
               <button
                 type="button"
                 onClick={onStartRecoverySession}
-                className="flex-1 py-2.5 px-4 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-white text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer"
+                className="flex-1 py-2.5 px-4 rounded-[2px] bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs sm:text-sm font-bold transition-all flex items-center justify-center gap-1.5 active:scale-98 cursor-pointer"
               >
                 <Play className="w-3.5 h-3.5 fill-current" />
                 <span>Launch Guided Recovery (5 min)</span>
@@ -556,7 +556,7 @@ export default function RecoveryInsightCard({
                 setTimeout(() => setAppliedNotice(null), 3000);
               }}
               title="Send recovery alert via PWA service worker"
-              className="p-2.5 rounded-xl bg-white/10 hover:bg-white/15 border border-white/20 text-[#f7fe72] transition-colors cursor-pointer"
+              className="p-2.5 rounded-[2px] bg-[var(--bg-subtle)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--accent-brand)] transition-colors cursor-pointer"
               aria-label="Send PWA alert"
             >
               <Bell className="w-4 h-4" />

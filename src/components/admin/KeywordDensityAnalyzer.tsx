@@ -456,9 +456,9 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
     switch (status) {
       case "optimal":
         return {
-          bg: "bg-emerald-500/15 border-emerald-500/30 text-[#34d399]",
+          bg: "bg-emerald-500/15 border-emerald-500/30 text-[var(--accent-positive)]",
           text: "Optimal Density",
-          dot: "bg-[#34d399]",
+          dot: "bg-[var(--accent-positive)]",
         };
       case "under":
         return {
@@ -491,38 +491,38 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
 
   return (
     <div
-      className={`rounded-3xl border border-[#757761]/25 bg-white dark:bg-[#0E1310] overflow-hidden shadow-xl text-xs ${className}`}
+      className={`rounded-none border border-[var(--border-hairline)] bg-white dark:bg-[var(--bg-canvas)] overflow-hidden shadow-xl text-xs ${className}`}
     >
       {/* Header Bar */}
-      <div className="p-5 border-b border-[#757761]/20 bg-[#F4F6F5]/50 dark:bg-[#141A16]/60 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-5 border-b border-[var(--border-hairline)] bg-[#F4F6F5]/50 dark:bg-[var(--bg-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div className="space-y-1">
           <div className="flex items-center gap-2">
-            <div className="p-1.5 rounded-xl bg-[#18211C] border border-[#757761]/30 text-[#f7fe72]">
+            <div className="p-1.5 rounded-[2px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--accent-brand)]">
               <BarChart2 className="w-4 h-4" />
             </div>
-            <h3 className="text-sm font-bold text-[#121815] dark:text-white">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] dark:text-white">
               Keyword Density &amp; Content Auditor
             </h3>
-            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[#18211C] text-[#f7fe72] border border-[#f7fe72]/30">
+            <span className="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)]">
               Score: {keywordAnalysis.score}/100
             </span>
           </div>
-          <p className="text-[11px] text-[#505445] dark:text-[#A0A493]">
+          <p className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)]">
             Evaluates topical depth, keyword placement, and over-optimization thresholds for route:{" "}
-            <code className="text-[#f7fe72] font-mono">{pagePath}</code>
+            <code className="text-[var(--accent-brand)] font-mono">{pagePath}</code>
           </p>
         </div>
 
         {/* Target Keyword Selector Bar */}
         <div className="flex items-center gap-2">
           <div className="relative w-full sm:w-64">
-            <Search className="w-3.5 h-3.5 text-[#757761] absolute left-2.5 top-1/2 -translate-y-1/2" />
+            <Search className="w-3.5 h-3.5 text-[var(--text-secondary)] absolute left-2.5 top-1/2 -translate-y-1/2" />
             <input
               type="text"
               placeholder="Enter Target Keyword..."
               value={targetKeyword}
               onChange={(e) => setTargetKeyword(e.target.value)}
-              className="w-full pl-8 pr-2.5 py-1.5 rounded-xl bg-white dark:bg-[#0B0E0C] border border-[#757761]/30 text-[#121815] dark:text-white text-xs font-medium focus:outline-none focus:border-[#f7fe72]"
+              className="w-full pl-8 pr-2.5 py-1.5 rounded-[2px] bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white text-xs font-medium focus:outline-none focus:border-[var(--accent-brand-border)]"
             />
           </div>
         </div>
@@ -530,9 +530,9 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
 
       {/* Suggested Keywords Quick Selector */}
       {availableKeywords.length > 0 && (
-        <div className="px-5 py-2.5 bg-[#EAEFEA]/50 dark:bg-black/30 border-b border-[#757761]/15 flex items-center gap-2 overflow-x-auto text-[11px]">
-          <span className="text-[#757761] font-mono shrink-0 flex items-center gap-1">
-            <Sliders className="w-3 h-3 text-[#f7fe72]" /> Quick Select:
+        <div className="px-5 py-2.5 bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] flex items-center gap-2 overflow-x-auto text-[11px]">
+          <span className="text-[var(--text-secondary)] font-mono shrink-0 flex items-center gap-1">
+            <Sliders className="w-3 h-3 text-[var(--accent-brand)]" /> Quick Select:
           </span>
           <div className="flex items-center gap-1.5 flex-nowrap">
             {availableKeywords.map((kw) => (
@@ -542,8 +542,8 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
                 onClick={() => setTargetKeyword(kw)}
                 className={`px-2.5 py-1 rounded-lg font-mono transition-all shrink-0 cursor-pointer ${
                   targetKeyword.toLowerCase() === kw.toLowerCase()
-                    ? "bg-[#f7fe72] text-[#0B0E0C] font-bold shadow-xs"
-                    : "bg-[#141A16] hover:bg-[#1C241F] text-[#CBD2C7] border border-[#757761]/30"
+                    ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-bold shadow-xs"
+                    : "bg-[var(--bg-surface)] hover:bg-[#1C241F] text-[var(--text-secondary)] border border-[var(--border-hairline)]"
                 }`}
               >
                 {kw}
@@ -554,16 +554,16 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
       )}
 
       {/* Key Stats Grid */}
-      <div className="p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-[#757761]/15 bg-[#F4F6F5]/20 dark:bg-black/10">
+      <div className="p-5 grid grid-cols-2 sm:grid-cols-4 gap-3 border-b border-[var(--border-hairline)] bg-[#F4F6F5]/20 dark:bg-black/10">
         {/* Density Stat */}
-        <div className="p-3 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-1">
-          <div className="flex items-center justify-between text-[11px] text-[#757761] font-mono">
+        <div className="p-3 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-1">
+          <div className="flex items-center justify-between text-[11px] text-[var(--text-secondary)] font-mono">
             <span>Keyword Density</span>
             <span className={`w-2 h-2 rounded-full ${statusBadge.dot}`} />
           </div>
-          <div className="text-xl font-black font-mono text-[#121815] dark:text-white flex items-baseline gap-1.5">
+          <div className="text-xl font-black font-mono text-[var(--text-primary)] dark:text-white flex items-baseline gap-1.5">
             <span>{keywordAnalysis.density}%</span>
-            <span className="text-[10px] font-normal text-[#757761]">ideal: 1-2.5%</span>
+            <span className="text-[10px] font-normal text-[var(--text-secondary)]">ideal: 1-2.5%</span>
           </div>
           <div
             className={`inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[9px] font-mono border ${statusBadge.bg}`}
@@ -573,25 +573,25 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
         </div>
 
         {/* Occurrences Stat */}
-        <div className="p-3 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-1">
-          <div className="text-[11px] text-[#757761] font-mono">Total Occurrences</div>
-          <div className="text-xl font-black font-mono text-[#121815] dark:text-white">
+        <div className="p-3 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-1">
+          <div className="text-[11px] text-[var(--text-secondary)] font-mono">Total Occurrences</div>
+          <div className="text-xl font-black font-mono text-[var(--text-primary)] dark:text-white">
             {keywordAnalysis.matches}{" "}
-            <span className="text-xs font-normal text-[#757761]">times</span>
+            <span className="text-xs font-normal text-[var(--text-secondary)]">times</span>
           </div>
-          <div className="text-[10px] text-[#505445] dark:text-[#A0A493] truncate">
+          <div className="text-[10px] text-[#505445] dark:text-[var(--text-secondary)] truncate">
             in {totalWords} total words
           </div>
         </div>
 
         {/* Strategic Placement */}
-        <div className="p-3 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-1">
-          <div className="text-[11px] text-[#757761] font-mono">Placement Signals</div>
+        <div className="p-3 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-1">
+          <div className="text-[11px] text-[var(--text-secondary)] font-mono">Placement Signals</div>
           <div className="flex items-center gap-1.5 pt-0.5">
             <span
               className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border ${
                 keywordAnalysis.titleMatches > 0
-                  ? "bg-emerald-500/15 text-[#34d399] border-emerald-500/30"
+                  ? "bg-emerald-500/15 text-[var(--accent-positive)] border-emerald-500/30"
                   : "bg-red-500/15 text-red-400 border-red-500/30"
               }`}
               title="HTML Title Tag"
@@ -601,7 +601,7 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
             <span
               className={`px-1.5 py-0.5 rounded text-[10px] font-mono font-bold border ${
                 keywordAnalysis.descMatches > 0
-                  ? "bg-emerald-500/15 text-[#34d399] border-emerald-500/30"
+                  ? "bg-emerald-500/15 text-[var(--accent-positive)] border-emerald-500/30"
                   : "bg-red-500/15 text-red-400 border-red-500/30"
               }`}
               title="Meta Description"
@@ -609,25 +609,25 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
               Meta: {keywordAnalysis.descMatches}
             </span>
           </div>
-          <div className="text-[10px] text-[#505445] dark:text-[#A0A493] font-mono">
+          <div className="text-[10px] text-[#505445] dark:text-[var(--text-secondary)] font-mono">
             {keywordAnalysis.pathMatch ? "✓ URL Match" : "✕ Missing in URL"}
           </div>
         </div>
 
         {/* Content Readiness Score */}
-        <div className="p-3 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-1">
-          <div className="text-[11px] text-[#757761] font-mono">SEO Ranking Health</div>
-          <div className="text-xl font-black font-mono text-[#f7fe72]">
+        <div className="p-3 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-1">
+          <div className="text-[11px] text-[var(--text-secondary)] font-mono">SEO Ranking Health</div>
+          <div className="text-xl font-black font-mono text-[var(--accent-brand)]">
             {keywordAnalysis.score}
-            <span className="text-xs font-normal text-[#757761]"> / 100</span>
+            <span className="text-xs font-normal text-[var(--text-secondary)]"> / 100</span>
           </div>
-          <div className="w-full bg-[#18211C] rounded-full h-1.5 overflow-hidden">
+          <div className="w-full bg-[var(--bg-subtle)] rounded-full h-1.5 overflow-hidden">
             <div
               className={`h-full rounded-full transition-all duration-500 ${
                 keywordAnalysis.score >= 80
-                  ? "bg-[#34d399]"
+                  ? "bg-[var(--accent-positive)]"
                   : keywordAnalysis.score >= 50
-                  ? "bg-[#f7fe72]"
+                  ? "bg-[var(--accent-action)]"
                   : "bg-red-400"
               }`}
               style={{ width: `${keywordAnalysis.score}%` }}
@@ -642,16 +642,16 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
         onSelectionChange={(key) => setActiveTab(key as "overview" | "opportunities" | "ngrams" | "editor")}
         className="w-full"
       >
-        <Tabs.ListContainer className="px-5 pt-3 border-b border-[#757761]/20 bg-transparent">
-          <Tabs.List aria-label="Keyword Density Navigation" className="flex items-center gap-2 font-mono text-[11px] overflow-x-auto p-1 bg-black/30 border border-[#757761]/20 rounded-xl">
+        <Tabs.ListContainer className="px-5 pt-3 border-b border-[var(--border-hairline)] bg-transparent">
+          <Tabs.List aria-label="Keyword Density Navigation" className="flex items-center gap-2 font-mono text-[11px] overflow-x-auto p-1 bg-[var(--bg-canvas)] border border-[var(--border-hairline)] rounded-[2px]">
             <Tabs.Tab id="overview" className="cursor-pointer">
-              <TrendingUp className="w-3.5 h-3.5 text-[#34d399]" />
+              <TrendingUp className="w-3.5 h-3.5 text-[var(--accent-positive)]" />
               <span>Density Breakdown</span>
               <Tabs.Indicator />
             </Tabs.Tab>
 
             <Tabs.Tab id="opportunities" className="cursor-pointer">
-              <Lightbulb className="w-3.5 h-3.5 text-[#f7fe72]" />
+              <Lightbulb className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
               <span>Opportunities ({opportunities.filter((o) => o.status !== "pass").length} actions)</span>
               <Tabs.Indicator />
             </Tabs.Tab>
@@ -675,27 +675,27 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
           {/* TAB 1: OVERVIEW / DENSITY BREAKDOWN */}
           <Tabs.Panel id="overview" className="space-y-5">
             {/* Density Range Visual Slider / Gauge */}
-            <div className="p-4 rounded-2xl bg-[#F4F6F5]/50 dark:bg-[#141A16] border border-[#757761]/25 space-y-3">
-              <div className="flex items-center justify-between text-xs font-bold text-[#121815] dark:text-white">
+            <div className="p-4 rounded-none bg-[#F4F6F5]/50 dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-3">
+              <div className="flex items-center justify-between text-xs font-bold text-[var(--text-primary)] dark:text-white">
                 <span className="flex items-center gap-1.5">
-                  <Compass className="w-4 h-4 text-[#34d399]" />
+                  <Compass className="w-4 h-4 text-[var(--accent-positive)]" />
                   <span>Keyword Density Benchmark Spectrum</span>
                 </span>
-                <span className="font-mono text-[#f7fe72]">
+                <span className="font-mono text-[var(--accent-brand)]">
                   Current: {keywordAnalysis.density}% ({keywordAnalysis.matches} matches)
                 </span>
               </div>
 
               {/* Spectrum Bar */}
               <div className="space-y-1">
-                <div className="h-3 w-full rounded-full bg-[#0B0E0C] p-0.5 flex overflow-hidden border border-[#757761]/30">
+                <div className="h-3 w-full rounded-full bg-[var(--bg-canvas)] p-0.5 flex overflow-hidden border border-[var(--border-hairline)]">
                   <div
                     className="h-full bg-amber-500/60 rounded-l"
                     style={{ width: "25%" }}
                     title="Under-optimized (0.0% - 0.9%)"
                   />
                   <div
-                    className="h-full bg-[#34d399]"
+                    className="h-full bg-[var(--accent-positive)]"
                     style={{ width: "40%" }}
                     title="Optimal Sweet Spot (1.0% - 2.5%)"
                   />
@@ -710,71 +710,71 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
                     title="Stuffing Danger (> 3.5%)"
                   />
                 </div>
-                <div className="flex justify-between text-[10px] font-mono text-[#757761]">
+                <div className="flex justify-between text-[10px] font-mono text-[var(--text-secondary)]">
                   <span>0% (Sparse)</span>
-                  <span className="text-[#34d399] font-bold">1.0% - 2.5% (Sweet Spot)</span>
+                  <span className="text-[var(--accent-positive)] font-bold">1.0% - 2.5% (Sweet Spot)</span>
                   <span className="text-yellow-400">3.5%</span>
                   <span className="text-rose-400">5.0%+ (Spam Risk)</span>
                 </div>
               </div>
 
-              <p className="text-[11px] text-[#505445] dark:text-[#A0A493] leading-relaxed">
+              <p className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)] leading-relaxed">
                 Google, Bing, and AI search systems evaluate contextual semantic relevance without rewarding mechanical repetition. uchitatvam pages maintain an optimal <strong>1.0% – 2.5%</strong> density to preserve human readability and maximum algorithmic trust.
               </p>
             </div>
 
             {/* Location Distribution Grid */}
             <div className="grid grid-cols-1 md:grid-cols-2 gap-3">
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#121815] dark:text-white flex items-center gap-1.5">
-                  <Globe className="w-3.5 h-3.5 text-[#34d399]" /> Search Engine Elements
+              <div className="p-3.5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+                <span className="font-mono text-[11px] font-bold text-[var(--text-primary)] dark:text-white flex items-center gap-1.5">
+                  <Globe className="w-3.5 h-3.5 text-[var(--accent-positive)]" /> Search Engine Elements
                 </span>
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-xl bg-[#F4F6F5] dark:bg-[#0B0E0C]">
-                    <span className="text-[#505445] dark:text-[#A0A493]">Title Tag Presence</span>
-                    <span className={`font-mono font-bold ${keywordAnalysis.titleMatches > 0 ? "text-[#34d399]" : "text-red-400"}`}>
+                  <div className="flex items-center justify-between p-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)]">
+                    <span className="text-[#505445] dark:text-[var(--text-secondary)]">Title Tag Presence</span>
+                    <span className={`font-mono font-bold ${keywordAnalysis.titleMatches > 0 ? "text-[var(--accent-positive)]" : "text-red-400"}`}>
                       {keywordAnalysis.titleMatches > 0 ? `✓ Found (${keywordAnalysis.titleMatches})` : "✕ Missing"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2 rounded-xl bg-[#F4F6F5] dark:bg-[#0B0E0C]">
-                    <span className="text-[#505445] dark:text-[#A0A493]">Meta Description</span>
-                    <span className={`font-mono font-bold ${keywordAnalysis.descMatches > 0 ? "text-[#34d399]" : "text-red-400"}`}>
+                  <div className="flex items-center justify-between p-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)]">
+                    <span className="text-[#505445] dark:text-[var(--text-secondary)]">Meta Description</span>
+                    <span className={`font-mono font-bold ${keywordAnalysis.descMatches > 0 ? "text-[var(--accent-positive)]" : "text-red-400"}`}>
                       {keywordAnalysis.descMatches > 0 ? `✓ Found (${keywordAnalysis.descMatches})` : "✕ Missing"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2 rounded-xl bg-[#F4F6F5] dark:bg-[#0B0E0C]">
-                    <span className="text-[#505445] dark:text-[#A0A493]">URL Slug Match</span>
-                    <span className={`font-mono font-bold ${keywordAnalysis.pathMatch ? "text-[#34d399]" : "text-amber-400"}`}>
+                  <div className="flex items-center justify-between p-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)]">
+                    <span className="text-[#505445] dark:text-[var(--text-secondary)]">URL Slug Match</span>
+                    <span className={`font-mono font-bold ${keywordAnalysis.pathMatch ? "text-[var(--accent-positive)]" : "text-amber-400"}`}>
                       {keywordAnalysis.pathMatch ? "✓ Matched" : "✕ Not in Slug"}
                     </span>
                   </div>
                 </div>
               </div>
 
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#121815] dark:text-white flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#f7fe72]" /> AEO &amp; Body Distribution
+              <div className="p-3.5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+                <span className="font-mono text-[11px] font-bold text-[var(--text-primary)] dark:text-white flex items-center gap-1.5">
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" /> AEO &amp; Body Distribution
                 </span>
                 <div className="space-y-1.5 text-xs">
-                  <div className="flex items-center justify-between p-2 rounded-xl bg-[#F4F6F5] dark:bg-[#0B0E0C]">
-                    <span className="text-[#505445] dark:text-[#A0A493]">Direct Answer (AEO / LLM)</span>
-                    <span className={`font-mono font-bold ${keywordAnalysis.directAnswerMatches > 0 ? "text-[#34d399]" : "text-amber-400"}`}>
+                  <div className="flex items-center justify-between p-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)]">
+                    <span className="text-[#505445] dark:text-[var(--text-secondary)]">Direct Answer (AEO / LLM)</span>
+                    <span className={`font-mono font-bold ${keywordAnalysis.directAnswerMatches > 0 ? "text-[var(--accent-positive)]" : "text-amber-400"}`}>
                       {keywordAnalysis.directAnswerMatches > 0 ? `✓ Found (${keywordAnalysis.directAnswerMatches})` : "✕ Missing"}
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2 rounded-xl bg-[#F4F6F5] dark:bg-[#0B0E0C]">
-                    <span className="text-[#505445] dark:text-[#A0A493]">Main Content Occurrences</span>
-                    <span className="font-mono font-bold text-white">
+                  <div className="flex items-center justify-between p-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)]">
+                    <span className="text-[#505445] dark:text-[var(--text-secondary)]">Main Content Occurrences</span>
+                    <span className="font-mono font-bold text-[var(--text-primary)]">
                       {keywordAnalysis.bodyMatches} times
                     </span>
                   </div>
 
-                  <div className="flex items-center justify-between p-2 rounded-xl bg-[#F4F6F5] dark:bg-[#0B0E0C]">
-                    <span className="text-[#505445] dark:text-[#A0A493]">Keywords Taxonomy Array</span>
-                    <span className={`font-mono font-bold ${availableKeywords.some((k) => k.toLowerCase() === keywordAnalysis.keyword) ? "text-[#34d399]" : "text-amber-400"}`}>
+                  <div className="flex items-center justify-between p-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)]">
+                    <span className="text-[#505445] dark:text-[var(--text-secondary)]">Keywords Taxonomy Array</span>
+                    <span className={`font-mono font-bold ${availableKeywords.some((k) => k.toLowerCase() === keywordAnalysis.keyword) ? "text-[var(--accent-positive)]" : "text-amber-400"}`}>
                       {availableKeywords.some((k) => k.toLowerCase() === keywordAnalysis.keyword) ? "✓ Registered" : "— Unlisted"}
                     </span>
                   </div>
@@ -786,12 +786,12 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
           {/* TAB 2: OPTIMIZATION OPPORTUNITIES CHECKLIST */}
           <Tabs.Panel id="opportunities" className="space-y-3">
             <div className="flex items-center justify-between pb-1">
-              <span className="text-xs text-[#505445] dark:text-[#A0A493]">
+              <span className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">
                 Actionable search ranking checklist for target query:{" "}
-                <strong className="text-[#f7fe72]">&ldquo;{targetKeyword}&rdquo;</strong>
+                <strong className="text-[var(--accent-brand)]">&ldquo;{targetKeyword}&rdquo;</strong>
               </span>
               {copiedAction && (
-                <span className="text-[10px] font-mono text-[#34d399] flex items-center gap-1">
+                <span className="text-[10px] font-mono text-[var(--accent-positive)] flex items-center gap-1">
                   <Check className="w-3 h-3" /> Updated {copiedAction}
                 </span>
               )}
@@ -801,7 +801,7 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
               {opportunities.map((opp) => (
                 <div
                   key={opp.id}
-                  className={`p-3.5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
+                  className={`p-3.5 rounded-none border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 ${
                     opp.status === "pass"
                       ? "bg-emerald-500/5 border-emerald-500/20"
                       : opp.status === "warning"
@@ -811,17 +811,17 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
                 >
                   <div className="flex items-start gap-3">
                     <div className="mt-0.5 shrink-0">
-                      {opp.status === "pass" && <CheckCircle2 className="w-4 h-4 text-[#34d399]" />}
+                      {opp.status === "pass" && <CheckCircle2 className="w-4 h-4 text-[var(--accent-positive)]" />}
                       {opp.status === "warning" && <AlertTriangle className="w-4 h-4 text-amber-400" />}
                       {opp.status === "fail" && <XCircle className="w-4 h-4 text-red-400" />}
                     </div>
                     <div className="space-y-0.5">
                       <div className="flex items-center gap-2">
-                        <span className="font-bold text-[#121815] dark:text-white">{opp.label}</span>
+                        <span className="font-bold text-[var(--text-primary)] dark:text-white">{opp.label}</span>
                         <span
                           className={`text-[9px] font-mono uppercase px-1.5 py-0.2 rounded font-bold ${
                             opp.status === "pass"
-                              ? "bg-emerald-500/15 text-[#34d399]"
+                              ? "bg-emerald-500/15 text-[var(--accent-positive)]"
                               : opp.status === "warning"
                               ? "bg-amber-500/15 text-amber-400"
                               : "bg-red-500/15 text-red-400"
@@ -830,7 +830,7 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
                           {opp.status}
                         </span>
                       </div>
-                      <p className="text-[11px] text-[#505445] dark:text-[#CBD2C7] leading-relaxed">
+                      <p className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)] leading-relaxed">
                         {opp.detail}
                       </p>
                     </div>
@@ -840,9 +840,9 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
                     <button
                       type="button"
                       onClick={opp.action.execute}
-                      className="px-3 py-1.5 rounded-xl text-xs font-bold font-mono bg-[#18211C] hover:bg-[#25332C] text-[#f7fe72] border border-[#f7fe72]/30 flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer self-start sm:self-center"
+                      className="px-3 py-1.5 rounded-[2px] text-xs font-bold font-mono bg-[var(--bg-subtle)] hover:bg-[#25332C] text-[var(--accent-brand)] border border-[var(--accent-brand-border)] flex items-center gap-1.5 shrink-0 transition-colors cursor-pointer self-start sm:self-center"
                     >
-                      <Zap className="w-3.5 h-3.5 text-[#f7fe72]" />
+                      <Zap className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                       <span>{opp.action.label}</span>
                     </button>
                   )}
@@ -853,26 +853,26 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
 
           {/* TAB 3: N-GRAM FREQUENCY */}
           <Tabs.Panel id="ngrams" className="space-y-4">
-            <p className="text-[11px] text-[#505445] dark:text-[#A0A493]">
+            <p className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)]">
               Examines recurring multi-word clusters across the page. Detect if accidental filler words are diluting your primary search focus.
             </p>
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
               {/* Unigrams (1-Word) */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#121815] dark:text-white flex items-center justify-between pb-1 border-b border-[#757761]/15">
+              <div className="p-3.5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+                <span className="font-mono text-[11px] font-bold text-[var(--text-primary)] dark:text-white flex items-center justify-between pb-1 border-b border-[var(--border-hairline)]">
                   <span>Top 1-Word Terms</span>
-                  <span className="text-[#757761] text-[10px]">Hits / %</span>
+                  <span className="text-[var(--text-secondary)] text-[10px]">Hits / %</span>
                 </span>
                 <div className="space-y-1">
                   {ngrams.unigrams.map((item) => (
                     <div
                       key={item.phrase}
-                      className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#F4F6F5] dark:hover:bg-[#0B0E0C] text-xs font-mono"
+                      className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#F4F6F5] dark:hover:bg-[var(--bg-canvas)] text-xs font-mono"
                     >
-                      <span className="text-[#121815] dark:text-white truncate max-w-[120px]">{item.phrase}</span>
-                      <span className="text-[#757761]">
-                        <strong className="text-[#34d399]">{item.count}x</strong> ({item.density}%)
+                      <span className="text-[var(--text-primary)] dark:text-white truncate max-w-[120px]">{item.phrase}</span>
+                      <span className="text-[var(--text-secondary)]">
+                        <strong className="text-[var(--accent-positive)]">{item.count}x</strong> ({item.density}%)
                       </span>
                     </div>
                   ))}
@@ -880,20 +880,20 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
               </div>
 
               {/* Bigrams (2-Word) */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#121815] dark:text-white flex items-center justify-between pb-1 border-b border-[#757761]/15">
+              <div className="p-3.5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+                <span className="font-mono text-[11px] font-bold text-[var(--text-primary)] dark:text-white flex items-center justify-between pb-1 border-b border-[var(--border-hairline)]">
                   <span>Top 2-Word Phrases</span>
-                  <span className="text-[#757761] text-[10px]">Hits / %</span>
+                  <span className="text-[var(--text-secondary)] text-[10px]">Hits / %</span>
                 </span>
                 <div className="space-y-1">
                   {ngrams.bigrams.map((item) => (
                     <div
                       key={item.phrase}
-                      className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#F4F6F5] dark:hover:bg-[#0B0E0C] text-xs font-mono"
+                      className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#F4F6F5] dark:hover:bg-[var(--bg-canvas)] text-xs font-mono"
                     >
-                      <span className="text-[#121815] dark:text-white truncate max-w-[130px]">{item.phrase}</span>
-                      <span className="text-[#757761]">
-                        <strong className="text-[#f7fe72]">{item.count}x</strong> ({item.density}%)
+                      <span className="text-[var(--text-primary)] dark:text-white truncate max-w-[130px]">{item.phrase}</span>
+                      <span className="text-[var(--text-secondary)]">
+                        <strong className="text-[var(--accent-brand)]">{item.count}x</strong> ({item.density}%)
                       </span>
                     </div>
                   ))}
@@ -901,19 +901,19 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
               </div>
 
               {/* Trigrams (3-Word) */}
-              <div className="p-3.5 rounded-2xl bg-white dark:bg-[#141A16] border border-[#757761]/25 space-y-2">
-                <span className="font-mono text-[11px] font-bold text-[#121815] dark:text-white flex items-center justify-between pb-1 border-b border-[#757761]/15">
+              <div className="p-3.5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+                <span className="font-mono text-[11px] font-bold text-[var(--text-primary)] dark:text-white flex items-center justify-between pb-1 border-b border-[var(--border-hairline)]">
                   <span>Top 3-Word Phrases</span>
-                  <span className="text-[#757761] text-[10px]">Hits / %</span>
+                  <span className="text-[var(--text-secondary)] text-[10px]">Hits / %</span>
                 </span>
                 <div className="space-y-1">
                   {ngrams.trigrams.map((item) => (
                     <div
                       key={item.phrase}
-                      className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#F4F6F5] dark:hover:bg-[#0B0E0C] text-xs font-mono"
+                      className="flex items-center justify-between py-1 px-1.5 rounded hover:bg-[#F4F6F5] dark:hover:bg-[var(--bg-canvas)] text-xs font-mono"
                     >
-                      <span className="text-[#121815] dark:text-white truncate max-w-[140px]">{item.phrase}</span>
-                      <span className="text-[#757761]">
+                      <span className="text-[var(--text-primary)] dark:text-white truncate max-w-[140px]">{item.phrase}</span>
+                      <span className="text-[var(--text-secondary)]">
                         <strong className="text-blue-400">{item.count}x</strong> ({item.density}%)
                       </span>
                     </div>
@@ -926,7 +926,7 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
           {/* TAB 4: LIVE CONTENT SIMULATOR */}
           <Tabs.Panel id="editor" className="space-y-3">
             <div className="flex items-center justify-between">
-              <span className="text-xs text-[#505445] dark:text-[#A0A493]">
+              <span className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">
                 Simulate or edit the page&apos;s body content to test live keyword density adjustments:
               </span>
               <button
@@ -934,7 +934,7 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
                 onClick={() => {
                   setBodyContent(initialBodyContent || `${pageTitle}\n\n${pageDescription}`);
                 }}
-                className="text-[10px] font-mono text-[#757761] hover:text-[#f7fe72] flex items-center gap-1 cursor-pointer"
+                className="text-[10px] font-mono text-[var(--text-secondary)] hover:text-[var(--accent-brand)] flex items-center gap-1 cursor-pointer"
               >
                 <RefreshCw className="w-3 h-3" /> Reset to Route Default
               </button>
@@ -945,16 +945,16 @@ Connecting wearable biometrics with daily grocery purchases empowers everyday at
               value={bodyContent}
               onChange={(e) => setBodyContent(e.target.value)}
               placeholder="Paste article body or write route content here to evaluate density in real time..."
-              className="w-full p-3.5 rounded-2xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-[#121815] dark:text-white font-mono text-xs focus:outline-none focus:border-[#f7fe72] leading-relaxed"
+              className="w-full p-3.5 rounded-none bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white font-mono text-xs focus:outline-none focus:border-[var(--accent-brand-border)] leading-relaxed"
             />
 
-            <div className="flex items-center justify-between text-[11px] font-mono text-[#757761]">
+            <div className="flex items-center justify-between text-[11px] font-mono text-[var(--text-secondary)]">
               <span>
-                Total Analyzed Words: <strong className="text-white">{totalWords}</strong>
+                Total Analyzed Words: <strong className="text-[var(--text-primary)]">{totalWords}</strong>
               </span>
               <span>
-                Target Matches: <strong className="text-[#f7fe72]">{keywordAnalysis.matches}</strong> (Density:{" "}
-                <strong className={statusBadge.text.includes("Optimal") ? "text-[#34d399]" : "text-amber-400"}>
+                Target Matches: <strong className="text-[var(--accent-brand)]">{keywordAnalysis.matches}</strong> (Density:{" "}
+                <strong className={statusBadge.text.includes("Optimal") ? "text-[var(--accent-positive)]" : "text-amber-400"}>
                   {keywordAnalysis.density}%
                 </strong>
                 )

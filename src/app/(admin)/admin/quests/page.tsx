@@ -159,16 +159,16 @@ export default function QuestsManagementPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
               Gamification &amp; Engagement
             </span>
-            <span className="text-xs text-[#757761]">·</span>
-            <span className="text-xs font-mono text-[#34d399]">Live Campaign Engine</span>
+            <span className="text-xs text-[var(--text-secondary)]">·</span>
+            <span className="text-xs font-mono text-[var(--accent-positive)]">Live Campaign Engine</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
             Daily Quests &amp; Challenges
           </h1>
-          <p className="text-xs text-[#505445] dark:text-[#CBD2C7]">
+          <p className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">
             Configure athletic daily missions, XP multiplier thresholds, potato token rewards, and habit loops.
           </p>
         </div>
@@ -176,7 +176,7 @@ export default function QuestsManagementPage() {
         <button
           type="button"
           onClick={() => setShowAddModal(true)}
-          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs cursor-pointer self-start sm:self-auto"
+          className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs cursor-pointer self-start sm:self-auto"
         >
           <Plus className="w-3.5 h-3.5" />
           <span>Create New Quest</span>
@@ -185,66 +185,66 @@ export default function QuestsManagementPage() {
 
       {/* Metric Cards */}
       <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4">
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
-          <div className="flex items-center justify-between text-[#757761] mb-2">
+        <div className="p-4 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-mono uppercase">Total Quests</span>
-            <Trophy className="w-4 h-4 text-[#f7fe72]" />
+            <Trophy className="w-4 h-4 text-[var(--accent-brand)]" />
           </div>
-          <div className="text-2xl font-black text-[#121815] dark:text-white">{quests.length}</div>
-          <div className="text-[10px] text-[#34d399] font-mono mt-1">{totalActive} actively running</div>
+          <div className="text-2xl font-black text-[var(--text-primary)] dark:text-white">{quests.length}</div>
+          <div className="text-[10px] text-[var(--accent-positive)] font-mono mt-1">{totalActive} actively running</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
-          <div className="flex items-center justify-between text-[#757761] mb-2">
+        <div className="p-4 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-mono uppercase">Active Athletes</span>
             <Flame className="w-4 h-4 text-orange-400" />
           </div>
-          <div className="text-2xl font-black text-[#121815] dark:text-white">{totalParticipants.toLocaleString()}</div>
-          <div className="text-[10px] text-[#A0A493] font-mono mt-1">Competing today</div>
+          <div className="text-2xl font-black text-[var(--text-primary)] dark:text-white">{totalParticipants.toLocaleString()}</div>
+          <div className="text-[10px] text-[var(--text-secondary)] font-mono mt-1">Competing today</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
-          <div className="flex items-center justify-between text-[#757761] mb-2">
+        <div className="p-4 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-mono uppercase">Max XP Pool</span>
             <Zap className="w-4 h-4 text-yellow-400" />
           </div>
-          <div className="text-2xl font-black text-[#121815] dark:text-white">
+          <div className="text-2xl font-black text-[var(--text-primary)] dark:text-white">
             {quests.reduce((acc, q) => acc + q.xp, 0).toLocaleString()} XP
           </div>
-          <div className="text-[10px] text-[#34d399] font-mono mt-1">Daily harvest cap</div>
+          <div className="text-[10px] text-[var(--accent-positive)] font-mono mt-1">Daily harvest cap</div>
         </div>
 
-        <div className="p-4 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
-          <div className="flex items-center justify-between text-[#757761] mb-2">
+        <div className="p-4 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
+          <div className="flex items-center justify-between text-[var(--text-secondary)] mb-2">
             <span className="text-[11px] font-mono uppercase">Reward Yield</span>
-            <Award className="w-4 h-4 text-[#f7fe72]" />
+            <Award className="w-4 h-4 text-[var(--accent-brand)]" />
           </div>
-          <div className="text-2xl font-black text-[#121815] dark:text-white">
+          <div className="text-2xl font-black text-[var(--text-primary)] dark:text-white">
             {quests.reduce((acc, q) => acc + q.potatoes, 0)} 🥔
           </div>
-          <div className="text-[10px] text-[#A0A493] font-mono mt-1">Total token payload</div>
+          <div className="text-[10px] text-[var(--text-secondary)] font-mono mt-1">Total token payload</div>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#757761] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-secondary)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search quest by title or metric..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+            className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="w-3.5 h-3.5 text-[#757761]" />
+          <Filter className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
           <select
             value={categoryFilter}
             onChange={(e) => setCategoryFilter(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
+            className="px-2.5 py-1.5 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)]"
           >
             <option value="all">All Categories</option>
             <option value="nutrition">Nutrition &amp; Fuel</option>
@@ -260,15 +260,15 @@ export default function QuestsManagementPage() {
         {filteredQuests.map((quest) => (
           <div
             key={quest.id}
-            className={`p-5 rounded-2xl bg-white dark:bg-[#0E1310] border transition-all flex flex-col justify-between ${
+            className={`p-5 rounded-none bg-white dark:bg-[var(--bg-canvas)] border transition-all flex flex-col justify-between ${
               quest.status === "active"
-                ? "border-[#757761]/30 hover:border-[#f7fe72]/50 shadow-xs"
-                : "border-[#757761]/15 opacity-60"
+                ? "border-[var(--border-hairline)] hover:border-[var(--accent-brand)] shadow-xs"
+                : "border-[var(--border-hairline)] opacity-60"
             }`}
           >
             <div className="space-y-3">
               <div className="flex items-center justify-between gap-2">
-                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#141A16] text-[#34d399] border border-[#34d399]/30 font-bold">
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[var(--accent-positive)] border border-[var(--border-hairline)] font-bold">
                   {quest.category}
                 </span>
 
@@ -290,8 +290,8 @@ export default function QuestsManagementPage() {
                     onClick={() => handleToggleStatus(quest.id)}
                     className={`text-[10px] font-mono px-2 py-0.5 rounded border cursor-pointer ${
                       quest.status === "active"
-                        ? "bg-[#34d399]/10 text-[#34d399] border-[#34d399]/30"
-                        : "bg-[#757761]/20 text-[#757761] border-[#757761]/30"
+                        ? "bg-[var(--accent-positive-subtle)] text-[var(--accent-positive)] border-[var(--border-hairline)]"
+                        : "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border-[var(--border-hairline)]"
                     }`}
                   >
                     {quest.status === "active" ? "Active" : "Paused"}
@@ -300,38 +300,38 @@ export default function QuestsManagementPage() {
               </div>
 
               <div>
-                <h3 className="text-sm font-bold text-[#121815] dark:text-white leading-snug">
+                <h3 className="text-sm font-bold text-[var(--text-primary)] dark:text-white leading-snug">
                   {quest.title}
                 </h3>
-                <p className="text-xs text-[#505445] dark:text-[#A0A493] mt-1.5 leading-relaxed">
+                <p className="text-xs text-[#505445] dark:text-[var(--text-secondary)] mt-1.5 leading-relaxed">
                   {quest.targetMetric}
                 </p>
               </div>
 
-              <div className="flex items-center gap-3 pt-2 border-t border-[#757761]/20 text-xs font-mono">
-                <div className="flex items-center gap-1 text-[#f7fe72]">
+              <div className="flex items-center gap-3 pt-2 border-t border-[var(--border-hairline)] text-xs font-mono">
+                <div className="flex items-center gap-1 text-[var(--accent-brand)]">
                   <Zap className="w-3.5 h-3.5" />
                   <span>+{quest.xp} XP</span>
                 </div>
-                <div className="flex items-center gap-1 text-[#34d399]">
+                <div className="flex items-center gap-1 text-[var(--accent-positive)]">
                   <Award className="w-3.5 h-3.5" />
                   <span>+{quest.potatoes} 🥔</span>
                 </div>
-                <div className="flex items-center gap-1 text-[#757761] ml-auto text-[11px]">
+                <div className="flex items-center gap-1 text-[var(--text-secondary)] ml-auto text-[11px]">
                   <Clock className="w-3 h-3" />
                   <span className="capitalize">{quest.frequency}</span>
                 </div>
               </div>
             </div>
 
-            <div className="flex items-center justify-between pt-3 mt-4 border-t border-[#757761]/15 text-[11px] font-mono">
-              <span className="text-[#505445] dark:text-[#A0A493]">
+            <div className="flex items-center justify-between pt-3 mt-4 border-t border-[var(--border-hairline)] text-[11px] font-mono">
+              <span className="text-[#505445] dark:text-[var(--text-secondary)]">
                 {quest.participants.toLocaleString()} Athletes Completed
               </span>
               <button
                 type="button"
                 onClick={() => handleDelete(quest.id)}
-                className="text-[#757761] hover:text-red-400 p-1 transition-colors"
+                className="text-[var(--text-secondary)] hover:text-red-400 p-1 transition-colors"
                 title="Delete Quest"
               >
                 <Trash2 className="w-3.5 h-3.5" />
@@ -344,16 +344,16 @@ export default function QuestsManagementPage() {
       {/* Modal: Create Quest */}
       {showAddModal && (
         <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/70 backdrop-blur-xs">
-          <div className="w-full max-w-lg rounded-3xl bg-[#0E1310] border border-[#757761]/35 p-6 shadow-2xl space-y-4">
-            <div className="flex items-center justify-between pb-3 border-b border-[#757761]/25">
+          <div className="w-full max-w-lg rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-6 shadow-2xl space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#f7fe72]" />
-                <h3 className="text-base font-bold text-white">Create Daily Quest</h3>
+                <Sparkles className="w-4 h-4 text-[var(--accent-brand)]" />
+                <h3 className="text-base font-bold text-[var(--text-primary)]">Create Daily Quest</h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowAddModal(false)}
-                className="p-1 text-[#757761] hover:text-white rounded-lg"
+                className="p-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg"
               >
                 ✕
               </button>
@@ -361,24 +361,24 @@ export default function QuestsManagementPage() {
 
             <form onSubmit={handleCreateQuest} className="space-y-3.5 text-xs">
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Quest Title</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Quest Title</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. 100g Fresh Spinach Iron & Nitrate Surge"
                   value={newTitle}
                   onChange={(e) => setNewTitle(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
 
               <div className="grid grid-cols-2 gap-3">
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">Category</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">Category</label>
                   <select
                     value={newCategory}
                     onChange={(e) => setNewCategory(e.target.value as Quest["category"])}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                   >
                     <option value="nutrition">Nutrition &amp; Fuel</option>
                     <option value="biometrics">Wearable Biometrics</option>
@@ -388,11 +388,11 @@ export default function QuestsManagementPage() {
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">Difficulty</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">Difficulty</label>
                   <select
                     value={newDifficulty}
                     onChange={(e) => setNewDifficulty(e.target.value as Quest["difficulty"])}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                   >
                     <option value="Easy">Easy</option>
                     <option value="Medium">Medium</option>
@@ -402,48 +402,48 @@ export default function QuestsManagementPage() {
               </div>
 
               <div>
-                <label className="block font-mono text-[#A0A493] mb-1">Target Completion Metric</label>
+                <label className="block font-mono text-[var(--text-secondary)] mb-1">Target Completion Metric</label>
                 <input
                   type="text"
                   required
                   placeholder="e.g. Purchase certified local leafy greens and log intake"
                   value={newMetric}
                   onChange={(e) => setNewMetric(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
               </div>
 
               <div className="grid grid-cols-3 gap-3">
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">XP Reward</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">XP Reward</label>
                   <input
                     type="number"
                     min="10"
                     max="5000"
                     value={newXp}
                     onChange={(e) => setNewXp(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white font-mono focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-mono focus:outline-none focus:border-[var(--accent-brand-border)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">Tokens (🥔)</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">Tokens (🥔)</label>
                   <input
                     type="number"
                     min="1"
                     max="1000"
                     value={newPotatoes}
                     onChange={(e) => setNewPotatoes(Number(e.target.value))}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white font-mono focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] font-mono focus:outline-none focus:border-[var(--accent-brand-border)]"
                   />
                 </div>
 
                 <div>
-                  <label className="block font-mono text-[#A0A493] mb-1">Frequency</label>
+                  <label className="block font-mono text-[var(--text-secondary)] mb-1">Frequency</label>
                   <select
                     value={newFrequency}
                     onChange={(e) => setNewFrequency(e.target.value as Quest["frequency"])}
-                    className="w-full px-3 py-2 rounded-xl bg-[#141A16] border border-[#757761]/30 text-white focus:outline-none focus:border-[#f7fe72]"
+                    className="w-full px-3 py-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[var(--text-primary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
                   >
                     <option value="daily">Daily</option>
                     <option value="weekly">Weekly</option>
@@ -452,17 +452,17 @@ export default function QuestsManagementPage() {
                 </div>
               </div>
 
-              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[#757761]/25">
+              <div className="flex items-center justify-end gap-2 pt-2 border-t border-[var(--border-hairline)]">
                 <button
                   type="button"
                   onClick={() => setShowAddModal(false)}
-                  className="px-3 py-2 rounded-xl text-xs text-[#A0A493] hover:text-white"
+                  className="px-3 py-2 rounded-[2px] text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
                 >
                   Cancel
                 </button>
                 <button
                   type="submit"
-                  className="px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors cursor-pointer"
+                  className="px-4 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors cursor-pointer"
                 >
                   Publish Quest
                 </button>

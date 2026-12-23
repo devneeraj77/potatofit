@@ -34,7 +34,7 @@ export const coachesList: Coach[] = [
     rating: 4.98,
     reviewsCount: 284,
     availableSlot: "3 slots open this week",
-    accentColor: "from-[#18201A] to-[#121815]",
+    accentColor: "from-[var(--bg-canvas)] to-[var(--bg-surface)]",
     initials: "MV",
   },
   {
@@ -48,7 +48,7 @@ export const coachesList: Coach[] = [
     rating: 4.96,
     reviewsCount: 312,
     availableSlot: "Next available tomorrow",
-    accentColor: "from-[#18201A] to-[#0B0E0C]",
+    accentColor: "from-[var(--bg-canvas)] to-[var(--bg-subtle)]",
     initials: "ER",
   },
   {
@@ -62,32 +62,32 @@ export const coachesList: Coach[] = [
     rating: 5.0,
     reviewsCount: 196,
     availableSlot: "2 slots open Friday",
-    accentColor: "from-[#18201A] to-[#121815]",
+    accentColor: "from-[var(--bg-canvas)] to-[var(--bg-surface)]",
     initials: "KT",
   },
 ];
 
 export default function CoachesGrid({ onSelectCoach }: CoachesGridProps) {
   return (
-    <section id="coaches" className="py-16 sm:py-24 bg-[#F4F6F5] dark:bg-[#0B0E0C] text-[#121815] dark:text-[#E2E7DE] border-t border-[#757761]/25 scroll-mt-20 sm:scroll-mt-24 transition-colors">
+    <section id="coaches" className="py-16 sm:py-24 bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-[var(--text-primary)] border-t border-[var(--border-hairline)] scroll-mt-20 sm:scroll-mt-24 transition-colors">
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-14">
           <div className="max-w-2xl">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#757761]/15 border border-[#757761]/30 text-[#505445] dark:text-[#f7fe72] text-xs font-semibold uppercase tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[#505445] dark:text-[var(--accent-brand)] text-xs font-semibold uppercase tracking-wider mb-3">
               <span>Verified Clinical &amp; Performance Specialists</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#121815] dark:text-white leading-tight">
-              Certified Coaches &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#121815] via-[#505445] to-[#7A5A00] dark:from-[#FFFFFF] dark:via-[#f4e76e] dark:to-[#f7fe72]">Specialists</span>
+            <h2 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--text-primary)] dark:text-white leading-tight">
+              Certified Coaches &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#505445] to-[#7A5A00] dark:from-[#FFFFFF] dark:via-[var(--accent-brand)] dark:to-[#B44C3B]">Specialists</span>
             </h2>
-            <p className="mt-3 text-base sm:text-lg text-[#505445] dark:text-[#A0A493]">
+            <p className="mt-3 text-base sm:text-lg text-[#505445] dark:text-[var(--text-secondary)]">
               Work 1-on-1 with practitioners who review your biometric logs, adjust your training splits, and keep you pain-free.
             </p>
           </div>
 
-          <div className="flex items-center gap-2 text-xs font-semibold text-[#262A21] dark:text-[#CBD2C7] bg-white dark:bg-[#121815] px-4 py-2.5 rounded-2xl border border-[#757761]/35 self-start md:self-auto shadow-xs">
-            <ShieldCheck className="w-4 h-4 text-[#7A5A00] dark:text-[#f7fe72] shrink-0" />
+          <div className="flex items-center gap-2 text-xs font-semibold text-[#262A21] dark:text-[var(--text-secondary)] bg-white dark:bg-[var(--bg-surface)] px-4 py-2.5 rounded-none border border-[var(--border-hairline)] self-start md:self-auto shadow-xs">
+            <ShieldCheck className="w-4 h-4 text-[var(--accent-brand)] dark:text-[var(--accent-brand)] shrink-0" />
             <span>100% Board Certified &amp; Vetted Protocols</span>
           </div>
         </div>
@@ -97,12 +97,12 @@ export default function CoachesGrid({ onSelectCoach }: CoachesGridProps) {
           {coachesList.map((coach) => (
             <div
               key={coach.id}
-              className="bg-white dark:bg-[#121815] rounded-3xl p-6 sm:p-7 border border-[#757761]/25 dark:border-[#757761]/30 shadow-xl dark:shadow-black/50 flex flex-col justify-between hover:shadow-2xl hover:border-[#f7fe72]/50 transition-all duration-200 group"
+              className="bg-white dark:bg-[var(--bg-surface)] rounded-none p-6 sm:p-7 border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] shadow-xl dark:shadow-black/50 flex flex-col justify-between hover:shadow-2xl hover:border-[var(--accent-brand)] transition-all duration-200 group"
             >
               <div>
                 {/* Trainer Portrait & Top Badge */}
                 <div className="relative mb-5">
-                  <div className="w-full aspect-[4/3] rounded-2xl bg-gradient-to-br from-[#EAEFEA] to-[#F4F6F5] dark:from-[#18201A] dark:to-[#121815] flex flex-col items-center justify-center text-[#121815] dark:text-white relative overflow-hidden shadow-inner border border-[#757761]/25">
+                  <div className="w-full aspect-[4/3] rounded-none bg-[var(--bg-canvas)] flex flex-col items-center justify-center text-[var(--text-primary)] dark:text-white relative overflow-hidden shadow-inner border border-[var(--border-hairline)]">
                     {/* Background geometric pattern */}
                     <div className="absolute inset-0 opacity-15">
                       <svg className="w-full h-full" xmlns="http://www.w3.org/2000/svg">
@@ -117,23 +117,23 @@ export default function CoachesGrid({ onSelectCoach }: CoachesGridProps) {
 
                     {/* Trainer Portrait Badge Avatar */}
                     <div className="relative z-10 flex flex-col items-center">
-                      <div className="w-20 h-20 rounded-full bg-[#757761]/15 dark:bg-[#757761]/25 backdrop-blur-md border-2 border-[#757761]/40 dark:border-[#757761]/50 flex items-center justify-center text-2xl font-black tracking-wider text-[#121815] dark:text-[#f7fe72] shadow-lg mb-2">
+                      <div className="w-20 h-20 rounded-full bg-[var(--bg-canvas)] dark:bg-[var(--bg-subtle)] backdrop-blur-md border-2 border-[var(--border-hairline)] dark:border-[var(--border-hairline)] flex items-center justify-center text-2xl font-black tracking-wider text-[var(--text-primary)] dark:text-[var(--accent-brand)] shadow-lg mb-2">
                         {coach.initials}
                       </div>
-                      <span className="text-xs font-semibold tracking-wide text-[#505445] dark:text-[#CBD2C7]">
+                      <span className="text-xs font-semibold tracking-wide text-[#505445] dark:text-[var(--text-secondary)]">
                         {coach.experience}
                       </span>
                     </div>
 
                     {/* Verified Credential Checkmark Badge */}
-                    <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[#18201A] border border-[#757761]/40 backdrop-blur-sm text-[#f7fe72] text-xs font-bold shadow-xs">
-                      <CheckCircle2 className="w-3.5 h-3.5 text-[#f7fe72] fill-[#f7fe72]" />
+                    <div className="absolute top-3 right-3 flex items-center gap-1 px-2.5 py-1 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] backdrop-blur-sm text-[var(--accent-brand)] text-xs font-bold shadow-xs">
+                      <CheckCircle2 className="w-3.5 h-3.5 text-[var(--accent-brand)] fill-[var(--accent-brand)]" />
                       <span>Verified</span>
                     </div>
 
                     {/* Rating Pill */}
-                    <div className="absolute bottom-3 left-3 flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/90 dark:bg-black/70 backdrop-blur-sm text-[#7A5A00] dark:text-[#f4e76e] text-[11px] font-semibold border border-[#757761]/30 shadow-xs">
-                      <Star className="w-3 h-3 text-[#7A5A00] dark:text-[#f4e76e] fill-current" />
+                    <div className="absolute bottom-3 left-3 flex items-center gap-1 px-2 py-0.5 rounded-md bg-white/90 dark:bg-black/70 backdrop-blur-sm text-[var(--accent-brand)] dark:text-[var(--accent-brand)] text-[11px] font-semibold border border-[var(--border-hairline)] shadow-xs">
+                      <Star className="w-3 h-3 text-[var(--accent-brand)] dark:text-[var(--accent-brand)] fill-current" />
                       <span>{coach.rating} ({coach.reviewsCount})</span>
                     </div>
                   </div>
@@ -142,17 +142,17 @@ export default function CoachesGrid({ onSelectCoach }: CoachesGridProps) {
                 {/* Name & Credentials */}
                 <div className="mb-3">
                   <div className="flex items-center justify-between">
-                    <h3 className="text-xl font-bold text-[#121815] dark:text-white group-hover:text-[#121815] dark:group-hover:text-[#f7fe72] transition-colors">
+                    <h3 className="text-xl font-bold text-[var(--text-primary)] dark:text-white group-hover:text-[var(--text-primary)] dark:group-hover:text-[var(--accent-brand)] transition-colors">
                       {coach.name}
                     </h3>
                   </div>
-                  <p className="text-xs font-bold text-[#505445] dark:text-[#f7fe72] font-mono mt-0.5">
+                  <p className="text-xs font-bold text-[#505445] dark:text-[var(--accent-brand)] font-mono mt-0.5">
                     {coach.credentials} • {coach.role}
                   </p>
                 </div>
 
                 {/* Bio */}
-                <p className="text-sm text-[#505445] dark:text-[#A0A493] leading-relaxed mb-4">
+                <p className="text-sm text-[#505445] dark:text-[var(--text-secondary)] leading-relaxed mb-4">
                   {coach.bio}
                 </p>
 
@@ -161,7 +161,7 @@ export default function CoachesGrid({ onSelectCoach }: CoachesGridProps) {
                   {coach.specialtyTags.map((tag) => (
                     <span
                       key={tag}
-                      className="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F4F6F5] dark:bg-[#0B0E0C] border border-[#757761]/25 dark:border-[#757761]/35 text-[#262A21] dark:text-[#CBD2C7]"
+                      className="px-2.5 py-1 rounded-md text-xs font-semibold bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-[#262A21] dark:text-[var(--text-secondary)]"
                     >
                       {tag}
                     </span>
@@ -170,20 +170,20 @@ export default function CoachesGrid({ onSelectCoach }: CoachesGridProps) {
               </div>
 
               {/* Bottom Card Action: Book Consultation */}
-              <div className="pt-4 border-t border-[#757761]/20 dark:border-[#757761]/25">
-                <div className="flex items-center justify-between text-xs text-[#505445] dark:text-[#A0A493] mb-3">
-                  <span className="flex items-center gap-1 text-[#7A5A00] dark:text-[#f7fe72] font-medium">
-                    <span className="w-2 h-2 rounded-full bg-[#7A5A00] dark:bg-[#f7fe72] inline-block shadow-[0_0_6px_#f7fe72]" />
+              <div className="pt-4 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
+                <div className="flex items-center justify-between text-xs text-[#505445] dark:text-[var(--text-secondary)] mb-3">
+                  <span className="flex items-center gap-1 text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-medium">
+                    <span className="w-2 h-2 rounded-full bg-[#7A5A00] dark:bg-[var(--accent-action)] inline-block shadow-[0_0_6px_#B44C3B]" />
                     {coach.availableSlot}
                   </span>
-                  <span className="font-semibold text-[#262A21] dark:text-[#CBD2C7]">45 Min Video Call</span>
+                  <span className="font-semibold text-[#262A21] dark:text-[var(--text-secondary)]">45 Min Video Call</span>
                 </div>
 
                 <button
                   onClick={() => onSelectCoach(coach)}
-                  className="w-full py-3 px-4 rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 text-[#0B0E0C] font-black text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-md active:scale-98 cursor-pointer"
+                  className="w-full py-3 px-4 rounded-[2px] bg-[var(--accent-action)] hover:brightness-110 text-[var(--accent-action-fg)] font-black text-sm transition-all duration-200 flex items-center justify-center gap-2 shadow-md active:scale-98 cursor-pointer"
                 >
-                  <Calendar className="w-4 h-4 text-[#0B0E0C]" />
+                  <Calendar className="w-4 h-4 text-[var(--text-primary)]" />
                   <span>Book 1-on-1 Consultation</span>
                   <ArrowRight className="w-4 h-4 ml-0.5" />
                 </button>

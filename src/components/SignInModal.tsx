@@ -1,15 +1,7 @@
 "use client";
 
 import React, { useState } from "react";
-import {
-  X,
-  Lock,
-  Mail,
-  ArrowRight,
-  CheckCircle2,
-  AlertCircle,
-  Loader2,
-} from "lucide-react";
+import { X, Loader2 } from "lucide-react";
 import { signIn } from "next-auth/react";
 import SocialAuthButtons, {
   type SocialAuthenticatedProfile,
@@ -50,11 +42,11 @@ export default function SignInModal({
 
       if (res?.error) {
         setError(
-          "Invalid credentials. Enter a password (min 6 chars) or sign in with Google, Facebook, or X."
+          "Invalid credentials. Enter a password (min 6 chars) or continue with Google, Facebook, or X."
         );
       } else {
         setAuthenticatedUser(email);
-        setAuthProviderLabel("Email & Password");
+        setAuthProviderLabel("Email & password");
         setLoggedIn(true);
       }
     } catch {
@@ -71,8 +63,8 @@ export default function SignInModal({
       profile.provider === "google"
         ? "Google"
         : profile.provider === "facebook"
-        ? "Facebook"
-        : "X"
+          ? "Facebook"
+          : "X"
     );
     setLoggedIn(true);
   };
@@ -96,7 +88,7 @@ export default function SignInModal({
         setError("Demo sign in failed. Please try again.");
       } else {
         setAuthenticatedUser(demoEmail);
-        setAuthProviderLabel("Demo Athlete");
+        setAuthProviderLabel("Demo account");
         setLoggedIn(true);
       }
     } catch {
@@ -123,169 +115,143 @@ export default function SignInModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 backdrop-blur-sm"
+      className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-[#1F1E1C]/45 backdrop-blur-[2px]"
       onClick={(e) => {
         if (e.target === e.currentTarget) handleClose();
       }}
     >
-      <div className="relative w-full max-w-md bg-[#111613] border border-[#1E2923] rounded-sm p-6 sm:p-7 shadow-2xl text-[#F8FAFC] max-h-[92vh] overflow-y-auto">
-        {/* Close Button */}
-        <button
-          type="button"
-          onClick={handleClose}
-          aria-label="Close sign in dialog"
-          className="absolute top-4 right-4 p-2 rounded-sm text-[#94A3B8] hover:text-[#F8FAFC] hover:bg-[#19221C] transition-colors cursor-pointer"
-        >
-          <X className="w-5 h-5" />
-        </button>
+      <div
+        role="dialog"
+        aria-modal="true"
+        aria-labelledby="signin-dialog-title"
+        className="relative w-full max-w-md bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-none text-[var(--text-primary)] max-h-[92vh] overflow-y-auto shadow-[0_16px_48px_rgba(31,30,28,0.14)]"
+      >
+        <div className="px-6 py-5 border-b border-[var(--border-hairline)] flex items-start justify-between gap-4">
+          <div className="space-y-0.5">
+            <p className="text-[12px] text-[var(--text-secondary)]">Account access</p>
+            <h3 id="signin-dialog-title" className="font-heading text-xl font-semibold">
+              {loggedIn ? "Signed in" : "Sign in to Uchitatvam"}
+            </h3>
+          </div>
+          <button
+            type="button"
+            onClick={handleClose}
+            aria-label="Close sign in dialog"
+            className="w-8 h-8 inline-flex items-center justify-center border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] rounded-none cursor-pointer shrink-0"
+          >
+            <X className="w-4 h-4" />
+          </button>
+        </div>
 
-        {!loggedIn ? (
-          <div className="space-y-5">
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#10B981]">
-                [AUTH // ATHLETE ACCESS]
+        <div className="p-6">
+          {!loggedIn ? (
+            <div className="space-y-5">
+              <p className="text-[13px] text-[var(--text-secondary)] leading-relaxed">
+                Sign in to save your meal box, wearable preferences, and budget targets.
               </p>
-              <h3 className="text-2xl font-bold text-[#F8FAFC] tracking-tight mt-1">
-                Sign In to Uchitatvam
-              </h3>
-              <p className="text-xs text-[#94A3B8] mt-1 leading-relaxed">
-                Sign in with Google, Facebook, X, or email to sync your meal box
-                and wearable telemetry.
-              </p>
-            </div>
 
-            {/* Social OAuth Providers: Google, Facebook, X */}
-            <SocialAuthButtons
-              onSuccess={handleSocialSuccess}
-              disabled={isLoading}
-            />
+              <SocialAuthButtons onSuccess={handleSocialSuccess} disabled={isLoading} />
 
-            {/* Divider */}
-            <div className="relative flex items-center py-0.5">
-              <div className="flex-grow border-t border-[#1E2923]" />
-              <span className="shrink-0 mx-3 font-mono text-[11px] uppercase text-[#64748B]">
-                or email login
-              </span>
-              <div className="flex-grow border-t border-[#1E2923]" />
-            </div>
-
-            {error && (
-              <div className="p-3 rounded-sm bg-red-950/40 border border-red-500/40 text-red-200 text-xs flex items-start gap-2">
-                <AlertCircle className="w-4 h-4 text-red-400 shrink-0 mt-0.5" />
-                <span>{error}</span>
+              <div className="relative flex items-center py-0.5">
+                <div className="flex-grow border-t border-[var(--border-hairline)]" />
+                <span className="shrink-0 mx-3 text-[11px] text-[var(--text-secondary)]">
+                  or email
+                </span>
+                <div className="flex-grow border-t border-[var(--border-hairline)]" />
               </div>
-            )}
 
-            <form onSubmit={handleLogin} className="space-y-3.5">
-              <div>
-                <label className="block font-mono text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider mb-1.5">
-                  Email Address
-                </label>
-                <div className="relative">
-                  <Mail className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+              {error && (
+                <div role="alert" className="p-3 border border-[var(--accent-brand-border)] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] text-[12px]">
+                  {error}
+                </div>
+              )}
+
+              <form onSubmit={handleLogin} className="space-y-4">
+                <div className="space-y-1.5">
+                  <label htmlFor="signin-email" className="block text-[12px] text-[var(--text-secondary)]">
+                    Email address
+                  </label>
                   <input
+                    id="signin-email"
                     type="email"
                     required
                     value={email}
                     onChange={(e) => setEmail(e.target.value)}
-                    placeholder="athlete@uchitatvam.com"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-sm border border-[#1E2923] bg-[#090C0A] text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#FACC15]"
+                    placeholder="athlete@domain.com"
+                    className="w-full h-11 px-3.5 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand)]"
                   />
                 </div>
-              </div>
 
-              <div>
-                <div className="flex items-center justify-between mb-1.5">
-                  <label className="block font-mono text-[11px] font-semibold text-[#94A3B8] uppercase tracking-wider">
-                    Password
-                  </label>
-                  <span className="text-[11px] text-[#94A3B8] font-mono">
-                    Demo: fitmeal2026
-                  </span>
-                </div>
-                <div className="relative">
-                  <Lock className="absolute left-3.5 top-1/2 -translate-y-1/2 w-4 h-4 text-[#64748B]" />
+                <div className="space-y-1.5">
+                  <div className="flex items-center justify-between text-[12px]">
+                    <label htmlFor="signin-password" className="text-[var(--text-secondary)]">
+                      Password
+                    </label>
+                    <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                      Demo: fitmeal2026
+                    </span>
+                  </div>
                   <input
+                    id="signin-password"
                     type="password"
                     required
                     value={password}
                     onChange={(e) => setPassword(e.target.value)}
-                    placeholder="••••••••••••"
-                    className="w-full pl-10 pr-3.5 py-2.5 rounded-sm border border-[#1E2923] bg-[#090C0A] text-sm text-[#F8FAFC] placeholder:text-[#64748B] focus:outline-none focus:border-[#FACC15]"
+                    placeholder="••••••••"
+                    className="w-full h-11 px-3.5 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-canvas)] text-[14px] text-[var(--text-primary)] placeholder:text-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand)]"
                   />
                 </div>
+
+                <button
+                  type="submit"
+                  disabled={isLoading}
+                  className="w-full h-11 rounded-none bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] disabled:opacity-60 text-[var(--accent-action-fg)] text-[13px] font-medium transition-colors cursor-pointer inline-flex items-center justify-center gap-2"
+                >
+                  {isLoading && <Loader2 className="w-4 h-4 animate-spin" />}
+                  <span>{isLoading ? "Signing in..." : "Sign in with email"}</span>
+                </button>
+              </form>
+
+              <div className="pt-4 border-t border-[var(--border-hairline)]">
+                <button
+                  type="button"
+                  disabled={isLoading}
+                  onClick={handleDemoLogin}
+                  className="w-full h-10 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] text-[12px] font-medium transition-colors cursor-pointer"
+                >
+                  Continue with demo account
+                </button>
               </div>
-
-              <button
-                type="submit"
-                disabled={isLoading}
-                className="w-full py-3 rounded-sm bg-[#FACC15] hover:bg-[#EAB308] disabled:opacity-70 text-[#090C0A] font-bold text-xs tracking-wide transition-colors cursor-pointer flex items-center justify-center gap-2"
-              >
-                {isLoading ? (
-                  <>
-                    <Loader2 className="w-4 h-4 animate-spin text-[#090C0A]" />
-                    <span>Verifying Credentials...</span>
-                  </>
-                ) : (
-                  <>
-                    <span>Sign In with Email</span>
-                    <ArrowRight className="w-4 h-4" />
-                  </>
-                )}
-              </button>
-            </form>
-
-            {/* Quick Demo Option */}
-            <div className="pt-3 border-t border-[#1E2923]">
-              <button
-                type="button"
-                disabled={isLoading}
-                onClick={handleDemoLogin}
-                className="w-full py-2.5 rounded-sm border border-[#1E2923] bg-[#090C0A] hover:bg-[#17201B] text-[#10B981] text-xs font-mono font-semibold transition-colors cursor-pointer"
-              >
-                Instant Demo Athlete Login (David Kim)
-              </button>
             </div>
-          </div>
-        ) : (
-          <div className="text-center py-4 space-y-4">
-            <div className="w-12 h-12 rounded-sm bg-[#10B981]/15 border border-[#10B981]/40 text-[#10B981] flex items-center justify-center mx-auto">
-              <CheckCircle2 className="w-7 h-7" />
-            </div>
-            <div>
-              <p className="font-mono text-[11px] uppercase tracking-wider text-[#10B981]">
-                VERIFIED VIA {authProviderLabel.toUpperCase()}
-              </p>
-              <h3 className="text-2xl font-bold text-[#F8FAFC] mt-1">
-                Signed In Successfully
-              </h3>
-              <p className="text-xs text-[#94A3B8] mt-1.5 max-w-xs mx-auto leading-relaxed">
-                Active session created for{" "}
-                <strong className="text-[#F8FAFC] font-mono">
+          ) : (
+            <div className="space-y-5 py-2">
+              <div className="p-4 border border-[var(--accent-positive)]/40 bg-[var(--accent-positive-subtle)] text-[13px] space-y-1">
+                <p className="font-medium text-[var(--accent-positive)]">
+                  Verified via {authProviderLabel}
+                </p>
+                <p className="font-mono text-[12px] text-[var(--text-primary)] break-all">
                   {authenticatedUser}
-                </strong>
-                . Your meal box and biometrics are synchronized.
-              </p>
+                </p>
+              </div>
+              <div className="flex flex-col gap-2">
+                <button
+                  type="button"
+                  onClick={handleGoToDashboard}
+                  className="w-full h-11 rounded-none bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] text-[13px] font-medium cursor-pointer"
+                >
+                  Open dashboard
+                </button>
+                <button
+                  type="button"
+                  onClick={handleClose}
+                  className="w-full h-10 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] text-[13px] font-medium cursor-pointer"
+                >
+                  Continue browsing
+                </button>
+              </div>
             </div>
-            <div className="pt-2 flex flex-col gap-2">
-              <button
-                type="button"
-                onClick={handleGoToDashboard}
-                className="w-full py-3 rounded-sm bg-[#FACC15] hover:bg-[#EAB308] text-[#090C0A] text-xs font-bold cursor-pointer flex items-center justify-center gap-2 transition-colors"
-              >
-                <span>Open Athlete Dashboard</span>
-                <ArrowRight className="w-4 h-4" />
-              </button>
-              <button
-                type="button"
-                onClick={handleClose}
-                className="w-full py-2.5 rounded-sm bg-[#090C0A] border border-[#1E2923] hover:bg-[#17201B] text-[#CBD5E1] text-xs font-semibold cursor-pointer transition-colors"
-              >
-                Continue on Landing Page
-              </button>
-            </div>
-          </div>
-        )}
+          )}
+        </div>
       </div>
     </div>
   );

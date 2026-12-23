@@ -51,7 +51,7 @@ export default function CanvasBadge({
     // Tier-specific metallic color ramps
     let rimGrad: CanvasGradient;
     let coreGrad: CanvasGradient;
-    let accentColor = "#f7fe72";
+    let accentColor = "#B44C3B";
     let emblemColor = "#FFFFFF";
 
     if (!isUnlocked) {
@@ -103,8 +103,8 @@ export default function CanvasBadge({
 
         case "gold":
           rimGrad = ctx.createLinearGradient(0, 0, size, size);
-          rimGrad.addColorStop(0, "#f7fe72"); // Electric solar highlight
-          rimGrad.addColorStop(0.25, "#f4e76e"); // Solar gold
+          rimGrad.addColorStop(0, "#B44C3B"); // Electric solar highlight
+          rimGrad.addColorStop(0.25, "#B44C3B"); // Solar gold
           rimGrad.addColorStop(0.5, "#CA8A04");
           rimGrad.addColorStop(0.8, "#A16207"); // Antique gold depth
           rimGrad.addColorStop(1, "#713F12");
@@ -114,23 +114,23 @@ export default function CanvasBadge({
           coreGrad.addColorStop(0.75, "#1C0F03");
           coreGrad.addColorStop(1, "#0A0501");
 
-          accentColor = "#f7fe72";
+          accentColor = "#B44C3B";
           emblemColor = "#FEF9C3";
           break;
 
         case "emerald":
           rimGrad = ctx.createLinearGradient(0, 0, size, size);
-          rimGrad.addColorStop(0, "#f7fe72"); // Bright solar sheen
-          rimGrad.addColorStop(0.3, "#f4e76e"); // Solar gold
+          rimGrad.addColorStop(0, "#B44C3B"); // Bright solar sheen
+          rimGrad.addColorStop(0.3, "#B44C3B"); // Solar gold
           rimGrad.addColorStop(0.7, "#757761"); // Smoked olive sage
           rimGrad.addColorStop(1, "#18201A");
 
           coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, innerR);
           coreGrad.addColorStop(0, "#18201A");
-          coreGrad.addColorStop(0.8, "#121815");
-          coreGrad.addColorStop(1, "#0B0E0C");
+          coreGrad.addColorStop(0.8, "#FFFFFF");
+          coreGrad.addColorStop(1, "#1F1E1C");
 
-          accentColor = "#f7fe72";
+          accentColor = "#B44C3B";
           emblemColor = "#FFFFFF";
           break;
 
@@ -138,17 +138,17 @@ export default function CanvasBadge({
         default:
           rimGrad = ctx.createLinearGradient(0, 0, size, size);
           rimGrad.addColorStop(0, "#FFFFFF"); // Diamond highlight
-          rimGrad.addColorStop(0.35, "#f4e76e"); // Solar gold
-          rimGrad.addColorStop(0.7, "#f7fe72"); // Electric lime accent
+          rimGrad.addColorStop(0.35, "#B44C3B"); // Solar gold
+          rimGrad.addColorStop(0.7, "#B44C3B"); // Electric lime accent
           rimGrad.addColorStop(1, "#18201A");
 
           coreGrad = ctx.createRadialGradient(cx, cy, 2, cx, cy, innerR);
           coreGrad.addColorStop(0, "#18201A");
-          coreGrad.addColorStop(0.7, "#121815");
-          coreGrad.addColorStop(1, "#0B0E0C");
+          coreGrad.addColorStop(0.7, "#FFFFFF");
+          coreGrad.addColorStop(1, "#1F1E1C");
 
-          accentColor = "#f7fe72";
-          emblemColor = "#f7fe72";
+          accentColor = "#B44C3B";
+          emblemColor = "#B44C3B";
           break;
       }
     }
@@ -435,7 +435,7 @@ export default function CanvasBadge({
         className="block drop-shadow-md"
       />
       {label && (
-        <span className="text-[11px] font-bold text-center tracking-wide text-[#121815] dark:text-[#E2E7DE] mt-1 truncate max-w-[120px]">
+        <span className="text-[11px] font-bold text-center tracking-wide text-[var(--text-primary)] dark:text-[var(--text-primary)] mt-1 truncate max-w-[120px]">
           {label}
         </span>
       )}

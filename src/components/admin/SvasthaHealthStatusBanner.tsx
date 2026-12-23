@@ -160,23 +160,23 @@ export default function SvasthaHealthStatusBanner() {
   return (
     <section
       aria-label="Svastha Health Status"
-      className="bg-white dark:bg-[#111210] border border-gray-200 dark:border-white/[0.08] rounded-2xl p-5 sm:p-6 shadow-sm"
+      className="bg-white dark:bg-[#111210] border border-gray-200 dark:border-white/[0.08] rounded-none p-5 sm:p-6 shadow-sm"
     >
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
         {/* Left: Score Gauge + Status Summary */}
         <div className="flex items-start sm:items-center gap-4">
-          <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-gray-950 dark:bg-[#0B0E0C] border border-gray-800 dark:border-[#f7fe72]/35 flex flex-col items-center justify-center shrink-0">
-            <span className="font-mono text-2xl sm:text-3xl font-black text-[#f7fe72] tabular-nums leading-none">
+          <div className="relative w-16 h-16 sm:w-20 sm:h-20 rounded-none bg-gray-950 dark:bg-[var(--bg-canvas)] border border-gray-800 dark:border-[var(--accent-brand-border)] flex flex-col items-center justify-center shrink-0">
+            <span className="font-mono text-2xl sm:text-3xl font-black text-[var(--accent-brand)] tabular-nums leading-none">
               {computed.score}
             </span>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#A0A493] mt-0.5">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)] mt-0.5">
               / 100
             </span>
           </div>
 
           <div className="space-y-1 min-w-0">
             <div className="flex flex-wrap items-center gap-x-2 gap-y-0.5 text-xs font-mono">
-              <span className="font-bold uppercase tracking-wider text-emerald-700 dark:text-[#f7fe72] flex items-center gap-1">
+              <span className="font-bold uppercase tracking-wider text-emerald-700 dark:text-[var(--accent-brand)] flex items-center gap-1">
                 <HeartPulse className="w-3.5 h-3.5" />
                 Svastha Health Status
               </span>
@@ -220,14 +220,14 @@ export default function SvasthaHealthStatusBanner() {
 
         {/* Right: Scope Switch + Refresh */}
         <div className="flex flex-wrap items-center gap-2 shrink-0">
-          <div className="inline-flex items-center p-1 rounded-xl bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08]">
+          <div className="inline-flex items-center p-1 rounded-[2px] bg-gray-100 dark:bg-white/[0.04] border border-gray-200 dark:border-white/[0.08]">
             <button
               type="button"
               onClick={() => setScope("fleet")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 scope === "fleet"
-                  ? "bg-white dark:bg-[#1d201a] text-gray-900 dark:text-[#f7fe72] shadow-xs"
-                  : "text-gray-500 dark:text-[#9a9d88] hover:text-gray-800 dark:hover:text-white"
+                  ? "bg-white dark:bg-[#1d201a] text-gray-900 dark:text-[var(--accent-brand)] shadow-xs"
+                  : "text-gray-500 dark:text-[#9a9d88] hover:text-gray-800 dark:hover:text-[var(--text-primary)]"
               }`}
             >
               24h Fleet Telemetry
@@ -237,8 +237,8 @@ export default function SvasthaHealthStatusBanner() {
               onClick={() => setScope("wearable")}
               className={`px-3 py-1.5 rounded-lg text-xs font-semibold transition-colors cursor-pointer ${
                 scope === "wearable"
-                  ? "bg-white dark:bg-[#1d201a] text-gray-900 dark:text-[#f7fe72] shadow-xs"
-                  : "text-gray-500 dark:text-[#9a9d88] hover:text-gray-800 dark:hover:text-white"
+                  ? "bg-white dark:bg-[#1d201a] text-gray-900 dark:text-[var(--accent-brand)] shadow-xs"
+                  : "text-gray-500 dark:text-[#9a9d88] hover:text-gray-800 dark:hover:text-[var(--text-primary)]"
               }`}
             >
               Admin Wearable
@@ -248,7 +248,7 @@ export default function SvasthaHealthStatusBanner() {
           <button
             type="button"
             onClick={handleRefresh}
-            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-xl text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-800 dark:text-white border border-gray-200 dark:border-white/[0.1] transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-2 rounded-[2px] text-xs font-semibold bg-gray-100 hover:bg-gray-200 dark:bg-white/[0.06] dark:hover:bg-white/[0.12] text-gray-800 dark:text-white border border-gray-200 dark:border-white/[0.1] transition-colors cursor-pointer"
           >
             <RefreshCw className={`w-3.5 h-3.5 ${isSyncing ? "animate-spin" : ""}`} />
             <span>Recalculate</span>
@@ -258,10 +258,10 @@ export default function SvasthaHealthStatusBanner() {
 
       {/* 5-Stream 24h Biometric Telemetry Breakdown */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-3 mt-5 pt-4 border-t border-gray-200 dark:border-white/[0.08]">
-        <div className="rounded-xl bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
+        <div className="rounded-[2px] bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
           <div className="flex items-center justify-between text-[11px] font-mono text-gray-500 dark:text-[#9a9d88]">
             <span>HRV · 25% wt</span>
-            <Activity className="w-3.5 h-3.5 text-emerald-600 dark:text-[#f7fe72]" />
+            <Activity className="w-3.5 h-3.5 text-emerald-600 dark:text-[var(--accent-brand)]" />
           </div>
           <p className="text-base font-mono font-bold text-gray-900 dark:text-white tabular-nums mt-1">
             {snapshot.hrvMs} ms
@@ -271,7 +271,7 @@ export default function SvasthaHealthStatusBanner() {
           </p>
         </div>
 
-        <div className="rounded-xl bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
+        <div className="rounded-[2px] bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
           <div className="flex items-center justify-between text-[11px] font-mono text-gray-500 dark:text-[#9a9d88]">
             <span>Resting HR · 20%</span>
             <HeartPulse className="w-3.5 h-3.5 text-rose-500" />
@@ -284,7 +284,7 @@ export default function SvasthaHealthStatusBanner() {
           </p>
         </div>
 
-        <div className="rounded-xl bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
+        <div className="rounded-[2px] bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
           <div className="flex items-center justify-between text-[11px] font-mono text-gray-500 dark:text-[#9a9d88]">
             <span>Nidra Sleep · 20%</span>
             <Moon className="w-3.5 h-3.5 text-indigo-500 dark:text-indigo-400" />
@@ -297,7 +297,7 @@ export default function SvasthaHealthStatusBanner() {
           </p>
         </div>
 
-        <div className="rounded-xl bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
+        <div className="rounded-[2px] bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3">
           <div className="flex items-center justify-between text-[11px] font-mono text-gray-500 dark:text-[#9a9d88]">
             <span>Prana Burn · 15%</span>
             <Flame className="w-3.5 h-3.5 text-amber-500" />
@@ -310,10 +310,10 @@ export default function SvasthaHealthStatusBanner() {
           </p>
         </div>
 
-        <div className="rounded-xl bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3 col-span-2 sm:col-span-1">
+        <div className="rounded-[2px] bg-gray-50 dark:bg-white/[0.025] border border-gray-200/80 dark:border-white/[0.06] p-3 col-span-2 sm:col-span-1">
           <div className="flex items-center justify-between text-[11px] font-mono text-gray-500 dark:text-[#9a9d88]">
             <span>Recovery · 20%</span>
-            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-[#f7fe72]" />
+            <Sparkles className="w-3.5 h-3.5 text-emerald-600 dark:text-[var(--accent-brand)]" />
           </div>
           <p className="text-base font-mono font-bold text-gray-900 dark:text-white tabular-nums mt-1">
             {snapshot.recoveryScore}%

@@ -44,7 +44,7 @@ function runConfettiBurst(canvas: HTMLCanvasElement | null) {
     alpha: number;
   }> = [];
 
-  const colors = ["#f7fe72", "#f4e76e", "#757761", "#ffffff", "#d4c448"];
+  const colors = ["#B44C3B", "#B44C3B", "#757761", "#ffffff", "#d4c448"];
   const centerX = window.innerWidth / 2;
   const centerY = window.innerHeight * 0.45;
 
@@ -711,7 +711,7 @@ export default function PulseAINutritionEngine() {
   return (
     <section
       id="nutrition"
-      className="relative w-full py-16 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] dark:bg-[#0B0E0C] text-[#121815] dark:text-[#E2E7DE] overflow-hidden font-sans border-b border-[#757761]/25 scroll-mt-20 sm:scroll-mt-24 transition-colors"
+      className="relative w-full py-16 px-4 sm:px-6 lg:px-8 bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-[var(--text-primary)] overflow-hidden font-sans border-b border-[var(--border-hairline)] scroll-mt-20 sm:scroll-mt-24 transition-colors"
     >
       {/* Hidden Fullscreen Canvas for celebratory confetti bursts */}
       <canvas
@@ -723,30 +723,30 @@ export default function PulseAINutritionEngine() {
         {/* Brand & Section Header */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
           <div className="space-y-2">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#757761]/15 border border-[#757761]/30 text-[#505445] dark:text-[#f7fe72] text-xs font-bold uppercase tracking-wider">
-              <Sparkles className="w-3.5 h-3.5 text-[#505445] dark:text-[#f7fe72] animate-pulse" />
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[#505445] dark:text-[var(--accent-brand)] text-xs font-bold uppercase tracking-wider">
+              <Sparkles className="w-3.5 h-3.5 text-[#505445] dark:text-[var(--accent-brand)] animate-pulse" />
               <span>PulseAI &bull; Hyper-Local Nutrition Engine</span>
             </div>
-            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[#121815] dark:text-white font-sans">
-              AI Hyper-Local Chef &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#121815] via-[#505445] to-[#7A5A00] dark:from-[#FFFFFF] dark:via-[#f4e76e] dark:to-[#f7fe72]">Mandi Radar</span>
+            <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] dark:text-white font-sans">
+              AI Hyper-Local Chef &amp; <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#FFFFFF] via-[#505445] to-[#7A5A00] dark:from-[#FFFFFF] dark:via-[var(--accent-brand)] dark:to-[#B44C3B]">Mandi Radar</span>
             </h2>
-            <p className="text-[#505445] dark:text-[#A0A493] text-sm sm:text-base max-w-2xl leading-relaxed">
+            <p className="text-[#505445] dark:text-[var(--text-secondary)] text-sm sm:text-base max-w-2xl leading-relaxed">
               Dynamically maps seasonal Indian produce, local Delhi Kirana merchants, and live protein macro economics to your daily fitness goal.
             </p>
           </div>
 
           {/* User Gamification & Daily XP Status */}
-          <div className="flex items-center gap-3 bg-[#121815] px-4 py-2.5 rounded-2xl border border-[#757761]/30 shadow-xs self-start md:self-auto">
-            <div className="w-10 h-10 rounded-xl bg-[#757761]/20 text-[#f7fe72] flex items-center justify-center font-bold text-xs shadow-inner border border-[#757761]/40">
-              <Award className="w-5 h-5 text-[#f7fe72]" />
+          <div className="flex items-center gap-3 bg-[var(--bg-surface)] px-4 py-2.5 rounded-none border border-[var(--border-hairline)] shadow-xs self-start md:self-auto">
+            <div className="w-10 h-10 rounded-[2px] bg-[var(--bg-subtle)] text-[var(--accent-brand)] flex items-center justify-center font-bold text-xs shadow-inner border border-[var(--border-hairline)]">
+              <Award className="w-5 h-5 text-[var(--accent-brand)]" />
             </div>
             <div>
-              <div className="text-[11px] font-semibold text-[#A0A493] uppercase tracking-wider">
+              <div className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                 Athlete XP &bull; Today ({mealsLoggedToday} Logged)
               </div>
-              <div className="text-base font-extrabold text-white flex items-center gap-1.5">
+              <div className="text-base font-extrabold text-[var(--text-primary)] flex items-center gap-1.5">
                 <span>{loggedXP} XP</span>
-                <span className="text-[10px] font-bold text-[#f7fe72] bg-[#757761]/20 px-1.5 py-0.5 rounded border border-[#757761]/30 font-mono">
+                <span className="text-[10px] font-bold text-[var(--accent-brand)] bg-[var(--bg-subtle)] px-1.5 py-0.5 rounded border border-[var(--border-hairline)] font-mono">
                   Level 4 Mover
                 </span>
               </div>
@@ -757,7 +757,7 @@ export default function PulseAINutritionEngine() {
         {/* =========================================================================
             1. TOP GEOGRAPHIC & SOURCING BAR
             ========================================================================= */}
-        <div className="bg-[#121815] rounded-3xl p-4 sm:p-5 border border-[#757761]/30 shadow-xs space-y-4">
+        <div className="bg-[var(--bg-surface)] rounded-none p-4 sm:p-5 border border-[var(--border-hairline)] shadow-xs space-y-4">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
             {/* Dynamic Location Detection Badge + Radius Dropdown */}
             <div className="flex flex-wrap items-center gap-2.5">
@@ -768,18 +768,18 @@ export default function PulseAINutritionEngine() {
                     setIsLocationMenuOpen(!isLocationMenuOpen);
                     setIsRadiusMenuOpen(false);
                   }}
-                  className="flex items-center gap-2 px-3.5 py-2 rounded-xl bg-[#0B0E0C] hover:bg-[#161c18] border border-[#757761]/35 text-[#E2E7DE] text-xs sm:text-sm font-semibold transition-all cursor-pointer group shadow-2xs"
+                  className="flex items-center gap-2 px-3.5 py-2 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[#161c18] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs sm:text-sm font-semibold transition-all cursor-pointer group shadow-2xs"
                   title="Click to change detected neighborhood"
                 >
-                  <MapPin className="w-4 h-4 text-[#f7fe72] group-hover:scale-110 transition-transform" />
-                  <span className="font-bold text-[#f7fe72]">Current Location:</span>
-                  <span className="text-white font-medium">{currentLocation}</span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#f7fe72] transition-transform ${isLocationMenuOpen ? "rotate-180" : ""}`} />
+                  <MapPin className="w-4 h-4 text-[var(--accent-brand)] group-hover:scale-110 transition-transform" />
+                  <span className="font-bold text-[var(--accent-brand)]">Current Location:</span>
+                  <span className="text-[var(--text-primary)] font-medium">{currentLocation}</span>
+                  <ChevronDown className={`w-3.5 h-3.5 text-[var(--accent-brand)] transition-transform ${isLocationMenuOpen ? "rotate-180" : ""}`} />
                 </button>
 
                 {isLocationMenuOpen && (
-                  <div className="absolute left-0 mt-2 w-64 bg-[#121815] rounded-2xl shadow-2xl border border-[#757761]/40 z-30 py-2 animate-in fade-in slide-in-from-top-1">
-                    <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A0A493] border-b border-[#757761]/25">
+                  <div className="absolute left-0 mt-2 w-64 bg-[var(--bg-surface)] rounded-none shadow-2xl border border-[var(--border-hairline)] z-30 py-2 animate-in fade-in slide-in-from-top-1">
+                    <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] border-b border-[var(--border-hairline)]">
                       Select Delhi Micro-Hub
                     </div>
                     {LOCATIONS.map((loc) => (
@@ -789,12 +789,12 @@ export default function PulseAINutritionEngine() {
                           setCurrentLocation(loc);
                           setIsLocationMenuOpen(false);
                         }}
-                        className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between hover:bg-[#757761]/20 transition-colors ${
-                          currentLocation === loc ? "text-[#f7fe72] font-bold bg-[#757761]/30" : "text-[#CBD2C7]"
+                        className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between hover:bg-[var(--bg-subtle)] transition-colors ${
+                          currentLocation === loc ? "text-[var(--accent-brand)] font-bold bg-[var(--bg-subtle)]" : "text-[var(--text-secondary)]"
                         }`}
                       >
                         <span>{loc}</span>
-                        {currentLocation === loc && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                        {currentLocation === loc && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                       </button>
                     ))}
                   </div>
@@ -808,17 +808,17 @@ export default function PulseAINutritionEngine() {
                     setIsRadiusMenuOpen(!isRadiusMenuOpen);
                     setIsLocationMenuOpen(false);
                   }}
-                  className="flex items-center gap-1.5 px-3 py-2 rounded-xl bg-[#0B0E0C] hover:bg-[#161c18] border border-[#757761]/35 text-[#E2E7DE] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
+                  className="flex items-center gap-1.5 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[#161c18] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs sm:text-sm font-medium transition-colors cursor-pointer"
                   title="Filter vendor search radius"
                 >
-                  <SlidersHorizontal className="w-3.5 h-3.5 text-[#A0A493]" />
-                  <span>Radius: <strong className="text-white">{selectedRadius}</strong></span>
-                  <ChevronDown className={`w-3.5 h-3.5 text-[#A0A493] transition-transform ${isRadiusMenuOpen ? "rotate-180" : ""}`} />
+                  <SlidersHorizontal className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
+                  <span>Radius: <strong className="text-[var(--text-primary)]">{selectedRadius}</strong></span>
+                  <ChevronDown className={`w-3.5 h-3.5 text-[var(--text-secondary)] transition-transform ${isRadiusMenuOpen ? "rotate-180" : ""}`} />
                 </button>
 
                 {isRadiusMenuOpen && (
-                  <div className="absolute left-0 mt-2 w-44 bg-[#121815] rounded-2xl shadow-2xl border border-[#757761]/40 z-30 py-2 animate-in fade-in slide-in-from-top-1">
-                    <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[#A0A493] border-b border-[#757761]/25">
+                  <div className="absolute left-0 mt-2 w-44 bg-[var(--bg-surface)] rounded-none shadow-2xl border border-[var(--border-hairline)] z-30 py-2 animate-in fade-in slide-in-from-top-1">
+                    <div className="px-3 py-1.5 text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] border-b border-[var(--border-hairline)]">
                       Search Perimeter
                     </div>
                     {RADII.map((rad) => (
@@ -828,12 +828,12 @@ export default function PulseAINutritionEngine() {
                           setSelectedRadius(rad);
                           setIsRadiusMenuOpen(false);
                         }}
-                        className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between hover:bg-[#757761]/20 transition-colors ${
-                          selectedRadius === rad ? "text-[#f7fe72] font-bold bg-[#757761]/30" : "text-[#CBD2C7]"
+                        className={`w-full text-left px-3.5 py-2 text-xs font-medium flex items-center justify-between hover:bg-[var(--bg-subtle)] transition-colors ${
+                          selectedRadius === rad ? "text-[var(--accent-brand)] font-bold bg-[var(--bg-subtle)]" : "text-[var(--text-secondary)]"
                         }`}
                       >
                         <span>Within {rad}</span>
-                        {selectedRadius === rad && <Check className="w-3.5 h-3.5 text-[#f7fe72]" />}
+                        {selectedRadius === rad && <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />}
                       </button>
                     ))}
                   </div>
@@ -848,12 +848,12 @@ export default function PulseAINutritionEngine() {
               className="w-auto self-stretch sm:self-auto"
             >
               <Tabs.ListContainer className="p-0 bg-transparent">
-                <Tabs.List aria-label="Sourcing mode" className="flex items-center bg-[#0B0E0C] p-1 rounded-2xl border border-[#757761]/25 overflow-x-auto">
+                <Tabs.List aria-label="Sourcing mode" className="flex items-center bg-[var(--bg-canvas)] p-1 rounded-none border border-[var(--border-hairline)] overflow-x-auto">
                   {SOURCING_OPTIONS.map((mode) => (
                     <Tabs.Tab
                       key={mode}
                       id={mode}
-                      className="cursor-pointer px-3.5 py-1.5 rounded-xl text-xs font-semibold whitespace-nowrap"
+                      className="cursor-pointer px-3.5 py-1.5 rounded-[2px] text-xs font-semibold whitespace-nowrap"
                     >
                       <span>{mode}</span>
                       <Tabs.Indicator />
@@ -865,9 +865,9 @@ export default function PulseAINutritionEngine() {
           </div>
 
           {/* Dietary & Budget Filter Pills */}
-          <div className="pt-2 border-t border-[#757761]/25 flex flex-wrap items-center gap-2">
-            <span className="text-[11px] font-bold uppercase tracking-wider text-[#A0A493] mr-1 flex items-center gap-1">
-              <Tag className="w-3 h-3 text-[#f7fe72]" />
+          <div className="pt-2 border-t border-[var(--border-hairline)] flex flex-wrap items-center gap-2">
+            <span className="text-[11px] font-bold uppercase tracking-wider text-[var(--text-secondary)] mr-1 flex items-center gap-1">
+              <Tag className="w-3 h-3 text-[var(--accent-brand)]" />
               Active Filters:
             </span>
 
@@ -876,11 +876,11 @@ export default function PulseAINutritionEngine() {
               onClick={() => setFilterHighProtein(!filterHighProtein)}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border cursor-pointer flex items-center gap-1.5 ${
                 filterHighProtein
-                  ? "bg-[#757761]/30 text-[#f7fe72] border-[#f7fe72] font-bold"
-                  : "bg-[#0B0E0C] text-[#A0A493] border-[#757761]/35 hover:text-white"
+                  ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)] font-bold"
+                  : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {filterHighProtein && <Check className="w-3 h-3 text-[#f7fe72]" />}
+              {filterHighProtein && <Check className="w-3 h-3 text-[var(--accent-brand)]" />}
               <span>High Protein</span>
             </button>
 
@@ -889,11 +889,11 @@ export default function PulseAINutritionEngine() {
               onClick={() => setFilterVegetarian(!filterVegetarian)}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border cursor-pointer flex items-center gap-1.5 ${
                 filterVegetarian
-                  ? "bg-[#757761]/30 text-[#f7fe72] border-[#f7fe72] font-bold"
-                  : "bg-[#0B0E0C] text-[#A0A493] border-[#757761]/35 hover:text-white"
+                  ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)] font-bold"
+                  : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {filterVegetarian && <Check className="w-3 h-3 text-[#f7fe72]" />}
+              {filterVegetarian && <Check className="w-3 h-3 text-[var(--accent-brand)]" />}
               <span>Vegetarian / Paneer Base</span>
             </button>
 
@@ -902,11 +902,11 @@ export default function PulseAINutritionEngine() {
               onClick={() => setFilterBudget(!filterBudget)}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border cursor-pointer flex items-center gap-1.5 ${
                 filterBudget
-                  ? "bg-[#757761]/30 text-[#f7fe72] border-[#f7fe72] font-bold"
-                  : "bg-[#0B0E0C] text-[#A0A493] border-[#757761]/35 hover:text-white"
+                  ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)] font-bold"
+                  : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {filterBudget && <Check className="w-3 h-3 text-[#f7fe72]" />}
+              {filterBudget && <Check className="w-3 h-3 text-[var(--accent-brand)]" />}
               <span>Budget: Under ₹150/meal</span>
             </button>
 
@@ -915,11 +915,11 @@ export default function PulseAINutritionEngine() {
               onClick={() => setFilterPrepTime(!filterPrepTime)}
               className={`px-3 py-1 rounded-full text-xs font-semibold transition-all border cursor-pointer flex items-center gap-1.5 ${
                 filterPrepTime
-                  ? "bg-[#757761]/30 text-[#f7fe72] border-[#f7fe72] font-bold"
-                  : "bg-[#0B0E0C] text-[#A0A493] border-[#757761]/35 hover:text-white"
+                  ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)] font-bold"
+                  : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-hairline)] hover:text-[var(--text-primary)]"
               }`}
             >
-              {filterPrepTime && <Check className="w-3 h-3 text-[#f7fe72]" />}
+              {filterPrepTime && <Check className="w-3 h-3 text-[var(--accent-brand)]" />}
               <span>Prep Time &lt; 20m</span>
             </button>
           </div>
@@ -928,30 +928,30 @@ export default function PulseAINutritionEngine() {
         {/* =========================================================================
             2. AI DYNAMIC MEAL GENERATOR CARD
             ========================================================================= */}
-        <div className="bg-[#121815] rounded-3xl border border-[#757761]/30 shadow-xl overflow-hidden">
+        <div className="bg-[var(--bg-surface)] rounded-none border border-[var(--border-hairline)] shadow-xl overflow-hidden">
           {/* Card Header Bar */}
-          <div className="px-5 sm:px-7 py-4.5 bg-[#0B0E0C] border-b border-[#757761]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div className="px-5 sm:px-7 py-4.5 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
             <div className="flex items-center gap-3">
               <div className="relative">
-                <div className="w-10 h-10 rounded-2xl bg-[#757761]/20 text-[#f7fe72] flex items-center justify-center shadow-xs border border-[#757761]/40">
-                  <Sparkles className="w-5 h-5 text-[#f7fe72]" />
+                <div className="w-10 h-10 rounded-none bg-[var(--bg-subtle)] text-[var(--accent-brand)] flex items-center justify-center shadow-xs border border-[var(--border-hairline)]">
+                  <Sparkles className="w-5 h-5 text-[var(--accent-brand)]" />
                 </div>
                 {/* Pulsing sparkle badge */}
                 <span className="absolute -top-1 -right-1 flex h-3.5 w-3.5">
-                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#f7fe72] opacity-75"></span>
-                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[#f7fe72] border-2 border-[#0B0E0C]"></span>
+                  <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[var(--accent-action)] opacity-75"></span>
+                  <span className="relative inline-flex rounded-full h-3.5 w-3.5 bg-[var(--accent-action)] border-2 border-[#1F1E1C]"></span>
                 </span>
               </div>
               <div>
                 <div className="flex items-center gap-2">
-                  <h3 className="text-lg sm:text-xl font-black text-white tracking-tight font-sans">
+                  <h3 className="text-lg sm:text-xl font-black text-[var(--text-primary)] tracking-tight font-sans">
                     AI Hyper-Local Chef
                   </h3>
-                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[#757761]/20 text-[#f7fe72] border border-[#757761]/30">
+                  <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)]">
                     Live Engine
                   </span>
                 </div>
-                <p className="text-xs text-[#A0A493] font-medium">
+                <p className="text-xs text-[var(--text-secondary)] font-medium">
                   {sourcingMode} &bull; Sourced within {selectedRadius} of {currentLocation.split("/")[0]}
                 </p>
               </div>
@@ -961,23 +961,23 @@ export default function PulseAINutritionEngine() {
             <button
               onClick={handleGenerateMeal}
               disabled={isGenerating}
-              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-2xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] text-[#0B0E0C] text-xs sm:text-sm font-black tracking-wide transition-all shadow-md hover:brightness-110 cursor-pointer disabled:opacity-75 disabled:pointer-events-none active:scale-95"
+              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-none bg-[var(--accent-action)] text-[var(--accent-action-fg)] text-xs sm:text-sm font-black tracking-wide transition-all shadow-md hover:brightness-110 cursor-pointer disabled:opacity-75 disabled:pointer-events-none active:scale-95"
             >
-              <RefreshCw className={`w-4 h-4 text-[#0B0E0C] ${isGenerating ? "animate-spin" : ""}`} />
+              <RefreshCw className={`w-4 h-4 text-[var(--text-primary)] ${isGenerating ? "animate-spin" : ""}`} />
               <span>{isGenerating ? "Synthesizing Local Mandi Data..." : "Generate Optimal Meal from Local Markets"}</span>
             </button>
           </div>
 
           {/* Success Banner when Meal is Logged */}
           {showLogSuccess && (
-            <div className="bg-[#18201A] border-b border-[#f7fe72]/40 text-white px-6 py-3 flex items-center justify-between text-xs sm:text-sm font-bold animate-in fade-in duration-200">
+            <div className="bg-[var(--bg-canvas)] border-b border-[var(--accent-brand-border)] text-[var(--text-primary)] px-6 py-3 flex items-center justify-between text-xs sm:text-sm font-bold animate-in fade-in duration-200">
               <div className="flex items-center gap-2">
-                <CheckCircle2 className="w-5 h-5 text-[#f7fe72] shrink-0" />
+                <CheckCircle2 className="w-5 h-5 text-[var(--accent-brand)] shrink-0" />
                 <span>Meal successfully logged to your Athlete Dashboard! Earned +50 XP and hit daily protein target milestone!</span>
               </div>
               <button
                 onClick={() => setShowLogSuccess(false)}
-                className="text-white hover:text-[#f7fe72] p-1"
+                className="text-[var(--text-primary)] hover:text-[var(--accent-brand)] p-1"
               >
                 <X className="w-4 h-4" />
               </button>
@@ -985,14 +985,14 @@ export default function PulseAINutritionEngine() {
           )}
 
           {/* Split 2-Column Recipe Card */}
-          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[#757761]/25">
+          <div className="grid grid-cols-1 lg:grid-cols-12 divide-y lg:divide-y-0 lg:divide-x divide-[var(--border-hairline)]">
             {/* =========================================================================
                 LEFT COLUMN: VISUAL & MACROS
                 ========================================================================= */}
-            <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between space-y-6 bg-[#121815]">
+            <div className="lg:col-span-5 p-5 sm:p-7 flex flex-col justify-between space-y-6 bg-[var(--bg-surface)]">
               {/* Image & Quick Attributes */}
               <div className="space-y-4">
-                <div className="relative w-full h-56 sm:h-64 rounded-2xl overflow-hidden shadow-xs border border-[#757761]/30 group">
+                <div className="relative w-full h-56 sm:h-64 rounded-none overflow-hidden shadow-xs border border-[var(--border-hairline)] group">
                   <Image
                     src={activeMeal.imageUrl}
                     alt={activeMeal.title}
@@ -1007,19 +1007,19 @@ export default function PulseAINutritionEngine() {
 
                   {/* Top Badges */}
                   <div className="absolute top-3 left-3 flex flex-wrap gap-1.5">
-                    <span className="px-2.5 py-1 rounded-full bg-[#121815]/90 backdrop-blur-md text-[#f7fe72] text-[11px] font-bold border border-[#757761]/40 shadow-xs flex items-center gap-1">
-                      <Flame className="w-3 h-3 text-[#f7fe72] fill-[#f7fe72]" />
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] backdrop-blur-md text-[var(--accent-brand)] text-[11px] font-bold border border-[var(--border-hairline)] shadow-xs flex items-center gap-1">
+                      <Flame className="w-3 h-3 text-[var(--accent-brand)] fill-[var(--accent-brand)]" />
                       <span>{dynamicCalories} kcal</span>
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-[#121815]/90 backdrop-blur-md text-[#E2E7DE] text-[11px] font-bold border border-[#757761]/40 shadow-xs flex items-center gap-1">
-                      <Clock className="w-3 h-3 text-[#A0A493]" />
+                    <span className="px-2.5 py-1 rounded-full bg-[var(--bg-surface)] backdrop-blur-md text-[var(--text-primary)] text-[11px] font-bold border border-[var(--border-hairline)] shadow-xs flex items-center gap-1">
+                      <Clock className="w-3 h-3 text-[var(--text-secondary)]" />
                       <span>{activeMeal.prepTimeMinutes}m prep</span>
                     </span>
                   </div>
 
                   {/* Bottom title preview */}
-                  <div className="absolute bottom-3 left-3 right-3 text-white">
-                    <div className="text-[10px] font-extrabold uppercase tracking-widest text-[#f7fe72]">
+                  <div className="absolute bottom-3 left-3 right-3 text-[var(--text-primary)]">
+                    <div className="text-[10px] font-extrabold uppercase tracking-widest text-[var(--accent-brand)]">
                       Regional Hyper-Local Recipe
                     </div>
                     <div className="text-base sm:text-lg font-bold leading-tight drop-shadow-xs">
@@ -1029,23 +1029,23 @@ export default function PulseAINutritionEngine() {
                 </div>
 
                 {/* Cost-to-Cook Pill */}
-                <div className="flex items-center justify-between p-3.5 rounded-2xl bg-[#0B0E0C] border border-[#757761]/30 text-[#E2E7DE] shadow-2xs">
+                <div className="flex items-center justify-between p-3.5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] shadow-2xs">
                   <div className="flex items-center gap-2.5">
-                    <div className="w-8 h-8 rounded-xl bg-[#757761]/20 text-[#f7fe72] border border-[#757761]/30 flex items-center justify-center font-bold">
+                    <div className="w-8 h-8 rounded-[2px] bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)] flex items-center justify-center font-bold">
                       <CircleDollarSign className="w-4 h-4" />
                     </div>
                     <div>
-                      <div className="text-[11px] font-semibold text-[#A0A493] uppercase tracking-wider">
+                      <div className="text-[11px] font-semibold text-[var(--text-secondary)] uppercase tracking-wider">
                         Real Mandi Index
                       </div>
-                      <div className="text-xs font-bold text-white">
+                      <div className="text-xs font-bold text-[var(--text-primary)]">
                         Includes live spice &amp; vendor pricing
                       </div>
                     </div>
                   </div>
 
                   <div className="text-right">
-                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] text-[#0B0E0C] text-xs sm:text-sm font-black tracking-wide shadow-xs">
+                    <div className="inline-flex items-center gap-1 px-3 py-1 rounded-full bg-[var(--accent-action)] text-[var(--accent-action-fg)] text-xs sm:text-sm font-black tracking-wide shadow-xs">
                       Estimated Local Cost: ₹{dynamicCost}
                     </div>
                   </div>
@@ -1053,10 +1053,10 @@ export default function PulseAINutritionEngine() {
               </div>
 
               {/* Circular Macro Ring Breakdown */}
-              <div className="p-4 rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 space-y-3">
-                <div className="flex items-center justify-between text-xs font-bold text-[#CBD2C7]">
+              <div className="p-4 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-3">
+                <div className="flex items-center justify-between text-xs font-bold text-[var(--text-secondary)]">
                   <span className="uppercase tracking-wider">Circular Macro Ring Breakdown</span>
-                  <span className="text-[11px] text-[#f7fe72] font-extrabold bg-[#757761]/20 border border-[#757761]/30 px-2 py-0.5 rounded">
+                  <span className="text-[11px] text-[var(--accent-brand)] font-extrabold bg-[var(--bg-subtle)] border border-[var(--border-hairline)] px-2 py-0.5 rounded">
                     Goal Match: 98%
                   </span>
                 </div>
@@ -1074,12 +1074,12 @@ export default function PulseAINutritionEngine() {
                         strokeWidth="10"
                         fill="transparent"
                       />
-                      {/* Protein Segment: Electric Cyber Lime (#f7fe72) */}
+                      {/* Protein Segment: Electric Cyber Lime (#B44C3B) */}
                       <circle
                         cx="64"
                         cy="64"
                         r={radius}
-                        className="stroke-[#f7fe72] transition-all duration-700 ease-out"
+                        className="stroke-[var(--accent-brand)] transition-all duration-700 ease-out"
                         strokeWidth="10"
                         strokeDasharray={`${proteinStroke} ${circumference}`}
                         strokeDashoffset="0"
@@ -1098,12 +1098,12 @@ export default function PulseAINutritionEngine() {
                         strokeLinecap="round"
                         fill="transparent"
                       />
-                      {/* Fats Segment: Solar Gold (#f4e76e) */}
+                      {/* Fats Segment: Terracotta (#B44C3B) */}
                       <circle
                         cx="64"
                         cy="64"
                         r={radius}
-                        className="stroke-[#f4e76e] transition-all duration-700 ease-out"
+                        className="stroke-[var(--accent-brand)] transition-all duration-700 ease-out"
                         strokeWidth="10"
                         strokeDasharray={`${fatsStroke} ${circumference}`}
                         strokeDashoffset={-(proteinStroke + carbsStroke)}
@@ -1114,10 +1114,10 @@ export default function PulseAINutritionEngine() {
 
                     {/* Ring Center */}
                     <div className="absolute inset-0 flex flex-col items-center justify-center text-center">
-                      <span className="text-xl font-black text-white leading-none">
+                      <span className="text-xl font-black text-[var(--text-primary)] leading-none">
                         {dynamicCalories}
                       </span>
-                      <span className="text-[10px] font-bold text-[#A0A493] uppercase tracking-wider">
+                      <span className="text-[10px] font-bold text-[var(--text-secondary)] uppercase tracking-wider">
                         kcal Total
                       </span>
                     </div>
@@ -1126,35 +1126,35 @@ export default function PulseAINutritionEngine() {
                   {/* Legend & Gram Measurements */}
                   <div className="flex-1 w-full grid grid-cols-3 sm:grid-cols-1 gap-2.5">
                     {/* Protein */}
-                    <div className="flex items-center justify-between p-2 rounded-xl bg-[#121815] border border-[#757761]/30 shadow-2xs">
+                    <div className="flex items-center justify-between p-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-2xs">
                       <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#f7fe72] shrink-0" />
-                        <span className="text-xs font-semibold text-[#CBD2C7]">Protein</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-action)] shrink-0" />
+                        <span className="text-xs font-semibold text-[var(--text-secondary)]">Protein</span>
                       </div>
-                      <span className="text-xs font-black text-white">
-                        {dynamicProtein}g <span className="text-[10px] text-[#A0A493] font-normal">({proteinPct}%)</span>
+                      <span className="text-xs font-black text-[var(--text-primary)]">
+                        {dynamicProtein}g <span className="text-[10px] text-[var(--text-secondary)] font-normal">({proteinPct}%)</span>
                       </span>
                     </div>
 
                     {/* Carbs */}
-                    <div className="flex items-center justify-between p-2 rounded-xl bg-[#121815] border border-[#757761]/30 shadow-2xs">
+                    <div className="flex items-center justify-between p-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-2xs">
                       <div className="flex items-center gap-2">
                         <span className="w-2.5 h-2.5 rounded-full bg-[#757761] shrink-0" />
-                        <span className="text-xs font-semibold text-[#CBD2C7]">Carbs</span>
+                        <span className="text-xs font-semibold text-[var(--text-secondary)]">Carbs</span>
                       </div>
-                      <span className="text-xs font-black text-white">
-                        {dynamicCarbs}g <span className="text-[10px] text-[#A0A493] font-normal">({carbsPct}%)</span>
+                      <span className="text-xs font-black text-[var(--text-primary)]">
+                        {dynamicCarbs}g <span className="text-[10px] text-[var(--text-secondary)] font-normal">({carbsPct}%)</span>
                       </span>
                     </div>
 
                     {/* Fats */}
-                    <div className="flex items-center justify-between p-2 rounded-xl bg-[#121815] border border-[#757761]/30 shadow-2xs">
+                    <div className="flex items-center justify-between p-2 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-2xs">
                       <div className="flex items-center gap-2">
-                        <span className="w-2.5 h-2.5 rounded-full bg-[#f4e76e] shrink-0" />
-                        <span className="text-xs font-semibold text-[#CBD2C7]">Fats</span>
+                        <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-brand)] shrink-0" />
+                        <span className="text-xs font-semibold text-[var(--text-secondary)]">Fats</span>
                       </div>
-                      <span className="text-xs font-black text-white">
-                        {dynamicFats}g <span className="text-[10px] text-[#A0A493] font-normal">({fatsPct}%)</span>
+                      <span className="text-xs font-black text-[var(--text-primary)]">
+                        {dynamicFats}g <span className="text-[10px] text-[var(--text-secondary)] font-normal">({fatsPct}%)</span>
                       </span>
                     </div>
                   </div>
@@ -1165,20 +1165,20 @@ export default function PulseAINutritionEngine() {
             {/* =========================================================================
                 RIGHT COLUMN: LOCAL INGREDIENT RADAR & SWAPS
                 ========================================================================= */}
-            <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between space-y-6 bg-[#121815]">
+            <div className="lg:col-span-7 p-5 sm:p-7 flex flex-col justify-between space-y-6 bg-[var(--bg-surface)]">
               <div className="space-y-4">
                 {/* Header */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[#757761]/25">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 pb-3 border-b border-[var(--border-hairline)]">
                   <div>
-                    <h4 className="text-base sm:text-lg font-bold text-white flex items-center gap-2">
-                      <Store className="w-4 h-4 text-[#f7fe72]" />
+                    <h4 className="text-base sm:text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                      <Store className="w-4 h-4 text-[var(--accent-brand)]" />
                       <span>Local Ingredient Radar &amp; Live Substitutes</span>
                     </h4>
-                    <p className="text-xs text-[#A0A493]">
+                    <p className="text-xs text-[var(--text-secondary)]">
                       Sourced real-time from Delhi mandis, local kirana merchants, and local dairies.
                     </p>
                   </div>
-                  <span className="self-start sm:self-auto text-[11px] font-bold text-[#f7fe72] bg-[#757761]/20 px-2.5 py-1 rounded-full border border-[#757761]/30">
+                  <span className="self-start sm:self-auto text-[11px] font-bold text-[var(--accent-brand)] bg-[var(--bg-subtle)] px-2.5 py-1 rounded-full border border-[var(--border-hairline)]">
                     &le; 2.0km Perimeter
                   </span>
                 </div>
@@ -1192,33 +1192,33 @@ export default function PulseAINutritionEngine() {
                     return (
                       <div
                         key={ing.id}
-                        className={`p-3.5 sm:p-4 rounded-2xl border transition-all ${
+                        className={`p-3.5 sm:p-4 rounded-none border transition-all ${
                           hasActiveSwap
-                            ? "bg-[#757761]/20 border-[#f7fe72]/50 shadow-xs"
-                            : "bg-[#0B0E0C] border-[#757761]/25 hover:border-[#757761]/50"
+                            ? "bg-[var(--bg-subtle)] border-[var(--accent-brand-border)] shadow-xs"
+                            : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:border-[var(--border-hairline)]"
                         }`}
                       >
                         <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                           {/* Ingredient info */}
                           <div className="space-y-1">
                             <div className="flex items-center gap-2">
-                              <span className="w-2 h-2 rounded-full bg-[#f7fe72] shrink-0" />
-                              <span className="text-sm font-bold text-white">
+                              <span className="w-2 h-2 rounded-full bg-[var(--accent-action)] shrink-0" />
+                              <span className="text-sm font-bold text-[var(--text-primary)]">
                                 {hasActiveSwap ? activeSwap?.name : ing.name}
                               </span>
                               {hasActiveSwap && (
-                                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[#f7fe72] text-[#0B0E0C]">
+                                <span className="text-[10px] font-extrabold uppercase px-2 py-0.5 rounded bg-[var(--accent-action)] text-[var(--accent-action-fg)]">
                                   Swapped
                                 </span>
                               )}
                             </div>
 
-                            <div className="text-xs text-[#A0A493] pl-4 space-y-0.5">
-                              <div className="font-medium text-[#f4e76e]">
+                            <div className="text-xs text-[var(--text-secondary)] pl-4 space-y-0.5">
+                              <div className="font-medium text-[var(--accent-brand)]">
                                 {hasActiveSwap ? `Portion: ${activeSwap?.portion}` : ing.substituteNote}
                               </div>
-                              <div className="flex items-center gap-1.5 text-[#A0A594] text-[11px]">
-                                <Store className="w-3 h-3 text-[#757761]" />
+                              <div className="flex items-center gap-1.5 text-[var(--text-secondary)] text-[11px]">
+                                <Store className="w-3 h-3 text-[var(--text-secondary)]" />
                                 <span>{hasActiveSwap ? activeSwap?.vendorName : ing.vendor}</span>
                               </div>
                             </div>
@@ -1229,7 +1229,7 @@ export default function PulseAINutritionEngine() {
                             {hasActiveSwap && (
                               <button
                                 onClick={() => handleApplySwap(ing.id, null)}
-                                className="text-[11px] font-semibold text-[#A0A493] hover:text-white underline transition-colors cursor-pointer"
+                                className="text-[11px] font-semibold text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline transition-colors cursor-pointer"
                               >
                                 Reset
                               </button>
@@ -1237,9 +1237,9 @@ export default function PulseAINutritionEngine() {
 
                             <button
                               onClick={() => setActiveSwapIngredient(ing)}
-                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#121815] hover:bg-[#181f1b] text-[#f7fe72] text-xs font-bold border border-[#757761]/40 hover:border-[#f7fe72] transition-all shadow-2xs active:scale-95 cursor-pointer"
+                              className="flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[var(--bg-surface)] hover:bg-[#181f1b] text-[var(--accent-brand)] text-xs font-bold border border-[var(--border-hairline)] hover:border-[var(--accent-brand)] transition-all shadow-2xs active:scale-95 cursor-pointer"
                             >
-                              <ArrowRightLeft className="w-3.5 h-3.5 text-[#f7fe72]" />
+                              <ArrowRightLeft className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                               <span>Smart Swap</span>
                             </button>
                           </div>
@@ -1247,9 +1247,9 @@ export default function PulseAINutritionEngine() {
 
                         {/* If swapped, show macro and cost delta pill */}
                         {hasActiveSwap && activeSwap && (
-                          <div className="mt-2.5 pt-2 border-t border-[#757761]/30 flex items-center justify-between text-[11px] text-[#f7fe72] font-semibold pl-4">
+                          <div className="mt-2.5 pt-2 border-t border-[var(--border-hairline)] flex items-center justify-between text-[11px] text-[var(--accent-brand)] font-semibold pl-4">
                             <span>Delta: {activeSwap.macroImpact}</span>
-                            <span className="font-bold text-[#0B0E0C] bg-[#f7fe72] px-2 py-0.5 rounded border border-[#f7fe72]/50">
+                            <span className="font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] px-2 py-0.5 rounded border border-[var(--accent-brand-border)]">
                               {activeSwap.priceDelta}
                             </span>
                           </div>
@@ -1261,22 +1261,22 @@ export default function PulseAINutritionEngine() {
               </div>
 
               {/* Bottom Actions & One-Click Log Meal Button */}
-              <div className="pt-4 border-t border-[#757761]/25 space-y-3">
-                <div className="flex items-center justify-between text-xs text-[#A0A493]">
+              <div className="pt-4 border-t border-[var(--border-hairline)] space-y-3">
+                <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
                   <span className="flex items-center gap-1">
-                    <Info className="w-3.5 h-3.5 text-[#f7fe72]" />
+                    <Info className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                     <span>Real-time local vendor pricing verified today</span>
                   </span>
-                  <span className="font-semibold text-[#CBD2C7]">100% Macro Precision</span>
+                  <span className="font-semibold text-[var(--text-secondary)]">100% Macro Precision</span>
                 </div>
 
                 <div className="flex flex-col sm:flex-row items-center gap-3">
                   {/* One-click "Log Meal (+50 XP)" button that triggers confetti */}
                   <button
                     onClick={handleLogMeal}
-                    className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-2xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 active:scale-98 text-[#0B0E0C] font-black text-sm tracking-wide shadow-md transition-all cursor-pointer group"
+                    className="w-full sm:flex-1 flex items-center justify-center gap-2 py-3.5 px-6 rounded-none bg-[var(--accent-action)] hover:brightness-110 active:scale-98 text-[var(--accent-action-fg)] font-black text-sm tracking-wide shadow-md transition-all cursor-pointer group"
                   >
-                    <Sparkles className="w-4 h-4 text-[#0B0E0C] group-hover:rotate-12 transition-transform" />
+                    <Sparkles className="w-4 h-4 text-[var(--text-primary)] group-hover:rotate-12 transition-transform" />
                     <span>Log Meal (+50 XP)</span>
                   </button>
 
@@ -1291,10 +1291,10 @@ export default function PulseAINutritionEngine() {
                         alert("Recipe link copied to clipboard!");
                       }
                     }}
-                    className="w-full sm:w-auto px-4 py-3.5 rounded-2xl bg-[#0B0E0C] hover:bg-[#161c18] border border-[#757761]/35 text-[#E2E7DE] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
+                    className="w-full sm:w-auto px-4 py-3.5 rounded-none bg-[var(--bg-canvas)] hover:bg-[#161c18] border border-[var(--border-hairline)] text-[var(--text-primary)] text-xs font-bold flex items-center justify-center gap-1.5 transition-colors cursor-pointer"
                     title="Share meal blueprint"
                   >
-                    <Share2 className="w-4 h-4 text-[#A0A493]" />
+                    <Share2 className="w-4 h-4 text-[var(--text-secondary)]" />
                     <span>Share Blueprint</span>
                   </button>
                 </div>
@@ -1308,25 +1308,25 @@ export default function PulseAINutritionEngine() {
             ========================================================================= */}
         {activeSwapIngredient && (
           <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-xs p-4 animate-in fade-in duration-200">
-            <div className="bg-[#121815] rounded-3xl max-w-xl w-full border border-[#757761]/40 shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
+            <div className="bg-[var(--bg-surface)] rounded-none max-w-xl w-full border border-[var(--border-hairline)] shadow-2xl overflow-hidden animate-in zoom-in-95 duration-200">
               {/* Modal Header */}
-              <div className="p-5 sm:p-6 bg-[#0B0E0C] border-b border-[#757761]/25 flex items-center justify-between">
+              <div className="p-5 sm:p-6 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] flex items-center justify-between">
                 <div>
-                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[#757761]/20 text-[#f7fe72] border border-[#757761]/30 text-[10px] font-bold uppercase tracking-wider">
-                    <ArrowRightLeft className="w-3 h-3 text-[#f7fe72]" />
+                  <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)] text-[10px] font-bold uppercase tracking-wider">
+                    <ArrowRightLeft className="w-3 h-3 text-[var(--accent-brand)]" />
                     <span>Hyper-Local Alternative Engine</span>
                   </div>
-                  <h3 className="text-lg font-black text-white mt-1">
+                  <h3 className="text-lg font-black text-[var(--text-primary)] mt-1">
                     Smart Swaps for &ldquo;{activeSwapIngredient.name}&rdquo;
                   </h3>
-                  <p className="text-xs text-[#A0A493]">
+                  <p className="text-xs text-[var(--text-secondary)]">
                     3 cheaper or more accessible alternatives available within 2km of {currentLocation.split("/")[0]}.
                   </p>
                 </div>
 
                 <button
                   onClick={() => setActiveSwapIngredient(null)}
-                  className="p-2 rounded-xl text-[#A0A594] hover:text-white hover:bg-white/10 transition-colors"
+                  className="p-2 rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors"
                 >
                   <X className="w-5 h-5" />
                 </button>
@@ -1340,48 +1340,48 @@ export default function PulseAINutritionEngine() {
                   return (
                     <div
                       key={alt.name}
-                      className={`p-4 rounded-2xl border transition-all ${
+                      className={`p-4 rounded-none border transition-all ${
                         isCurrentSelection
-                          ? "border-[#f7fe72] bg-[#757761]/20 shadow-xs"
-                          : "border-[#757761]/30 hover:border-[#757761]/60 bg-[#0B0E0C]"
+                          ? "border-[var(--accent-brand-border)] bg-[var(--bg-subtle)] shadow-xs"
+                          : "border-[var(--border-hairline)] hover:border-[var(--border-hairline)] bg-[var(--bg-canvas)]"
                       }`}
                     >
                       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                         <div className="space-y-1">
                           <div className="flex items-center gap-2">
-                            <span className="text-sm font-bold text-white">
+                            <span className="text-sm font-bold text-[var(--text-primary)]">
                               {alt.name}
                             </span>
-                            <span className="text-[11px] font-semibold text-[#A0A493]">
+                            <span className="text-[11px] font-semibold text-[var(--text-secondary)]">
                               ({alt.portion})
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-3 text-xs text-[#CBD2C7]">
-                            <span className="flex items-center gap-1 text-[#E2E7DE] font-medium">
-                              <Store className="w-3.5 h-3.5 text-[#757761]" />
+                          <div className="flex items-center gap-3 text-xs text-[var(--text-secondary)]">
+                            <span className="flex items-center gap-1 text-[var(--text-primary)] font-medium">
+                              <Store className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                               {alt.vendorName}
                             </span>
-                            <span className="text-[#f7fe72] font-bold bg-[#757761]/20 px-1.5 py-0.5 rounded text-[11px] border border-[#757761]/30">
+                            <span className="text-[var(--accent-brand)] font-bold bg-[var(--bg-subtle)] px-1.5 py-0.5 rounded text-[11px] border border-[var(--border-hairline)]">
                               {alt.distance}
                             </span>
                           </div>
 
                           <div className="flex items-center gap-2 text-xs pt-1">
-                            <span className="text-[#A0A493]">Impact:</span>
-                            <span className="font-semibold text-[#f4e76e] bg-white/5 px-2 py-0.5 rounded text-[11px]">
+                            <span className="text-[var(--text-secondary)]">Impact:</span>
+                            <span className="font-semibold text-[var(--accent-brand)] bg-[var(--bg-canvas)] px-2 py-0.5 rounded text-[11px]">
                               {alt.macroImpact}
                             </span>
                           </div>
                         </div>
 
                         {/* Pricing & Apply Action */}
-                        <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#757761]/25">
+                        <div className="flex sm:flex-col items-center sm:items-end justify-between sm:justify-center gap-2 shrink-0 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-hairline)]">
                           <span
                             className={`text-xs font-black px-2.5 py-1 rounded-full ${
                               alt.priceDiffNumber < 0
-                                ? "bg-[#f7fe72]/15 text-[#f7fe72] border border-[#f7fe72]/30"
-                                : "bg-[#f4e76e]/15 text-[#f4e76e] border border-[#f4e76e]/30"
+                                ? "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)]"
+                                : "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)]"
                             }`}
                           >
                             {alt.priceDelta}
@@ -1389,10 +1389,10 @@ export default function PulseAINutritionEngine() {
 
                           <button
                             onClick={() => handleApplySwap(activeSwapIngredient.id, idx)}
-                            className={`px-4 py-2 rounded-xl text-xs font-bold transition-all cursor-pointer ${
+                            className={`px-4 py-2 rounded-[2px] text-xs font-bold transition-all cursor-pointer ${
                               isCurrentSelection
-                                ? "bg-[#757761] text-white"
-                                : "bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] text-[#0B0E0C] font-black hover:brightness-110 active:scale-95"
+                                ? "bg-[#757761] text-[var(--text-primary)]"
+                                : "bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-black hover:brightness-110 active:scale-95"
                             }`}
                           >
                             {isCurrentSelection ? "Active Choice" : "Apply Swap"}
@@ -1405,11 +1405,11 @@ export default function PulseAINutritionEngine() {
               </div>
 
               {/* Modal Footer */}
-              <div className="p-4 bg-[#0B0E0C] border-t border-[#757761]/25 flex items-center justify-between text-xs text-[#A0A493]">
+              <div className="p-4 bg-[var(--bg-canvas)] border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
                 <span className="text-[11px]">Pricing recalculated against regional mandi indices</span>
                 <button
                   onClick={() => setActiveSwapIngredient(null)}
-                  className="px-4 py-1.5 rounded-lg text-[#CBD2C7] hover:text-white font-semibold"
+                  className="px-4 py-1.5 rounded-lg text-[var(--text-secondary)] hover:text-[var(--text-primary)] font-semibold"
                 >
                   Close
                 </button>

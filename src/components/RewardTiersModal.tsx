@@ -287,8 +287,8 @@ export default function RewardTiersModal({
       title: "Biomechanical Vanguard",
       xpThreshold: 10000,
       rankThreshold: "Top 25 Contenders",
-      accentGlow: "rgba(247, 254, 114, 0.35)",
-      gradientText: "from-[#CBD2C7] via-[#f7fe72] to-[#f4e76e]",
+      accentGlow: "rgba(180, 76, 59, 0.14)",
+      gradientText: "from-[var(--accent-brand)] via-[var(--text-primary)] to-[var(--accent-brand)]",
       tagline: "Masters of physical resilience, sustainable clean fueling, and local community leadership.",
       badges: [
         {
@@ -339,8 +339,8 @@ export default function RewardTiersModal({
       title: "Immortal Pantheon",
       xpThreshold: 20000,
       rankThreshold: "Top 10 Grandmasters",
-      accentGlow: "rgba(247, 254, 114, 0.45)",
-      gradientText: "from-[#f7fe72] via-[#f4e76e] to-[#CBD2C7]",
+      accentGlow: "rgba(180, 76, 59, 0.18)",
+      gradientText: "from-[var(--accent-brand)] via-[var(--text-primary)] to-[var(--accent-positive)]",
       tagline: "The immortal pantheon of FitMeal athletes. Absolute perfection of nutrition & power output.",
       badges: [
         {
@@ -439,88 +439,78 @@ export default function RewardTiersModal({
       open
       aria-modal="true"
       aria-labelledby="reward-tiers-modal-title"
-      className="fixed inset-0 z-50 m-0 w-screen h-screen max-w-none max-h-none p-2 sm:p-4 md:p-6 lg:p-8 bg-black/85 backdrop-blur-xl flex items-center justify-center animate-in fade-in duration-200 border-none overflow-hidden"
+      onClick={(e) => {
+        if (e.target === e.currentTarget) onClose();
+      }}
+      className="fixed inset-0 z-50 m-0 w-screen h-screen max-w-none max-h-none p-2 sm:p-4 md:p-6 lg:p-8 bg-[#1F1E1C]/50 backdrop-blur-[2px] flex items-center justify-center animate-in fade-in duration-150 border-none overflow-hidden"
     >
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-60 bg-[#121815] text-white px-4 sm:px-5 py-2 sm:py-2.5 rounded-full shadow-2xl border border-[#f7fe72]/50 text-xs font-bold flex items-center gap-2 animate-in slide-in-from-top-4 duration-200">
-          <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#f7fe72] animate-spin" />
-          <span className="text-[11px] sm:text-xs text-white">{toastMessage}</span>
+        <div className="fixed top-4 sm:top-6 left-1/2 -translate-x-1/2 z-60 bg-[var(--accent-action)] text-[var(--accent-action-fg)] px-4 sm:px-5 py-2 rounded-[2px] border border-[var(--border-hairline)] text-xs font-medium flex items-center gap-2 animate-in slide-in-from-top-4 duration-200">
+          <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
+          <span className="text-[11px] sm:text-xs">{toastMessage}</span>
         </div>
       )}
 
       {/* Main Semantic Card Container */}
-      <div className="relative w-full max-w-5xl max-h-[96vh] sm:max-h-[92vh] rounded-2xl sm:rounded-3xl bg-[#121815] text-[#E2E7DE] shadow-[0_25px_70px_rgba(0,0,0,0.85)] border border-[#757761]/40 flex flex-col overflow-hidden font-sans">
-        
-        {/* Radial Ambient Lighting Glows */}
-        <div
-          className="absolute -top-32 -right-32 w-72 sm:w-96 h-72 sm:h-96 rounded-full blur-3xl pointer-events-none opacity-40 transition-all duration-700"
-          style={{ background: inspectedTier.accentGlow }}
-        />
-        <div className="absolute -bottom-24 -left-24 w-60 sm:w-80 h-60 sm:h-80 bg-[#757761]/15 rounded-full blur-3xl pointer-events-none" />
-
-        {/* 1. Semantic Header with Responsive Sizing */}
-        <header className="relative z-10 px-4 sm:px-6 md:px-8 py-3.5 sm:py-5 border-b border-[#757761]/25 flex items-center justify-between gap-3 shrink-0">
-          <div className="flex items-center gap-2.5 sm:gap-4 min-w-0">
-            <div className="w-9 h-9 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-[#757761]/20 border border-[#757761]/40 flex items-center justify-center shadow-inner shrink-0">
-              <Trophy className="w-4 h-4 sm:w-6 sm:h-6 text-[#f7fe72]" />
+      <div className="relative w-full max-w-5xl max-h-[96vh] sm:max-h-[92vh] rounded-none bg-[var(--bg-surface)] text-[var(--text-primary)] border border-[var(--border-hairline)] flex flex-col overflow-hidden">
+        {/* 1. Header */}
+        <header className="relative z-10 px-4 sm:px-6 md:px-7 py-4 border-b border-[var(--border-hairline)] flex items-center justify-between gap-3 shrink-0">
+          <div className="flex items-center gap-3 min-w-0">
+            <div className="w-9 h-9 sm:w-10 sm:h-10 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0">
+              <Trophy className="w-4 h-4 sm:w-5 sm:h-5 text-[var(--accent-brand)]" />
             </div>
 
             <div className="min-w-0">
-              <div className="flex items-center gap-1.5 sm:gap-2">
-                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.2em] font-bold text-[#f7fe72] truncate">
-                  GLOBAL ARENA // SEASON 4
+              <div className="flex items-center gap-2">
+                <span className="text-[10px] font-mono uppercase tracking-[0.14em] text-[var(--accent-brand)] truncate">
+                  Global Arena · Season 4
                 </span>
-                <span className="text-white/30 text-xs hidden sm:inline">/</span>
-                <span className="text-[10px] sm:text-xs text-[#A0A594] font-medium hidden sm:inline">Prestige Progression</span>
+                <span className="text-[var(--border-hairline)] text-xs hidden sm:inline">/</span>
+                <span className="text-[11px] text-[var(--text-secondary)] hidden sm:inline">Prestige Progression</span>
               </div>
               <h2
                 id="reward-tiers-modal-title"
-                className="text-base sm:text-xl md:text-2xl font-black tracking-tight text-white mt-0.5 truncate"
+                className="text-base sm:text-xl font-semibold tracking-tight text-[var(--text-primary)] mt-0.5 truncate"
               >
                 Reward Tiers &amp; Badges
               </h2>
             </div>
           </div>
 
-          {/* User Live Rank Badge & Close button */}
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">
-            {/* Desktop / Tablet status badge */}
-            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-full bg-[#0B0E0C] border border-[#757761]/35 backdrop-blur-md">
-              <span className="text-xs text-[#CBD2C7] font-medium">David Kim</span>
-              <span className="w-1 h-1 rounded-full bg-[#f7fe72]" />
-              <span className="text-xs font-mono font-bold text-[#f7fe72]">#{currentRank} Global</span>
-              <span className="w-1 h-1 rounded-full bg-[#757761]" />
-              <span className="text-xs font-mono font-bold text-[#f4e76e]">{currentXp.toLocaleString()} XP</span>
+            <div className="hidden sm:flex items-center gap-2 px-3 py-1.5 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs font-mono tabular-nums">
+              <span className="text-[var(--text-secondary)] font-sans">David Kim</span>
+              <span className="text-[var(--border-hairline)]">|</span>
+              <span className="font-medium text-[var(--text-primary)]">#{currentRank}</span>
+              <span className="text-[var(--border-hairline)]">|</span>
+              <span className="font-medium text-[var(--accent-brand)]">{currentXp.toLocaleString()} XP</span>
             </div>
 
-            {/* Mobile compact badge */}
-            <div className="sm:hidden flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-[#0B0E0C] border border-[#757761]/35 text-[10px] font-mono">
-              <span className="font-bold text-[#f7fe72]">#{currentRank}</span>
-              <span className="text-white/20">·</span>
-              <span className="font-bold text-[#f4e76e]">{currentXp.toLocaleString()} XP</span>
+            <div className="sm:hidden flex items-center gap-1.5 px-2.5 py-1 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[10px] font-mono tabular-nums">
+              <span className="font-medium text-[var(--text-primary)]">#{currentRank}</span>
+              <span className="text-[var(--border-hairline)]">·</span>
+              <span className="font-medium text-[var(--accent-brand)]">{currentXp.toLocaleString()} XP</span>
             </div>
 
             <button
+              type="button"
               onClick={onClose}
-              className="p-1.5 sm:p-2.5 rounded-lg sm:rounded-xl bg-white/5 hover:bg-white/10 text-[#A0A594] hover:text-white border border-white/10 transition-colors cursor-pointer"
+              className="p-2 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] border border-[var(--border-hairline)] transition-colors cursor-pointer"
               aria-label="Close modal"
             >
-              <X className="w-4 h-4 sm:w-5 sm:h-5" />
+              <X className="w-4 h-4" />
             </button>
           </div>
         </header>
 
-        {/* 2. Semantic Milestone Beam Track with Responsive Scales */}
-        <nav aria-label="Reward Tiers Progression" className="relative z-10 px-3 sm:px-6 md:px-8 py-2.5 sm:py-4 bg-[#0B0E0C]/60 border-b border-[#757761]/20 shrink-0">
-          <div className="grid grid-cols-5 gap-1 sm:gap-3 md:gap-4 relative">
-            
-            {/* Background connecting track */}
-            <div className="absolute top-5 sm:top-6 left-6 right-6 h-0.5 bg-white/10 -z-10" />
-            {/* Active filled connecting line */}
+        {/* 2. Milestone Track */}
+        <nav aria-label="Reward Tiers Progression" className="relative z-10 px-3 sm:px-6 md:px-7 py-3 sm:py-4 bg-[var(--bg-canvas)] border-b border-[var(--border-hairline)] shrink-0">
+          <div className="grid grid-cols-5 gap-1 sm:gap-2 relative">
+            <div className="absolute top-5 sm:top-6 left-6 right-6 h-px bg-[var(--border-hairline)] -z-0" />
             <div
-              className="absolute top-5 sm:top-6 left-6 h-0.5 bg-gradient-to-r from-[#757761] via-[#f7fe72] to-[#f4e76e] -z-10 transition-all duration-500"
-              style={{ width: `${Math.min(100, Math.max(10, ((activeTier.tierNumber - 0.5) / 5) * 100))}%` }}
+              className="absolute top-5 sm:top-6 left-6 h-[2px] bg-[var(--accent-brand)] -z-0 transition-all duration-500"
+              style={{ width: `${Math.min(90, Math.max(8, ((activeTier.tierNumber - 0.5) / 5) * 90))}%` }}
             />
 
             {tiers.map((tier) => {
@@ -531,47 +521,47 @@ export default function RewardTiersModal({
               return (
                 <button
                   key={tier.id}
+                  type="button"
                   onClick={() => {
                     setSelectedTierId(tier.id);
                     setSelectedBadgeId(tier.badges[0].id);
                   }}
-                  className={`group flex flex-col items-center gap-1 p-1 sm:p-2 rounded-xl sm:rounded-2xl transition-all cursor-pointer text-center relative ${
+                  className={`relative z-10 group flex flex-col items-center gap-1 p-1.5 sm:p-2 rounded-[2px] transition-colors cursor-pointer text-center border ${
                     isSelected
-                      ? "bg-[#757761]/25 border border-[#f7fe72]/50 shadow-lg scale-102"
-                      : "hover:bg-white/5"
+                      ? "bg-[var(--bg-surface)] border-[var(--accent-brand-border)]"
+                      : "bg-transparent border-transparent hover:bg-[var(--bg-surface)]/70"
                   }`}
                 >
-                  {/* Canvas Mini Node */}
                   <div className="relative">
                     <CanvasBadge
                       tier={tier.id}
                       emblem={tier.badges[0].emblem}
-                      size={38}
+                      size={36}
                       isUnlocked={isUnlocked}
                       interactive={false}
                     />
 
                     {isUserCurrent && (
-                      <span className="absolute -top-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-[#f7fe72] ring-2 ring-[#121815] animate-pulse" />
+                      <span className="absolute -top-0.5 -right-0.5 w-2 h-2 bg-[var(--accent-brand)] ring-2 ring-[var(--bg-surface)]" />
                     )}
                   </div>
 
                   <div className="space-y-0.5 w-full">
                     <span
-                      className={`text-[10px] sm:text-xs font-bold block truncate ${
-                        isSelected ? "text-white" : isUnlocked ? "text-[#CBD2C7]" : "text-[#757761]"
+                      className={`text-[10px] sm:text-xs font-medium block truncate ${
+                        isSelected ? "text-[var(--text-primary)]" : "text-[var(--text-secondary)]"
                       }`}
                     >
                       {tier.name.split(" ")[0]} <span className="hidden sm:inline">{tier.name.split(" ")[1]}</span>
                     </span>
 
-                    <span className="text-[8px] sm:text-[10px] font-mono text-[#A0A594] block truncate">
+                    <span className="text-[9px] sm:text-[10px] font-mono tabular-nums text-[var(--text-secondary)] block truncate">
                       {tier.xpThreshold >= 1000 ? `${tier.xpThreshold / 1000}k` : tier.xpThreshold} XP
                     </span>
                   </div>
 
                   {isUserCurrent && (
-                    <span className="text-[8px] sm:text-[9px] font-mono font-bold uppercase tracking-wider px-1 py-0.2 sm:px-1.5 rounded bg-[#757761]/30 text-[#f7fe72] border border-[#757761]/50">
+                    <span className="text-[9px] font-mono uppercase tracking-[0.06em] px-1.5 py-0.5 rounded-[2px] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)]">
                       Active
                     </span>
                   )}
@@ -580,23 +570,22 @@ export default function RewardTiersModal({
             })}
           </div>
 
-          {/* Linear Progress Sub-bar for Current Milestone */}
           {nextTier && (
-            <div className="mt-2.5 sm:mt-3 pt-2 sm:pt-3 border-t border-[#757761]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-1.5 sm:gap-2 text-[11px] sm:text-xs">
-              <div className="flex items-center gap-1.5 text-[#CBD2C7] truncate">
-                <Sparkles className="w-3.5 h-3.5 text-[#f7fe72] shrink-0" />
+            <div className="mt-3 pt-3 border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <div className="flex items-center gap-1.5 text-[var(--text-secondary)] truncate">
+                <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)] shrink-0" />
                 <span className="truncate">
-                  Target: <strong className="text-white">{nextTier.name}</strong> ({nextTier.xpThreshold.toLocaleString()} XP)
+                  Target: <strong className="text-[var(--text-primary)] font-medium">{nextTier.name}</strong> ({nextTier.xpThreshold.toLocaleString()} XP)
                 </span>
               </div>
 
               <div className="flex items-center justify-between sm:justify-end gap-2.5">
-                <span className="font-mono text-[#f7fe72] font-bold text-[10px] sm:text-xs">
+                <span className="font-mono tabular-nums text-[var(--accent-brand)] font-medium text-[11px]">
                   {xpNeeded.toLocaleString()} XP left ({Math.round(tierProgressPercent)}%)
                 </span>
-                <div className="w-24 sm:w-36 h-1.5 sm:h-2 bg-[#0B0E0C] border border-[#757761]/30 rounded-full overflow-hidden p-0.5 shrink-0">
+                <div className="w-24 sm:w-36 h-1.5 bg-[var(--bg-subtle)] overflow-hidden shrink-0">
                   <div
-                    className="h-full bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] rounded-full transition-all duration-500"
+                    className="h-full bg-[var(--accent-brand)] transition-all duration-500"
                     style={{ width: `${tierProgressPercent}%` }}
                   />
                 </div>
@@ -605,78 +594,68 @@ export default function RewardTiersModal({
           )}
         </nav>
 
-        {/* 3. Main Split View: Left Showcase (Canvas Medal) + Right Unlocks */}
-        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-8 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6 lg:gap-8">
-          
-          {/* Left Column: Canvas Medal Showcase & Lore (5 cols) */}
+        {/* 3. Main Split View */}
+        <main className="flex-1 overflow-y-auto p-4 sm:p-6 md:p-7 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+          {/* Left Column: Medal Showcase */}
           <section
             aria-labelledby="medal-showcase-heading"
-            className="lg:col-span-5 rounded-2xl sm:rounded-3xl bg-[#0B0E0C]/70 border border-[#757761]/35 p-4 sm:p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-md"
+            className="lg:col-span-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-5 flex flex-col justify-between"
           >
-            <div className="space-y-4 sm:space-y-5">
-              
-              {/* Header inside showcase */}
-              <div className="flex items-center justify-between gap-2">
+            <div className="space-y-4">
+              <div className="flex items-start justify-between gap-2">
                 <div className="min-w-0">
-                  <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-[0.18em] sm:tracking-[0.2em] font-bold text-[#f7fe72] block truncate">
-                    TIER {inspectedTier.tierNumber} EMBLEM
+                  <span className="text-[10px] font-mono uppercase tracking-[0.12em] text-[var(--accent-brand)] block truncate">
+                    Tier {inspectedTier.tierNumber} Emblem
                   </span>
-                  <h3 id="medal-showcase-heading" className="text-lg sm:text-xl font-black text-white mt-0.5 truncate">
+                  <h3 id="medal-showcase-heading" className="text-lg font-semibold text-[var(--text-primary)] mt-0.5 truncate">
                     {inspectedTier.name}
                   </h3>
                 </div>
 
-                <div className="px-2 sm:px-2.5 py-0.5 sm:py-1 rounded-full bg-white/5 border border-white/10 text-[10px] sm:text-[11px] font-mono text-[#CBD2C7] shrink-0">
+                <div className="px-2 py-1 rounded-[2px] bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[10px] font-mono text-[var(--text-secondary)] shrink-0">
                   {inspectedTier.rankThreshold}
                 </div>
               </div>
 
-              {/* Central Canvas Badge Display */}
-              <div className="flex flex-col items-center justify-center py-2 sm:py-4 relative">
-                {/* Metallic Bloom Ring */}
-                <div
-                  className="absolute w-36 sm:w-44 h-36 sm:h-44 rounded-full blur-2xl pointer-events-none opacity-50"
-                  style={{ background: inspectedTier.accentGlow }}
-                />
-
+              <div className="flex flex-col items-center justify-center py-3 bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
                 <CanvasBadge
                   tier={activeInspectedBadge.tier}
                   rarity={activeInspectedBadge.rarity}
                   emblem={activeInspectedBadge.emblem}
-                  size={115}
+                  size={112}
                   isUnlocked={activeInspectedBadge.isUnlocked}
                   className="z-10"
                 />
 
-                <div className="text-center mt-2.5 sm:mt-3 z-10">
+                <div className="text-center mt-3">
                   <div className="flex items-center justify-center gap-1.5">
-                    <h4 className="text-base sm:text-lg font-bold text-white">{activeInspectedBadge.name}</h4>
+                    <h4 className="text-base font-semibold text-[var(--text-primary)]">{activeInspectedBadge.name}</h4>
                     {activeBadge === activeInspectedBadge.id && (
-                      <span className="text-[9px] sm:text-[10px] bg-[#f7fe72]/20 text-[#f7fe72] border border-[#f7fe72]/30 px-2 py-0.2 rounded-full font-mono">
+                      <span className="text-[10px] bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] border border-[var(--accent-brand-border)] px-1.5 py-0.5 rounded-[2px] font-mono">
                         EQUIPPED
                       </span>
                     )}
                   </div>
-                  <span className="text-[11px] sm:text-xs font-mono text-[#f4e76e] font-semibold">
+                  <span className="text-[11px] font-mono text-[var(--text-secondary)]">
                     {activeInspectedBadge.rarity} Medal
                   </span>
                 </div>
               </div>
 
-              {/* Badge Switcher Row */}
               <div className="space-y-1.5">
-                <span className="text-[9px] sm:text-[10px] font-mono uppercase tracking-wider text-[#A0A594] block">
+                <span className="text-[10px] font-mono uppercase tracking-[0.1em] text-[var(--text-secondary)] block">
                   Badges in this Tier ({inspectedTier.badges.length})
                 </span>
                 <div className="flex items-center gap-2 overflow-x-auto pb-1">
                   {inspectedTier.badges.map((b) => (
                     <button
                       key={b.id}
+                      type="button"
                       onClick={() => setSelectedBadgeId(b.id)}
-                      className={`flex items-center gap-2 p-1.5 sm:p-2 rounded-xl border transition-all cursor-pointer text-left shrink-0 ${
+                      className={`flex items-center gap-2 p-2 rounded-[2px] border transition-colors cursor-pointer text-left shrink-0 ${
                         selectedBadgeId === b.id
-                          ? "bg-[#757761]/25 border-[#f7fe72]/60 shadow-md"
-                          : "bg-white/5 border-white/5 hover:bg-white/10 opacity-70"
+                          ? "bg-[var(--bg-surface)] border-[var(--accent-brand-border)]"
+                          : "bg-[var(--bg-surface)]/50 border-[var(--border-hairline)] hover:bg-[var(--bg-surface)] opacity-80"
                       }`}
                     >
                       <CanvasBadge
@@ -686,82 +665,78 @@ export default function RewardTiersModal({
                         isUnlocked={b.isUnlocked}
                         interactive={false}
                       />
-                      <div className="text-[11px] sm:text-xs">
-                        <span className="font-bold text-white block truncate max-w-[85px] sm:max-w-[100px]">{b.name}</span>
-                        <span className="text-[9px] sm:text-[10px] text-[#A0A594]">{b.rarity}</span>
+                      <div className="text-[11px]">
+                        <span className="font-medium text-[var(--text-primary)] block truncate max-w-[96px]">{b.name}</span>
+                        <span className="text-[10px] text-[var(--text-secondary)]">{b.rarity}</span>
                       </div>
                     </button>
                   ))}
                 </div>
               </div>
 
-              {/* Requirement & Lore Text with Responsive Typographic Scale */}
-              <div className="space-y-2 text-[11px] sm:text-xs">
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#0B0E0C] border border-[#757761]/25">
-                  <span className="text-[9px] sm:text-[10px] font-mono uppercase text-[#A0A594] block mb-1">
+              <div className="space-y-2 text-xs">
+                <div className="p-3 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[var(--text-secondary)] block mb-1">
                     Unlock Requirement
                   </span>
-                  <p className="text-[#E2E7DE] leading-relaxed font-medium">
+                  <p className="text-[var(--text-primary)] leading-relaxed">
                     {activeInspectedBadge.requirement}
                   </p>
                 </div>
 
-                <div className="p-2.5 sm:p-3 rounded-xl bg-[#757761]/15 border border-[#757761]/30">
-                  <span className="text-[9px] sm:text-[10px] font-mono uppercase text-[#A0A594] block mb-1">
-                    Prestige Lore
+                <div className="p-3 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
+                  <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[var(--text-secondary)] block mb-1">
+                    Prestige Note
                   </span>
-                  <p className="text-[#E2E7DE] italic leading-relaxed">
+                  <p className="text-[var(--text-secondary)] italic leading-relaxed">
                     &ldquo;{activeInspectedBadge.lore}&rdquo;
                   </p>
                 </div>
               </div>
             </div>
 
-            {/* Equip Action */}
-            <div className="pt-3 sm:pt-4 mt-3 sm:mt-4 border-t border-white/10">
+            <div className="pt-4 mt-4 border-t border-[var(--border-hairline)]">
               {activeInspectedBadge.isUnlocked ? (
                 <button
+                  type="button"
                   onClick={() => handleEquip(activeInspectedBadge)}
-                  className={`w-full py-2.5 sm:py-3 rounded-xl font-bold text-xs sm:text-sm transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 shadow-lg ${
+                  className={`w-full py-2.5 rounded-[2px] font-medium text-xs transition-colors cursor-pointer flex items-center justify-center gap-2 border ${
                     activeBadge === activeInspectedBadge.id
-                      ? "bg-white/10 text-[#CBD2C7] border border-white/20"
-                      : "bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 text-[#0B0E0C] font-black shadow-[#f7fe72]/20"
+                      ? "bg-[var(--bg-surface)] text-[var(--text-secondary)] border-[var(--border-hairline)]"
+                      : "bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] border-[var(--accent-action)]"
                   }`}
                 >
                   <ShieldCheck className="w-4 h-4" />
                   <span>
-                    {activeBadge === activeInspectedBadge.id ? "Currently Equipped on Profile" : "Equip Badge to Arena Profile"}
+                    {activeBadge === activeInspectedBadge.id ? "Currently Equipped on Profile" : "Equip Badge to Profile"}
                   </span>
                 </button>
               ) : (
-                <div className="w-full py-2.5 sm:py-3 rounded-xl bg-white/5 border border-white/10 text-[#A0A594] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
-                  <Lock className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-[#757761]" />
-                  <span>Locked — Reach {inspectedTier.xpThreshold.toLocaleString()} XP to Unlock</span>
+                <div className="w-full py-2.5 rounded-[2px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[var(--text-secondary)] text-xs font-medium flex items-center justify-center gap-2">
+                  <Lock className="w-3.5 h-3.5" />
+                  <span>Locked — Reach {inspectedTier.xpThreshold.toLocaleString()} XP</span>
                 </div>
               )}
             </div>
           </section>
 
-          {/* Right Column: Digital Perks, Fuel Vouchers & Tier Privileges (7 cols) */}
-          <section aria-labelledby="tier-perks-heading" className="lg:col-span-7 space-y-4 sm:space-y-6">
-            
-            {/* Tier Overview Banner */}
-            <div className="p-4 sm:p-6 rounded-2xl sm:rounded-3xl bg-[#0B0E0C]/70 border border-[#757761]/35 space-y-1.5 sm:space-y-2">
-              <div className="flex items-center gap-2 text-[10px] sm:text-xs font-mono font-bold">
-                <span className="text-[#f7fe72]">TIER {inspectedTier.tierNumber} PRIVILEGES</span>
-                <span className="text-white/20">·</span>
-                <span className="text-[#CBD2C7] truncate">{inspectedTier.title}</span>
+          {/* Right Column: Perks & Vouchers */}
+          <section aria-labelledby="tier-perks-heading" className="lg:col-span-7 space-y-4">
+            <div className="p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-1.5">
+              <div className="flex items-center gap-2 text-[10px] font-mono uppercase tracking-[0.12em]">
+                <span className="text-[var(--accent-brand)]">Tier {inspectedTier.tierNumber} Privileges</span>
+                <span className="text-[var(--border-hairline)]">·</span>
+                <span className="text-[var(--text-secondary)] truncate">{inspectedTier.title}</span>
               </div>
-              <h3 id="tier-perks-heading" className="text-lg sm:text-2xl font-black text-white">
+              <h3 id="tier-perks-heading" className="text-lg sm:text-xl font-semibold text-[var(--text-primary)]">
                 Unlockable Perks &amp; Fuel Credits
               </h3>
-              <p className="text-[11px] sm:text-xs md:text-sm text-[#A0A594] leading-relaxed">
+              <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                 {inspectedTier.tagline}
               </p>
             </div>
 
-            {/* Perks Listing */}
-            <div className="space-y-2.5 sm:space-y-3">
+            <div className="space-y-px bg-[var(--border-hairline)] border border-[var(--border-hairline)]">
               {inspectedTier.perks.map((perk) => {
                 const isClaimed = !!claimedCodes[perk.id] || perk.isClaimed;
                 const code = claimedCodes[perk.id] || perk.voucherCode;
@@ -770,56 +745,46 @@ export default function RewardTiersModal({
                 return (
                   <article
                     key={perk.id}
-                    className={`p-3.5 sm:p-5 rounded-xl sm:rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 ${
-                      isClaimed
-                        ? "bg-white/[0.02] border-white/5"
-                        : isUnlocked
-                        ? "bg-[#0B0E0C] border-[#757761]/35 hover:border-[#f7fe72]/50"
-                        : "bg-white/[0.01] border-white/5 opacity-55"
+                    className={`p-4 sm:p-5 bg-[var(--bg-surface)] flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4 ${
+                      !isUnlocked ? "opacity-65" : ""
                     }`}
                   >
-                    <div className="flex items-start gap-3 sm:gap-3.5 min-w-0">
-                      <div
-                        className={`w-9 h-9 sm:w-11 sm:h-11 rounded-lg sm:rounded-xl flex items-center justify-center shrink-0 border ${
-                          isUnlocked
-                            ? "bg-[#757761]/20 text-[#f7fe72] border-[#757761]/40 shadow-inner"
-                            : "bg-white/5 text-[#757761] border-white/5"
-                        }`}
-                      >
+                    <div className="flex items-start gap-3 min-w-0">
+                      <div className="w-9 h-9 rounded-[2px] bg-[var(--bg-canvas)] text-[var(--accent-brand)] border border-[var(--border-hairline)] flex items-center justify-center shrink-0">
                         {perk.type === "voucher" ? (
-                          <Store className="w-4 h-4 sm:w-5 sm:h-5 text-[#f7fe72]" />
+                          <Store className="w-4 h-4" />
                         ) : perk.type === "aura" ? (
-                          <Sparkles className="w-4 h-4 sm:w-5 sm:h-5 text-[#f4e76e]" />
+                          <Sparkles className="w-4 h-4" />
                         ) : (
-                          <ShieldCheck className="w-4 h-4 sm:w-5 sm:h-5 text-[#f7fe72]" />
+                          <ShieldCheck className="w-4 h-4" />
                         )}
                       </div>
 
-                      <div className="space-y-0.5 min-w-0">
-                        <div className="flex items-center gap-1.5 sm:gap-2">
-                          <h4 className="font-bold text-xs sm:text-sm text-white truncate">{perk.title}</h4>
-                          <span className="text-[9px] sm:text-[10px] font-mono uppercase px-1.5 py-0.2 sm:px-2 sm:py-0.5 rounded bg-white/10 text-[#CBD2C7] shrink-0">
+                      <div className="space-y-1 min-w-0">
+                        <div className="flex items-center gap-2">
+                          <h4 className="font-medium text-xs sm:text-[13px] text-[var(--text-primary)] truncate">{perk.title}</h4>
+                          <span className="text-[10px] font-mono uppercase px-1.5 py-0.5 rounded-[2px] bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-hairline)] shrink-0">
                             {perk.type}
                           </span>
                         </div>
-                        <p className="text-[11px] sm:text-xs text-[#A0A594] leading-relaxed line-clamp-2 sm:line-clamp-none max-w-md">
+                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed max-w-md">
                           {perk.valueDescription}
                         </p>
                       </div>
                     </div>
 
-                    {/* Claim Button / Voucher code */}
                     <div className="flex items-center gap-2 shrink-0 self-end sm:self-auto">
                       {isClaimed && code ? (
-                        <div className="flex items-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-[#0B0E0C] border border-[#757761]/40 text-[11px] sm:text-xs font-mono font-bold text-[#f7fe72]">
+                        <div className="flex items-center gap-2 px-2.5 py-1.5 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[11px] font-mono font-medium text-[var(--accent-positive)]">
                           <span>{code}</span>
                           <button
+                            type="button"
                             onClick={() => handleCopy(perk.id, code)}
-                            className="p-1 hover:bg-white/10 rounded text-[#A0A594] hover:text-white cursor-pointer"
+                            className="p-0.5 hover:bg-[var(--bg-subtle)] rounded-[2px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] cursor-pointer"
                             title="Copy code"
                           >
                             {copiedId === perk.id ? (
-                              <Check className="w-3.5 h-3.5 text-[#f7fe72]" />
+                              <Check className="w-3.5 h-3.5 text-[var(--accent-positive)]" />
                             ) : (
                               <Copy className="w-3.5 h-3.5" />
                             )}
@@ -827,15 +792,16 @@ export default function RewardTiersModal({
                         </div>
                       ) : isUnlocked ? (
                         <button
+                          type="button"
                           onClick={() => handleClaim(perk)}
-                          className="px-3.5 sm:px-4 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:brightness-110 text-[#0B0E0C] font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer shadow-md flex items-center gap-1.5"
+                          className="px-3.5 py-2 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] font-medium text-xs transition-colors cursor-pointer flex items-center gap-1.5"
                         >
-                          <Sparkles className="w-3.5 h-3.5 text-[#0B0E0C]" />
+                          <Sparkles className="w-3.5 h-3.5" />
                           <span>Claim Reward</span>
                         </button>
                       ) : (
-                        <div className="flex items-center gap-1 sm:gap-1.5 px-2.5 sm:px-3 py-1 sm:py-1.5 rounded-lg sm:rounded-xl bg-white/5 border border-white/5 text-[11px] sm:text-xs font-medium text-[#757761]">
-                          <Lock className="w-3.5 h-3.5" />
+                        <div className="flex items-center gap-1.5 px-2.5 py-1.5 rounded-[2px] bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-[11px] font-medium text-[var(--text-secondary)]">
+                          <Lock className="w-3 h-3" />
                           <span>Locked</span>
                         </div>
                       )}
@@ -845,43 +811,44 @@ export default function RewardTiersModal({
               })}
             </div>
 
-            {/* Season 4 Apex Ring Guarantee Callout */}
-            <aside aria-label="End of season reward" className="p-4 sm:p-5 rounded-xl sm:rounded-2xl bg-gradient-to-r from-[#18201A] via-[#121815] to-[#0B0E0C] border border-[#757761]/40 flex flex-col sm:flex-row sm:items-center justify-between gap-3 sm:gap-4">
-              <div className="flex items-start sm:items-center gap-2.5 sm:gap-3">
-                <Crown className="w-5 h-5 sm:w-6 sm:h-6 text-[#f7fe72] shrink-0 mt-0.5 sm:mt-0" />
+            {/* Season Guarantee */}
+            <aside aria-label="End of season reward" className="p-4 sm:p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="flex items-start sm:items-center gap-3">
+                <Crown className="w-5 h-5 text-[var(--accent-brand)] shrink-0 mt-0.5 sm:mt-0" />
                 <div>
-                  <div className="text-xs sm:text-sm font-bold text-white">
+                  <div className="text-xs sm:text-[13px] font-medium text-[var(--text-primary)]">
                     Season 4 Apex Ring Guarantee
                   </div>
-                  <div className="text-[10px] sm:text-[11px] text-[#A0A594] mt-0.5 leading-relaxed">
+                  <div className="text-[11px] text-[var(--text-secondary)] mt-0.5 leading-relaxed">
                     Athletes maintaining Gold Champion tier through season conclusion receive the commemorative brass ring.
                   </div>
                 </div>
               </div>
 
               <div className="shrink-0 self-end sm:self-auto text-right">
-                <span className="text-[9px] sm:text-[10px] font-mono uppercase text-[#757761] block">Qualifier Status</span>
-                <span className="text-[11px] sm:text-xs font-mono font-bold text-[#f7fe72] flex items-center gap-1 justify-end">
-                  <CheckCircle2 className="w-3.5 h-3.5 text-[#f7fe72]" /> QUALIFIED
+                <span className="text-[10px] font-mono uppercase tracking-[0.08em] text-[var(--text-secondary)] block">Status</span>
+                <span className="text-[11px] font-mono font-medium text-[var(--accent-positive)] flex items-center gap-1 justify-end mt-0.5">
+                  <CheckCircle2 className="w-3.5 h-3.5" /> QUALIFIED
                 </span>
               </div>
             </aside>
           </section>
         </main>
 
-        {/* 4. Semantic Footer */}
-        <footer className="px-4 sm:px-6 md:px-8 py-3 sm:py-4 bg-[#0B0E0C]/80 border-t border-[#757761]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 sm:gap-3 shrink-0">
-          <div className="flex items-center gap-2 text-[10px] sm:text-xs text-[#A0A594]">
-            <span className="w-2 h-2 rounded-full bg-[#f7fe72] shrink-0" />
+        {/* 4. Footer */}
+        <footer className="px-4 sm:px-6 md:px-7 py-3.5 bg-[var(--bg-canvas)] border-t border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 shrink-0">
+          <div className="flex items-center gap-2 text-xs text-[var(--text-secondary)]">
+            <span className="w-1.5 h-1.5 bg-[var(--accent-positive)] shrink-0" />
             <span className="truncate">
-              Real-time synchronization with <strong>Uchitatvam</strong> global verified consensus ledger.
+              Synchronized with <strong className="text-[var(--text-primary)] font-medium">Uchitatvam</strong> athlete ledger.
             </span>
           </div>
 
           <div className="flex items-center justify-end gap-3">
             <button
+              type="button"
               onClick={onClose}
-              className="px-5 sm:px-6 py-1.5 sm:py-2 rounded-lg sm:rounded-xl bg-white/10 hover:bg-white/15 text-xs sm:text-sm font-bold text-white transition-colors cursor-pointer"
+              className="px-5 py-2 rounded-[2px] border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-xs font-medium text-[var(--text-primary)] transition-colors cursor-pointer"
             >
               Close
             </button>

@@ -3,7 +3,7 @@
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
 import { motion, AnimatePresence } from "motion/react";
-import { Cookie, ShieldCheck, X, SlidersHorizontal } from "lucide-react";
+import { X } from "lucide-react";
 
 interface CookiePreferences {
   essential: boolean;
@@ -27,7 +27,6 @@ export default function CookieConsentBanner() {
   });
 
   useEffect(() => {
-    // Check consent asynchronously to avoid cascading synchronous render
     const timer = setTimeout(() => {
       try {
         const saved = localStorage.getItem(STORAGE_KEY);
@@ -45,7 +44,6 @@ export default function CookieConsentBanner() {
     return () => clearTimeout(timer);
   }, []);
 
-  // Listen for open-cookie-preferences custom event from footer
   useEffect(() => {
     const handleOpen = () => {
       setIsVisible(true);
@@ -54,6 +52,17 @@ export default function CookieConsentBanner() {
     window.addEventListener("open-cookie-preferences", handleOpen);
     return () => window.removeEventListener("open-cookie-preferences", handleOpen);
   }, []);
+
+  useEffect(() => {
+    if (!isVisible) return;
+    const handleEsc = (e: KeyboardEvent) => {
+      if (e.key === "Escape" && showPreferences) {
+        setShowPreferences(false);
+      }
+    };
+    window.addEventListener("keydown", handleEsc);
+    return () => window.removeEventListener("keydown", handleEsc);
+  }, [isVisible, showPreferences]);
 
   const saveConsent = (updatedPrefs: CookiePreferences) => {
     const record = {
@@ -101,236 +110,214 @@ export default function CookieConsentBanner() {
         <motion.aside
           role="region"
           aria-label="Cookie consent and privacy preferences"
-          initial={{ y: "100%", opacity: 0 }}
+          initial={{ y: 24, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
-          exit={{ y: "100%", opacity: 0 }}
-          transition={{ type: "spring", stiffness: 350, damping: 32 }}
-          className="fixed bottom-16 md:bottom-0 inset-x-0 z-50 p-3 sm:p-4 md:p-5 pointer-events-none"
+          exit={{ y: 24, opacity: 0 }}
+          transition={{ duration: 0.2, ease: [0.16, 1, 0.3, 1] }}
+          className="fixed bottom-16 md:bottom-0 inset-x-0 z-50 p-3 sm:p-5 pointer-events-none"
         >
           <div className="max-w-4xl mx-auto w-full pointer-events-auto">
-            <div className="relative overflow-hidden rounded-2xl bg-[#0E1310]/95 dark:bg-[#0B0E0C]/95 backdrop-blur-md border border-[#757761]/35 shadow-2xl text-[#E2E7DE]">
-              {/* Subtle accent highlight line */}
-              <div className="absolute top-0 inset-x-0 h-[2px] bg-gradient-to-r from-transparent via-[#f7fe72]/50 to-transparent" />
-
+            <div className="bento-grid grid-cols-1 bg-[var(--bg-surface)] text-[var(--text-primary)] shadow-[0_12px_40px_rgba(31,30,28,0.10)]">
               {!showPreferences ? (
-                /* Compact Banner View */
-                <div className="p-4 sm:p-5 md:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
-                  <div className="flex items-start gap-3.5 max-w-2xl">
-                    <div className="p-2.5 rounded-xl bg-[#18211C] border border-[#757761]/30 text-[#f7fe72] shrink-0 mt-0.5">
-                      <Cookie className="w-5 h-5" />
+                <div className="bento-cell p-5 sm:p-6 flex flex-col md:flex-row items-start md:items-center justify-between gap-5">
+                  <div className="space-y-2 max-w-2xl">
+                    <div className="flex flex-wrap items-center gap-x-2 text-[12px] text-[var(--text-secondary)]">
+                      <span className="font-medium text-[var(--accent-brand)]">
+                        Privacy &amp; cookies
+                      </span>
+                      <span aria-hidden="true">·</span>
+                      <span>Uchitatvam</span>
                     </div>
-                    <div>
-                      <div className="flex items-center gap-2 mb-1">
-                        <span className="text-xs uppercase tracking-wider font-mono font-bold text-[#f7fe72]">
-                          Privacy &amp; Data Transparency
-                        </span>
-                        <span className="text-xs text-[#757761]">·</span>
-                        <span className="text-xs text-[#A0A493]">Uchitatvam</span>
-                      </div>
-                      <p className="text-xs sm:text-sm text-[#CBD2C7] leading-relaxed">
-                        We use strictly essential cookies for secure authentication and optional local storage
-                        to synchronize your wearable biometrics and map nearest local vegetable vendors.
-                        We never sell your health metrics.
-                      </p>
-                      <div className="flex items-center gap-4 mt-2 text-xs text-[#A0A493]">
-                        <Link
-                          href="/privacy"
-                          className="hover:text-[#f7fe72] underline underline-offset-4 transition-colors"
-                        >
-                          Privacy Policy
-                        </Link>
-                        <span>·</span>
-                        <Link
-                          href="/terms"
-                          className="hover:text-[#f7fe72] underline underline-offset-4 transition-colors"
-                        >
-                          Terms of Service
-                        </Link>
-                        <span>·</span>
-                        <button
-                          type="button"
-                          onClick={() => setShowPreferences(true)}
-                          className="hover:text-[#f7fe72] flex items-center gap-1 transition-colors"
-                        >
-                          <SlidersHorizontal className="w-3.5 h-3.5" />
-                          <span>Customize Preferences</span>
-                        </button>
-                      </div>
+                    <p className="text-[13px] sm:text-[14px] text-[var(--text-primary)] leading-relaxed">
+                      We use essential cookies for sign-in and theme state, plus optional local
+                      storage for wearable metrics and nearby mandi suggestions. Your health data
+                      is never sold.
+                    </p>
+                    <div className="flex flex-wrap items-center gap-x-3 gap-y-1 text-[12px] text-[var(--text-secondary)]">
+                      <Link
+                        href="/privacy"
+                        className="underline underline-offset-4 decoration-[var(--border-hairline)] hover:text-[var(--text-primary)] hover:decoration-[var(--accent-brand)] transition-colors"
+                      >
+                        Privacy policy
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <Link
+                        href="/terms"
+                        className="underline underline-offset-4 decoration-[var(--border-hairline)] hover:text-[var(--text-primary)] hover:decoration-[var(--accent-brand)] transition-colors"
+                      >
+                        Terms
+                      </Link>
+                      <span aria-hidden="true">·</span>
+                      <button
+                        type="button"
+                        onClick={() => setShowPreferences(true)}
+                        className="underline underline-offset-4 decoration-[var(--border-hairline)] hover:text-[var(--text-primary)] hover:decoration-[var(--accent-brand)] transition-colors cursor-pointer"
+                      >
+                        Customize preferences
+                      </button>
                     </div>
                   </div>
 
-                  {/* Action Buttons */}
-                  <div className="flex flex-wrap sm:flex-nowrap items-center gap-2.5 w-full md:w-auto shrink-0 pt-1 md:pt-0">
+                  <div className="flex items-center gap-2 w-full md:w-auto shrink-0">
                     <button
                       type="button"
                       onClick={handleRejectNonEssential}
-                      className="flex-1 md:flex-none px-3.5 py-2 rounded-xl text-xs font-semibold text-[#CBD2C7] bg-[#18211C] hover:bg-[#202B24] border border-[#757761]/35 transition-colors whitespace-nowrap"
+                      className="flex-1 md:flex-none h-10 px-4 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[13px] font-medium text-[var(--text-primary)] transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
                     >
-                      Essential Only
+                      Essential only
                     </button>
                     <button
                       type="button"
                       onClick={handleAcceptAll}
-                      className="flex-1 md:flex-none px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-sm whitespace-nowrap"
+                      className="flex-1 md:flex-none h-10 px-5 rounded-none bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] text-[13px] font-medium transition-colors whitespace-nowrap cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)]"
                     >
-                      Accept All
+                      Accept all
                     </button>
                   </div>
                 </div>
               ) : (
-                /* Preferences Modal / Detail View */
-                <div className="p-5 sm:p-6 md:p-7 space-y-5 max-h-[80vh] overflow-y-auto">
-                  <div className="flex items-start justify-between gap-4 border-b border-[#757761]/25 pb-4">
-                    <div className="flex items-center gap-3">
-                      <div className="p-2 rounded-xl bg-[#18211C] border border-[#757761]/30 text-[#f7fe72]">
-                        <ShieldCheck className="w-5 h-5" />
-                      </div>
-                      <div>
-                        <h3 className="text-sm sm:text-base font-bold text-white tracking-tight">
-                          Manage Your Cookie &amp; Data Preferences
-                        </h3>
-                        <p className="text-xs text-[#A0A493] mt-0.5">
-                          Configure how Uchitatvam processes local storage and device sync
-                        </p>
-                      </div>
+                <div className="bento-cell max-h-[82vh] overflow-y-auto">
+                  <div className="px-5 sm:px-7 py-5 border-b border-[var(--border-hairline)] flex items-start justify-between gap-4">
+                    <div className="space-y-0.5">
+                      <p className="text-[12px] text-[var(--text-secondary)]">
+                        Storage preferences
+                      </p>
+                      <h3 className="font-heading text-[17px] font-semibold text-[var(--text-primary)]">
+                        Cookie &amp; local data controls
+                      </h3>
                     </div>
                     <button
                       type="button"
                       onClick={() => setShowPreferences(false)}
-                      className="p-1.5 rounded-lg text-[#A0A493] hover:text-white hover:bg-[#18211C] transition-colors"
+                      className="w-8 h-8 inline-flex items-center justify-center rounded-none border border-[var(--border-hairline)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer shrink-0"
                       aria-label="Close preferences view"
                     >
                       <X className="w-4 h-4" />
                     </button>
                   </div>
 
-                  {/* Options List */}
-                  <div className="space-y-3">
-                    {/* Item 1: Strictly Necessary */}
-                    <div className="p-3.5 rounded-xl bg-[#141A16] border border-[#757761]/25 flex items-start justify-between gap-4">
+                  <div className="divide-y divide-[var(--border-hairline)]">
+                    {/* Strictly Necessary */}
+                    <div className="px-5 sm:px-7 py-4 flex items-start justify-between gap-5">
                       <div className="space-y-1">
-                        <div className="flex items-center gap-2">
-                          <span className="text-xs font-semibold text-white">Strictly Necessary Cookies</span>
-                          <span className="text-[10px] font-mono uppercase bg-[#1D2520] text-[#CBD2C7] px-2 py-0.5 rounded border border-[#757761]/30">
-                            Always Active
+                        <div className="flex flex-wrap items-center gap-x-2 text-[13px]">
+                          <span className="font-medium text-[var(--text-primary)]">
+                            Strictly necessary
+                          </span>
+                          <span className="font-mono text-[11px] text-[var(--text-secondary)]">
+                            Always active
                           </span>
                         </div>
-                        <p className="text-xs text-[#A0A493] leading-relaxed">
-                          Required for secure authentication, session persistence, CSRF security, and theme settings. Cannot be disabled.
+                        <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
+                          Required for sign-in sessions, CSRF protection, and saved light or dark
+                          theme selection.
                         </p>
                       </div>
-                      <div className="shrink-0 pt-1">
-                        <div className="w-9 h-5 bg-[#757761]/40 rounded-full flex items-center px-1 cursor-not-allowed">
-                          <div className="w-3.5 h-3.5 rounded-full bg-[#f7fe72]" />
-                        </div>
-                      </div>
+                      <span className="font-mono text-[11px] text-[var(--accent-positive)] shrink-0 pt-0.5">
+                        On
+                      </span>
                     </div>
 
-                    {/* Item 2: Biometric Sync & Wearables */}
-                    <div className="p-3.5 rounded-xl bg-[#141A16] border border-[#757761]/25 flex items-start justify-between gap-4">
+                    {/* Biometric Sync */}
+                    <div className="px-5 sm:px-7 py-4 flex items-start justify-between gap-5">
                       <div className="space-y-1">
-                        <span className="text-xs font-semibold text-white">Wearable Biometric Synchronization</span>
-                        <p className="text-xs text-[#A0A493] leading-relaxed">
-                          Caches high-frequency telemetry (heart rate zones, HRV, sleep metrics from Apple Health, WHOOP, Garmin, Oura) locally in browser memory for real-time coach feedback.
+                        <span className="block text-[13px] font-medium text-[var(--text-primary)]">
+                          Wearable biometric sync
+                        </span>
+                        <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
+                          Keeps heart-rate, HRV, and sleep calibration values in local browser
+                          memory for live meal-box adjustments.
                         </p>
                       </div>
-                      <div className="shrink-0 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setPrefs((p) => ({ ...p, biometrics: !p.biometrics }))}
-                          className={`w-10 h-6 rounded-full transition-colors flex items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] ${
-                            prefs.biometrics ? "bg-[#f7fe72]" : "bg-[#253028]"
-                          }`}
-                          aria-label="Toggle wearable biometrics synchronization"
-                          aria-pressed={prefs.biometrics}
-                        >
-                          <div
-                            className={`w-4 h-4 rounded-full transition-transform ${
-                              prefs.biometrics ? "translate-x-4 bg-[#0B0E0C]" : "translate-x-0 bg-[#A0A493]"
-                            }`}
-                          />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setPrefs((p) => ({ ...p, biometrics: !p.biometrics }))}
+                        aria-label="Toggle wearable biometrics synchronization"
+                        aria-pressed={prefs.biometrics}
+                        className={`shrink-0 h-8 min-w-[60px] px-2.5 border rounded-none font-mono text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] ${
+                          prefs.biometrics
+                            ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)] text-[var(--accent-brand)] font-medium"
+                            : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        {prefs.biometrics ? "On" : "Off"}
+                      </button>
                     </div>
 
-                    {/* Item 3: Local Kirana & Vendor Geolocation */}
-                    <div className="p-3.5 rounded-xl bg-[#141A16] border border-[#757761]/25 flex items-start justify-between gap-4">
+                    {/* Local Kirana */}
+                    <div className="px-5 sm:px-7 py-4 flex items-start justify-between gap-5">
                       <div className="space-y-1">
-                        <span className="text-xs font-semibold text-white">Local Kirana &amp; Whole-Food Mapping</span>
-                        <p className="text-xs text-[#A0A493] leading-relaxed">
-                          Saves your localized grocery search quadrant so our algorithm can match seasonal vegetables and regional protein sources at your neighborhood mandis.
+                        <span className="block text-[13px] font-medium text-[var(--text-primary)]">
+                          Local mandi &amp; vendor mapping
+                        </span>
+                        <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
+                          Remembers your regional market preference to match seasonal produce and
+                          whole-food protein costs.
                         </p>
                       </div>
-                      <div className="shrink-0 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setPrefs((p) => ({ ...p, localKirana: !p.localKirana }))}
-                          className={`w-10 h-6 rounded-full transition-colors flex items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] ${
-                            prefs.localKirana ? "bg-[#f7fe72]" : "bg-[#253028]"
-                          }`}
-                          aria-label="Toggle local kirana grocery cache"
-                          aria-pressed={prefs.localKirana}
-                        >
-                          <div
-                            className={`w-4 h-4 rounded-full transition-transform ${
-                              prefs.localKirana ? "translate-x-4 bg-[#0B0E0C]" : "translate-x-0 bg-[#A0A493]"
-                            }`}
-                          />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setPrefs((p) => ({ ...p, localKirana: !p.localKirana }))}
+                        aria-label="Toggle local kirana grocery cache"
+                        aria-pressed={prefs.localKirana}
+                        className={`shrink-0 h-8 min-w-[60px] px-2.5 border rounded-none font-mono text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] ${
+                          prefs.localKirana
+                            ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)] text-[var(--accent-brand)] font-medium"
+                            : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        {prefs.localKirana ? "On" : "Off"}
+                      </button>
                     </div>
 
-                    {/* Item 4: Analytics */}
-                    <div className="p-3.5 rounded-xl bg-[#141A16] border border-[#757761]/25 flex items-start justify-between gap-4">
+                    {/* Analytics */}
+                    <div className="px-5 sm:px-7 py-4 flex items-start justify-between gap-5">
                       <div className="space-y-1">
-                        <span className="text-xs font-semibold text-white">Experience Diagnostics &amp; Analytics</span>
-                        <p className="text-xs text-[#A0A493] leading-relaxed">
-                          Anonymous application telemetry to detect rendering latency, failed workout logs, and optimize mobile responsive viewport performance.
+                        <span className="block text-[13px] font-medium text-[var(--text-primary)]">
+                          Experience diagnostics
+                        </span>
+                        <p className="text-[12px] text-[var(--text-secondary)] leading-relaxed">
+                          Anonymous performance checks to catch rendering issues and slow pages.
                         </p>
                       </div>
-                      <div className="shrink-0 pt-1">
-                        <button
-                          type="button"
-                          onClick={() => setPrefs((p) => ({ ...p, analytics: !p.analytics }))}
-                          className={`w-10 h-6 rounded-full transition-colors flex items-center px-1 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] ${
-                            prefs.analytics ? "bg-[#f7fe72]" : "bg-[#253028]"
-                          }`}
-                          aria-label="Toggle anonymous analytics"
-                          aria-pressed={prefs.analytics}
-                        >
-                          <div
-                            className={`w-4 h-4 rounded-full transition-transform ${
-                              prefs.analytics ? "translate-x-4 bg-[#0B0E0C]" : "translate-x-0 bg-[#A0A493]"
-                            }`}
-                          />
-                        </button>
-                      </div>
+                      <button
+                        type="button"
+                        onClick={() => setPrefs((p) => ({ ...p, analytics: !p.analytics }))}
+                        aria-label="Toggle anonymous analytics"
+                        aria-pressed={prefs.analytics}
+                        className={`shrink-0 h-8 min-w-[60px] px-2.5 border rounded-none font-mono text-[11px] transition-colors cursor-pointer focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] ${
+                          prefs.analytics
+                            ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)] text-[var(--accent-brand)] font-medium"
+                            : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                        }`}
+                      >
+                        {prefs.analytics ? "On" : "Off"}
+                      </button>
                     </div>
                   </div>
 
-                  {/* Preference Controls */}
-                  <div className="flex flex-col-reverse sm:flex-row items-center justify-between gap-3 pt-3 border-t border-[#757761]/25">
+                  <div className="px-5 sm:px-7 py-4 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)] flex flex-col-reverse sm:flex-row items-center justify-between gap-3">
                     <button
                       type="button"
                       onClick={() => setShowPreferences(false)}
-                      className="text-xs text-[#A0A493] hover:text-white transition-colors"
+                      className="text-[12px] text-[var(--text-secondary)] hover:text-[var(--text-primary)] underline underline-offset-4 decoration-[var(--border-hairline)] cursor-pointer"
                     >
-                      Back to Overview
+                      Back
                     </button>
                     <div className="flex items-center gap-2 w-full sm:w-auto">
                       <button
                         type="button"
                         onClick={handleRejectNonEssential}
-                        className="flex-1 sm:flex-none px-3.5 py-2 rounded-xl text-xs font-medium text-[#CBD2C7] bg-[#18211C] hover:bg-[#202B24] border border-[#757761]/35 transition-colors"
+                        className="flex-1 sm:flex-none h-9 px-4 rounded-none border border-[var(--border-hairline)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] text-[12px] font-medium text-[var(--text-primary)] transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        Reject All Optional
+                        Essential only
                       </button>
                       <button
                         type="button"
                         onClick={handleSavePreferences}
-                        className="flex-1 sm:flex-none px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors"
+                        className="flex-1 sm:flex-none h-9 px-4 rounded-none bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] text-[12px] font-medium transition-colors cursor-pointer whitespace-nowrap"
                       >
-                        Save Preferences
+                        Save preferences
                       </button>
                     </div>
                   </div>

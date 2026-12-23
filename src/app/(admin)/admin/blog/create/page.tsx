@@ -16,7 +16,7 @@ const TiptapNotionEditor = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="w-full min-h-[340px] rounded-2xl border border-[#757761]/25 bg-white dark:bg-[#0E1310] flex items-center justify-center text-xs text-[#757761]">
+      <div className="w-full min-h-[340px] rounded-none border border-[var(--border-hairline)] bg-white dark:bg-[var(--bg-canvas)] flex items-center justify-center text-xs text-[var(--text-secondary)]">
         Loading Notion-style Editor...
       </div>
     ),
@@ -133,21 +133,21 @@ export default function CreateBlogPage() {
   return (
     <div className="space-y-8 max-w-5xl mx-auto pb-16">
       {/* Top Breadcrumb & Actions */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#757761]/25">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
         <div>
           <Link
             href="/admin/blog"
-            className="inline-flex items-center gap-1.5 text-xs text-[#505445] dark:text-[#A0A493] hover:text-[#121815] dark:hover:text-[#f7fe72] transition-colors mb-2"
+            className="inline-flex items-center gap-1.5 text-xs text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors mb-2"
           >
             <ArrowLeft className="w-3.5 h-3.5" />
             <span>Back to All Articles</span>
           </Link>
           <div className="flex items-center gap-2">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
               Separate Article Studio
             </span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
             Create Performance Article
           </h1>
         </div>
@@ -158,7 +158,7 @@ export default function CreateBlogPage() {
             type="button"
             disabled={submitting}
             onClick={() => handleSubmit("draft")}
-            className="px-3.5 py-2 rounded-xl text-xs font-semibold text-[#121815] dark:text-[#CBD2C7] bg-white dark:bg-[#18211C] border border-[#757761]/35 hover:bg-[#757761]/15 transition-colors disabled:opacity-50"
+            className="px-3.5 py-2 rounded-[2px] text-xs font-semibold text-[var(--text-primary)] dark:text-[var(--text-secondary)] bg-white dark:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)] transition-colors disabled:opacity-50"
           >
             Save as Draft
           </button>
@@ -166,7 +166,7 @@ export default function CreateBlogPage() {
             type="button"
             disabled={submitting}
             onClick={() => handleSubmit("published")}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs disabled:opacity-50"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs disabled:opacity-50"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>{submitting ? "Publishing..." : "Publish Article"}</span>
@@ -175,7 +175,7 @@ export default function CreateBlogPage() {
       </div>
 
       {errorMsg && (
-        <div className="p-3.5 rounded-xl bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
+        <div className="p-3.5 rounded-[2px] bg-red-500/10 border border-red-500/30 text-red-600 dark:text-red-400 text-xs flex items-center gap-2">
           <AlertCircle className="w-4 h-4 shrink-0" />
           <span>{errorMsg}</span>
         </div>
@@ -184,9 +184,9 @@ export default function CreateBlogPage() {
       {/* Main Form Fields */}
       <div className="space-y-6">
         {/* Title Input */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 shadow-xs space-y-4">
+        <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs space-y-4">
           <div>
-            <label className="block text-xs font-semibold uppercase tracking-wider font-mono text-[#505445] dark:text-[#A0A493] mb-1.5">
+            <label className="block text-xs font-semibold uppercase tracking-wider font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1.5">
               Article Title *
             </label>
             <input
@@ -194,35 +194,35 @@ export default function CreateBlogPage() {
               placeholder="e.g., The Circadian Protocol for Peak Barbell Velocity..."
               value={title}
               onChange={handleTitleChange}
-              className="w-full px-4 py-3 text-base sm:text-lg font-bold rounded-xl bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+              className="w-full px-4 py-3 text-base sm:text-lg font-bold rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
             />
           </div>
 
           {/* Slug & Category Row */}
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
-              <label className="block text-xs font-semibold font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-xs font-semibold font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 URL Slug
               </label>
-              <div className="flex items-center rounded-xl bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 px-3 py-2 text-xs">
-                <span className="text-[#757761] font-mono mr-1">/blog/</span>
+              <div className="flex items-center rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] px-3 py-2 text-xs">
+                <span className="text-[var(--text-secondary)] font-mono mr-1">/blog/</span>
                 <input
                   type="text"
                   value={slug}
                   onChange={(e) => setSlug(e.target.value)}
-                  className="w-full bg-transparent text-[#121815] dark:text-white font-mono focus:outline-none"
+                  className="w-full bg-transparent text-[var(--text-primary)] dark:text-white font-mono focus:outline-none"
                 />
               </div>
             </div>
 
             <div>
-              <label className="block text-xs font-semibold font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-xs font-semibold font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 Taxonomy Category *
               </label>
               <select
                 value={categoryId}
                 onChange={(e) => setCategoryId(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
+                className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)]"
               >
                 {categories.map((c) => (
                   <option key={c.id} value={c.id}>
@@ -235,7 +235,7 @@ export default function CreateBlogPage() {
 
           {/* Excerpt */}
           <div>
-            <label className="block text-xs font-semibold font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+            <label className="block text-xs font-semibold font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
               Short Editorial Summary / Excerpt
             </label>
             <textarea
@@ -243,7 +243,7 @@ export default function CreateBlogPage() {
               placeholder="A concise 2-sentence breakdown displayed on social cards and feed previews..."
               value={excerpt}
               onChange={(e) => setExcerpt(e.target.value)}
-              className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+              className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
             />
           </div>
         </div>
@@ -251,10 +251,10 @@ export default function CreateBlogPage() {
         {/* Tiptap Notion Mode Text Editor */}
         <div className="space-y-2">
           <div className="flex items-center justify-between">
-            <label className="block text-xs font-bold uppercase tracking-wider font-mono text-[#121815] dark:text-white">
+            <label className="block text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] dark:text-white">
               Article Content (Tiptap Notion Mode)
             </label>
-            <span className="text-[11px] font-mono text-[#7A5A00] dark:text-[#f7fe72]">
+            <span className="text-[11px] font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
               Slash Commands &amp; Markdown Supported
             </span>
           </div>
@@ -266,52 +266,52 @@ export default function CreateBlogPage() {
         </div>
 
         {/* Metadata & Author Settings Grid */}
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 shadow-xs space-y-4">
-          <h3 className="text-xs font-bold uppercase tracking-wider font-mono text-[#121815] dark:text-white">
+        <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs space-y-4">
+          <h3 className="text-xs font-bold uppercase tracking-wider font-mono text-[var(--text-primary)] dark:text-white">
             Metadata &amp; Author Attribution
           </h3>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-4">
             <div>
-              <label className="block text-[11px] font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-[11px] font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 Author Name
               </label>
               <input
                 type="text"
                 value={authorName}
                 onChange={(e) => setAuthorName(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-[11px] font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 Author Title / Role
               </label>
               <input
                 type="text"
                 value={authorRole}
                 onChange={(e) => setAuthorRole(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-[11px] font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 Estimated Read Time
               </label>
               <input
                 type="text"
                 value={readTime}
                 onChange={(e) => setReadTime(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
               />
             </div>
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-1">
             <div>
-              <label className="block text-[11px] font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-[11px] font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 Tags (Comma-separated)
               </label>
               <input
@@ -319,19 +319,19 @@ export default function CreateBlogPage() {
                 value={tagsInput}
                 onChange={(e) => setTagsInput(e.target.value)}
                 placeholder="Nutrition, Circadian, Olympic Lifts"
-                className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
               />
             </div>
 
             <div>
-              <label className="block text-[11px] font-mono text-[#505445] dark:text-[#A0A493] mb-1">
+              <label className="block text-[11px] font-mono text-[#505445] dark:text-[var(--text-secondary)] mb-1">
                 Cover Image URL
               </label>
               <input
                 type="text"
                 value={coverImage}
                 onChange={(e) => setCoverImage(e.target.value)}
-                className="w-full px-3 py-2 rounded-xl text-xs bg-[#F4F6F5] dark:bg-[#0E1310] border border-[#757761]/30 text-[#121815] dark:text-white focus:outline-none"
+                className="w-full px-3 py-2 rounded-[2px] text-xs bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white focus:outline-none"
               />
             </div>
           </div>

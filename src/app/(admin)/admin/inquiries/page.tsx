@@ -118,40 +118,40 @@ export default function InquiriesManagementPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
               Athlete &amp; Partner Inbox
             </span>
-            <span className="text-xs text-[#757761]">·</span>
-            <span className="text-xs font-mono text-[#34d399]">{unreadCount} Unread Inquiries</span>
+            <span className="text-xs text-[var(--text-secondary)]">·</span>
+            <span className="text-xs font-mono text-[var(--accent-positive)]">{unreadCount} Unread Inquiries</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
             Inquiries &amp; Support Inbox
           </h1>
-          <p className="text-xs text-[#505445] dark:text-[#CBD2C7]">
+          <p className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">
             Review vendor partnership proposals, telemetry sync support requests, and user feedback messages.
           </p>
         </div>
       </div>
 
       {/* Filter and Search Bar */}
-      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
+      <div className="flex flex-col sm:flex-row items-center justify-between gap-3 p-3 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
         <div className="relative w-full sm:w-80">
-          <Search className="w-4 h-4 text-[#757761] absolute left-3 top-1/2 -translate-y-1/2" />
+          <Search className="w-4 h-4 text-[var(--text-secondary)] absolute left-3 top-1/2 -translate-y-1/2" />
           <input
             type="text"
             placeholder="Search inquiries by name, email, or subject..."
             value={searchQuery}
             onChange={(e) => setSearchQuery(e.target.value)}
-            className="w-full pl-9 pr-3 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white placeholder-[#757761] focus:outline-none focus:border-[#f7fe72]"
+            className="w-full pl-9 pr-3 py-1.5 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white placeholder-[var(--text-secondary)] focus:outline-none focus:border-[var(--accent-brand-border)]"
           />
         </div>
 
         <div className="flex items-center gap-2 w-full sm:w-auto">
-          <Filter className="w-3.5 h-3.5 text-[#757761]" />
+          <Filter className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
           <select
             value={statusFilter}
             onChange={(e) => setStatusFilter(e.target.value)}
-            className="px-2.5 py-1.5 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
+            className="px-2.5 py-1.5 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)]"
           >
             <option value="all">All Inquiries</option>
             <option value="new">New (Unread)</option>
@@ -166,7 +166,7 @@ export default function InquiriesManagementPage() {
         {/* List Pane */}
         <div className="lg:col-span-5 space-y-3">
           {filtered.length === 0 ? (
-            <div className="p-8 text-center text-xs font-mono text-[#757761] rounded-2xl bg-white dark:bg-[#0E1310] border border-[#757761]/25">
+            <div className="p-8 text-center text-xs font-mono text-[var(--text-secondary)] rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)]">
               No inquiries found.
             </div>
           ) : (
@@ -174,20 +174,20 @@ export default function InquiriesManagementPage() {
               <div
                 key={item.id}
                 onClick={() => setActiveInquiry(item)}
-                className={`p-4 rounded-2xl border transition-all cursor-pointer ${
+                className={`p-4 rounded-none border transition-all cursor-pointer ${
                   activeInquiry?.id === item.id
-                    ? "bg-[#18211C] border-[#f7fe72] shadow-sm"
-                    : "bg-white dark:bg-[#0E1310] border-[#757761]/25 hover:border-[#757761]/50"
+                    ? "bg-[var(--bg-subtle)] border-[var(--accent-brand-border)] shadow-sm"
+                    : "bg-white dark:bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:border-[var(--border-hairline)]"
                 }`}
               >
                 <div className="flex items-center justify-between gap-2 mb-1.5">
-                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#141A16] text-[#34d399] border border-[#34d399]/30">
+                  <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-surface)] text-[var(--accent-positive)] border border-[var(--border-hairline)]">
                     {item.category}
                   </span>
                   <span
                     className={`text-[9px] font-mono uppercase px-1.5 py-0.5 rounded border ${
                       item.status === "new"
-                        ? "bg-[#f7fe72]/15 text-[#7A5A00] dark:text-[#f7fe72] border-[#f7fe72]/30 font-bold"
+                        ? "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] dark:text-[var(--accent-brand)] border-[var(--accent-brand-border)] font-bold"
                         : item.status === "in_progress"
                         ? "bg-blue-500/10 text-blue-400 border-blue-500/30"
                         : "bg-emerald-500/10 text-emerald-400 border-emerald-500/30"
@@ -197,14 +197,14 @@ export default function InquiriesManagementPage() {
                   </span>
                 </div>
 
-                <h3 className="text-xs font-bold text-[#121815] dark:text-white line-clamp-1">
+                <h3 className="text-xs font-bold text-[var(--text-primary)] dark:text-white line-clamp-1">
                   {item.subject}
                 </h3>
-                <p className="text-[11px] text-[#505445] dark:text-[#A0A493] line-clamp-2 mt-1">
+                <p className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)] line-clamp-2 mt-1">
                   {item.message}
                 </p>
 
-                <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-[#757761]/15 text-[10px] font-mono text-[#757761]">
+                <div className="flex items-center justify-between pt-2.5 mt-2 border-t border-[var(--border-hairline)] text-[10px] font-mono text-[var(--text-secondary)]">
                   <span>{item.senderName}</span>
                   <span>{item.receivedAt}</span>
                 </div>
@@ -216,16 +216,16 @@ export default function InquiriesManagementPage() {
         {/* Detail & Reply Pane */}
         <div className="lg:col-span-7">
           {activeInquiry ? (
-            <div className="p-6 rounded-3xl bg-white dark:bg-[#0E1310] border border-[#757761]/25 space-y-5">
-              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[#757761]/20">
+            <div className="p-6 rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-5">
+              <div className="flex items-start justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
                 <div>
                   <div className="flex items-center gap-2 mb-1">
-                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[#18211C] text-[#f7fe72] border border-[#757761]/35">
+                    <span className="text-[10px] font-mono uppercase px-2 py-0.5 rounded bg-[var(--bg-subtle)] text-[var(--accent-brand)] border border-[var(--border-hairline)]">
                       {activeInquiry.category}
                     </span>
-                    <span className="text-xs font-mono text-[#757761]">{activeInquiry.receivedAt}</span>
+                    <span className="text-xs font-mono text-[var(--text-secondary)]">{activeInquiry.receivedAt}</span>
                   </div>
-                  <h2 className="text-lg font-bold text-[#121815] dark:text-white">
+                  <h2 className="text-lg font-bold text-[var(--text-primary)] dark:text-white">
                     {activeInquiry.subject}
                   </h2>
                 </div>
@@ -248,7 +248,7 @@ export default function InquiriesManagementPage() {
                   <button
                     type="button"
                     onClick={() => handleDelete(activeInquiry.id)}
-                    className="p-1.5 rounded-lg text-[#757761] hover:text-red-400 hover:bg-red-500/10 transition-colors"
+                    className="p-1.5 rounded-lg text-[var(--text-secondary)] hover:text-red-400 hover:bg-red-500/10 transition-colors"
                     title="Delete Inquiry"
                   >
                     <Trash2 className="w-3.5 h-3.5" />
@@ -257,28 +257,28 @@ export default function InquiriesManagementPage() {
               </div>
 
               {/* Sender Details */}
-              <div className="flex items-center gap-4 p-3.5 rounded-2xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/20 text-xs">
-                <div className="w-9 h-9 rounded-full bg-[#1A231D] border border-[#757761]/35 flex items-center justify-center font-bold text-xs text-[#f7fe72] shrink-0">
+              <div className="flex items-center gap-4 p-3.5 rounded-none bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs">
+                <div className="w-9 h-9 rounded-full bg-[#1A231D] border border-[var(--border-hairline)] flex items-center justify-center font-bold text-xs text-[var(--accent-brand)] shrink-0">
                   {activeInquiry.senderName.charAt(0)}
                 </div>
                 <div className="min-w-0">
-                  <div className="font-bold text-[#121815] dark:text-white">
+                  <div className="font-bold text-[var(--text-primary)] dark:text-white">
                     {activeInquiry.senderName}
                   </div>
-                  <div className="text-[11px] font-mono text-[#757761]">
+                  <div className="text-[11px] font-mono text-[var(--text-secondary)]">
                     {activeInquiry.senderEmail}
                   </div>
                 </div>
               </div>
 
               {/* Message Body */}
-              <div className="p-4 rounded-2xl bg-white dark:bg-[#141A16]/50 border border-[#757761]/20 text-xs leading-relaxed text-[#121815] dark:text-[#E2E7DE]">
+              <div className="p-4 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs leading-relaxed text-[var(--text-primary)] dark:text-[var(--text-primary)]">
                 {activeInquiry.message}
               </div>
 
               {/* Reply Form */}
-              <form onSubmit={handleSendReply} className="space-y-3 pt-3 border-t border-[#757761]/20">
-                <label className="block text-xs font-mono text-[#505445] dark:text-[#A0A493]">
+              <form onSubmit={handleSendReply} className="space-y-3 pt-3 border-t border-[var(--border-hairline)]">
+                <label className="block text-xs font-mono text-[#505445] dark:text-[var(--text-secondary)]">
                   Direct Reply to {activeInquiry.senderEmail}
                 </label>
                 <textarea
@@ -287,16 +287,16 @@ export default function InquiriesManagementPage() {
                   placeholder="Type official response from Uchitatvam operations..."
                   value={replyText}
                   onChange={(e) => setReplyText(e.target.value)}
-                  className="w-full px-3 py-2 rounded-xl bg-[#F4F6F5] dark:bg-[#141A16] border border-[#757761]/30 text-xs text-[#121815] dark:text-white focus:outline-none focus:border-[#f7fe72]"
+                  className="w-full px-3 py-2 rounded-[2px] bg-[#F4F6F5] dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-xs text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)]"
                 />
                 <div className="flex items-center justify-between">
-                  <span className="text-[10px] font-mono text-[#757761]">
+                  <span className="text-[10px] font-mono text-[var(--text-secondary)]">
                     Dispatches from support@uchitatvam.com
                   </span>
                   <button
                     type="submit"
                     disabled={sendingReply}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e7ee62] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] transition-colors shadow-xs cursor-pointer disabled:opacity-50"
                   >
                     <Send className="w-3.5 h-3.5" />
                     <span>{sendingReply ? "Sending..." : "Dispatch Reply"}</span>
@@ -305,8 +305,8 @@ export default function InquiriesManagementPage() {
               </form>
             </div>
           ) : (
-            <div className="p-12 text-center rounded-3xl bg-white dark:bg-[#0E1310] border border-[#757761]/25 text-[#757761] space-y-2">
-              <MessageSquare className="w-8 h-8 mx-auto text-[#757761]/50" />
+            <div className="p-12 text-center rounded-none bg-white dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-secondary)] space-y-2">
+              <MessageSquare className="w-8 h-8 mx-auto text-[var(--text-secondary)]/50" />
               <div className="text-xs font-mono">Select an inquiry from the inbox to read and respond.</div>
             </div>
           )}

@@ -38,8 +38,8 @@ const WeightTextureCanvas = dynamic(
   {
     ssr: false,
     loading: () => (
-      <div className="h-[520px] w-full rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 flex items-center justify-center">
-        <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+      <div className="h-[520px] w-full rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] flex items-center justify-center">
+        <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
           Synthesizing Konva Texture Canvas...
         </p>
       </div>
@@ -139,19 +139,19 @@ export default function WeightGuidePage() {
   };
 
   return (
-    <div className="min-h-screen overflow-x-clip bg-[#F5F7F5] dark:bg-[#0B0E0C] text-[#111814] dark:text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C] transition-colors">
+    <div className="min-h-screen overflow-x-clip bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-[var(--text-primary)] selection:bg-[var(--accent-brand-subtle)] selection:text-[var(--text-primary)] transition-colors">
       <SubpageHeader navItems={WEIGHT_GUIDE_NAV} />
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10 space-y-10">
         {/* Page Intro Header */}
         <section className="max-w-3xl space-y-2">
-          <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+          <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
             Svastha Body Composition · Height &amp; Age Calibration in Kilograms
           </p>
-          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[#111814] dark:text-white [text-wrap:balance]">
+          <h1 className="text-3xl sm:text-4xl font-black tracking-tight text-[var(--text-primary)] dark:text-white [text-wrap:balance]">
             Ideal Weight According to Height &amp; Age (kg)
           </h1>
-          <p className="text-sm sm:text-base text-[#37413B] dark:text-[#CBD2C7] leading-relaxed">
+          <p className="text-sm sm:text-base text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed">
             Adjust your height, age, frame, and current weight to calculate your healthy Indian metabolic weight range in kilograms, generate a downloadable Konva textured blueprint, and follow step-by-step daily life execution instructions for your age stage.
           </p>
         </section>
@@ -162,18 +162,18 @@ export default function WeightGuidePage() {
           className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start scroll-mt-20"
         >
           {/* Left Control & Telemetry Deck */}
-          <div className="lg:col-span-5 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-6">
-            <div className="flex items-center justify-between border-b border-[#D5DDD6] dark:border-[#757761]/20 pb-3">
+          <div className="lg:col-span-5 min-w-0 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 sm:p-6 space-y-6">
+            <div className="flex items-center justify-between border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] pb-3">
               <div>
-                <h2 className="text-base font-bold text-[#111814] dark:text-white">Biometric Parameters</h2>
-                <p className="text-xs text-[#58645C] dark:text-[#A0A493]">
+                <h2 className="text-base font-bold text-[var(--text-primary)] dark:text-white">Biometric Parameters</h2>
+                <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   Live calibration updates both metrics and canvas texture
                 </p>
               </div>
               <button
                 type="button"
                 onClick={handleReset}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-white/5 text-[#37413B] dark:text-[#CBD2C7] border border-[#D5DDD6] dark:border-[#757761]/30 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[var(--bg-canvas)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer"
               >
                 <RotateCcw className="w-3.5 h-3.5" />
                 <span>Reset</span>
@@ -183,10 +183,10 @@ export default function WeightGuidePage() {
             {/* Sex & Body Frame Segmented Controls */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-[#37413B] dark:text-[#CBD2C7] block">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                   Biological Profile
                 </span>
-                <div className="grid grid-cols-2 gap-1 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30">
+                <div className="grid grid-cols-2 gap-1 p-1 rounded-[2px] bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
                   {(["male", "female"] as const).map((s) => (
                     <button
                       key={s}
@@ -194,8 +194,8 @@ export default function WeightGuidePage() {
                       onClick={() => setSex(s)}
                       className={`py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                         sex === s
-                          ? "bg-[#f7fe72] text-[#0B0E0C]"
-                          : "text-[#58645C] dark:text-[#A0A493] hover:text-[#111814] dark:hover:text-white"
+                          ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                          : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {s === "male" ? "Male" : "Female"}
@@ -205,10 +205,10 @@ export default function WeightGuidePage() {
               </div>
 
               <div className="space-y-1.5">
-                <span className="text-xs font-semibold text-[#37413B] dark:text-[#CBD2C7] block">
+                <span className="text-xs font-semibold text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                   Body Frame
                 </span>
-                <div className="grid grid-cols-3 gap-1 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30">
+                <div className="grid grid-cols-3 gap-1 p-1 rounded-[2px] bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
                   {(
                     [
                       { id: "lean", label: "Lean" },
@@ -222,8 +222,8 @@ export default function WeightGuidePage() {
                       onClick={() => setFrame(f.id)}
                       className={`py-2 text-xs font-bold rounded-lg transition-colors cursor-pointer ${
                         frame === f.id
-                          ? "bg-[#f7fe72] text-[#0B0E0C]"
-                          : "text-[#58645C] dark:text-[#A0A493] hover:text-[#111814] dark:hover:text-white"
+                          ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                          : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                       }`}
                     >
                       {f.label}
@@ -238,14 +238,14 @@ export default function WeightGuidePage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="height-cm-slider"
-                  className="text-xs font-semibold text-[#37413B] dark:text-[#CBD2C7] flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[var(--text-secondary)] dark:text-[var(--text-secondary)] flex items-center gap-1.5"
                 >
-                  <Ruler className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                  <Ruler className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                   <span>Height</span>
                 </label>
-                <div className="flex items-center gap-2 font-mono text-sm font-bold text-[#111814] dark:text-white tabular-nums">
+                <div className="flex items-center gap-2 font-mono text-sm font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                   <span>{heightCm} cm</span>
-                  <span className="text-xs text-[#58645C] dark:text-[#A0A493]">({result.heightFeetInches})</span>
+                  <span className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">({result.heightFeetInches})</span>
                 </div>
               </div>
               <input
@@ -256,9 +256,9 @@ export default function WeightGuidePage() {
                 step={1}
                 value={heightCm}
                 onChange={(e) => setHeightCm(Number(e.target.value))}
-                className="w-full accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                className="w-full accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] font-mono text-[#6B776F] dark:text-[#757761] tabular-nums">
+              <div className="flex justify-between text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 <span>120 cm</span>
                 <span>165 cm</span>
                 <span>210 cm</span>
@@ -270,14 +270,14 @@ export default function WeightGuidePage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="age-yrs-slider"
-                  className="text-xs font-semibold text-[#37413B] dark:text-[#CBD2C7] flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[var(--text-secondary)] dark:text-[var(--text-secondary)] flex items-center gap-1.5"
                 >
-                  <Calendar className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                  <Calendar className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                   <span>Age</span>
                 </label>
-                <div className="flex items-center gap-2 font-mono text-sm font-bold text-[#111814] dark:text-white tabular-nums">
+                <div className="flex items-center gap-2 font-mono text-sm font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                   <span>{age} years</span>
-                  <span className="text-xs text-[#854D0E] dark:text-[#f4e76e]">{userStage.sanskritName}</span>
+                  <span className="text-xs text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">{userStage.sanskritName}</span>
                 </div>
               </div>
               <input
@@ -291,9 +291,9 @@ export default function WeightGuidePage() {
                   setAge(Number(e.target.value));
                   setInspectedStageId(null);
                 }}
-                className="w-full accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                className="w-full accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] font-mono text-[#6B776F] dark:text-[#757761] tabular-nums">
+              <div className="flex justify-between text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 <span>6 yrs</span>
                 <span>35 yrs</span>
                 <span>60 yrs</span>
@@ -306,12 +306,12 @@ export default function WeightGuidePage() {
               <div className="flex items-center justify-between">
                 <label
                   htmlFor="weight-kg-slider"
-                  className="text-xs font-semibold text-[#37413B] dark:text-[#CBD2C7] flex items-center gap-1.5"
+                  className="text-xs font-semibold text-[var(--text-secondary)] dark:text-[var(--text-secondary)] flex items-center gap-1.5"
                 >
-                  <Scale className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                  <Scale className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                   <span>Current Weight</span>
                 </label>
-                <span className="font-mono text-sm font-bold text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
+                <span className="font-mono text-sm font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums">
                   {weightKg} kg
                 </span>
               </div>
@@ -323,9 +323,9 @@ export default function WeightGuidePage() {
                 step={0.5}
                 value={weightKg}
                 onChange={(e) => setWeightKg(Number(e.target.value))}
-                className="w-full accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                className="w-full accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
               />
-              <div className="flex justify-between text-[11px] font-mono text-[#6B776F] dark:text-[#757761] tabular-nums">
+              <div className="flex justify-between text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 <span>20 kg</span>
                 <span>Ideal: {result.minIdealKg}–{result.maxIdealKg} kg</span>
                 <span>145 kg</span>
@@ -333,15 +333,15 @@ export default function WeightGuidePage() {
             </div>
 
             {/* Semantic Status Callout (Icon + Text, never color-only) */}
-            <div className="pt-4 border-t border-[#D5DDD6] dark:border-[#757761]/20 space-y-3">
+            <div className="pt-4 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] space-y-3">
               <div className="flex items-center justify-between">
-                <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Ideal Weight Range</span>
-                <span className="text-lg font-mono font-black text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
+                <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">Ideal Weight Range</span>
+                <span className="text-lg font-mono font-black text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums">
                   {result.minIdealKg} – {result.maxIdealKg} kg
                 </span>
               </div>
 
-              <div className="flex items-start gap-2.5 text-xs text-[#37413B] dark:text-[#E2E7DE]">
+              <div className="flex items-start gap-2.5 text-xs text-[var(--text-secondary)] dark:text-[var(--text-primary)]">
                 {result.status === "Optimal Svastha" ? (
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0 mt-0.5" />
                 ) : result.status === "Underweight" ? (
@@ -350,11 +350,11 @@ export default function WeightGuidePage() {
                   <AlertTriangle className="w-4 h-4 text-amber-600 dark:text-amber-400 shrink-0 mt-0.5" />
                 )}
                 <div>
-                  <span className="font-bold text-[#111814] dark:text-white">{result.status}</span>
-                  <span className="text-[#8B968E] dark:text-[#757761]"> · </span>
-                  <span className="text-[#37413B] dark:text-[#CBD2C7]">{result.deltaText}</span>
-                  <span className="text-[#8B968E] dark:text-[#757761]"> · </span>
-                  <span className="font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">BMI {result.bmi}</span>
+                  <span className="font-bold text-[var(--text-primary)] dark:text-white">{result.status}</span>
+                  <span className="text-[#8B968E] dark:text-[var(--text-secondary)]"> · </span>
+                  <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">{result.deltaText}</span>
+                  <span className="text-[#8B968E] dark:text-[var(--text-secondary)]"> · </span>
+                  <span className="font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">BMI {result.bmi}</span>
                 </div>
               </div>
             </div>
@@ -375,40 +375,40 @@ export default function WeightGuidePage() {
 
         {/* 4-Column Tabular Daily Targets Strip */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/25 p-5 space-y-1">
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Target Sweet Spot</p>
-            <p className="text-2xl font-mono font-black text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">Target Sweet Spot</p>
+            <p className="text-2xl font-mono font-black text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums">
               {result.sweetSpotKg} kg
             </p>
-            <p className="text-xs text-[#37413B] dark:text-[#CBD2C7]">
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Band: {result.minIdealKg}–{result.maxIdealKg} kg
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/25 p-5 space-y-1">
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Prana Maintenance</p>
-            <p className="text-2xl font-mono font-black text-[#111814] dark:text-white tabular-nums">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">Prana Maintenance</p>
+            <p className="text-2xl font-mono font-black text-[var(--text-primary)] dark:text-white tabular-nums">
               {result.dailyPranaKcal.toLocaleString()} kcal
             </p>
-            <p className="text-xs text-[#37413B] dark:text-[#CBD2C7]">Daily energy for {userStage.rangeLabel}</p>
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">Daily energy for {userStage.rangeLabel}</p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/25 p-5 space-y-1">
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Ahara Protein Target</p>
-            <p className="text-2xl font-mono font-black text-[#111814] dark:text-white tabular-nums">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">Ahara Protein Target</p>
+            <p className="text-2xl font-mono font-black text-[var(--text-primary)] dark:text-white tabular-nums">
               {result.dailyProteinG} g
             </p>
-            <p className="text-xs text-[#37413B] dark:text-[#CBD2C7]">
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               {userStage.proteinPerKg} g/kg lean preservation
             </p>
           </div>
 
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/25 p-5 space-y-1">
-            <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">Jala &amp; Nidra Targets</p>
-            <p className="text-2xl font-mono font-black text-[#111814] dark:text-white tabular-nums">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 space-y-1">
+            <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">Jala &amp; Nidra Targets</p>
+            <p className="text-2xl font-mono font-black text-[var(--text-primary)] dark:text-white tabular-nums">
               {result.dailyWaterL} L · {userStage.sleepTarget.split(" ")[0]}h
             </p>
-            <p className="text-xs text-[#37413B] dark:text-[#CBD2C7]">{userStage.dailyStepsTarget}</p>
+            <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">{userStage.dailyStepsTarget}</p>
           </div>
         </section>
 
@@ -431,24 +431,24 @@ export default function WeightGuidePage() {
         <section id="height-age-chart" className="space-y-4 scroll-mt-20">
           <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2">
             <div>
-              <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+              <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                 Click any height row to populate the calculator &amp; canvas
               </p>
-              <h2 className="text-2xl font-black text-[#111814] dark:text-white tracking-tight">
+              <h2 className="text-2xl font-black text-[var(--text-primary)] dark:text-white tracking-tight">
                 Height &amp; Age Ideal Weight Matrix (kg)
               </h2>
             </div>
-            <span className="text-xs font-mono text-[#37413B] dark:text-[#CBD2C7]">
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Showing {sex === "male" ? "Male" : "Female"} ·{" "}
               {frame.charAt(0).toUpperCase() + frame.slice(1)} Frame
             </span>
           </div>
 
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 overflow-hidden">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] overflow-hidden">
             <div className="overflow-x-auto">
               <table className="w-full text-left border-collapse">
                 <thead>
-                  <tr className="border-b border-[#D5DDD6] dark:border-[#757761]/25 bg-[#EDF1ED] dark:bg-[#0B0E0C]/60 text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+                  <tr className="border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                     <th className="py-3.5 px-4">Height (cm / ft)</th>
                     <th className="py-3.5 px-4">Youth (14 yrs)</th>
                     <th className="py-3.5 px-4">Prime (18–29 yrs)</th>
@@ -456,7 +456,7 @@ export default function WeightGuidePage() {
                     <th className="py-3.5 px-4">Senior (60–74 yrs)</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[#757761]/15 text-xs font-mono tabular-nums">
+                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[var(--border-hairline)] text-xs font-mono tabular-nums">
                   {referenceMatrix.map((row) => {
                     const isClosestHeight = Math.abs(row.heightCm - heightCm) <= 2;
                     return (
@@ -465,13 +465,13 @@ export default function WeightGuidePage() {
                         onClick={() => setHeightCm(row.heightCm)}
                         className={`cursor-pointer transition-colors ${
                           isClosestHeight
-                            ? "bg-[#FEF9C3]/65 text-[#854D0E] dark:bg-[#f7fe72]/12 dark:text-[#f7fe72]"
-                            : "text-[#111814] dark:text-[#E2E7DE] hover:bg-[#F8FAF8] dark:hover:bg-white/[0.04]"
+                            ? "bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] dark:bg-[var(--accent-brand-subtle)] dark:text-[var(--accent-brand)]"
+                            : "text-[var(--text-primary)] dark:text-[var(--text-primary)] hover:bg-[var(--bg-canvas)] dark:hover:bg-white/[0.04]"
                         }`}
                       >
                         <td className="py-3 px-4 font-bold">
                           {row.heightCm} cm{" "}
-                          <span className="text-[#58645C] dark:text-[#A0A493] font-normal">
+                          <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] font-normal">
                             ({row.feetInches})
                           </span>
                         </td>
@@ -487,8 +487,8 @@ export default function WeightGuidePage() {
             </div>
           </div>
 
-          <p className="text-xs text-[#58645C] dark:text-[#A0A493] flex items-center gap-2">
-            <Flame className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72] shrink-0" />
+          <p className="text-xs text-[var(--text-secondary)] dark:text-[var(--text-secondary)] flex items-center gap-2">
+            <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)] shrink-0" />
             <span>
               Guidance combines WHO/ICMR Asian metabolic BMI windows with age-adjusted sarcopenia protection. Athletes with high muscle mass may safely sit 2–5 kg above standard bands.
             </span>

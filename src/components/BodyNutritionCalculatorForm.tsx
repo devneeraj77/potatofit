@@ -177,7 +177,7 @@ export default function BodyNutritionCalculatorForm({
       : result.bmiCategory === "underweight"
       ? "text-sky-700 dark:text-sky-300"
       : result.bmiCategory === "overweight"
-      ? "text-[#854D0E] dark:text-[#f7fe72]"
+      ? "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]"
       : "text-amber-700 dark:text-amber-400";
 
   const bmiDeltaText = useMemo(() => {
@@ -402,19 +402,19 @@ export default function BodyNutritionCalculatorForm({
       className="scroll-mt-24 space-y-6"
     >
       {/* Section Heading + Global Unit System Switcher */}
-      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[#D5DDD6] dark:border-[#757761]/25 pb-5">
+      <div className="flex flex-col lg:flex-row lg:items-end justify-between gap-4 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] pb-5">
         <div className="space-y-1.5">
-          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#854D0E] dark:text-[#f7fe72]">
+          <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
             <Calculator className="w-3.5 h-3.5" />
             <span>Global WHO / DRI Full-Body Nutrition Calculator</span>
           </div>
           <h2
             id="nutrition-calculator-heading"
-            className="text-2xl sm:text-3xl font-bold text-[#111814] dark:text-white tracking-tight"
+            className="text-2xl sm:text-3xl font-bold text-[var(--text-primary)] dark:text-white tracking-tight"
           >
             Calculate All Nutrients Your Body Needs Daily
           </h2>
-          <p className="text-sm text-[#37413B] dark:text-[#CBD2C7] max-w-3xl leading-relaxed">
+          <p className="text-sm text-[var(--text-secondary)] dark:text-[var(--text-secondary)] max-w-3xl leading-relaxed">
             Switch seamlessly between global SI Metric (cm, kg, L, kJ) and
             Imperial (ft/in, lb, fl oz) standards. Enter your age, height,
             weight, and gender to view your live BMI snippet and all 34 daily
@@ -427,7 +427,7 @@ export default function BodyNutritionCalculatorForm({
           <div
             role="group"
             aria-label="Measurement Unit Standard"
-            className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 w-full sm:w-auto"
+            className="grid grid-cols-2 sm:inline-flex items-center gap-1 p-1 rounded-[2px] bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] w-full sm:w-auto"
           >
             <button
               type="button"
@@ -435,8 +435,8 @@ export default function BodyNutritionCalculatorForm({
               aria-pressed={unitSystem === "metric"}
               className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 unitSystem === "metric"
-                  ? "bg-[#f7fe72] text-[#0B0E0C]"
-                  : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                  ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                  : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
               }`}
             >
               <Globe className="w-3.5 h-3.5 shrink-0" />
@@ -449,8 +449,8 @@ export default function BodyNutritionCalculatorForm({
               aria-pressed={unitSystem === "imperial"}
               className={`inline-flex items-center justify-center gap-1.5 px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                 unitSystem === "imperial"
-                  ? "bg-[#f7fe72] text-[#0B0E0C]"
-                  : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                  ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                  : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
               }`}
             >
               <span className="sm:hidden">Imperial</span>
@@ -463,7 +463,7 @@ export default function BodyNutritionCalculatorForm({
               <button
                 type="button"
                 onClick={onDownloadPdf}
-                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+                className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
               >
                 {pdfExported ? (
                   <>
@@ -482,16 +482,16 @@ export default function BodyNutritionCalculatorForm({
             <button
               type="button"
               onClick={handleCopyReport}
-              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#121815] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="flex-1 sm:flex-none inline-flex items-center justify-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-semibold bg-white hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-surface)] dark:hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] dark:text-white border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {copiedReport ? (
                 <>
-                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
-                  <span className="text-emerald-700 dark:text-[#f7fe72]">Copied Report</span>
+                  <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[var(--accent-brand)]" />
+                  <span className="text-emerald-700 dark:text-[var(--accent-brand)]">Copied Report</span>
                 </>
               ) : (
                 <>
-                  <Copy className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                  <Copy className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                   <span>Copy Report</span>
                 </>
               )}
@@ -506,11 +506,11 @@ export default function BodyNutritionCalculatorForm({
         <form
           onSubmit={handleSubmit}
           noValidate
-          className="lg:col-span-4 min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-5 sm:p-6 space-y-5"
+          className="lg:col-span-4 min-w-0 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-5 sm:p-6 space-y-5"
         >
-          <div className="flex items-center justify-between pb-3 border-b border-[#D5DDD6] dark:border-[#757761]/20">
-            <h3 className="text-sm font-bold text-[#111814] dark:text-white">Your Body Metrics</h3>
-            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+          <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
+            <h3 className="text-sm font-bold text-[var(--text-primary)] dark:text-white">Your Body Metrics</h3>
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               {result.epochLabel}
             </span>
           </div>
@@ -520,11 +520,11 @@ export default function BodyNutritionCalculatorForm({
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor="bd-origin-country"
-                className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
               >
                 Origin Country
               </label>
-              <span className="text-[11px] font-mono text-[#854D0E] dark:text-[#f7fe72] truncate">
+              <span className="text-[11px] font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)] truncate">
                 {countryStandard.authority}
               </span>
             </div>
@@ -534,7 +534,7 @@ export default function BodyNutritionCalculatorForm({
               onChange={(e) =>
                 handleOriginCountryChange(e.target.value as OriginCountryId)
               }
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-xs font-semibold text-[#111814] dark:text-white focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72] cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-xs font-semibold text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)] cursor-pointer"
             >
               {ORIGIN_COUNTRIES.map((c) => (
                 <option key={c.id} value={c.id}>
@@ -542,14 +542,14 @@ export default function BodyNutritionCalculatorForm({
                 </option>
               ))}
             </select>
-            <p className="text-[11px] text-[#58645C] dark:text-[#A0A493] leading-snug">
+            <p className="text-[11px] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-snug">
               {countryStandard.bmiStandardLabel}
             </p>
           </div>
 
           {/* 1. Gender Selector */}
           <div className="space-y-2">
-            <span className="block text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <span className="block text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Gender
             </span>
             <div className="grid grid-cols-2 gap-2">
@@ -567,12 +567,12 @@ export default function BodyNutritionCalculatorForm({
                     setGender(item.id);
                   }}
                   aria-pressed={gender === item.id}
-                  className={`py-2.5 px-4 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`py-2.5 px-4 rounded-[2px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                     gender === item.id
                       ? item.id === "male"
-                        ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
-                        : "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-[#0B0E0C] border-emerald-600 dark:border-emerald-400"
-                      : "bg-[#F8FAF8] dark:bg-[#0B0E0C] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/30 hover:border-[#854D0E]/50 dark:hover:border-[#f7fe72]/50"
+                        ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)] dark:border-[var(--accent-brand-border)]"
+                        : "bg-emerald-500 dark:bg-emerald-400 text-white dark:text-[var(--text-primary)] border-emerald-600 dark:border-emerald-400"
+                      : "bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:border-[var(--accent-brand)] dark:hover:border-[var(--accent-brand)]"
                   }`}
                 >
                   {item.label}
@@ -586,11 +586,11 @@ export default function BodyNutritionCalculatorForm({
             <div className="flex items-center justify-between">
               <label
                 htmlFor="bd-age"
-                className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
               >
                 Age (1–120 years)
               </label>
-              <span className="text-xs font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+              <span className="text-xs font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                 {parsedAge} yrs
               </span>
             </div>
@@ -605,7 +605,7 @@ export default function BodyNutritionCalculatorForm({
                   hasInteractedRef.current = true;
                   setAgeInput(e.target.value);
                 }}
-                className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
               />
               <input
                 type="range"
@@ -617,7 +617,7 @@ export default function BodyNutritionCalculatorForm({
                   hasInteractedRef.current = true;
                   setAgeInput(e.target.value);
                 }}
-                className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
               />
             </div>
           </div>
@@ -627,11 +627,11 @@ export default function BodyNutritionCalculatorForm({
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor={unitSystem === "metric" ? "bd-height-cm" : "bd-height-ft"}
-                className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
               >
                 Height ({unitSystem === "metric" ? "cm" : "ft / in"})
               </label>
-              <span className="text-xs font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+              <span className="text-xs font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                 {displayHeightSummary}
               </span>
             </div>
@@ -648,7 +648,7 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setHeightCmInput(e.target.value);
                   }}
-                  className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                  className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                 />
                 <input
                   type="range"
@@ -660,7 +660,7 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setHeightCmInput(e.target.value);
                   }}
-                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                 />
               </div>
             ) : (
@@ -677,9 +677,9 @@ export default function BodyNutritionCalculatorForm({
                       setHeightFtInput(e.target.value);
                     }}
                     aria-label="Height feet"
-                    className="w-full pl-3 pr-9 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                    className="w-full pl-3 pr-9 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                   />
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#58645C] dark:text-[#A0A493] pointer-events-none">
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] pointer-events-none">
                     ft
                   </span>
                 </div>
@@ -695,9 +695,9 @@ export default function BodyNutritionCalculatorForm({
                       setHeightInInput(e.target.value);
                     }}
                     aria-label="Height inches"
-                    className="w-full pl-3 pr-9 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                    className="w-full pl-3 pr-9 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                   />
-                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[#58645C] dark:text-[#A0A493] pointer-events-none">
+                  <span className="absolute right-3 top-1/2 -translate-y-1/2 text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] pointer-events-none">
                     in
                   </span>
                 </div>
@@ -710,11 +710,11 @@ export default function BodyNutritionCalculatorForm({
             <div className="flex items-center justify-between gap-2">
               <label
                 htmlFor={unitSystem === "metric" ? "bd-weight-kg" : "bd-weight-lb"}
-                className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+                className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
               >
                 Weight ({unitSystem === "metric" ? "kg" : "lb"})
               </label>
-              <span className="text-xs font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+              <span className="text-xs font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                 {displayWeightSummary}
               </span>
             </div>
@@ -732,7 +732,7 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setWeightKgInput(e.target.value);
                   }}
-                  className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                  className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                 />
                 <input
                   type="range"
@@ -744,7 +744,7 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setWeightKgInput(e.target.value);
                   }}
-                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                 />
               </div>
             ) : (
@@ -760,7 +760,7 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setWeightLbInput(e.target.value);
                   }}
-                  className="w-24 px-3 py-2 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-sm font-mono font-bold text-[#111814] dark:text-white tabular-nums focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72]"
+                  className="w-24 px-3 py-2 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-sm font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)]"
                 />
                 <input
                   type="range"
@@ -772,7 +772,7 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setWeightLbInput(e.target.value);
                   }}
-                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#f7fe72] cursor-pointer"
+                  className="min-w-0 flex-1 accent-[#854D0E] dark:accent-[#B44C3B] cursor-pointer"
                 />
               </div>
             )}
@@ -781,18 +781,18 @@ export default function BodyNutritionCalculatorForm({
           {/* COMPACT LIVE BMI METER DIAL INSIDE THE FORM */}
           <div
             aria-label="Live Body Mass Index Meter"
-            className="rounded-2xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-2.5"
+            className="rounded-none bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-2.5"
           >
             <div className="flex items-center justify-between gap-2">
               <div className="flex items-center gap-1.5">
-                <Scale className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
-                <span className="text-[11px] font-mono uppercase tracking-wider text-[#58645C] dark:text-[#A0A493]">
+                <Scale className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
+                <span className="text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   Live BMI Meter
                 </span>
               </div>
               <Link
                 href={`/bmi-meter?age=${parsedAge}&h=${Math.round(parsedHeightCm)}&w=${parsedWeightKg.toFixed(1)}&g=${gender}&u=${unitSystem}&c=${originCountry}`}
-                className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[#854D0E] dark:text-[#f7fe72] hover:underline whitespace-nowrap"
+                className="inline-flex items-center gap-1 text-[11px] font-mono font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] hover:underline whitespace-nowrap"
               >
                 <span>Full Meter</span>
                 <ArrowRight className="w-3 h-3" />
@@ -806,15 +806,15 @@ export default function BodyNutritionCalculatorForm({
               statusLabelOverride={result.bmiStatus}
             />
 
-            <div className="pt-2 border-t border-[#D5DDD6] dark:border-[#757761]/20 flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono">
-              <span className="text-[#37413B] dark:text-[#CBD2C7] tabular-nums">
-                Healthy: <strong className="text-[#111814] dark:text-white">{idealRangeLabel}</strong>
+            <div className="pt-2 border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] flex flex-wrap items-center justify-between gap-1 text-[11px] font-mono">
+              <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
+                Healthy: <strong className="text-[var(--text-primary)] dark:text-white">{idealRangeLabel}</strong>
               </span>
-              <span className="text-[#58645C] dark:text-[#A0A493]">
+              <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                 {unitSystem === "imperial" ? "703 × lb / in²" : "kg / m²"}
               </span>
             </div>
-            <p className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] leading-snug">
+            <p className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-snug">
               {bmiDeltaText}
             </p>
           </div>
@@ -823,7 +823,7 @@ export default function BodyNutritionCalculatorForm({
           <div className="space-y-2">
             <label
               htmlFor="bd-activity"
-              className="block text-xs font-mono text-[#58645C] dark:text-[#A0A493]"
+              className="block text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]"
             >
               Daily Activity Level
             </label>
@@ -834,7 +834,7 @@ export default function BodyNutritionCalculatorForm({
                 hasInteractedRef.current = true;
                 setActivity(e.target.value as ActivityLevelId);
               }}
-              className="w-full px-3.5 py-2.5 rounded-xl bg-[#F8FAF8] dark:bg-[#0B0E0C] border border-[#C9D3CB] dark:border-[#757761]/35 text-xs font-semibold text-[#111814] dark:text-white focus:outline-none focus:border-[#854D0E] dark:focus:border-[#f7fe72] cursor-pointer"
+              className="w-full px-3.5 py-2.5 rounded-[2px] bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-xs font-semibold text-[var(--text-primary)] dark:text-white focus:outline-none focus:border-[var(--accent-brand-border)] dark:focus:border-[var(--accent-brand-border)] cursor-pointer"
             >
               {ACTIVITY_OPTIONS.map((opt) => (
                 <option key={opt.id} value={opt.id}>
@@ -846,7 +846,7 @@ export default function BodyNutritionCalculatorForm({
 
           {/* 6. Health Objective */}
           <div className="space-y-2">
-            <span className="block text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <span className="block text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Nutrition Goal
             </span>
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-1.5">
@@ -858,10 +858,10 @@ export default function BodyNutritionCalculatorForm({
                     hasInteractedRef.current = true;
                     setGoal(g.id);
                   }}
-                  className={`px-2.5 py-2 rounded-xl text-[11px] font-bold border transition-colors cursor-pointer text-center ${
+                  className={`px-2.5 py-2 rounded-[2px] text-[11px] font-bold border transition-colors cursor-pointer text-center ${
                     goal === g.id
-                      ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:bg-[#19231D] dark:text-[#f7fe72] dark:border-[#f7fe72]/60"
-                      : "bg-[#F8FAF8] dark:bg-[#0B0E0C] text-[#58645C] dark:text-[#A0A493] border-[#D5DDD6] dark:border-[#757761]/30 hover:text-[#111814] dark:hover:text-white"
+                      ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)] dark:bg-[#19231D] dark:text-[var(--accent-brand)] dark:border-[var(--accent-brand-border)]"
+                      : "bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                   }`}
                 >
                   {g.label}
@@ -873,7 +873,7 @@ export default function BodyNutritionCalculatorForm({
           {formError && (
             <p
               role="alert"
-              className="text-xs font-mono text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 rounded-xl p-3"
+              className="text-xs font-mono text-amber-800 dark:text-amber-300 bg-amber-50 dark:bg-amber-500/10 border border-amber-300 dark:border-amber-500/30 rounded-[2px] p-3"
             >
               {formError}
             </p>
@@ -883,7 +883,7 @@ export default function BodyNutritionCalculatorForm({
           <div className="pt-1 space-y-2">
             <button
               type="submit"
-              className="w-full py-3 px-4 rounded-xl bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-3 px-4 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               {justSubmitted ? (
                 <>
@@ -905,7 +905,7 @@ export default function BodyNutritionCalculatorForm({
                 persistSyncSnapshot();
                 router.push("/budget-planner/personal");
               }}
-              className="w-full py-2.5 px-4 rounded-xl bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-[#f7fe72] border border-[#D5DDD6] dark:border-[#757761]/35 text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
+              className="w-full py-2.5 px-4 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] dark:text-[var(--accent-brand)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-xs font-bold transition-colors cursor-pointer flex items-center justify-center gap-2"
             >
               <span>
                 {hasSavedSync
@@ -915,7 +915,7 @@ export default function BodyNutritionCalculatorForm({
               <ArrowRight className="w-3.5 h-3.5" />
             </button>
 
-            <p className="text-[11px] text-[#58645C] dark:text-[#A0A493] leading-relaxed text-center">
+            <p className="text-[11px] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed text-center">
               {hasSavedSync
                 ? "Synced live to your Personal Budget Planner (if enabled)."
                 : `All 34 global WHO / DRI nutrient targets update live in ${
@@ -929,64 +929,64 @@ export default function BodyNutritionCalculatorForm({
         <div className="lg:col-span-8 min-w-0 space-y-5">
           {/* 4-KPI Summary Strip */}
           <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-3.5">
-            <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-1">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#58645C] dark:text-[#A0A493]">
-                <Flame className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+            <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
+                <Flame className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                 <span>Daily Energy</span>
               </div>
-              <p className="text-2xl font-mono font-bold text-[#854D0E] dark:text-[#f7fe72] tabular-nums">
+              <p className="text-2xl font-mono font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] tabular-nums">
                 {result.targetKcal.toLocaleString()}
-                <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-1">
+                <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1">
                   kcal
                 </span>
               </p>
-              <p className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">
+              <p className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 {result.targetKj.toLocaleString()} kJ · BMR{" "}
                 {result.bmrKcal.toLocaleString()}
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-1">
-              <span className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] block">
+            <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-1">
+              <span className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] block">
                 Daily Protein
               </span>
               <p className="text-2xl font-mono font-bold text-emerald-700 dark:text-emerald-300 tabular-nums">
                 {result.proteinG}
-                <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-1">
+                <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1">
                   g
                 </span>
               </p>
-              <p className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">
+              <p className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 C {result.carbsG}g · F {result.fatsG}g · Fiber {result.fiberG}g
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-1">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#58645C] dark:text-[#A0A493]">
+            <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                 <Droplets className="w-3.5 h-3.5 text-sky-700 dark:text-sky-300" />
                 <span>Daily Hydration</span>
               </div>
               <p className="text-2xl font-mono font-bold text-sky-700 dark:text-sky-300 tabular-nums">
                 {unitSystem === "imperial" ? result.waterFlOz : result.waterL}
-                <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-1">
+                <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1">
                   {unitSystem === "imperial" ? "fl oz" : "L"}
                 </span>
               </p>
-              <p className="text-[11px] font-mono text-[#58645C] dark:text-[#A0A493] tabular-nums">
+              <p className="text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 {unitSystem === "imperial"
                   ? `${result.waterCups} cups · ${result.waterL} L`
                   : `${result.waterMl.toLocaleString()} mL · ${result.waterGlasses} glasses`}
               </p>
             </div>
 
-            <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-1">
-              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[#58645C] dark:text-[#A0A493]">
-                <Scale className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f4e76e]" />
+            <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-1">
+              <div className="flex items-center gap-1.5 text-[11px] font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
+                <Scale className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                 <span>WHO BMI Index</span>
               </div>
-              <p className="text-2xl font-mono font-bold text-[#111814] dark:text-white tabular-nums">
+              <p className="text-2xl font-mono font-bold text-[var(--text-primary)] dark:text-white tabular-nums">
                 {result.bmi.toFixed(1)}
-                <span className="text-xs font-normal text-[#58645C] dark:text-[#A0A493] ml-1">
+                <span className="text-xs font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1">
                   kg/m²
                 </span>
               </p>
@@ -997,25 +997,25 @@ export default function BodyNutritionCalculatorForm({
           </div>
 
           {/* Macro Distribution Visual Bar */}
-          <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 space-y-2.5">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 space-y-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
-              <span className="text-[#111814] dark:text-[#CBD2C7] font-semibold">
+              <span className="text-[var(--text-primary)] dark:text-[var(--text-secondary)] font-semibold">
                 Global Macro Energy Split (WHO / DRI)
               </span>
-              <span className="text-[#58645C] dark:text-[#A0A493] tabular-nums">
+              <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] tabular-nums">
                 Protein {result.macroSplitPct.protein}% · Carbs{" "}
                 {result.macroSplitPct.carbs}% · Healthy Fats{" "}
                 {result.macroSplitPct.fats}%
               </span>
             </div>
-            <div className="w-full h-2.5 rounded-full bg-[#EDF1ED] dark:bg-[#0B0E0C] overflow-hidden flex">
+            <div className="w-full h-2.5 rounded-full bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] overflow-hidden flex">
               <div
                 className="bg-emerald-500 dark:bg-emerald-400 h-full"
                 style={{ width: `${result.macroSplitPct.protein}%` }}
                 title={`Protein ${result.macroSplitPct.protein}%`}
               />
               <div
-                className="bg-[#EAB308] dark:bg-[#f7fe72] h-full"
+                className="bg-[#EAB308] dark:bg-[var(--accent-action)] h-full"
                 style={{ width: `${result.macroSplitPct.carbs}%` }}
                 title={`Carbs ${result.macroSplitPct.carbs}%`}
               />
@@ -1035,10 +1035,10 @@ export default function BodyNutritionCalculatorForm({
                   key={tab.id}
                   type="button"
                   onClick={() => setActiveTab(tab.id)}
-                  className={`px-3 py-1.5 rounded-xl text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
+                  className={`px-3 py-1.5 rounded-[2px] text-xs font-bold border transition-colors cursor-pointer whitespace-nowrap ${
                     activeTab === tab.id
-                      ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
-                      : "bg-white dark:bg-[#121815] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/30 hover:border-[#854D0E]/50 dark:hover:border-[#f7fe72]/50"
+                      ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)] dark:border-[var(--accent-brand-border)]"
+                      : "bg-white dark:bg-[var(--bg-surface)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:border-[var(--accent-brand)] dark:hover:border-[var(--accent-brand)]"
                   }`}
                 >
                   {tab.label}
@@ -1046,17 +1046,17 @@ export default function BodyNutritionCalculatorForm({
               ))}
             </div>
 
-            <span className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+            <span className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
               Standard: {unitSystem === "metric" ? "SI Metric" : "Imperial"} ·{" "}
               {dietPreference === "veg" ? "Vegetarian" : "Egg / Non-Veg"}
             </span>
           </div>
 
           {/* Complete Nutrient Requirements Table */}
-          <div className="rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 overflow-hidden">
+          <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] overflow-hidden">
             <div className="overflow-x-auto max-h-[540px] overflow-y-auto">
               <table className="w-full text-left border-collapse">
-                <thead className="sticky top-0 z-10 bg-[#EDF1ED] dark:bg-[#0F1411] border-b border-[#D5DDD6] dark:border-[#757761]/30 text-[11px] font-mono uppercase tracking-wider text-[#58645C] dark:text-[#A0A493]">
+                <thead className="sticky top-0 z-10 bg-[var(--bg-subtle)] dark:bg-[#0F1411] border-b border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-[11px] font-mono uppercase tracking-wider text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
                   <tr>
                     <th className="py-3.5 px-4 whitespace-nowrap">Nutrient</th>
                     <th className="py-3.5 px-4 whitespace-nowrap">
@@ -1068,16 +1068,16 @@ export default function BodyNutritionCalculatorForm({
                     </th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[#757761]/15 text-xs">
+                <tbody className="divide-y divide-[#E4EAE4] dark:divide-[var(--border-hairline)] text-xs">
                   {visibleNutrients.map((item) => (
                     <tr
                       key={item.id}
-                      className="hover:bg-[#F8FAF8] dark:hover:bg-[#161F1A]/70 transition-colors align-top"
+                      className="hover:bg-[var(--bg-canvas)] dark:hover:bg-[#161F1A]/70 transition-colors align-top"
                     >
-                      <td className="py-3 px-4 font-bold text-[#111814] dark:text-white whitespace-nowrap">
+                      <td className="py-3 px-4 font-bold text-[var(--text-primary)] dark:text-white whitespace-nowrap">
                         <div>{item.name}</div>
                         {item.note && (
-                          <div className="text-[11px] font-mono font-normal text-[#58645C] dark:text-[#A0A493] mt-0.5">
+                          <div className="text-[11px] font-mono font-normal text-[var(--text-secondary)] dark:text-[var(--text-secondary)] mt-0.5">
                             {item.note}
                           </div>
                         )}
@@ -1086,7 +1086,7 @@ export default function BodyNutritionCalculatorForm({
                         <span
                           className={`text-sm font-bold ${
                             item.category === "macros"
-                              ? "text-[#854D0E] dark:text-[#f7fe72]"
+                              ? "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]"
                               : item.category === "vitamins"
                               ? "text-emerald-700 dark:text-emerald-300"
                               : item.category === "minerals"
@@ -1096,14 +1096,14 @@ export default function BodyNutritionCalculatorForm({
                         >
                           {item.amount}
                         </span>
-                        <span className="text-[11px] text-[#58645C] dark:text-[#A0A493] ml-1.5">
+                        <span className="text-[11px] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] ml-1.5">
                           {item.unit}
                         </span>
                       </td>
-                      <td className="py-3 px-4 text-[#37413B] dark:text-[#CBD2C7] leading-relaxed min-w-[210px]">
+                      <td className="py-3 px-4 text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed min-w-[210px]">
                         {item.bodyFunction}
                       </td>
-                      <td className="py-3 px-4 text-[#58645C] dark:text-[#A0A493] leading-relaxed min-w-[200px]">
+                      <td className="py-3 px-4 text-[var(--text-secondary)] dark:text-[var(--text-secondary)] leading-relaxed min-w-[200px]">
                         {getFoodSourcesForPreference(item, dietPreference)}
                       </td>
                     </tr>
@@ -1112,8 +1112,8 @@ export default function BodyNutritionCalculatorForm({
               </table>
             </div>
 
-            <div className="px-5 py-3.5 bg-[#EDF1ED] dark:bg-[#0F1411] border-t border-[#D5DDD6] dark:border-[#757761]/25 flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
-              <span className="text-[#58645C] dark:text-[#A0A493] font-mono">
+            <div className="px-5 py-3.5 bg-[var(--bg-subtle)] dark:bg-[#0F1411] border-t border-[var(--border-hairline)] dark:border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-2 text-xs">
+              <span className="text-[var(--text-secondary)] dark:text-[var(--text-secondary)] font-mono">
                 Showing {visibleNutrients.length} of {result.nutrients.length}{" "}
                 WHO/DRI daily nutrients · {gender === "male" ? "Male" : "Female"},{" "}
                 {parsedAge} yrs, {displayHeightSummary}, {displayWeightSummary}.
@@ -1121,7 +1121,7 @@ export default function BodyNutritionCalculatorForm({
               <a
                 href="#meal-blueprint"
                 onClick={() => onSyncToMealPlan(result.epochId, gender)}
-                className="inline-flex items-center gap-1 font-mono font-bold text-[#854D0E] dark:text-[#f7fe72] hover:underline whitespace-nowrap shrink-0"
+                className="inline-flex items-center gap-1 font-mono font-bold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] hover:underline whitespace-nowrap shrink-0"
               >
                 <span>Jump to Matching 6-Meal Plan</span>
                 <ArrowDown className="w-3.5 h-3.5" />

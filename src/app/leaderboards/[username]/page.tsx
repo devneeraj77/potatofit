@@ -107,20 +107,20 @@ function AthleteProfileContent() {
   };
 
   return (
-    <div className="min-h-screen bg-[#0B0E0C] text-[#F1F5EE] selection:bg-[#f7fe72] selection:text-[#0B0E0C]">
+    <div className="min-h-screen bg-[var(--bg-canvas)] text-[var(--text-primary)] selection:bg-[var(--accent-brand-subtle)] selection:text-[var(--text-primary)]">
       {/* Top Navigation Bar */}
-      <header className="sticky top-0 z-40 bg-[#0B0E0C]/90 backdrop-blur-xl border-b border-[#757761]/25">
+      <header className="sticky top-0 z-40 bg-[var(--bg-canvas)] backdrop-blur-xl border-b border-[var(--border-hairline)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <div className="flex items-center gap-3 min-w-0">
             <Link
               href="/leaderboards"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-[#121815] hover:bg-[#19221D] border border-[#757761]/30 text-xs font-bold text-[#E2E7DE] transition-colors shrink-0"
+              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] text-xs font-bold text-[var(--text-primary)] transition-colors shrink-0"
             >
-              <ArrowLeft className="w-3.5 h-3.5 text-[#f7fe72]" />
+              <ArrowLeft className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
               <span>Leaderboards</span>
             </Link>
-            <span className="text-[#757761] hidden sm:inline">/</span>
-            <span className="text-xs font-mono text-[#A0A493] truncate hidden sm:inline">
+            <span className="text-[var(--text-secondary)] hidden sm:inline">/</span>
+            <span className="text-xs font-mono text-[var(--text-secondary)] truncate hidden sm:inline">
               {profile.handle}
             </span>
           </div>
@@ -133,13 +133,13 @@ function AthleteProfileContent() {
             <Dropdown>
               <Button
                 variant="secondary"
-                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[#E2E7DE] bg-[#121815] hover:bg-[#19221D] border border-[#757761]/35 rounded-xl cursor-pointer"
+                className="inline-flex items-center gap-2 px-3 py-1.5 text-xs font-bold text-[var(--text-primary)] bg-[var(--bg-surface)] hover:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] rounded-[2px] cursor-pointer"
               >
-                <Compass className="w-3.5 h-3.5 text-[#f7fe72]" />
+                <Compass className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                 <span>Arena Portals</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#A0A493]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
               </Button>
-              <Dropdown.Popover className="min-w-[230px] z-[70] p-1.5 bg-[#121815]/95 backdrop-blur-xl border border-[#757761]/40 rounded-2xl shadow-2xl">
+              <Dropdown.Popover className="min-w-[230px] z-[70] p-1.5 bg-[var(--bg-surface)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-none shadow-2xl">
                 <Dropdown.Menu
                   aria-label="Arena navigation"
                   onAction={(key) => {
@@ -153,12 +153,12 @@ function AthleteProfileContent() {
                   <Dropdown.Item
                     id="dashboard"
                     textValue="Svastha Dashboard"
-                    className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer outline-none"
+                    className="flex items-center gap-2.5 p-2 rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none"
                   >
-                    <LayoutDashboard className="w-4 h-4 text-[#f7fe72] shrink-0" />
+                    <LayoutDashboard className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
                     <div className="flex flex-col">
-                      <Label className="text-xs font-bold text-white">Svastha Dashboard</Label>
-                      <Description className="text-[10px] text-[#A0A493]">
+                      <Label className="text-xs font-bold text-[var(--text-primary)]">Svastha Dashboard</Label>
+                      <Description className="text-[10px] text-[var(--text-secondary)]">
                         Prana, Dharana &amp; Dinacharya
                       </Description>
                     </div>
@@ -166,12 +166,12 @@ function AthleteProfileContent() {
                   <Dropdown.Item
                     id="leaderboards"
                     textValue="Global Leaderboards"
-                    className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer outline-none"
+                    className="flex items-center gap-2.5 p-2 rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none"
                   >
-                    <Trophy className="w-4 h-4 text-[#f4e76e] shrink-0" />
+                    <Trophy className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
                     <div className="flex flex-col">
-                      <Label className="text-xs font-bold text-white">Global Leaderboards</Label>
-                      <Description className="text-[10px] text-[#A0A493]">
+                      <Label className="text-xs font-bold text-[var(--text-primary)]">Global Leaderboards</Label>
+                      <Description className="text-[10px] text-[var(--text-secondary)]">
                         Ranked Akhada contenders
                       </Description>
                     </div>
@@ -179,12 +179,12 @@ function AthleteProfileContent() {
                   <Dropdown.Item
                     id="rewards"
                     textValue="Kirana & Rewards"
-                    className="flex items-center gap-2.5 p-2 rounded-xl hover:bg-white/10 transition-colors cursor-pointer outline-none"
+                    className="flex items-center gap-2.5 p-2 rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none"
                   >
-                    <Sparkles className="w-4 h-4 text-[#f7fe72] shrink-0" />
+                    <Sparkles className="w-4 h-4 text-[var(--accent-brand)] shrink-0" />
                     <div className="flex flex-col">
-                      <Label className="text-xs font-bold text-white">Mandi Rewards Vault</Label>
-                      <Description className="text-[10px] text-[#A0A493]">
+                      <Label className="text-xs font-bold text-[var(--text-primary)]">Mandi Rewards Vault</Label>
+                      <Description className="text-[10px] text-[var(--text-secondary)]">
                         Redeem earned Karma XP
                       </Description>
                     </div>
@@ -198,24 +198,24 @@ function AthleteProfileContent() {
 
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-6">
         {/* Athlete Hero Header */}
-        <section className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-6 sm:p-8 shadow-2xl">
+        <section className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 sm:p-8 shadow-2xl">
           <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-6">
             <div className="flex flex-col sm:flex-row sm:items-center gap-5">
               {/* Avatar + Rank Crest */}
               <div className="relative shrink-0">
-                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-2xl bg-[#0B0E0C] border border-[#f7fe72]/40 flex items-center justify-center shadow-inner">
-                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[#f7fe72] tracking-wider">
+                <div className="w-20 h-20 sm:w-24 sm:h-24 rounded-none bg-[var(--bg-canvas)] border border-[var(--accent-brand-border)] flex items-center justify-center shadow-inner">
+                  <span className="font-serif text-2xl sm:text-3xl font-bold text-[var(--accent-brand)] tracking-wider">
                     {profile.avatarText}
                   </span>
                 </div>
-                <div className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-lg bg-[#f7fe72] text-[#0B0E0C] font-mono text-xs font-black tabular-nums shadow">
+                <div className="absolute -bottom-2 -right-2 px-2 py-0.5 rounded-lg bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-mono text-xs font-black tabular-nums shadow">
                   #{profile.rank}
                 </div>
               </div>
 
               <div className="space-y-2 min-w-0">
-                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[#A0A493]">
-                  <span className="text-[#f7fe72] font-bold uppercase tracking-wider">
+                <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono text-[var(--text-secondary)]">
+                  <span className="text-[var(--accent-brand)] font-bold uppercase tracking-wider">
                     {profile.tier}
                   </span>
                   <span>·</span>
@@ -232,7 +232,7 @@ function AthleteProfileContent() {
                       </>
                     ) : (
                       <>
-                        <Minus className="w-3.5 h-3.5 text-[#A0A493]" />
+                        <Minus className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                         <span>Steady Rank</span>
                       </>
                     )}
@@ -242,29 +242,29 @@ function AthleteProfileContent() {
                 </div>
 
                 <div className="flex flex-wrap items-baseline gap-3">
-                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-white">
+                  <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)]">
                     {profile.name}
                   </h1>
-                  <span className="text-sm font-mono text-[#A0A493]">{profile.handle}</span>
+                  <span className="text-sm font-mono text-[var(--text-secondary)]">{profile.handle}</span>
                 </div>
 
-                <p className="text-sm text-[#CBD2C7] max-w-2xl leading-relaxed">
+                <p className="text-sm text-[var(--text-secondary)] max-w-2xl leading-relaxed">
                   {profile.bio}
                 </p>
 
-                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-[#A0A493]">
+                <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 pt-1 text-xs text-[var(--text-secondary)]">
                   <span className="inline-flex items-center gap-1.5">
-                    <MapPin className="w-3.5 h-3.5 text-[#f7fe72]" />
+                    <MapPin className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                     {profile.location}
                   </span>
-                  <span className="text-[#757761]">·</span>
+                  <span className="text-[var(--text-secondary)]">·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Utensils className="w-3.5 h-3.5 text-[#f4e76e]" />
+                    <Utensils className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                     {profile.mandiHub}
                   </span>
-                  <span className="text-[#757761]">·</span>
+                  <span className="text-[var(--text-secondary)]">·</span>
                   <span className="inline-flex items-center gap-1.5">
-                    <Clock className="w-3.5 h-3.5 text-[#A0A493]" />
+                    <Clock className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                     Member since {profile.joinedMonth}
                   </span>
                 </div>
@@ -276,10 +276,10 @@ function AthleteProfileContent() {
               <button
                 type="button"
                 onClick={handleFistBump}
-                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-xs font-bold transition-all cursor-pointer border ${
                   hasFistBumped
-                    ? "bg-[#f7fe72] text-[#0B0E0C] border-[#f7fe72]"
-                    : "bg-[#0B0E0C] text-white border-[#757761]/40 hover:border-[#f7fe72]/60"
+                    ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)]"
+                    : "bg-[var(--bg-canvas)] text-[var(--text-primary)] border-[var(--border-hairline)] hover:border-[var(--accent-brand)]"
                 }`}
               >
                 <Zap className="w-4 h-4" />
@@ -293,10 +293,10 @@ function AthleteProfileContent() {
                 <button
                   type="button"
                   onClick={() => setCompareWithMe((v) => !v)}
-                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-xs font-bold transition-all cursor-pointer border ${
+                  className={`inline-flex items-center gap-2 px-4 py-2.5 rounded-[2px] text-xs font-bold transition-all cursor-pointer border ${
                     compareWithMe
-                      ? "bg-[#757761]/30 text-[#f7fe72] border-[#f7fe72]/50"
-                      : "bg-[#0B0E0C] text-[#E2E7DE] border-[#757761]/35 hover:bg-white/5"
+                      ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border-[var(--accent-brand-border)]"
+                      : "bg-[var(--bg-canvas)] text-[var(--text-primary)] border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)]"
                   }`}
                 >
                   <Scale className="w-4 h-4" />
@@ -307,7 +307,7 @@ function AthleteProfileContent() {
               <button
                 type="button"
                 onClick={handleCopyProfileUrl}
-                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-xl text-xs font-bold bg-[#0B0E0C] text-[#E2E7DE] border border-[#757761]/35 hover:bg-white/5 transition-colors cursor-pointer"
+                className="inline-flex items-center gap-2 px-3.5 py-2.5 rounded-[2px] text-xs font-bold bg-[var(--bg-canvas)] text-[var(--text-primary)] border border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
               >
                 {copiedLink ? (
                   <>
@@ -316,7 +316,7 @@ function AthleteProfileContent() {
                   </>
                 ) : (
                   <>
-                    <Share2 className="w-4 h-4 text-[#A0A493]" />
+                    <Share2 className="w-4 h-4 text-[var(--text-secondary)]" />
                     <span>Share</span>
                   </>
                 )}
@@ -326,12 +326,12 @@ function AthleteProfileContent() {
 
           {/* Optional Head-to-Head Comparison Drawer */}
           {compareWithMe && !profile.isCurrentUser && (
-            <div className="mt-6 pt-5 border-t border-[#757761]/25 grid grid-cols-1 sm:grid-cols-4 gap-4">
+            <div className="mt-6 pt-5 border-t border-[var(--border-hairline)] grid grid-cols-1 sm:grid-cols-4 gap-4">
               <div className="sm:col-span-4 flex items-center justify-between text-xs">
-                <span className="font-mono uppercase tracking-wider text-[#f7fe72] font-bold">
+                <span className="font-mono uppercase tracking-wider text-[var(--accent-brand)] font-bold">
                   Head-to-Head Delta · {profile.handle} vs {currentUser.handle}
                 </span>
-                <span className="text-[#A0A493]">Live Arena Standing</span>
+                <span className="text-[var(--text-secondary)]">Live Arena Standing</span>
               </div>
 
               {[
@@ -362,10 +362,10 @@ function AthleteProfileContent() {
               ].map((row) => (
                 <div
                   key={row.label}
-                  className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 p-3.5"
+                  className="rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-3.5"
                 >
-                  <p className="text-[11px] font-mono uppercase text-[#A0A493]">{row.label}</p>
-                  <p className="text-lg font-mono font-black text-white tabular-nums mt-1">
+                  <p className="text-[11px] font-mono uppercase text-[var(--text-secondary)]">{row.label}</p>
+                  <p className="text-lg font-mono font-black text-[var(--text-primary)] tabular-nums mt-1">
                     {row.them}
                   </p>
                   <p
@@ -374,7 +374,7 @@ function AthleteProfileContent() {
                         ? "text-amber-400"
                         : row.diff < 0
                         ? "text-emerald-400"
-                        : "text-[#A0A493]"
+                        : "text-[var(--text-secondary)]"
                     }`}
                   >
                     {row.diff > 0
@@ -391,66 +391,66 @@ function AthleteProfileContent() {
 
         {/* 4-Column Sanskrit Biometric KPI Strip */}
         <section className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          <div className="rounded-2xl bg-[#121815] border border-[#757761]/30 p-5 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#A0A493]">
+          <div className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-5 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span className="font-mono uppercase tracking-wider">Svastha · Health Status</span>
-              <HeartPulse className="w-4 h-4 text-[#f7fe72]" />
+              <HeartPulse className="w-4 h-4 text-[var(--accent-brand)]" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-mono font-black text-[#f7fe72] tabular-nums">
+              <span className="text-3xl font-mono font-black text-[var(--accent-brand)] tabular-nums">
                 {profile.svasthaScore}
               </span>
-              <span className="text-xs font-mono text-[#A0A493]">/ 100</span>
+              <span className="text-xs font-mono text-[var(--text-secondary)]">/ 100</span>
             </div>
-            <p className="text-xs text-[#CBD2C7]">
+            <p className="text-xs text-[var(--text-secondary)]">
               {profile.svasthaLabel} · HRV {profile.hrvMs} ms · RHR {profile.restingHr} bpm
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#121815] border border-[#757761]/30 p-5 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#A0A493]">
+          <div className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-5 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span className="font-mono uppercase tracking-wider">Prana · 7-Day Energy</span>
-              <Flame className="w-4 h-4 text-[#f7fe72]" />
+              <Flame className="w-4 h-4 text-[var(--accent-brand)]" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-mono font-black text-white tabular-nums">
+              <span className="text-3xl font-mono font-black text-[var(--text-primary)] tabular-nums">
                 {profile.pranaWeeklyKcal.toLocaleString()}
               </span>
-              <span className="text-xs font-mono text-[#A0A493]">kcal</span>
+              <span className="text-xs font-mono text-[var(--text-secondary)]">kcal</span>
             </div>
-            <p className="text-xs text-[#CBD2C7]">
+            <p className="text-xs text-[var(--text-secondary)]">
               {(profile.volumeKg / 1000).toFixed(1)}t monthly lift · {profile.xp.toLocaleString()} XP
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#121815] border border-[#757761]/30 p-5 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#A0A493]">
+          <div className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-5 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span className="font-mono uppercase tracking-wider">Dharana · Focus Index</span>
-              <Target className="w-4 h-4 text-[#f4e76e]" />
+              <Target className="w-4 h-4 text-[var(--accent-brand)]" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-mono font-black text-white tabular-nums">
+              <span className="text-3xl font-mono font-black text-[var(--text-primary)] tabular-nums">
                 {profile.dharanaFocusPct}%
               </span>
               <span className="text-xs font-mono text-emerald-400">on-target</span>
             </div>
-            <p className="text-xs text-[#CBD2C7]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Ahara compliance {profile.nutritionScore}% · Avg {profile.sleepHours}h sleep
             </p>
           </div>
 
-          <div className="rounded-2xl bg-[#121815] border border-[#757761]/30 p-5 space-y-2">
-            <div className="flex items-center justify-between text-xs text-[#A0A493]">
+          <div className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-5 space-y-2">
+            <div className="flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span className="font-mono uppercase tracking-wider">Tapas · Active Streak</span>
-              <Trophy className="w-4 h-4 text-[#f4e76e]" />
+              <Trophy className="w-4 h-4 text-[var(--accent-brand)]" />
             </div>
             <div className="flex items-baseline gap-2">
-              <span className="text-3xl font-mono font-black text-white tabular-nums">
+              <span className="text-3xl font-mono font-black text-[var(--text-primary)] tabular-nums">
                 {profile.streak}
               </span>
-              <span className="text-xs font-mono text-[#A0A493]">days</span>
+              <span className="text-xs font-mono text-[var(--text-secondary)]">days</span>
             </div>
-            <p className="text-xs text-[#CBD2C7]">
+            <p className="text-xs text-[var(--text-secondary)]">
               Daily Mandi spend ~₹{profile.dailyBudgetInr} · Unbroken cadence
             </p>
           </div>
@@ -459,18 +459,18 @@ function AthleteProfileContent() {
         {/* Primary Analytics Row: 7-Day Prana Telemetry Chart + Dharana Focus Areas */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* 7-Day Prana & Volume Chart */}
-          <div className="lg:col-span-7 rounded-3xl bg-[#121815] border border-[#757761]/30 p-6 flex flex-col">
-            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[#757761]/20">
+          <div className="lg:col-span-7 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 flex flex-col">
+            <div className="flex flex-wrap items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)]">
               <div>
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Activity className="w-4 h-4 text-[#f7fe72]" />
+                <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                  <Activity className="w-4 h-4 text-[var(--accent-brand)]" />
                   <span>Prana · 7-Day Energy &amp; Lift Output</span>
                 </h2>
-                <p className="text-xs text-[#A0A493] mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Daily active Prana expenditure (kcal) plotted against Svastha readiness score.
                 </p>
               </div>
-              <span className="text-xs font-mono text-[#A0A493] tabular-nums">
+              <span className="text-xs font-mono text-[var(--text-secondary)] tabular-nums">
                 Avg {Math.round(profile.pranaWeeklyKcal / 7)} kcal / day
               </span>
             </div>
@@ -508,7 +508,7 @@ function AthleteProfileContent() {
                     />
                     <Tooltip
                       contentStyle={{
-                        backgroundColor: "#0B0E0C",
+                        backgroundColor: "#1F1E1C",
                         border: "1px solid rgba(117,119,97,0.45)",
                         borderRadius: "12px",
                         fontSize: "12px",
@@ -519,7 +519,7 @@ function AthleteProfileContent() {
                       yAxisId="left"
                       dataKey="pranaKcal"
                       name="Prana Burn (kcal)"
-                      fill="#f7fe72"
+                      fill="#B44C3B"
                       radius={[6, 6, 0, 0]}
                       maxBarSize={32}
                     />
@@ -528,27 +528,27 @@ function AthleteProfileContent() {
                       type="monotone"
                       dataKey="svasthaScore"
                       name="Svastha Readiness"
-                      stroke="#f4e76e"
+                      stroke="var(--accent-brand)"
                       strokeWidth={2.5}
-                      dot={{ r: 4, fill: "#0B0E0C", stroke: "#f4e76e", strokeWidth: 2 }}
+                      dot={{ r: 4, fill: "#1F1E1C", stroke: "var(--accent-brand)", strokeWidth: 2 }}
                     />
                   </ComposedChart>
                 </ResponsiveContainer>
               ) : (
-                <div className="w-full h-full rounded-2xl bg-[#0B0E0C] animate-pulse" />
+                <div className="w-full h-full rounded-none bg-[var(--bg-canvas)] animate-pulse" />
               )}
             </div>
           </div>
 
           {/* Dharana Focus Areas */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#121815] border border-[#757761]/30 p-6 flex flex-col justify-between">
+          <div className="lg:col-span-5 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6 flex flex-col justify-between">
             <div>
-              <div className="pb-4 border-b border-[#757761]/20">
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Target className="w-4 h-4 text-[#f7fe72]" />
+              <div className="pb-4 border-b border-[var(--border-hairline)]">
+                <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                  <Target className="w-4 h-4 text-[var(--accent-brand)]" />
                   <span>Dharana · Focus Areas</span>
                 </h2>
-                <p className="text-xs text-[#A0A493] mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Weekly pillar adherence across strength, breathwork, nutrition, and mobility.
                 </p>
               </div>
@@ -558,22 +558,22 @@ function AthleteProfileContent() {
                   <div key={area.id} className="space-y-1.5">
                     <div className="flex items-center justify-between text-xs">
                       <div className="flex items-center gap-2">
-                        <span className="font-mono font-bold text-[#f7fe72]">
+                        <span className="font-mono font-bold text-[var(--accent-brand)]">
                           {area.sanskrit}
                         </span>
-                        <span className="text-[#CBD2C7]">{area.label}</span>
+                        <span className="text-[var(--text-secondary)]">{area.label}</span>
                       </div>
-                      <span className="font-mono font-bold text-white tabular-nums">
+                      <span className="font-mono font-bold text-[var(--text-primary)] tabular-nums">
                         {area.adherencePct}%
                       </span>
                     </div>
-                    <div className="h-2 rounded-full bg-[#0B0E0C] overflow-hidden border border-[#757761]/20">
+                    <div className="h-2 rounded-full bg-[var(--bg-canvas)] overflow-hidden border border-[var(--border-hairline)]">
                       <div
-                        className="h-full rounded-full bg-[#f7fe72]"
+                        className="h-full rounded-full bg-[var(--accent-action)]"
                         style={{ width: `${area.adherencePct}%` }}
                       />
                     </div>
-                    <p className="text-[11px] font-mono text-[#A0A493] tabular-nums">
+                    <p className="text-[11px] font-mono text-[var(--text-secondary)] tabular-nums">
                       {area.weeklyMinutes} active mins logged this week
                     </p>
                   </div>
@@ -581,10 +581,10 @@ function AthleteProfileContent() {
               </div>
             </div>
 
-            <div className="mt-5 pt-4 border-t border-[#757761]/20 flex items-center justify-between text-xs text-[#A0A493]">
+            <div className="mt-5 pt-4 border-t border-[var(--border-hairline)] flex items-center justify-between text-xs text-[var(--text-secondary)]">
               <span className="inline-flex items-center gap-1.5">
-                <Moon className="w-3.5 h-3.5 text-[#f4e76e]" />
-                Sleep Recovery: <strong className="text-white font-mono">{profile.sleepHours}h</strong>
+                <Moon className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
+                Sleep Recovery: <strong className="text-[var(--text-primary)] font-mono">{profile.sleepHours}h</strong>
               </span>
               <span className="inline-flex items-center gap-1.5">
                 <ShieldCheck className="w-3.5 h-3.5 text-emerald-400" />
@@ -597,36 +597,36 @@ function AthleteProfileContent() {
         {/* Secondary Row: Akhada PRs + Ahara Mandi Stack */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Akhada PRs */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#121815] border border-[#757761]/30 p-6">
-            <div className="pb-4 border-b border-[#757761]/20">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Dumbbell className="w-4 h-4 text-[#f7fe72]" />
+          <div className="lg:col-span-6 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6">
+            <div className="pb-4 border-b border-[var(--border-hairline)]">
+              <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                <Dumbbell className="w-4 h-4 text-[var(--accent-brand)]" />
                 <span>Vyayama · Akhada Personal Records</span>
               </h2>
-              <p className="text-xs text-[#A0A493] mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Benchmarks verified across traditional Indian functional strength movements.
               </p>
             </div>
 
-            <div className="divide-y divide-[#757761]/20 mt-2">
+            <div className="divide-y divide-[var(--border-hairline)] mt-2">
               {profile.akhadaPRs.map((pr) => (
                 <div
                   key={pr.sanskritName}
                   className="py-3.5 flex items-center justify-between gap-4"
                 >
                   <div>
-                    <p className="text-sm font-bold text-white">
+                    <p className="text-sm font-bold text-[var(--text-primary)]">
                       {pr.sanskritName}{" "}
-                      <span className="text-xs font-normal text-[#A0A493]">
+                      <span className="text-xs font-normal text-[var(--text-secondary)]">
                         · {pr.movement}
                       </span>
                     </p>
-                    <p className="text-[11px] font-mono text-[#A0A493] mt-0.5">
+                    <p className="text-[11px] font-mono text-[var(--text-secondary)] mt-0.5">
                       Verified {pr.verifiedDate}
                     </p>
                   </div>
                   <div className="text-right shrink-0">
-                    <p className="text-sm font-mono font-black text-[#f7fe72] tabular-nums">
+                    <p className="text-sm font-mono font-black text-[var(--accent-brand)] tabular-nums">
                       {pr.record}
                     </p>
                     <p className="text-[11px] font-mono text-emerald-400">{pr.percentile}</p>
@@ -637,18 +637,18 @@ function AthleteProfileContent() {
           </div>
 
           {/* Ahara Kirana Fuel Stack */}
-          <div className="lg:col-span-6 rounded-3xl bg-[#121815] border border-[#757761]/30 p-6">
-            <div className="flex items-center justify-between gap-2 pb-4 border-b border-[#757761]/20">
+          <div className="lg:col-span-6 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6">
+            <div className="flex items-center justify-between gap-2 pb-4 border-b border-[var(--border-hairline)]">
               <div>
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Utensils className="w-4 h-4 text-[#f4e76e]" />
+                <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                  <Utensils className="w-4 h-4 text-[var(--accent-brand)]" />
                   <span>Ahara · Daily Mandi Nutrition Stack</span>
                 </h2>
-                <p className="text-xs text-[#A0A493] mt-0.5">
+                <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                   Whole-food Indian staples sourced via {profile.mandiHub}.
                 </p>
               </div>
-              <span className="text-xs font-mono font-bold text-[#f7fe72] tabular-nums">
+              <span className="text-xs font-mono font-bold text-[var(--accent-brand)] tabular-nums">
                 {profile.nutritionScore}% Score
               </span>
             </div>
@@ -657,15 +657,15 @@ function AthleteProfileContent() {
               {profile.aharaStack.map((meal) => (
                 <div
                   key={meal.item}
-                  className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 p-4 flex items-center justify-between gap-4"
+                  className="rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-4 flex items-center justify-between gap-4"
                 >
                   <div className="min-w-0">
-                    <p className="text-sm font-bold text-white truncate">{meal.item}</p>
-                    <p className="text-xs font-mono text-[#A0A493] mt-0.5">
+                    <p className="text-sm font-bold text-[var(--text-primary)] truncate">{meal.item}</p>
+                    <p className="text-xs font-mono text-[var(--text-secondary)] mt-0.5">
                       {meal.macros} · {meal.source}
                     </p>
                   </div>
-                  <span className="font-mono text-sm font-black text-[#f4e76e] shrink-0 tabular-nums">
+                  <span className="font-mono text-sm font-black text-[var(--accent-brand)] shrink-0 tabular-nums">
                     ₹{meal.costInr}
                   </span>
                 </div>
@@ -677,13 +677,13 @@ function AthleteProfileContent() {
         {/* Bottom Row: Verified Badges + Recent Sessions + Nearby Ranked Contenders */}
         <section className="grid grid-cols-1 lg:grid-cols-12 gap-6">
           {/* Verified Canvas Badges */}
-          <div className="lg:col-span-5 rounded-3xl bg-[#121815] border border-[#757761]/30 p-6">
-            <div className="pb-4 border-b border-[#757761]/20">
-              <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                <Trophy className="w-4 h-4 text-[#f4e76e]" />
+          <div className="lg:col-span-5 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6">
+            <div className="pb-4 border-b border-[var(--border-hairline)]">
+              <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                <Trophy className="w-4 h-4 text-[var(--accent-brand)]" />
                 <span>Arena Honors &amp; Badges</span>
               </h2>
-              <p className="text-xs text-[#A0A493] mt-0.5">
+              <p className="text-xs text-[var(--text-secondary)] mt-0.5">
                 Earned through unbroken Tapas streaks and verified biometric logs.
               </p>
             </div>
@@ -691,7 +691,7 @@ function AthleteProfileContent() {
               {profile.badges.map((badge) => (
                 <div
                   key={badge.id}
-                  className="rounded-2xl bg-[#0B0E0C] border border-[#757761]/25 p-3.5 flex flex-col items-center text-center"
+                  className="rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-3.5 flex flex-col items-center text-center"
                 >
                   <CanvasBadge
                     tier={badge.tier}
@@ -699,8 +699,8 @@ function AthleteProfileContent() {
                     rarity={badge.rarity}
                     size={72}
                   />
-                  <p className="text-xs font-bold text-white mt-2">{badge.title}</p>
-                  <p className="text-[11px] text-[#A0A493] mt-0.5">{badge.subtitle}</p>
+                  <p className="text-xs font-bold text-[var(--text-primary)] mt-2">{badge.title}</p>
+                  <p className="text-[11px] text-[var(--text-secondary)] mt-0.5">{badge.subtitle}</p>
                 </div>
               ))}
             </div>
@@ -708,27 +708,27 @@ function AthleteProfileContent() {
 
           {/* Recent Training Sessions & Nearby Contenders */}
           <div className="lg:col-span-7 space-y-6">
-            <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-6">
-              <div className="pb-4 border-b border-[#757761]/20">
-                <h2 className="text-lg font-bold text-white flex items-center gap-2">
-                  <Flame className="w-4 h-4 text-[#f7fe72]" />
+            <div className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6">
+              <div className="pb-4 border-b border-[var(--border-hairline)]">
+                <h2 className="text-lg font-bold text-[var(--text-primary)] flex items-center gap-2">
+                  <Flame className="w-4 h-4 text-[var(--accent-brand)]" />
                   <span>Recent Dinacharya &amp; Vyayama Logs</span>
                 </h2>
               </div>
-              <div className="divide-y divide-[#757761]/20 mt-2">
+              <div className="divide-y divide-[var(--border-hairline)] mt-2">
                 {profile.recentSessions.map((session) => (
                   <div
                     key={session.id}
                     className="py-3.5 flex flex-col sm:flex-row sm:items-center justify-between gap-2"
                   >
                     <div>
-                      <p className="text-sm font-bold text-white">{session.title}</p>
-                      <p className="text-xs font-mono text-[#A0A493] mt-0.5">
+                      <p className="text-sm font-bold text-[var(--text-primary)]">{session.title}</p>
+                      <p className="text-xs font-mono text-[var(--text-secondary)] mt-0.5">
                         {session.category} · {session.durationMins} mins · {session.loggedAgo}
                       </p>
                     </div>
                     <div className="sm:text-right">
-                      <p className="text-sm font-mono font-bold text-[#f7fe72] tabular-nums">
+                      <p className="text-sm font-mono font-bold text-[var(--accent-brand)] tabular-nums">
                         {session.pranaKcal} kcal Prana
                       </p>
                       <p className="text-[11px] text-emerald-400 font-mono">
@@ -741,15 +741,15 @@ function AthleteProfileContent() {
             </div>
 
             {/* Nearby Ranked Contenders */}
-            <div className="rounded-3xl bg-[#121815] border border-[#757761]/30 p-6">
-              <div className="flex items-center justify-between pb-3 border-b border-[#757761]/20">
-                <h2 className="text-sm font-bold uppercase tracking-wider font-mono text-[#A0A493] flex items-center gap-2">
-                  <UserCheck className="w-4 h-4 text-[#f7fe72]" />
+            <div className="rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] p-6">
+              <div className="flex items-center justify-between pb-3 border-b border-[var(--border-hairline)]">
+                <h2 className="text-sm font-bold uppercase tracking-wider font-mono text-[var(--text-secondary)] flex items-center gap-2">
+                  <UserCheck className="w-4 h-4 text-[var(--accent-brand)]" />
                   <span>Nearby Ranked Contenders</span>
                 </h2>
                 <Link
                   href="/leaderboards"
-                  className="text-xs font-bold text-[#f7fe72] hover:underline"
+                  className="text-xs font-bold text-[var(--accent-brand)] hover:underline"
                 >
                   View Full Ladder
                 </Link>
@@ -759,20 +759,20 @@ function AthleteProfileContent() {
                   <Link
                     key={other.id}
                     href={`/leaderboards/${normalizeHandleSlug(other.handle)}`}
-                    className="rounded-2xl bg-[#0B0E0C] hover:bg-[#161E1A] border border-[#757761]/25 hover:border-[#f7fe72]/45 p-3.5 flex items-center justify-between gap-3 transition-colors"
+                    className="rounded-none bg-[var(--bg-canvas)] hover:bg-[#161E1A] border border-[var(--border-hairline)] hover:border-[var(--accent-brand)] p-3.5 flex items-center justify-between gap-3 transition-colors"
                   >
                     <div className="flex items-center gap-3 min-w-0">
-                      <span className="font-mono text-xs font-black text-[#f7fe72] w-7 tabular-nums">
+                      <span className="font-mono text-xs font-black text-[var(--accent-brand)] w-7 tabular-nums">
                         #{other.rank}
                       </span>
                       <div className="min-w-0">
-                        <p className="text-sm font-bold text-white truncate">{other.name}</p>
-                        <p className="text-[11px] font-mono text-[#A0A493] truncate">
+                        <p className="text-sm font-bold text-[var(--text-primary)] truncate">{other.name}</p>
+                        <p className="text-[11px] font-mono text-[var(--text-secondary)] truncate">
                           {other.handle} · {other.tier}
                         </p>
                       </div>
                     </div>
-                    <span className="font-mono text-xs font-bold text-[#CBD2C7] shrink-0 tabular-nums">
+                    <span className="font-mono text-xs font-bold text-[var(--text-secondary)] shrink-0 tabular-nums">
                       {other.xp.toLocaleString()} XP
                     </span>
                   </Link>
@@ -790,10 +790,10 @@ export default function AthleteProfilePage() {
   return (
     <Suspense
       fallback={
-        <div className="min-h-screen bg-[#0B0E0C] flex items-center justify-center">
+        <div className="min-h-screen bg-[var(--bg-canvas)] flex items-center justify-center">
           <div className="text-center space-y-2">
-            <div className="w-8 h-8 rounded-full border-2 border-[#f7fe72] border-t-transparent animate-spin mx-auto" />
-            <p className="text-xs font-mono text-[#A0A493]">Loading Athlete Profile...</p>
+            <div className="w-8 h-8 rounded-full border-2 border-[var(--accent-brand-border)] border-t-transparent animate-spin mx-auto" />
+            <p className="text-xs font-mono text-[var(--text-secondary)]">Loading Athlete Profile...</p>
           </div>
         </div>
       }

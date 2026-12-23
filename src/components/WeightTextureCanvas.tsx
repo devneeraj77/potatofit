@@ -47,9 +47,9 @@ const TEXTURE_PALETTES: Record<TextureStyleId, TexturePalette> = {
     cardBorder: "rgba(247,254,114,0.28)",
     textPrimary: "#F5F8F2",
     textSecondary: "#A3A899",
-    accent: "#f7fe72",
-    accentText: "#0B0E0C",
-    zoneOptimal: "#34d399",
+    accent: "#B44C3B",
+    accentText: "#1F1E1C",
+    zoneOptimal: "#3D6B4F",
     weaveStyle: "stone",
   },
   khadi: {
@@ -79,7 +79,7 @@ const TEXTURE_PALETTES: Record<TextureStyleId, TexturePalette> = {
     cardBorder: "rgba(244,231,110,0.34)",
     textPrimary: "#FAF6EB",
     textSecondary: "#BDB49E",
-    accent: "#f4e76e",
+    accent: "#B44C3B",
     accentText: "#161411",
     zoneOptimal: "#4ade80",
     weaveStyle: "blueprint",
@@ -97,7 +97,7 @@ const TEXTURE_PALETTES: Record<TextureStyleId, TexturePalette> = {
     textSecondary: "#9CB4A4",
     accent: "#86efac",
     accentText: "#0B1610",
-    zoneOptimal: "#f7fe72",
+    zoneOptimal: "#B44C3B",
     weaveStyle: "botanical",
   },
 };
@@ -746,14 +746,14 @@ export default function WeightTextureCanvas({
   };
 
   return (
-    <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-6 space-y-4">
+    <div className="min-w-0 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 sm:p-6 space-y-4">
       {/* Contextual Canvas Texture Toolbar */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
         <div className="min-w-0">
-          <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+          <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
             Konva Canvas Engine · Procedural Image Texture Blueprint
           </p>
-          <h2 className="text-base sm:text-lg font-bold text-[#111814] dark:text-white mt-0.5">
+          <h2 className="text-base sm:text-lg font-bold text-[var(--text-primary)] dark:text-white mt-0.5">
             Live Textured Weight Blueprint (Click Canvas or Controls)
           </h2>
         </div>
@@ -768,10 +768,10 @@ export default function WeightTextureCanvas({
                 key={tid}
                 type="button"
                 onClick={() => onChangeTexture(tid)}
-                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold transition-colors cursor-pointer whitespace-nowrap shrink-0 border ${
                   active
-                    ? "bg-[#f7fe72] text-[#0B0E0C] border-[#D4C300] dark:border-[#f7fe72]"
-                    : "bg-[#F8FAF8] dark:bg-[#0B0E0C] text-[#37413B] dark:text-[#CBD2C7] border-[#D5DDD6] dark:border-[#757761]/35 hover:border-[#854D0E]/60 dark:hover:border-[#f7fe72]/60"
+                    ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)] border-[var(--accent-brand-border)] dark:border-[var(--accent-brand-border)]"
+                    : "bg-[var(--bg-canvas)] dark:bg-[var(--bg-canvas)] text-[var(--text-secondary)] dark:text-[var(--text-secondary)] border-[var(--border-hairline)] dark:border-[var(--border-hairline)] hover:border-[var(--accent-brand)] dark:hover:border-[var(--accent-brand)]"
                 }`}
               >
                 <Palette className="w-3.5 h-3.5" />
@@ -783,7 +783,7 @@ export default function WeightTextureCanvas({
       </div>
 
       {/* Responsive Konva Stage Container */}
-      <div className="w-full overflow-hidden rounded-2xl border border-[#D5DDD6] dark:border-[#757761]/30 bg-[#0B0E0C] flex justify-center">
+      <div className="w-full overflow-hidden rounded-none border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] bg-[var(--bg-canvas)] flex justify-center">
         <div ref={containerRef} className="leading-none max-w-full" />
       </div>
 
@@ -793,25 +793,25 @@ export default function WeightTextureCanvas({
           <button
             type="button"
             onClick={() => setShowLifeStepsOnCard((v) => !v)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#111814] dark:text-[#E2E7DE] border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-semibold bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[#18201B] text-[var(--text-primary)] dark:text-[var(--text-primary)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <Layers className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+            <Layers className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
             <span>{showLifeStepsOnCard ? "Hide Life Steps on Texture" : "Show Life Steps on Texture"}</span>
           </button>
 
           <button
             type="button"
             onClick={() => setTextureSeed((s) => s + 1)}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#111814] dark:text-[#E2E7DE] border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-semibold bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[#18201B] text-[var(--text-primary)] dark:text-[var(--text-primary)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
-            <RefreshCw className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f4e76e]" />
+            <RefreshCw className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
             <span>Regenerate Grain</span>
           </button>
 
           <button
             type="button"
             onClick={onApplySweetSpot}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#854D0E] dark:text-[#f7fe72] border border-[#D4C300]/60 dark:border-[#f7fe72]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-semibold bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[#18201B] text-[var(--accent-brand)] dark:text-[var(--accent-brand)] border border-[var(--accent-brand-border)] dark:border-[var(--accent-brand-border)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             <Sparkles className="w-3.5 h-3.5" />
             <span>Preview Sweet Spot ({result.sweetSpotKg} kg)</span>
@@ -822,7 +822,7 @@ export default function WeightTextureCanvas({
           <button
             type="button"
             onClick={handleCopyImage}
-            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-xs font-semibold bg-[#F8FAF8] hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#18201B] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/40 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-[2px] text-xs font-semibold bg-[var(--bg-canvas)] hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[#18201B] text-[var(--text-primary)] dark:text-white border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {copiedNotice ? (
               <>
@@ -831,7 +831,7 @@ export default function WeightTextureCanvas({
               </>
             ) : (
               <>
-                <Copy className="w-3.5 h-3.5 text-[#58645C] dark:text-[#A0A493]" />
+                <Copy className="w-3.5 h-3.5 text-[var(--text-secondary)] dark:text-[var(--text-secondary)]" />
                 <span>Copy Image</span>
               </>
             )}
@@ -840,7 +840,7 @@ export default function WeightTextureCanvas({
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-4 py-2 rounded-[2px] text-xs font-bold bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {downloadNotice ? (
               <>

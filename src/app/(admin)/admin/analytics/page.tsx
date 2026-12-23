@@ -126,19 +126,19 @@ export default function AdminAnalyticsPage() {
   return (
     <div className="space-y-6 max-w-7xl mx-auto pb-12">
       {/* Header */}
-      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#757761]/25">
+      <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase font-mono tracking-wider text-[#7A5A00] dark:text-[#f7fe72] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
               Telemetry &amp; Infrastructure
             </span>
-            <span className="text-xs text-[#757761]">·</span>
-            <span className="text-xs text-[#A0A493]">Real-Time Health Ingestion</span>
+            <span className="text-xs text-[var(--text-secondary)]">·</span>
+            <span className="text-xs text-[var(--text-secondary)]">Real-Time Health Ingestion</span>
           </div>
-          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[#121815] dark:text-white">
+          <h1 className="text-2xl sm:text-3xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
             System Telemetry &amp; Biomarker Ingestion
           </h1>
-          <p className="text-xs sm:text-sm text-[#505445] dark:text-[#A0A493] mt-0.5">
+          <p className="text-xs sm:text-sm text-[#505445] dark:text-[var(--text-secondary)] mt-0.5">
             Monitor wearable API endpoints, server memory usage, and nearest vegetable vendor geocoding response latency.
           </p>
         </div>
@@ -148,7 +148,7 @@ export default function AdminAnalyticsPage() {
           <button
             type="button"
             onClick={handleResetOptimal}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-semibold text-[#121815] dark:text-[#CBD2C7] bg-white dark:bg-[#18211C] border border-[#757761]/35 hover:bg-[#757761]/15 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-semibold text-[var(--text-primary)] dark:text-[var(--text-secondary)] bg-white dark:bg-[var(--bg-subtle)] border border-[var(--border-hairline)] hover:bg-[var(--bg-canvas)] transition-colors cursor-pointer"
             title="Reset all latencies to baseline optimal"
           >
             <RefreshCw className="w-3.5 h-3.5" />
@@ -157,7 +157,7 @@ export default function AdminAnalyticsPage() {
           <button
             type="button"
             onClick={() => handleSimulateSpike("whoop-cloud", 145)}
-            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs font-bold text-amber-900 dark:text-amber-200 bg-amber-400/20 hover:bg-amber-400/30 border border-amber-500/30 transition-colors cursor-pointer"
+            className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] text-xs font-bold text-amber-900 dark:text-amber-200 bg-amber-400/20 hover:bg-amber-400/30 border border-amber-500/30 transition-colors cursor-pointer"
             title="Inject simulated latency spike on WHOOP pipe"
           >
             <Zap className="w-3.5 h-3.5 text-amber-500" />
@@ -168,7 +168,7 @@ export default function AdminAnalyticsPage() {
 
       {/* DYNAMIC PROACTIVE SYNC HEALTH VISUAL INDICATOR BANNER */}
       <div
-        className={`p-5 rounded-2xl border transition-all duration-300 shadow-sm ${
+        className={`p-5 rounded-none border transition-all duration-300 shadow-sm ${
           isSyncHealthy
             ? "bg-emerald-500/10 border-emerald-500/35 text-emerald-950 dark:text-emerald-100"
             : "bg-amber-500/15 border-amber-500/60 text-amber-950 dark:text-amber-100 shadow-amber-500/10"
@@ -177,7 +177,7 @@ export default function AdminAnalyticsPage() {
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-4">
           <div className="flex items-start gap-3.5">
             <div
-              className={`p-2.5 rounded-xl shrink-0 mt-0.5 border ${
+              className={`p-2.5 rounded-[2px] shrink-0 mt-0.5 border ${
                 isSyncHealthy
                   ? "bg-emerald-500/20 border-emerald-500/40 text-emerald-600 dark:text-emerald-300"
                   : "bg-amber-500/25 border-amber-500/60 text-amber-600 dark:text-amber-300 animate-pulse"
@@ -220,12 +220,12 @@ export default function AdminAnalyticsPage() {
           </div>
 
           {/* Quick Trigger Buttons */}
-          <div className="flex items-center gap-2 shrink-0 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[#757761]/20">
+          <div className="flex items-center gap-2 shrink-0 w-full md:w-auto pt-2 md:pt-0 border-t md:border-t-0 border-[var(--border-hairline)]">
             {!isSyncHealthy ? (
               <button
                 type="button"
                 onClick={handleResetOptimal}
-                className="w-full md:w-auto px-3.5 py-2 rounded-xl text-xs font-bold bg-[#0B0E0C] text-[#f7fe72] hover:bg-[#18211C] transition-colors shadow-xs cursor-pointer"
+                className="w-full md:w-auto px-3.5 py-2 rounded-[2px] text-xs font-bold bg-[var(--bg-canvas)] text-[var(--accent-brand)] hover:bg-[var(--bg-subtle)] transition-colors shadow-xs cursor-pointer"
               >
                 Acknowledge &amp; Restore
               </button>
@@ -233,7 +233,7 @@ export default function AdminAnalyticsPage() {
               <button
                 type="button"
                 onClick={handleSimulateMultipleDegradation}
-                className="w-full md:w-auto px-3 py-1.5 rounded-xl text-xs font-mono font-medium text-[#505445] dark:text-[#CBD2C7] hover:bg-[#757761]/15 border border-[#757761]/25 transition-colors cursor-pointer"
+                className="w-full md:w-auto px-3 py-1.5 rounded-[2px] text-xs font-mono font-medium text-[#505445] dark:text-[var(--text-secondary)] hover:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] transition-colors cursor-pointer"
               >
                 Test Alert Trigger →
               </button>
@@ -243,17 +243,17 @@ export default function AdminAnalyticsPage() {
       </div>
 
       {/* Wearable Sync Status Cards */}
-      <div className="rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 overflow-hidden shadow-xs">
-        <div className="p-4 sm:p-5 border-b border-[#757761]/20 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+      <div className="rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] overflow-hidden shadow-xs">
+        <div className="p-4 sm:p-5 border-b border-[var(--border-hairline)] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div className="flex items-center gap-2">
-            <HeartPulse className="w-4 h-4 text-[#f7fe72]" />
-            <h2 className="text-sm font-bold text-[#121815] dark:text-white">
+            <HeartPulse className="w-4 h-4 text-[var(--accent-brand)]" />
+            <h2 className="text-sm font-bold text-[var(--text-primary)] dark:text-white">
               Wearable Device Synchronization Feeds
             </h2>
           </div>
 
           <div className="flex items-center gap-3 text-xs font-mono">
-            <span className="text-[#505445] dark:text-[#A0A493]">
+            <span className="text-[#505445] dark:text-[var(--text-secondary)]">
               Active Pipes: 5/5
             </span>
             <span
@@ -274,7 +274,7 @@ export default function AdminAnalyticsPage() {
         </div>
 
         {/* 5 Sync Pipes List */}
-        <div className="divide-y divide-[#757761]/15">
+        <div className="divide-y divide-[var(--border-hairline)]">
           {pipes.map((dev) => {
             const isPipeExceeded = dev.latency > LATENCY_THRESHOLD_MS;
             return (
@@ -283,20 +283,20 @@ export default function AdminAnalyticsPage() {
                 className={`p-4 sm:p-5 flex flex-col md:flex-row md:items-center justify-between gap-4 text-xs transition-colors ${
                   isPipeExceeded
                     ? "bg-amber-500/10 dark:bg-amber-950/20"
-                    : "hover:bg-[#F4F6F5]/50 dark:hover:bg-[#18211C]/50"
+                    : "hover:bg-[#F4F6F5]/50 dark:hover:bg-[var(--bg-subtle)]"
                 }`}
               >
                 {/* Pipe Details */}
                 <div className="space-y-1">
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-xs sm:text-sm text-[#121815] dark:text-white">
+                    <span className="font-bold text-xs sm:text-sm text-[var(--text-primary)] dark:text-white">
                       {dev.name}
                     </span>
-                    <span className="font-mono text-[10px] text-[#757761] hidden sm:inline">
+                    <span className="font-mono text-[10px] text-[var(--text-secondary)] hidden sm:inline">
                       ({dev.protocol})
                     </span>
                   </div>
-                  <div className="text-[11px] text-[#505445] dark:text-[#A0A493]">
+                  <div className="text-[11px] text-[#505445] dark:text-[var(--text-secondary)]">
                     {dev.sampleRate}
                   </div>
                 </div>
@@ -305,10 +305,10 @@ export default function AdminAnalyticsPage() {
                 <div className="flex flex-wrap items-center gap-4 sm:gap-6 justify-between md:justify-end">
                   {/* Uptime */}
                   <div className="text-right">
-                    <span className="text-[10px] font-mono uppercase text-[#757761] block">
+                    <span className="text-[10px] font-mono uppercase text-[var(--text-secondary)] block">
                       Uptime
                     </span>
-                    <span className="font-mono text-xs font-semibold text-[#121815] dark:text-[#CBD2C7]">
+                    <span className="font-mono text-xs font-semibold text-[var(--text-primary)] dark:text-[var(--text-secondary)]">
                       {dev.uptime}
                     </span>
                   </div>
@@ -316,7 +316,7 @@ export default function AdminAnalyticsPage() {
                   {/* Interactive Latency Indicator with threshold color shift */}
                   <div className="flex items-center gap-2">
                     <div className="text-right">
-                      <span className="text-[10px] font-mono uppercase text-[#757761] block">
+                      <span className="text-[10px] font-mono uppercase text-[var(--text-secondary)] block">
                         Latency
                       </span>
                       <span
@@ -325,7 +325,7 @@ export default function AdminAnalyticsPage() {
                             ? "text-red-500 dark:text-red-400"
                             : dev.latency > 60
                             ? "text-amber-500"
-                            : "text-[#7A5A00] dark:text-[#f7fe72]"
+                            : "text-[var(--accent-brand)] dark:text-[var(--accent-brand)]"
                         }`}
                       >
                         {dev.latency}ms
@@ -337,7 +337,7 @@ export default function AdminAnalyticsPage() {
                       <button
                         type="button"
                         onClick={() => updateIndividualLatency(dev.id, 25)}
-                        className="px-1.5 py-0.2 rounded bg-[#757761]/20 hover:bg-[#757761]/35 font-mono text-[9px] text-[#121815] dark:text-white cursor-pointer"
+                        className="px-1.5 py-0.2 rounded bg-[var(--bg-subtle)] hover:bg-[#757761]/35 font-mono text-[9px] text-[var(--text-primary)] dark:text-white cursor-pointer"
                         title="Increase latency (+25ms)"
                       >
                         +
@@ -345,7 +345,7 @@ export default function AdminAnalyticsPage() {
                       <button
                         type="button"
                         onClick={() => updateIndividualLatency(dev.id, -25)}
-                        className="px-1.5 py-0.2 rounded bg-[#757761]/20 hover:bg-[#757761]/35 font-mono text-[9px] text-[#121815] dark:text-white cursor-pointer"
+                        className="px-1.5 py-0.2 rounded bg-[var(--bg-subtle)] hover:bg-[#757761]/35 font-mono text-[9px] text-[var(--text-primary)] dark:text-white cursor-pointer"
                         title="Decrease latency (-25ms)"
                       >
                         -
@@ -384,22 +384,22 @@ export default function AdminAnalyticsPage() {
 
       {/* Server & DB Metrics */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 space-y-2">
-          <div className="text-xs font-mono uppercase text-[#757761]">Mandi Geocoding Latency</div>
-          <div className="text-2xl font-black font-mono text-[#121815] dark:text-white">18.4 ms</div>
-          <div className="text-xs text-[#505445] dark:text-[#A0A493]">Local vegetable vendor quad cache</div>
+        <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+          <div className="text-xs font-mono uppercase text-[var(--text-secondary)]">Mandi Geocoding Latency</div>
+          <div className="text-2xl font-black font-mono text-[var(--text-primary)] dark:text-white">18.4 ms</div>
+          <div className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">Local vegetable vendor quad cache</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 space-y-2">
-          <div className="text-xs font-mono uppercase text-[#757761]">NextAuth v5 Session Health</div>
+        <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+          <div className="text-xs font-mono uppercase text-[var(--text-secondary)]">NextAuth v5 Session Health</div>
           <div className="text-2xl font-black font-mono text-emerald-500">100% OK</div>
-          <div className="text-xs text-[#505445] dark:text-[#A0A493]">Proxy guard active via proxy.ts</div>
+          <div className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">Proxy guard active via proxy.ts</div>
         </div>
 
-        <div className="p-5 rounded-2xl bg-white dark:bg-[#121815] border border-[#757761]/25 space-y-2">
-          <div className="text-xs font-mono uppercase text-[#757761]">Arena Daily Quests Logged</div>
-          <div className="text-2xl font-black font-mono text-[#121815] dark:text-white">41,290</div>
-          <div className="text-xs text-[#505445] dark:text-[#A0A493]">Zero sensor manipulation flags</div>
+        <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] space-y-2">
+          <div className="text-xs font-mono uppercase text-[var(--text-secondary)]">Arena Daily Quests Logged</div>
+          <div className="text-2xl font-black font-mono text-[var(--text-primary)] dark:text-white">41,290</div>
+          <div className="text-xs text-[#505445] dark:text-[var(--text-secondary)]">Zero sensor manipulation flags</div>
         </div>
       </div>
     </div>

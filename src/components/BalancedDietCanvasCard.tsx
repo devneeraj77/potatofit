@@ -30,15 +30,15 @@ const PALETTES: Record<CardThemeId, CardPalette> = {
   obsidian: {
     id: "obsidian",
     label: "Obsidian Card",
-    bg: "#0B0E0C",
-    surface: "#121815",
+    bg: "#1F1E1C",
+    surface: "#FFFFFF",
     border: "rgba(117,119,97,0.34)",
     textPrimary: "#F4F7F0",
     textMuted: "#A2A797",
-    maleAccent: "#f7fe72",
-    femaleAccent: "#34d399",
-    vegColor: "#34d399",
-    proteinColor: "#f7fe72",
+    maleAccent: "#B44C3B",
+    femaleAccent: "#3D6B4F",
+    vegColor: "#3D6B4F",
+    proteinColor: "#B44C3B",
     grainColor: "#fbbf24",
     fatColor: "#60a5fa",
     grainA: "rgba(255,255,255,0.028)",
@@ -382,20 +382,20 @@ export default function BalancedDietCanvasCard({
   };
 
   return (
-    <div className="min-w-0 rounded-3xl bg-white dark:bg-[#121815] border border-[#D5DDD6] dark:border-[#757761]/30 p-4 sm:p-6 space-y-4">
+    <div className="min-w-0 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-4 sm:p-6 space-y-4">
       <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
         <div className="space-y-0.5 min-w-0">
-          <p className="text-xs font-mono text-[#58645C] dark:text-[#A0A493]">
+          <p className="text-xs font-mono text-[var(--text-secondary)] dark:text-[var(--text-secondary)]">
             Static Printable Reference Card · {plan.sanskrit} ({plan.ageRange})
           </p>
-          <h3 className="text-base sm:text-lg font-bold text-[#111814] dark:text-white">
+          <h3 className="text-base sm:text-lg font-bold text-[var(--text-primary)] dark:text-white">
             Balanced Thali Plate &amp; Male/Female Macro Canvas
           </h3>
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
-          <div className="inline-flex items-center gap-1 p-1 rounded-xl bg-[#EDF1ED] dark:bg-[#0B0E0C] border border-[#D5DDD6] dark:border-[#757761]/30">
-            <Palette className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72] ml-1.5 mr-0.5 shrink-0" />
+          <div className="inline-flex items-center gap-1 p-1 rounded-[2px] bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)]">
+            <Palette className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)] ml-1.5 mr-0.5 shrink-0" />
             {(["obsidian", "khadi"] as const).map((t) => (
               <button
                 key={t}
@@ -403,8 +403,8 @@ export default function BalancedDietCanvasCard({
                 onClick={() => setTheme(t)}
                 className={`px-2.5 sm:px-3 py-1.5 rounded-lg text-xs font-bold transition-colors cursor-pointer whitespace-nowrap ${
                   theme === t
-                    ? "bg-[#f7fe72] text-[#0B0E0C]"
-                    : "text-[#37413B] dark:text-[#CBD2C7] hover:text-[#111814] dark:hover:text-white"
+                    ? "bg-[var(--accent-action)] text-[var(--accent-action-fg)]"
+                    : "text-[var(--text-secondary)] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--text-primary)]"
                 }`}
               >
                 {PALETTES[t].label}
@@ -416,7 +416,7 @@ export default function BalancedDietCanvasCard({
             <button
               type="button"
               onClick={onDownloadPdf}
-              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-bold bg-[#f7fe72] hover:bg-[#e7ee62] text-[#0B0E0C] transition-colors cursor-pointer whitespace-nowrap shrink-0"
+              className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-[2px] text-xs font-bold bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
             >
               {pdfExported ? (
                 <>
@@ -435,16 +435,16 @@ export default function BalancedDietCanvasCard({
           <button
             type="button"
             onClick={handleDownloadPng}
-            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-xl text-xs font-semibold bg-white hover:bg-[#EDF1ED] dark:bg-[#0B0E0C] dark:hover:bg-[#19221D] text-[#111814] dark:text-white border border-[#C9D3CB] dark:border-[#757761]/35 transition-colors cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center gap-1.5 px-3.5 sm:px-4 py-2 rounded-[2px] text-xs font-semibold bg-white hover:bg-[var(--bg-subtle)] dark:bg-[var(--bg-canvas)] dark:hover:bg-[var(--bg-subtle)] text-[var(--text-primary)] dark:text-white border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] transition-colors cursor-pointer whitespace-nowrap shrink-0"
           >
             {downloaded ? (
               <>
-                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[#f7fe72]" />
-                <span className="text-emerald-700 dark:text-[#f7fe72]">Saved PNG</span>
+                <Check className="w-3.5 h-3.5 text-emerald-700 dark:text-[var(--accent-brand)]" />
+                <span className="text-emerald-700 dark:text-[var(--accent-brand)]">Saved PNG</span>
               </>
             ) : (
               <>
-                <Download className="w-3.5 h-3.5 text-[#854D0E] dark:text-[#f7fe72]" />
+                <Download className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                 <span>Download Plate (PNG)</span>
               </>
             )}
@@ -454,7 +454,7 @@ export default function BalancedDietCanvasCard({
 
       <canvas
         ref={canvasRef}
-        className="w-full h-auto rounded-2xl block border border-[#D5DDD6] dark:border-[#757761]/25"
+        className="w-full h-auto rounded-none block border border-[var(--border-hairline)] dark:border-[var(--border-hairline)]"
         aria-label={`Balanced diet plate and male versus female macro card for ${plan.sanskrit} ages ${plan.ageRange}`}
       />
     </div>

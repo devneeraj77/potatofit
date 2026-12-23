@@ -176,13 +176,13 @@ export default function Navbar2() {
         <motion.div
           layout
           transition={{ duration: 0.35, ease: [0.22, 1, 0.36, 1] }}
-          className="overflow-hidden rounded-3xl border border-zinc-200/60 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-8px_rgba(0,0,0,0.10)]"
+          className="overflow-hidden rounded-none border border-zinc-200/60 bg-white shadow-[0_1px_2px_rgba(0,0,0,0.04),0_12px_32px_-8px_rgba(0,0,0,0.10)]"
         >
           {/* Top row */}
           <div className="flex items-center justify-between gap-4 px-6 py-4 sm:px-8">
             {/* Logo */}
             <Link href="/" className="flex shrink-0 items-center gap-2.5 group">
-              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-zinc-900 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
+              <div className="flex h-9 w-9 items-center justify-center rounded-[2px] bg-zinc-900 text-white shadow-sm transition-transform duration-200 group-hover:scale-105">
                 <ShoppingBag className="h-5 w-5" />
               </div>
               <div className="flex items-center gap-1.5">
@@ -266,7 +266,7 @@ export default function Navbar2() {
                       animate={{ opacity: 1, y: 0, scale: 1 }}
                       exit={{ opacity: 0, y: -6, scale: 0.97 }}
                       transition={{ duration: 0.15, ease: [0.22, 1, 0.36, 1] }}
-                      className="absolute right-0 top-full z-20 mt-2 w-44 overflow-hidden rounded-2xl border border-zinc-200/60 bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.15)]"
+                      className="absolute right-0 top-full z-20 mt-2 w-44 overflow-hidden rounded-none border border-zinc-200/60 bg-white p-1.5 shadow-[0_12px_32px_-8px_rgba(0,0,0,0.15)]"
                     >
                       {LANGUAGES.map((lng) => (
                         <button
@@ -275,7 +275,7 @@ export default function Navbar2() {
                             setLanguage(lng);
                             setLangOpen(false);
                           }}
-                          className="flex w-full items-center justify-between rounded-xl px-3 py-2 text-left text-sm font-medium text-zinc-700 hover:bg-zinc-50"
+                          className="flex w-full items-center justify-between rounded-[2px] px-3 py-2 text-left text-sm font-medium text-zinc-700 hover:bg-zinc-50"
                         >
                           <span>
                             {lng.label}{" "}
@@ -379,7 +379,7 @@ export default function Navbar2() {
                   ))}
 
                   {/* Preview image */}
-                  <div className="relative hidden h-64 w-72 flex-col justify-end overflow-hidden rounded-2xl md:flex">
+                  <div className="relative hidden h-64 w-72 flex-col justify-end overflow-hidden rounded-none md:flex">
                     <img
                       src={activeMenu.image.src}
                       alt={activeMenu.image.alt}
@@ -387,7 +387,7 @@ export default function Navbar2() {
                     />
                     {activeMenu.imageCaption && (
                       <div className="relative z-10 bg-gradient-to-t from-black/70 to-transparent p-4 pt-10">
-                        <p className="text-sm font-medium text-white">
+                        <p className="text-sm font-medium text-[var(--text-primary)]">
                           {activeMenu.imageCaption}
                         </p>
                       </div>
@@ -431,7 +431,7 @@ export default function Navbar2() {
                       <button
                         key={item.label}
                         onClick={() => toggleMenu(item.label, true)}
-                        className="flex items-center justify-between rounded-xl px-3 py-3 text-left text-base font-medium text-zinc-700 hover:bg-zinc-50"
+                        className="flex items-center justify-between rounded-[2px] px-3 py-3 text-left text-base font-medium text-zinc-700 hover:bg-zinc-50"
                       >
                         {item.label}
                         <ChevronDown
@@ -444,7 +444,7 @@ export default function Navbar2() {
                       <Link
                         key={item.label}
                         href={item.href ?? "#"}
-                        className="flex items-center justify-between rounded-xl px-3 py-3 text-left text-base font-medium text-zinc-700 hover:bg-zinc-50"
+                        className="flex items-center justify-between rounded-[2px] px-3 py-3 text-left text-base font-medium text-zinc-700 hover:bg-zinc-50"
                       >
                         {item.label}
                       </Link>

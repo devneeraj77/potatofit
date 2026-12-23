@@ -42,14 +42,14 @@ export default function PotatoFitLogo({
   // Ensure high contrast in both dark and light contexts
   const textColor =
     variant === "pure-white"
-      ? "text-white"
+      ? "text-[var(--text-primary)]"
       : variant === "light"
       ? "text-[var(--text-primary)]"
       : "text-[var(--text-primary)]";
 
   const subtextColor =
     variant === "pure-white"
-      ? "text-white/80"
+      ? "text-[var(--text-secondary)]"
       : "text-[var(--accent-brand)]";
 
   return (

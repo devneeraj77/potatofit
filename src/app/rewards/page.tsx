@@ -194,7 +194,7 @@ export default function RewardsPage() {
       xpThreshold: 5000,
       rankThreshold: "Top 50 Global (Active Tier)",
       accentGlow: "rgba(247, 254, 114, 0.35)",
-      gradientText: "from-[#f4e76e] via-[#f7fe72] to-[#f4e76e]",
+      gradientText: "from-[var(--accent-brand)] via-[#B44C3B] to-[var(--accent-brand)]",
       tagline: "Elite contenders dominating South Delhi regional and global competitive boards.",
       badges: [
         {
@@ -264,7 +264,7 @@ export default function RewardsPage() {
       xpThreshold: 10000,
       rankThreshold: "Top 25 Contenders",
       accentGlow: "rgba(117, 119, 97, 0.35)",
-      gradientText: "from-[#A0A594] via-[#CBD2C7] to-[#f7fe72]",
+      gradientText: "from-[#A0A594] via-[#CBD2C7] to-[#B44C3B]",
       tagline: "Masters of physical resilience, sustainable clean fueling, and local community leadership.",
       badges: [
         {
@@ -316,7 +316,7 @@ export default function RewardsPage() {
       xpThreshold: 20000,
       rankThreshold: "Top 10 Grandmasters",
       accentGlow: "rgba(247, 254, 114, 0.45)",
-      gradientText: "from-[#CBD2C7] via-[#f4e76e] to-[#f7fe72]",
+      gradientText: "from-[#CBD2C7] via-[var(--accent-brand)] to-[#B44C3B]",
       tagline: "The immortal pantheon of FitMeal athletes. Absolute perfection of nutrition & power output.",
       badges: [
         {
@@ -440,21 +440,21 @@ export default function RewardsPage() {
   };
 
   return (
-    <div className="min-h-screen bg-[#F4F6F5] dark:bg-[#0B0E0C] text-[#121815] dark:text-[#E2E7DE] font-sans selection:bg-[#f7fe72] selection:text-[#0B0E0C] pb-24 transition-colors">
+    <div className="min-h-screen bg-[#F4F6F5] dark:bg-[var(--bg-canvas)] text-[var(--text-primary)] dark:text-[var(--text-primary)] font-sans selection:bg-[var(--accent-brand-subtle)] selection:text-[var(--text-primary)] pb-24 transition-colors">
       {/* Toast Notification */}
       {toastMessage && (
-        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-60 bg-gradient-to-r from-[#18201A] via-[#121815] to-[#18201A] text-[#f7fe72] px-5 py-2.5 rounded-full shadow-[0_10px_35px_rgba(0,0,0,0.8)] border border-[#f7fe72]/50 text-xs sm:text-sm font-bold flex items-center gap-2 animate-bounce">
-          <Sparkles className="w-4 h-4 text-[#f7fe72]" />
+        <div className="fixed top-5 left-1/2 -translate-x-1/2 z-60 bg-[var(--bg-surface)] text-[var(--accent-brand)] px-5 py-2.5 rounded-full shadow-sm border border-[var(--accent-brand-border)] text-xs sm:text-sm font-bold flex items-center gap-2 animate-bounce">
+          <Sparkles className="w-4 h-4 text-[var(--accent-brand)]" />
           <span>{toastMessage}</span>
         </div>
       )}
 
       {/* Top Header Navigation */}
-      <header className="sticky top-0 z-50 w-full bg-white/90 dark:bg-[#0B0E0C]/90 backdrop-blur-md border-b border-[#757761]/25">
+      <header className="sticky top-0 z-50 w-full bg-white/90 dark:bg-[var(--bg-canvas)] backdrop-blur-md border-b border-[var(--border-hairline)]">
         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
           <Link
             href="/"
-            className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#f7fe72] rounded-lg shrink-0"
+            className="flex items-center focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-brand)] rounded-lg shrink-0"
             aria-label="Uchitatvam Home"
           >
             <PotatoFitLogo size="sm" variant="dark" />
@@ -465,14 +465,14 @@ export default function RewardsPage() {
             <Dropdown>
               <Button
                 variant="secondary"
-                className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs font-bold text-[#0B0E0C] bg-[#f7fe72] hover:bg-[#e8ef63] border border-[#f7fe72]/50 rounded-xl transition-all shadow-[0_0_15px_rgba(247,254,114,0.2)] cursor-pointer active:scale-95"
+                className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 sm:py-2 text-xs font-bold text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] border border-[var(--accent-brand-border)] rounded-[2px] transition-all shadow-[0_0_15px_rgba(247,254,114,0.2)] cursor-pointer active:scale-95"
                 aria-label="Arena Portals & Navigation"
               >
-                <Compass className="w-3.5 h-3.5 text-[#0B0E0C]" />
+                <Compass className="w-3.5 h-3.5 text-[var(--text-primary)]" />
                 <span>Arena Portals</span>
-                <ChevronDown className="w-3.5 h-3.5 text-[#0B0E0C]" />
+                <ChevronDown className="w-3.5 h-3.5 text-[var(--text-primary)]" />
               </Button>
-              <Dropdown.Popover className="min-w-[240px] z-[70] p-1.5 bg-[#121815]/95 backdrop-blur-xl border border-[#757761]/40 rounded-2xl shadow-2xl">
+              <Dropdown.Popover className="min-w-[240px] z-[70] p-1.5 bg-[var(--bg-surface)] backdrop-blur-xl border border-[var(--border-hairline)] rounded-none shadow-2xl">
                 <Dropdown.Menu
                   aria-label="Arena Navigation Portals"
                   onAction={(key) => router.push(String(key))}
@@ -481,42 +481,42 @@ export default function RewardsPage() {
                   <Dropdown.Item
                     id="/leaderboards"
                     textValue="Live Leaderboards"
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer outline-none"
+                    className="flex items-center gap-3 p-2.5 rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none"
                   >
-                    <div className="p-1.5 rounded-lg bg-[#f7fe72]/15 text-[#f7fe72] shrink-0">
+                    <div className="p-1.5 rounded-lg bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] shrink-0">
                       <Trophy className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-left">
-                      <Label className="text-xs font-bold text-white">Live Leaderboards</Label>
-                      <Description className="text-[11px] text-[#A0A594]">Global rankings, streak race & tier stats</Description>
+                      <Label className="text-xs font-bold text-[var(--text-primary)]">Live Leaderboards</Label>
+                      <Description className="text-[11px] text-[var(--text-secondary)]">Global rankings, streak race & tier stats</Description>
                     </div>
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="/dashboard"
                     textValue="Personal Dashboard"
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer outline-none"
+                    className="flex items-center gap-3 p-2.5 rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none"
                   >
-                    <div className="p-1.5 rounded-lg bg-[#f4e76e]/15 text-[#f4e76e] shrink-0">
+                    <div className="p-1.5 rounded-lg bg-[var(--accent-brand-subtle)] text-[var(--accent-brand)] shrink-0">
                       <LayoutDashboard className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-left">
-                      <Label className="text-xs font-bold text-white">Personal Dashboard</Label>
-                      <Description className="text-[11px] text-[#A0A594]">Daily goals, health sync & workout logs</Description>
+                      <Label className="text-xs font-bold text-[var(--text-primary)]">Personal Dashboard</Label>
+                      <Description className="text-[11px] text-[var(--text-secondary)]">Daily goals, health sync & workout logs</Description>
                     </div>
                   </Dropdown.Item>
 
                   <Dropdown.Item
                     id="/"
                     textValue="Public Home"
-                    className="flex items-center gap-3 p-2.5 rounded-xl hover:bg-white/10 transition-colors cursor-pointer outline-none border-t border-[#757761]/20 mt-1 pt-2"
+                    className="flex items-center gap-3 p-2.5 rounded-[2px] hover:bg-[var(--bg-subtle)] transition-colors cursor-pointer outline-none border-t border-[var(--border-hairline)] mt-1 pt-2"
                   >
-                    <div className="p-1.5 rounded-lg bg-white/10 text-[#CBD2C7] shrink-0">
+                    <div className="p-1.5 rounded-lg bg-[var(--bg-subtle)] text-[var(--text-secondary)] shrink-0">
                       <ArrowLeft className="w-4 h-4" />
                     </div>
                     <div className="flex flex-col text-left">
-                      <Label className="text-xs font-bold text-white">Public Homepage</Label>
-                      <Description className="text-[11px] text-[#A0A594]">Return to Uchitatvam platform home</Description>
+                      <Label className="text-xs font-bold text-[var(--text-primary)]">Public Homepage</Label>
+                      <Description className="text-[11px] text-[var(--text-secondary)]">Return to Uchitatvam platform home</Description>
                     </div>
                   </Dropdown.Item>
                 </Dropdown.Menu>
@@ -530,29 +530,29 @@ export default function RewardsPage() {
       <main className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 space-y-8">
         
         {/* 1. Hero Prestige Header */}
-        <section className="relative overflow-hidden rounded-3xl bg-gradient-to-br from-[#EAEFEA] via-[#FFFFFF] to-[#F4F6F5] dark:from-[#18201A] dark:via-[#141A16] dark:to-[#0B0E0C] border border-[#757761]/30 dark:border-[#757761]/35 text-[#121815] dark:text-white p-6 sm:p-8 lg:p-10 shadow-2xl">
+        <section className="relative overflow-hidden rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] text-[var(--text-primary)] dark:text-white p-6 sm:p-8 lg:p-10 shadow-2xl">
           {/* Subtle Ambient Glow Orbs */}
-          <div className="absolute top-0 right-0 w-96 h-96 bg-[#757761]/15 rounded-full blur-3xl pointer-events-none" />
-          <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-[#f7fe72]/10 rounded-full blur-3xl pointer-events-none" />
+          <div className="absolute top-0 right-0 w-96 h-96 bg-[var(--bg-canvas)] rounded-full hidden pointer-events-none" />
+          <div className="absolute -bottom-10 -left-10 w-72 h-72 bg-[var(--accent-brand-subtle)] rounded-full hidden pointer-events-none" />
 
           <div className="relative z-10 flex flex-col lg:flex-row lg:items-center justify-between gap-8">
             <div className="space-y-3 max-w-2xl">
               <div className="flex flex-wrap items-center gap-2 text-xs font-mono font-bold tracking-wider">
-                <span className="px-3 py-1 rounded-full bg-[#f7fe72] text-[#0B0E0C] font-black uppercase text-[11px] shadow-xs">
+                <span className="px-3 py-1 rounded-full bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-black uppercase text-[11px] shadow-xs">
                   SEASON 4 PRESTIGE VAULT
                 </span>
-                <span className="text-[#505445] dark:text-white/30">·</span>
-                <span className="text-[#7A5A00] dark:text-[#f4e76e] flex items-center gap-1.5 font-semibold">
-                  <Sparkles className="w-3.5 h-3.5 text-[#7A5A00] dark:text-[#f7fe72]" />
+                <span className="text-[#505445] dark:text-[var(--border-hairline)]">·</span>
+                <span className="text-[var(--accent-brand)] dark:text-[var(--accent-brand)] flex items-center gap-1.5 font-semibold">
+                  <Sparkles className="w-3.5 h-3.5 text-[var(--accent-brand)] dark:text-[var(--accent-brand)]" />
                   Hyper-Local Rewards &amp; Vouchers
                 </span>
               </div>
 
-              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[#121815] dark:text-white">
+              <h1 className="text-3xl sm:text-4xl lg:text-5xl font-black tracking-tight text-[var(--text-primary)] dark:text-white">
                 Arena Reward Tiers &amp; Medals
               </h1>
 
-              <p className="text-sm sm:text-base text-[#262A21] dark:text-[#CBD2C7] leading-relaxed">
+              <p className="text-sm sm:text-base text-[#262A21] dark:text-[var(--text-secondary)] leading-relaxed">
                 Elevate your athlete status through real-world biomechanical output and raw neighborhood fueling.
                 Unlock high-protein Kirana grocery vouchers, digital aura rings, custom cast-iron trophies, and priority coaching queues.
               </p>
@@ -561,42 +561,42 @@ export default function RewardsPage() {
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   onClick={handleBoostWorkout}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:from-[#f4e76e] hover:to-[#dfd158] text-[#0B0E0C] font-black text-xs transition-all shadow-md active:scale-95 cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] font-black text-xs transition-all shadow-md active:scale-95 cursor-pointer"
                 >
-                  <Dumbbell className="w-4 h-4 text-[#0B0E0C]" />
+                  <Dumbbell className="w-4 h-4 text-[var(--text-primary)]" />
                   <span>Log Heavy Iron (+250 XP)</span>
                 </button>
 
                 <button
                   onClick={handleBoostMeal}
-                  className="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-[#18201A] hover:bg-[#202b23] text-[#f7fe72] font-bold text-xs border border-[#757761]/40 transition-all cursor-pointer"
+                  className="inline-flex items-center gap-2 px-4 py-2 rounded-[2px] bg-[var(--bg-canvas)] hover:bg-[#202b23] text-[var(--accent-brand)] font-bold text-xs border border-[var(--border-hairline)] transition-all cursor-pointer"
                 >
-                  <Utensils className="w-4 h-4 text-[#f7fe72]" />
+                  <Utensils className="w-4 h-4 text-[var(--accent-brand)]" />
                   <span>Log Kirana Fuel (+100 XP)</span>
                 </button>
               </div>
             </div>
 
             {/* Active Athlete Scorecard */}
-            <div className="bg-white dark:bg-[#101512]/80 backdrop-blur-md border border-[#757761]/25 dark:border-[#757761]/30 rounded-3xl p-5 sm:p-6 lg:w-96 space-y-4 shadow-xl dark:shadow-none">
-              <div className="flex items-center justify-between border-b border-[#757761]/25 pb-3">
+            <div className="bg-white dark:bg-[#101512]/80 backdrop-blur-md border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] rounded-none p-5 sm:p-6 lg:w-96 space-y-4 shadow-xl dark:shadow-none">
+              <div className="flex items-center justify-between border-b border-[var(--border-hairline)] pb-3">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#505445] dark:text-[#A0A594] block font-semibold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#505445] dark:text-[var(--text-secondary)] block font-semibold">
                     ACTIVE ATHLETE
                   </span>
-                  <div className="text-lg font-black text-[#121815] dark:text-white flex items-center gap-2 mt-0.5">
+                  <div className="text-lg font-black text-[var(--text-primary)] dark:text-white flex items-center gap-2 mt-0.5">
                     <span>David Kim</span>
-                    <span className="text-[10px] bg-[#f7fe72] text-[#0B0E0C] px-2 py-0.5 rounded font-mono font-bold">
+                    <span className="text-[10px] bg-[var(--accent-action)] text-[var(--accent-action-fg)] px-2 py-0.5 rounded font-mono font-bold">
                       YOU
                     </span>
                   </div>
                 </div>
 
                 <div className="text-right">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#505445] dark:text-[#A0A594] block font-semibold">
+                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#505445] dark:text-[var(--text-secondary)] block font-semibold">
                     GLOBAL RANK
                   </span>
-                  <div className="text-xl font-black font-mono text-[#7A5A00] dark:text-[#f7fe72] mt-0.5">
+                  <div className="text-xl font-black font-mono text-[var(--accent-brand)] dark:text-[var(--accent-brand)] mt-0.5">
                     #{userRank}
                   </div>
                 </div>
@@ -604,19 +604,19 @@ export default function RewardsPage() {
 
               <div className="space-y-1.5">
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#A0A594]">Total Arena XP:</span>
-                  <span className="font-black font-mono text-[#f7fe72] text-sm">
+                  <span className="text-[var(--text-secondary)]">Total Arena XP:</span>
+                  <span className="font-black font-mono text-[var(--accent-brand)] text-sm">
                     {userXp.toLocaleString()} XP
                   </span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#A0A594]">Active Tier:</span>
-                  <span className="font-bold text-[#f7fe72]">{activeTier.name}</span>
+                  <span className="text-[var(--text-secondary)]">Active Tier:</span>
+                  <span className="font-bold text-[var(--accent-brand)]">{activeTier.name}</span>
                 </div>
                 <div className="flex justify-between text-xs">
-                  <span className="text-[#A0A594]">Equipped Badge:</span>
-                  <span className="font-bold text-[#E2E7DE] flex items-center gap-1">
-                    <ShieldCheck className="w-3.5 h-3.5 text-[#f7fe72]" />
+                  <span className="text-[var(--text-secondary)]">Equipped Badge:</span>
+                  <span className="font-bold text-[var(--text-primary)] flex items-center gap-1">
+                    <ShieldCheck className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                     {equippedBadge.name}
                   </span>
                 </div>
@@ -624,24 +624,24 @@ export default function RewardsPage() {
 
               {/* Progress to Next Tier */}
               {nextTier ? (
-                <div className="pt-2 border-t border-[#757761]/25 space-y-2">
+                <div className="pt-2 border-t border-[var(--border-hairline)] space-y-2">
                   <div className="flex justify-between text-[11px]">
-                    <span className="text-[#CBD2C7]">
-                      Next: <strong className="text-white">{nextTier.name}</strong>
+                    <span className="text-[var(--text-secondary)]">
+                      Next: <strong className="text-[var(--text-primary)]">{nextTier.name}</strong>
                     </span>
-                    <span className="font-mono text-[#f7fe72] font-bold">
+                    <span className="font-mono text-[var(--accent-brand)] font-bold">
                       {xpNeeded.toLocaleString()} XP left ({Math.round(tierProgressPercent)}%)
                     </span>
                   </div>
                   <div className="h-2 w-full bg-black/60 rounded-full overflow-hidden">
                     <div
-                      className="h-full bg-gradient-to-r from-[#757761] to-[#f7fe72] rounded-full transition-all duration-500"
+                      className="h-full bg-gradient-to-r from-[#757761] to-[#B44C3B] rounded-full transition-all duration-500"
                       style={{ width: `${tierProgressPercent}%` }}
                     />
                   </div>
                 </div>
               ) : (
-                <div className="pt-2 border-t border-[#757761]/25 text-xs text-center font-bold text-[#f7fe72]">
+                <div className="pt-2 border-t border-[var(--border-hairline)] text-xs text-center font-bold text-[var(--accent-brand)]">
                   👑 Max Tier Unlocked: Apex Legend!
                 </div>
               )}
@@ -661,17 +661,17 @@ export default function RewardsPage() {
         />
 
         {/* 3. Interactive Tier Beam Progression */}
-        <section className="bg-[#121815] border border-[#757761]/30 rounded-3xl p-5 sm:p-7 space-y-6 shadow-xl">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#757761]/25 pb-4">
+        <section className="bg-[var(--bg-surface)] border border-[var(--border-hairline)] rounded-none p-5 sm:p-7 space-y-6 shadow-xl">
+          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[var(--border-hairline)] pb-4">
             <div>
-              <span className="text-[10px] font-mono uppercase tracking-widest text-[#f7fe72] font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--accent-brand)] font-bold">
                 PRESTIGE HIERARCHY
               </span>
-              <h2 className="text-xl sm:text-2xl font-black text-white">
+              <h2 className="text-xl sm:text-2xl font-black text-[var(--text-primary)]">
                 Select Tier to Inspect Badges &amp; Perks
               </h2>
             </div>
-            <span className="text-xs text-[#A0A594]">
+            <span className="text-xs text-[var(--text-secondary)]">
               Click any tier below to browse its unlockable rewards
             </span>
           </div>
@@ -690,11 +690,11 @@ export default function RewardsPage() {
                     setSelectedTierId(tier.id);
                     setSelectedBadgeId(tier.badges[0].id);
                   }}
-                  className={`relative flex flex-col items-center gap-2 p-4 rounded-2xl border transition-all cursor-pointer text-center ${
+                  className={`relative flex flex-col items-center gap-2 p-4 rounded-none border transition-all cursor-pointer text-center ${
                     isSelected
-                      ? "bg-gradient-to-b from-[#18201A] to-[#121815] border-[#f7fe72] shadow-[0_0_25px_rgba(247,254,114,0.18)] scale-[1.02]"
+                      ? "bg-[var(--bg-surface)] border-[var(--accent-brand-border)] shadow-none scale-[1.02]"
                       : isUnlocked
-                      ? "bg-black/40 border-[#757761]/30 hover:border-[#757761]/60"
+                      ? "bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:border-[var(--border-hairline)]"
                       : "bg-black/60 border-white/5 opacity-55 hover:opacity-75"
                   }`}
                 >
@@ -708,27 +708,27 @@ export default function RewardsPage() {
                     />
 
                     {isUserCurrent && (
-                      <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[#f7fe72] ring-4 ring-[#0B0E0C] animate-pulse" />
+                      <span className="absolute -top-1 -right-1 w-3 h-3 rounded-full bg-[var(--accent-action)] ring-4 ring-[#1F1E1C] animate-pulse" />
                     )}
                   </div>
 
                   <div>
-                    <h3 className="text-xs sm:text-sm font-bold text-white">{tier.name}</h3>
-                    <span className="text-[11px] font-mono text-[#f4e76e] block mt-0.5">
+                    <h3 className="text-xs sm:text-sm font-bold text-[var(--text-primary)]">{tier.name}</h3>
+                    <span className="text-[11px] font-mono text-[var(--accent-brand)] block mt-0.5">
                       {tier.xpThreshold >= 1000 ? `${tier.xpThreshold / 1000}k` : tier.xpThreshold} XP
                     </span>
                   </div>
 
                   {isUserCurrent ? (
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#f7fe72] text-[#0B0E0C]">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--accent-action)] text-[var(--accent-action-fg)]">
                       Active Tier
                     </span>
                   ) : isUnlocked ? (
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#757761]/30 text-[#CBD2C7] border border-[#757761]/40">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-hairline)]">
                       Unlocked
                     </span>
                   ) : (
-                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 text-[#757761] flex items-center gap-1">
+                    <span className="text-[9px] font-mono font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-canvas)] text-[var(--text-secondary)] flex items-center gap-1">
                       <Lock className="w-2.5 h-2.5" />
                       Locked
                     </span>
@@ -745,20 +745,20 @@ export default function RewardsPage() {
           {/* Left Column: Canvas Medal Showcase (5 cols) */}
           <section
             aria-labelledby="medal-showcase-heading"
-            className="lg:col-span-5 rounded-3xl bg-gradient-to-b from-[#FFFFFF] to-[#F4F6F5] dark:from-[#18201B] dark:to-[#101512] border border-[#757761]/25 dark:border-[#757761]/35 p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-md space-y-6 shadow-xl dark:shadow-none"
+            className="lg:col-span-5 rounded-none bg-gradient-to-b from-[#FFFFFF] to-[#F4F6F5] dark:from-[#18201B] dark:to-[#101512] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] p-6 flex flex-col justify-between relative overflow-hidden backdrop-blur-md space-y-6 shadow-xl dark:shadow-none"
           >
             <div className="space-y-5">
               <div className="flex items-center justify-between">
                 <div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#7A5A00] dark:text-[#f7fe72] font-bold block">
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-bold block">
                     TIER {inspectedTier.tierNumber} MEDAL
                   </span>
-                  <h3 id="medal-showcase-heading" className="text-xl sm:text-2xl font-black text-[#121815] dark:text-white mt-0.5">
+                  <h3 id="medal-showcase-heading" className="text-xl sm:text-2xl font-black text-[var(--text-primary)] dark:text-white mt-0.5">
                     {inspectedTier.name}
                   </h3>
                 </div>
 
-                <div className="px-3 py-1 rounded-full bg-white/5 border border-[#757761]/30 text-xs font-mono text-[#CBD2C7]">
+                <div className="px-3 py-1 rounded-full bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-xs font-mono text-[var(--text-secondary)]">
                   {inspectedTier.rankThreshold}
                 </div>
               </div>
@@ -766,7 +766,7 @@ export default function RewardsPage() {
               {/* Big Canvas Badge */}
               <div className="flex flex-col items-center justify-center py-6 relative">
                 <div
-                  className="absolute w-52 h-52 rounded-full blur-3xl pointer-events-none opacity-40 transition-all duration-700"
+                  className="absolute w-52 h-52 rounded-full hidden pointer-events-none opacity-40 transition-all duration-700"
                   style={{ background: inspectedTier.accentGlow }}
                 />
 
@@ -781,14 +781,14 @@ export default function RewardsPage() {
 
                 <div className="text-center mt-4 z-10 space-y-1">
                   <div className="flex items-center justify-center gap-2">
-                    <h4 className="text-lg font-black text-white">{activeInspectedBadge.name}</h4>
+                    <h4 className="text-lg font-black text-[var(--text-primary)]">{activeInspectedBadge.name}</h4>
                     {equippedBadge.id === activeInspectedBadge.id && (
-                      <span className="text-[10px] bg-[#f7fe72] text-[#0B0E0C] px-2.5 py-0.5 rounded-full font-mono font-black">
+                      <span className="text-[10px] bg-[var(--accent-action)] text-[var(--accent-action-fg)] px-2.5 py-0.5 rounded-full font-mono font-black">
                         EQUIPPED
                       </span>
                     )}
                   </div>
-                  <span className="text-xs font-mono text-[#f4e76e] font-semibold block">
+                  <span className="text-xs font-mono text-[var(--accent-brand)] font-semibold block">
                     {activeInspectedBadge.rarity} Heraldic Medal
                   </span>
                 </div>
@@ -796,7 +796,7 @@ export default function RewardsPage() {
 
               {/* Badges in this tier selection list */}
               <div className="space-y-2">
-                <span className="text-[10px] font-mono uppercase tracking-wider text-[#A0A594] block font-semibold">
+                <span className="text-[10px] font-mono uppercase tracking-wider text-[var(--text-secondary)] block font-semibold">
                   Medals Available in This Tier ({inspectedTier.badges.length})
                 </span>
                 <div className="grid grid-cols-2 gap-2">
@@ -804,10 +804,10 @@ export default function RewardsPage() {
                     <button
                       key={b.id}
                       onClick={() => setSelectedBadgeId(b.id)}
-                      className={`flex items-center gap-2.5 p-2.5 rounded-xl border transition-all cursor-pointer text-left ${
+                      className={`flex items-center gap-2.5 p-2.5 rounded-[2px] border transition-all cursor-pointer text-left ${
                         selectedBadgeId === b.id
-                          ? "bg-[#18201A] border-[#f7fe72] shadow-md"
-                          : "bg-black/30 border-[#757761]/30 hover:bg-white/5 opacity-70"
+                          ? "bg-[var(--bg-canvas)] border-[var(--accent-brand-border)] shadow-md"
+                          : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] opacity-70"
                       }`}
                     >
                       <CanvasBadge
@@ -818,8 +818,8 @@ export default function RewardsPage() {
                         interactive={false}
                       />
                       <div className="min-w-0">
-                        <span className="font-bold text-xs text-white block truncate">{b.name}</span>
-                        <span className="text-[10px] text-[#A0A594]">{b.rarity}</span>
+                        <span className="font-bold text-xs text-[var(--text-primary)] block truncate">{b.name}</span>
+                        <span className="text-[10px] text-[var(--text-secondary)]">{b.rarity}</span>
                       </div>
                     </button>
                   ))}
@@ -828,20 +828,20 @@ export default function RewardsPage() {
 
               {/* Requirement & Lore Text */}
               <div className="space-y-3 text-xs">
-                <div className="p-3.5 rounded-2xl bg-black/40 border border-[#757761]/25 space-y-1">
-                  <span className="text-[10px] font-mono uppercase text-[#A0A594] block font-semibold">
+                <div className="p-3.5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-[var(--text-secondary)] block font-semibold">
                     Unlock Requirement
                   </span>
-                  <p className="text-[#E2E7DE] leading-relaxed font-medium">
+                  <p className="text-[var(--text-primary)] leading-relaxed font-medium">
                     {activeInspectedBadge.requirement}
                   </p>
                 </div>
 
-                <div className="p-3.5 rounded-2xl bg-[#18201A] border border-[#757761]/30 space-y-1">
-                  <span className="text-[10px] font-mono uppercase text-[#A0A594] block font-semibold">
+                <div className="p-3.5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] space-y-1">
+                  <span className="text-[10px] font-mono uppercase text-[var(--text-secondary)] block font-semibold">
                     Prestige Lore
                   </span>
-                  <p className="text-[#CBD2C7] italic leading-relaxed">
+                  <p className="text-[var(--text-secondary)] italic leading-relaxed">
                     &ldquo;{activeInspectedBadge.lore}&rdquo;
                   </p>
                 </div>
@@ -849,17 +849,17 @@ export default function RewardsPage() {
             </div>
 
             {/* Equip Button Action */}
-            <div className="pt-4 border-t border-[#757761]/25">
+            <div className="pt-4 border-t border-[var(--border-hairline)]">
               {activeInspectedBadge.isUnlocked ? (
                 <button
                   onClick={() => handleEquip(activeInspectedBadge)}
-                  className={`w-full py-3 rounded-xl font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 shadow-lg ${
+                  className={`w-full py-3 rounded-[2px] font-black text-xs sm:text-sm transition-all active:scale-95 cursor-pointer flex items-center justify-center gap-2 shadow-lg ${
                     equippedBadge.id === activeInspectedBadge.id
-                      ? "bg-white/10 text-[#CBD2C7] border border-white/20"
-                      : "bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:from-[#f4e76e] hover:to-[#dfd158] text-[#0B0E0C] shadow-[0_0_20px_rgba(247,254,114,0.2)]"
+                      ? "bg-[var(--bg-subtle)] text-[var(--text-secondary)] border border-[var(--border-hairline)]"
+                      : "bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] shadow-[0_0_20px_rgba(247,254,114,0.2)]"
                   }`}
                 >
-                  <ShieldCheck className="w-4 h-4 text-[#0B0E0C]" />
+                  <ShieldCheck className="w-4 h-4 text-[var(--text-primary)]" />
                   <span>
                     {equippedBadge.id === activeInspectedBadge.id
                       ? "Currently Equipped on Public Profile"
@@ -867,8 +867,8 @@ export default function RewardsPage() {
                   </span>
                 </button>
               ) : (
-                <div className="w-full py-3 rounded-xl bg-black/40 border border-[#757761]/30 text-[#A0A594] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
-                  <Lock className="w-4 h-4 text-[#757761]" />
+                <div className="w-full py-3 rounded-[2px] bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-secondary)] text-xs sm:text-sm font-semibold flex items-center justify-center gap-2">
+                  <Lock className="w-4 h-4 text-[var(--text-secondary)]" />
                   <span>Locked — Reach {inspectedTier.xpThreshold.toLocaleString()} XP to Unlock</span>
                 </div>
               )}
@@ -879,16 +879,16 @@ export default function RewardsPage() {
           <section aria-labelledby="tier-perks-heading" className="lg:col-span-7 space-y-6">
             
             {/* Tier Privileges Card */}
-            <div className="p-6 rounded-3xl bg-gradient-to-r from-[#F4F6F5] via-[#FFFFFF] to-[#F4F6F5] dark:from-[#18201A] dark:via-[#121815] dark:to-transparent border border-[#757761]/25 dark:border-[#757761]/35 space-y-2">
+            <div className="p-6 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] dark:border-[var(--border-hairline)] space-y-2">
               <div className="flex items-center gap-2 text-xs font-mono font-bold">
-                <span className="text-[#505445] dark:text-[#f7fe72]">TIER {inspectedTier.tierNumber} PRIVILEGES</span>
-                <span className="text-white/20">·</span>
-                <span className="text-[#CBD2C7] truncate">{inspectedTier.title}</span>
+                <span className="text-[#505445] dark:text-[var(--accent-brand)]">TIER {inspectedTier.tierNumber} PRIVILEGES</span>
+                <span className="text-[var(--border-hairline)]">·</span>
+                <span className="text-[var(--text-secondary)] truncate">{inspectedTier.title}</span>
               </div>
-              <h3 id="tier-perks-heading" className="text-2xl sm:text-3xl font-black text-[#121815] dark:text-white">
+              <h3 id="tier-perks-heading" className="text-2xl sm:text-3xl font-black text-[var(--text-primary)] dark:text-white">
                 Unlockable Perks &amp; Fuel Credits
               </h3>
-              <p className="text-xs sm:text-sm text-[#A0A594] leading-relaxed">
+              <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed">
                 {inspectedTier.tagline}
               </p>
             </div>
@@ -903,67 +903,67 @@ export default function RewardsPage() {
                 return (
                   <article
                     key={perk.id}
-                    className={`p-5 rounded-2xl border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
+                    className={`p-5 rounded-none border transition-all flex flex-col sm:flex-row sm:items-center justify-between gap-4 ${
                       isClaimed
-                        ? "bg-black/30 border-[#757761]/20"
+                        ? "bg-[var(--bg-canvas)] border-[var(--border-hairline)]"
                         : isUnlocked
-                        ? "bg-gradient-to-r from-[#18201A]/60 to-[#121815] border-[#757761]/40 hover:border-[#f7fe72]/50"
-                        : "bg-black/40 border-[#757761]/20 opacity-55"
+                        ? "bg-[var(--bg-canvas)] border-[var(--border-hairline)] hover:border-[var(--accent-brand)]"
+                        : "bg-[var(--bg-canvas)] border-[var(--border-hairline)] opacity-55"
                     }`}
                   >
                     <div className="flex items-start gap-4 min-w-0">
                       <div
-                        className={`w-12 h-12 rounded-xl flex items-center justify-center shrink-0 border ${
+                        className={`w-12 h-12 rounded-[2px] flex items-center justify-center shrink-0 border ${
                           isUnlocked
-                            ? "bg-[#757761]/20 text-[#f7fe72] border-[#757761]/40 shadow-inner"
-                            : "bg-white/5 text-[#757761] border-white/5"
+                            ? "bg-[var(--bg-subtle)] text-[var(--accent-brand)] border-[var(--border-hairline)] shadow-inner"
+                            : "bg-[var(--bg-canvas)] text-[var(--text-secondary)] border-[var(--border-hairline)]"
                         }`}
                       >
                         {perk.type === "voucher" ? (
-                          <Store className="w-6 h-6 text-[#f7fe72]" />
+                          <Store className="w-6 h-6 text-[var(--accent-brand)]" />
                         ) : perk.type === "aura" ? (
-                          <Sparkles className="w-6 h-6 text-[#f4e76e]" />
+                          <Sparkles className="w-6 h-6 text-[var(--accent-brand)]" />
                         ) : (
-                          <ShieldCheck className="w-6 h-6 text-[#f7fe72]" />
+                          <ShieldCheck className="w-6 h-6 text-[var(--accent-brand)]" />
                         )}
                       </div>
 
                       <div className="space-y-1 min-w-0">
                         <div className="flex items-center gap-2">
-                          <h4 className="font-bold text-sm sm:text-base text-white truncate">
+                          <h4 className="font-bold text-sm sm:text-base text-[var(--text-primary)] truncate">
                             {perk.title}
                           </h4>
-                          <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-white/5 text-[#A0A594] border border-white/10 shrink-0">
+                          <span className="text-[10px] font-mono uppercase tracking-wider px-2 py-0.5 rounded-full bg-[var(--bg-canvas)] text-[var(--text-secondary)] border border-[var(--border-hairline)] shrink-0">
                             {perk.type}
                           </span>
                         </div>
-                        <p className="text-xs text-[#A0A594] leading-relaxed">
+                        <p className="text-xs text-[var(--text-secondary)] leading-relaxed">
                           {perk.valueDescription}
                         </p>
                       </div>
                     </div>
 
                     {/* Perk Action Buttons */}
-                    <div className="shrink-0 flex items-center justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[#757761]/25">
+                    <div className="shrink-0 flex items-center justify-end gap-2 pt-2 sm:pt-0 border-t sm:border-t-0 border-[var(--border-hairline)]">
                       {isClaimed ? (
                         <div className="flex items-center gap-2">
                           {code && (
-                            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/60 border border-[#757761]/50 text-xs font-mono font-bold text-[#f7fe72]">
+                            <div className="flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-black/60 border border-[var(--border-hairline)] text-xs font-mono font-bold text-[var(--accent-brand)]">
                               <span>{code}</span>
                               <button
                                 onClick={() => handleCopy(perk.id, code)}
-                                className="p-1 hover:text-white transition-colors cursor-pointer"
+                                className="p-1 hover:text-[var(--text-primary)] transition-colors cursor-pointer"
                                 title="Copy voucher code"
                               >
                                 {copiedId === perk.id ? (
-                                  <Check className="w-3.5 h-3.5 text-[#f7fe72]" />
+                                  <Check className="w-3.5 h-3.5 text-[var(--accent-brand)]" />
                                 ) : (
-                                  <Copy className="w-3.5 h-3.5 text-[#A0A594]" />
+                                  <Copy className="w-3.5 h-3.5 text-[var(--text-secondary)]" />
                                 )}
                               </button>
                             </div>
                           )}
-                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[#f7fe72]">
+                          <span className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-brand)]">
                             <CheckCircle2 className="w-4 h-4" />
                             Claimed
                           </span>
@@ -971,13 +971,13 @@ export default function RewardsPage() {
                       ) : isUnlocked ? (
                         <button
                           onClick={() => handleClaim(perk)}
-                          className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:from-[#f4e76e] hover:to-[#dfd158] text-[#0B0E0C] font-black text-xs transition-all active:scale-95 cursor-pointer shadow-md flex items-center gap-1.5"
+                          className="px-4 py-2 rounded-[2px] bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] font-black text-xs transition-all active:scale-95 cursor-pointer shadow-md flex items-center gap-1.5"
                         >
                           <Gift className="w-3.5 h-3.5" />
                           <span>Claim Reward</span>
                         </button>
                       ) : (
-                        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-black/40 text-[#757761] text-xs font-medium border border-[#757761]/25">
+                        <div className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-[2px] bg-[var(--bg-canvas)] text-[var(--text-secondary)] text-xs font-medium border border-[var(--border-hairline)]">
                           <Lock className="w-3.5 h-3.5" />
                           <span>Locked</span>
                         </div>
@@ -989,41 +989,41 @@ export default function RewardsPage() {
             </div>
 
             {/* Kirana Voucher Explainer Card */}
-            <div className="rounded-3xl bg-gradient-to-br from-[#18201A]/60 to-[#121815] border border-[#757761]/30 p-6 space-y-4">
+            <div className="rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] p-6 space-y-4">
               <div className="flex items-center gap-2.5">
-                <Store className="w-5 h-5 text-[#f7fe72]" />
-                <h4 className="text-base font-bold text-white">
+                <Store className="w-5 h-5 text-[var(--accent-brand)]" />
+                <h4 className="text-base font-bold text-[var(--text-primary)]">
                   How Hyper-Local Kirana Fuel Redemption Works
                 </h4>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[#CBD2C7]">
-                <div className="bg-black/40 p-3.5 rounded-2xl border border-[#757761]/30 space-y-1">
-                  <div className="font-bold text-white flex items-center gap-1.5">
-                    <span className="w-4 h-4 rounded-full bg-[#f7fe72] text-[#0B0E0C] flex items-center justify-center text-[10px] font-black">1</span>
+              <div className="grid grid-cols-1 sm:grid-cols-3 gap-4 text-xs text-[var(--text-secondary)]">
+                <div className="bg-[var(--bg-canvas)] p-3.5 rounded-none border border-[var(--border-hairline)] space-y-1">
+                  <div className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full bg-[var(--accent-action)] text-[var(--accent-action-fg)] flex items-center justify-center text-[10px] font-black">1</span>
                     Claim Voucher
                   </div>
-                  <p className="text-[#A0A594]">
+                  <p className="text-[var(--text-secondary)]">
                     Reach target XP threshold to unlock verified Kirana fuel vouchers in your city.
                   </p>
                 </div>
 
-                <div className="bg-black/40 p-3.5 rounded-2xl border border-[#757761]/30 space-y-1">
-                  <div className="font-bold text-white flex items-center gap-1.5">
-                    <span className="w-4 h-4 rounded-full bg-[#f7fe72] text-[#0B0E0C] flex items-center justify-center text-[10px] font-black">2</span>
+                <div className="bg-[var(--bg-canvas)] p-3.5 rounded-none border border-[var(--border-hairline)] space-y-1">
+                  <div className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full bg-[var(--accent-action)] text-[var(--accent-action-fg)] flex items-center justify-center text-[10px] font-black">2</span>
                     Visit Merchant
                   </div>
-                  <p className="text-[#A0A594]">
+                  <p className="text-[var(--text-secondary)]">
                     Present your alphanumeric voucher at 5,200+ partner grocery &amp; street vendors.
                   </p>
                 </div>
 
-                <div className="bg-black/40 p-3.5 rounded-2xl border border-[#757761]/30 space-y-1">
-                  <div className="font-bold text-white flex items-center gap-1.5">
-                    <span className="w-4 h-4 rounded-full bg-[#f7fe72] text-[#0B0E0C] flex items-center justify-center text-[10px] font-black">3</span>
+                <div className="bg-[var(--bg-canvas)] p-3.5 rounded-none border border-[var(--border-hairline)] space-y-1">
+                  <div className="font-bold text-[var(--text-primary)] flex items-center gap-1.5">
+                    <span className="w-4 h-4 rounded-full bg-[var(--accent-action)] text-[var(--accent-action-fg)] flex items-center justify-center text-[10px] font-black">3</span>
                     Fuel &amp; Overload
                   </div>
-                  <p className="text-[#A0A594]">
+                  <p className="text-[var(--text-secondary)]">
                     Take home fresh roasted sattu, seasonal greens, paneer, and lentils for peak recovery.
                   </p>
                 </div>
@@ -1033,17 +1033,17 @@ export default function RewardsPage() {
         </div>
 
         {/* 4. Bottom Navigation CTA */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-3xl bg-[#121815] border border-[#757761]/30">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-4 p-6 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)]">
           <div className="space-y-1 text-center sm:text-left">
-            <h4 className="text-base font-bold text-white">Ready to battle on the leaderboard?</h4>
-            <p className="text-xs text-[#A0A594]">
+            <h4 className="text-base font-bold text-[var(--text-primary)]">Ready to battle on the leaderboard?</h4>
+            <p className="text-xs text-[var(--text-secondary)]">
               Check live standings, bump rivals, and see your rank climb in real time.
             </p>
           </div>
 
           <Link
             href="/leaderboards"
-            className="inline-flex items-center gap-2 px-6 py-3 rounded-2xl bg-gradient-to-r from-[#f7fe72] to-[#f4e76e] hover:from-[#f4e76e] hover:to-[#dfd158] text-[#0B0E0C] font-black text-xs sm:text-sm transition-all active:scale-95 shadow-lg cursor-pointer"
+            className="inline-flex items-center gap-2 px-6 py-3 rounded-none bg-[var(--accent-action)] hover:bg-[var(--accent-action-hover)] text-[var(--accent-action-fg)] font-black text-xs sm:text-sm transition-all active:scale-95 shadow-lg cursor-pointer"
           >
             <span>Return to Live Standings</span>
             <ArrowRight className="w-4 h-4" />
