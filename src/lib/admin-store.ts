@@ -1,9 +1,21 @@
 import fs from "fs";
 import path from "path";
 import {
+  hashPassword,
+  verifyPassword,
+  validateStrongPassword,
+  validateEmailAddress,
+} from "./password-crypto";
+import {
+  isNeonConfigured,
   initNeonSchema,
+  fetchNeonAdmins,
+  fetchNeonAdminByEmail,
   insertNeonAdmin,
+  updateNeonAdmin,
+  recordNeonAdminLogin,
   deleteNeonAdmin,
+  type NeonAdmin,
 } from "./neon";
 
 export interface AdminUser {
@@ -15,32 +27,35 @@ export interface AdminUser {
   createdAt: string;
   lastLogin?: string;
   notes?: string;
-  password?: string;
+  passwordHash?: string;
 }
+
+export type PublicAdminUser = Omit<AdminUser, "passwordHash">;
 
 const DATA_DIR = path.join(process.cwd(), "data");
 const ADMINS_FILE = path.join(DATA_DIR, "admins.json");
 
+// No hardcoded plaintext passwords are stored in source control.
+// Admins are stored in Neon PostgreSQL (when DATABASE_URL is configured) using salted
+// scrypt `password_hash`, with automatic fallback to data/admins.json for offline local dev.
 export const DEFAULT_ADMINS: AdminUser[] = [
-  {
-    id: "admin-neeraj-817",
-    email: "neerajrekwar817@gmail.com",
-    name: "Neeraj Rekwar",
-    role: "super_admin",
-    status: "active",
-    password: "SecretPass123-",
-    createdAt: "2026-01-01T00:00:00.000Z",
-    notes: "Super Admin (neerajrekwar817@gmail.com)",
-  },
   {
     id: "admin-neeraj",
     email: "dev.neerajrekwar@gmail.com",
     name: "Neeraj Rekwar",
     role: "super_admin",
     status: "active",
-    password: "fitmeal2026",
     createdAt: "2026-01-01T00:00:00.000Z",
-    notes: "Lead Founder & Super Admin",
+    notes: "Primary Owner & Super Admin",
+  },
+  {
+    id: "admin-neeraj-817",
+    email: "neerajrekwar817@gmail.com",
+    name: "Neeraj Rekwar",
+    role: "super_admin",
+    status: "active",
+    createdAt: "2026-01-01T00:00:00.000Z",
+    notes: "Super Admin",
   },
   {
     id: "admin-system",
@@ -48,19 +63,8 @@ export const DEFAULT_ADMINS: AdminUser[] = [
     name: "Uchitatvam Operations",
     role: "super_admin",
     status: "active",
-    password: "fitmeal2026",
     createdAt: "2026-01-01T00:00:00.000Z",
     notes: "Core Platform Service Admin",
-  },
-  {
-    id: "admin-david",
-    email: "david.kim@fitmeal.fit",
-    name: "David Kim",
-    role: "admin",
-    status: "active",
-    password: "fitmeal2026",
-    createdAt: "2026-02-15T00:00:00.000Z",
-    notes: "Head Performance & Biometrics Coach",
   },
 ];
 
@@ -68,6 +72,41 @@ function ensureDirExists() {
   if (!fs.existsSync(DATA_DIR)) {
     fs.mkdirSync(DATA_DIR, { recursive: true });
   }
+}
+
+function mapNeonRow(row: NeonAdmin): AdminUser {
+  const role: AdminUser["role"] =
+    row.role === "super_admin" || row.role === "admin" || row.role === "editor"
+      ? row.role
+      : "admin";
+  const status: AdminUser["status"] =
+    row.status === "active" || row.status === "suspended" ? row.status : "active";
+  return {
+    id: row.id,
+    email: row.email.trim().toLowerCase(),
+    name: row.name,
+    role,
+    status,
+    createdAt: row.created_at
+      ? new Date(row.created_at).toISOString()
+      : "2026-01-01T00:00:00.000Z",
+    lastLogin: row.last_login ? new Date(row.last_login).toISOString() : undefined,
+    notes: row.notes || undefined,
+    passwordHash: row.password_hash || undefined,
+  };
+}
+
+export function sanitizeAdmin(admin: AdminUser): PublicAdminUser {
+  return {
+    id: admin.id,
+    email: admin.email,
+    name: admin.name,
+    role: admin.role,
+    status: admin.status,
+    createdAt: admin.createdAt,
+    lastLogin: admin.lastLogin,
+    notes: admin.notes,
+  };
 }
 
 export function getAdmins(): AdminUser[] {
@@ -79,17 +118,55 @@ export function getAdmins(): AdminUser[] {
     }
     const raw = fs.readFileSync(ADMINS_FILE, "utf8");
     const data = JSON.parse(raw);
-    return Array.isArray(data) ? data : DEFAULT_ADMINS;
+    if (!Array.isArray(data)) {
+      return DEFAULT_ADMINS;
+    }
+
+    let scrubbed = false;
+    const cleaned: AdminUser[] = data.map((entry: AdminUser & { password?: string }) => {
+      if ("password" in entry) {
+        scrubbed = true;
+        const { password: _removed, ...rest } = entry;
+        void _removed;
+        return rest;
+      }
+      return entry;
+    });
+
+    if (scrubbed) {
+      saveAdmins(cleaned);
+    }
+
+    return cleaned;
   } catch (err) {
     console.error("[admin-store] Error reading admins file:", err);
     return DEFAULT_ADMINS;
   }
 }
 
+export async function getAdminsAsync(options?: {
+  includeHash?: boolean;
+}): Promise<{ admins: AdminUser[]; source: "neon" | "local" }> {
+  if (isNeonConfigured()) {
+    const neonRows = await fetchNeonAdmins({ includeHash: options?.includeHash });
+    if (neonRows !== null) {
+      const mapped = neonRows.map(mapNeonRow);
+      // Mirror metadata locally when hashes aren't fetched? Keep local mirror updated only if hash included.
+      if (options?.includeHash) {
+        saveAdmins(mapped);
+      }
+      return { admins: mapped, source: "neon" };
+    }
+  }
+  return { admins: getAdmins(), source: "local" };
+}
+
 export function saveAdmins(admins: AdminUser[]): boolean {
   try {
     ensureDirExists();
-    fs.writeFileSync(ADMINS_FILE, JSON.stringify(admins, null, 2), "utf8");
+    const tmpPath = `${ADMINS_FILE}.tmp`;
+    fs.writeFileSync(tmpPath, JSON.stringify(admins, null, 2), "utf8");
+    fs.renameSync(tmpPath, ADMINS_FILE);
     return true;
   } catch (err) {
     console.error("[admin-store] Error saving admins file:", err);
@@ -98,8 +175,20 @@ export function saveAdmins(admins: AdminUser[]): boolean {
 }
 
 export function getAdminByEmail(email: string): AdminUser | null {
+  if (!email) return null;
   const admins = getAdmins();
-  return admins.find((a) => a.email.toLowerCase() === email.toLowerCase()) || null;
+  return admins.find((a) => a.email.toLowerCase() === email.trim().toLowerCase()) || null;
+}
+
+export async function getAdminByEmailAsync(email: string): Promise<AdminUser | null> {
+  if (!email) return null;
+  if (isNeonConfigured()) {
+    const row = await fetchNeonAdminByEmail(email);
+    if (row) {
+      return mapNeonRow(row);
+    }
+  }
+  return getAdminByEmail(email);
 }
 
 export function isAdmin(email?: string | null): boolean {
@@ -114,49 +203,216 @@ export function isSuperAdmin(email?: string | null): boolean {
   return Boolean(admin && admin.status === "active" && admin.role === "super_admin");
 }
 
+export function isEnvAdminPasscodeConfigured(): boolean {
+  return false;
+}
+
+/**
+ * First-run bootstrap is open only when no admin has a passwordHash configured yet
+ * in Neon PostgreSQL or data/admins.json. Locks immediately once any hash exists.
+ */
+export function isAdminBootstrapOpen(): boolean {
+  const admins = getAdmins();
+  return !admins.some((a) => Boolean(a.passwordHash));
+}
+
+export async function isAdminBootstrapOpenAsync(): Promise<boolean> {
+  const { admins } = await getAdminsAsync({ includeHash: true });
+  return !admins.some((a) => Boolean(a.passwordHash));
+}
+
+export function claimInitialAdminPassword(input: {
+  email: unknown;
+  password: unknown;
+}): { success: boolean; admin?: PublicAdminUser; error?: string; status?: number } {
+  if (!isAdminBootstrapOpen()) {
+    return {
+      success: false,
+      error: "Admin setup is already locked.",
+      status: 403,
+    };
+  }
+
+  const emailCheck = validateEmailAddress(input.email);
+  if (!emailCheck.valid) {
+    return { success: false, error: emailCheck.error, status: 400 };
+  }
+
+  const passCheck = validateStrongPassword(input.password);
+  if (!passCheck.valid) {
+    return { success: false, error: passCheck.error, status: 400 };
+  }
+
+  const admins = getAdmins();
+  const idx = admins.findIndex((a) => a.email.toLowerCase() === emailCheck.normalized);
+  if (idx === -1 || admins[idx].status !== "active") {
+    return {
+      success: false,
+      error: "This email is not authorized for initial admin setup.",
+      status: 403,
+    };
+  }
+
+  const passwordHash = hashPassword(input.password as string);
+  admins[idx] = {
+    ...admins[idx],
+    passwordHash,
+  };
+
+  if (!saveAdmins(admins)) {
+    return {
+      success: false,
+      error: "Failed to save admin credentials.",
+      status: 500,
+    };
+  }
+
+  return {
+    success: true,
+    admin: sanitizeAdmin(admins[idx]),
+    status: 200,
+  };
+}
+
+export async function claimInitialAdminPasswordAsync(input: {
+  email: unknown;
+  password: unknown;
+}): Promise<{ success: boolean; admin?: PublicAdminUser; neonSynced?: boolean; error?: string; status?: number }> {
+  const open = await isAdminBootstrapOpenAsync();
+  if (!open) {
+    return {
+      success: false,
+      error: "Admin setup is already locked.",
+      status: 403,
+    };
+  }
+
+  const emailCheck = validateEmailAddress(input.email);
+  if (!emailCheck.valid) {
+    return { success: false, error: emailCheck.error, status: 400 };
+  }
+
+  const passCheck = validateStrongPassword(input.password);
+  if (!passCheck.valid) {
+    return { success: false, error: passCheck.error, status: 400 };
+  }
+
+  const target = await getAdminByEmailAsync(emailCheck.normalized);
+  if (!target || target.status !== "active") {
+    return {
+      success: false,
+      error: "This email is not authorized for initial admin setup.",
+      status: 403,
+    };
+  }
+
+  const passwordHash = hashPassword(input.password as string);
+
+  let neonSynced = false;
+  if (isNeonConfigured()) {
+    neonSynced = await updateNeonAdmin(target.email, { password_hash: passwordHash });
+    if (!neonSynced) {
+      neonSynced = await insertNeonAdmin({
+        id: target.id,
+        email: target.email,
+        name: target.name,
+        role: target.role,
+        status: target.status,
+        notes: target.notes,
+        password_hash: passwordHash,
+      });
+    }
+  }
+
+  // Keep local mirror updated as well
+  const admins = getAdmins();
+  const idx = admins.findIndex((a) => a.email.toLowerCase() === target.email);
+  if (idx >= 0) {
+    admins[idx] = { ...admins[idx], passwordHash };
+  } else {
+    admins.push({ ...target, passwordHash });
+  }
+  saveAdmins(admins);
+
+  return {
+    success: true,
+    admin: sanitizeAdmin({ ...target, passwordHash }),
+    neonSynced,
+    status: 200,
+  };
+}
+
+/**
+ * Verify an admin password directly against the salted scrypt passwordHash
+ * stored in Neon PostgreSQL or data/admins.json (no ADMIN_PASSCODE env var required).
+ */
+export function verifyAdminPassword(admin: AdminUser, password: string): boolean {
+  if (!admin || admin.status !== "active" || !password || !admin.passwordHash) {
+    return false;
+  }
+
+  return verifyPassword(password, admin.passwordHash);
+}
+
+export function recordAdminLogin(email: string): void {
+  const admins = getAdmins();
+  const idx = admins.findIndex((a) => a.email.toLowerCase() === email.trim().toLowerCase());
+  if (idx >= 0) {
+    admins[idx] = { ...admins[idx], lastLogin: new Date().toISOString() };
+    saveAdmins(admins);
+  }
+  if (isNeonConfigured()) {
+    recordNeonAdminLogin(email).catch((err) =>
+      console.warn("[admin-store] Neon last_login error:", err instanceof Error ? err.message : "Unknown")
+    );
+  }
+}
+
 export function createAdmin(input: {
   email: string;
   name: string;
   role?: "super_admin" | "admin" | "editor";
   notes?: string;
   password?: string;
-}): { success: boolean; admin?: AdminUser; error?: string } {
-  const email = input.email.trim().toLowerCase();
-  if (!email || !email.includes("@")) {
-    return { success: false, error: "Valid email is required" };
+}): { success: boolean; admin?: PublicAdminUser; passwordHash?: string; error?: string } {
+  const emailCheck = validateEmailAddress(input.email);
+  if (!emailCheck.valid) {
+    return { success: false, error: emailCheck.error || "Valid email is required" };
   }
 
   const admins = getAdmins();
-  if (admins.some((a) => a.email.toLowerCase() === email)) {
-    return { success: false, error: `Admin with email ${email} already exists` };
+  if (admins.some((a) => a.email.toLowerCase() === emailCheck.normalized)) {
+    return { success: false, error: `Admin with email ${emailCheck.normalized} already exists` };
   }
+
+  let passwordHash: string | undefined;
+  if (input.password && input.password.trim().length > 0) {
+    const passCheck = validateStrongPassword(input.password);
+    if (!passCheck.valid) {
+      return { success: false, error: passCheck.error };
+    }
+    passwordHash = hashPassword(input.password);
+  }
+
+  const allowedRoles: AdminUser["role"][] = ["super_admin", "admin", "editor"];
+  const role: AdminUser["role"] =
+    input.role && allowedRoles.includes(input.role) ? input.role : "admin";
 
   const newAdmin: AdminUser = {
     id: "admin-" + Date.now().toString(36) + "-" + Math.random().toString(36).substring(2, 6),
-    email,
-    name: input.name?.trim() || email.split("@")[0],
-    role: input.role || "admin",
+    email: emailCheck.normalized,
+    name: input.name?.trim().slice(0, 60) || emailCheck.normalized.split("@")[0],
+    role,
     status: "active",
-    password: input.password || "SecretPass123-",
+    passwordHash,
     createdAt: new Date().toISOString(),
-    notes: input.notes?.trim() || "Created via Admin Management",
+    notes: input.notes?.trim().slice(0, 200) || "Created via Admin Management",
   };
 
   admins.push(newAdmin);
   saveAdmins(admins);
 
-  // Background sync with Neon database
-  insertNeonAdmin({
-    id: newAdmin.id,
-    email: newAdmin.email,
-    name: newAdmin.name,
-    role: newAdmin.role,
-    status: newAdmin.status,
-    notes: newAdmin.notes,
-    password: newAdmin.password,
-  }).catch((err) => console.warn("[admin-store] Neon async sync error:", err));
-
-  return { success: true, admin: newAdmin };
+  return { success: true, admin: sanitizeAdmin(newAdmin), passwordHash };
 }
 
 export async function createAdminAsync(input: {
@@ -165,14 +421,26 @@ export async function createAdminAsync(input: {
   role?: "super_admin" | "admin" | "editor";
   notes?: string;
   password?: string;
-}): Promise<{ success: boolean; admin?: AdminUser; neonSynced?: boolean; error?: string }> {
+}): Promise<{ success: boolean; admin?: PublicAdminUser; neonSynced?: boolean; error?: string }> {
+  const emailCheck = validateEmailAddress(input.email);
+  if (!emailCheck.valid) {
+    return { success: false, error: emailCheck.error || "Valid email is required" };
+  }
+
+  if (isNeonConfigured()) {
+    const existingNeon = await fetchNeonAdminByEmail(emailCheck.normalized);
+    if (existingNeon) {
+      return { success: false, error: `Admin with email ${emailCheck.normalized} already exists in Neon` };
+    }
+  }
+
   const res = createAdmin(input);
   if (!res.success || !res.admin) {
     return res;
   }
 
   let neonSynced = false;
-  try {
+  if (isNeonConfigured()) {
     neonSynced = await insertNeonAdmin({
       id: res.admin.id,
       email: res.admin.email,
@@ -180,19 +448,17 @@ export async function createAdminAsync(input: {
       role: res.admin.role,
       status: res.admin.status,
       notes: res.admin.notes,
-      password: res.admin.password,
+      password_hash: res.passwordHash || null,
     });
-  } catch (err) {
-    console.warn("[admin-store] Neon insert error:", err);
   }
 
-  return { ...res, neonSynced };
+  return { success: true, admin: res.admin, neonSynced };
 }
 
 export function updateAdmin(
   email: string,
-  updates: Partial<Omit<AdminUser, "id" | "email" | "createdAt">>
-): { success: boolean; admin?: AdminUser; error?: string } {
+  updates: Partial<Omit<AdminUser, "id" | "email" | "createdAt">> & { password?: string }
+): { success: boolean; admin?: PublicAdminUser; passwordHash?: string; error?: string } {
   const admins = getAdmins();
   const index = admins.findIndex((a) => a.email.toLowerCase() === email.trim().toLowerCase());
 
@@ -200,63 +466,114 @@ export function updateAdmin(
     return { success: false, error: `Admin with email ${email} not found` };
   }
 
+  const nextPasswordHash = (() => {
+    if (typeof updates.password === "string" && updates.password.trim().length > 0) {
+      const check = validateStrongPassword(updates.password);
+      if (!check.valid) return null;
+      return hashPassword(updates.password);
+    }
+    return admins[index].passwordHash;
+  })();
+
+  if (nextPasswordHash === null) {
+    return {
+      success: false,
+      error: "Password must be at least 8 characters with upper, lower, and a number.",
+    };
+  }
+
+  const allowedRoles: AdminUser["role"][] = ["super_admin", "admin", "editor"];
+  const allowedStatuses: AdminUser["status"][] = ["active", "suspended"];
+
   const updated: AdminUser = {
     ...admins[index],
-    ...updates,
+    name: typeof updates.name === "string" ? updates.name.trim().slice(0, 60) : admins[index].name,
+    role:
+      updates.role && allowedRoles.includes(updates.role) ? updates.role : admins[index].role,
+    status:
+      updates.status && allowedStatuses.includes(updates.status)
+        ? updates.status
+        : admins[index].status,
+    notes:
+      typeof updates.notes === "string" ? updates.notes.trim().slice(0, 200) : admins[index].notes,
+    passwordHash: nextPasswordHash,
   };
 
   admins[index] = updated;
   saveAdmins(admins);
 
-  // Background sync with Neon database
-  insertNeonAdmin({
-    id: updated.id,
-    email: updated.email,
-    name: updated.name,
-    role: updated.role,
-    status: updated.status,
-    notes: updated.notes,
-    password: updated.password,
-  }).catch((err) => console.warn("[admin-store] Neon async sync error:", err));
-
-  return { success: true, admin: updated };
+  return {
+    success: true,
+    admin: sanitizeAdmin(updated),
+    passwordHash:
+      typeof updates.password === "string" && updates.password.trim().length > 0
+        ? nextPasswordHash
+        : undefined,
+  };
 }
 
 export async function updateAdminAsync(
   email: string,
-  updates: Partial<Omit<AdminUser, "id" | "email" | "createdAt">>
-): Promise<{ success: boolean; admin?: AdminUser; neonSynced?: boolean; error?: string }> {
-  const res = updateAdmin(email, updates);
-  if (!res.success || !res.admin) {
-    return res;
+  updates: Partial<Omit<AdminUser, "id" | "email" | "createdAt">> & { password?: string }
+): Promise<{ success: boolean; admin?: PublicAdminUser; neonSynced?: boolean; error?: string }> {
+  const normEmail = email.trim().toLowerCase();
+  let newHash: string | undefined;
+
+  if (typeof updates.password === "string" && updates.password.trim().length > 0) {
+    const check = validateStrongPassword(updates.password);
+    if (!check.valid) {
+      return { success: false, error: check.error };
+    }
+    newHash = hashPassword(updates.password);
   }
 
+  // Update local mirror if present
+  const localRes = updateAdmin(normEmail, updates);
   let neonSynced = false;
-  try {
-    neonSynced = await insertNeonAdmin({
-      id: res.admin.id,
-      email: res.admin.email,
-      name: res.admin.name,
-      role: res.admin.role,
-      status: res.admin.status,
-      notes: res.admin.notes,
-      password: res.admin.password,
+
+  if (isNeonConfigured()) {
+    const existingNeon = await fetchNeonAdminByEmail(normEmail);
+    if (!existingNeon && !localRes.success) {
+      return { success: false, error: `Admin with email ${email} not found` };
+    }
+
+    neonSynced = await updateNeonAdmin(normEmail, {
+      name: updates.name?.trim().slice(0, 60),
+      role: updates.role,
+      status: updates.status,
+      notes: updates.notes?.trim().slice(0, 200),
+      password_hash: newHash,
     });
-  } catch (err) {
-    console.warn("[admin-store] Neon update error:", err);
+
+    const refreshed = await fetchNeonAdminByEmail(normEmail);
+    if (refreshed) {
+      const mapped = mapNeonRow(refreshed);
+      const localAdmins = getAdmins();
+      const idx = localAdmins.findIndex((a) => a.email.toLowerCase() === normEmail);
+      if (idx >= 0) {
+        localAdmins[idx] = mapped;
+      } else {
+        localAdmins.push(mapped);
+      }
+      saveAdmins(localAdmins);
+      return { success: true, admin: sanitizeAdmin(mapped), neonSynced };
+    }
   }
 
-  return { ...res, neonSynced };
+  if (!localRes.success) {
+    return localRes;
+  }
+
+  return { success: true, admin: localRes.admin, neonSynced };
 }
 
 export function deleteAdmin(email: string): { success: boolean; error?: string } {
   const normEmail = email.trim().toLowerCase();
-  // Prevent deleting primary super admin
   if (
     normEmail === "dev.neerajrekwar@gmail.com" ||
     normEmail === "neerajrekwar817@gmail.com"
   ) {
-    return { success: false, error: `Cannot delete the super admin ${email}` };
+    return { success: false, error: `Cannot delete the primary super admin ${email}` };
   }
 
   const admins = getAdmins();
@@ -267,100 +584,127 @@ export function deleteAdmin(email: string): { success: boolean; error?: string }
   }
 
   saveAdmins(filtered);
-
-  // Background delete in Neon database
-  deleteNeonAdmin(normEmail).catch((err) =>
-    console.warn("[admin-store] Neon async delete error:", err)
-  );
-
   return { success: true };
 }
 
 export async function deleteAdminAsync(
   email: string
 ): Promise<{ success: boolean; neonSynced?: boolean; error?: string }> {
-  const res = deleteAdmin(email);
-  if (!res.success) {
-    return res;
+  const normEmail = email.trim().toLowerCase();
+  if (
+    normEmail === "dev.neerajrekwar@gmail.com" ||
+    normEmail === "neerajrekwar817@gmail.com"
+  ) {
+    return { success: false, error: `Cannot delete the primary super admin ${email}` };
   }
 
+  const localRes = deleteAdmin(normEmail);
   let neonSynced = false;
-  try {
-    neonSynced = await deleteNeonAdmin(email);
-  } catch (err) {
-    console.warn("[admin-store] Neon delete error:", err);
+
+  if (isNeonConfigured()) {
+    neonSynced = await deleteNeonAdmin(normEmail);
   }
 
-  return { ...res, neonSynced };
+  if (!localRes.success && !neonSynced) {
+    return localRes;
+  }
+
+  return { success: true, neonSynced };
 }
 
-export function seedAdmins(): { count: number; admins: AdminUser[] } {
+export function seedAdmins(options?: {
+  password?: string;
+  onlyUnset?: boolean;
+}): {
+  count: number;
+  updatedPasswords: number;
+  admins: PublicAdminUser[];
+  error?: string;
+} {
   ensureDirExists();
   const existing = getAdmins();
-  const existingEmails = new Set(existing.map((a) => a.email.toLowerCase()));
+  const existingByEmail = new Map(existing.map((a, idx) => [a.email.toLowerCase(), idx]));
+
+  let passwordHash: string | undefined;
+  if (typeof options?.password === "string" && options.password.length > 0) {
+    const check = validateStrongPassword(options.password);
+    if (!check.valid) {
+      return {
+        count: 0,
+        updatedPasswords: 0,
+        admins: existing.map(sanitizeAdmin),
+        error: check.error,
+      };
+    }
+    passwordHash = hashPassword(options.password);
+  }
 
   let added = 0;
+  let updatedPasswords = 0;
+
   for (const def of DEFAULT_ADMINS) {
-    if (!existingEmails.has(def.email.toLowerCase())) {
-      existing.push(def);
+    const key = def.email.toLowerCase();
+    const existingIdx = existingByEmail.get(key);
+    if (existingIdx === undefined) {
+      existing.push({
+        ...def,
+        passwordHash: passwordHash ?? undefined,
+      });
+      if (passwordHash) updatedPasswords++;
       added++;
-    } else {
-      // Update password/status if defined in default
-      const idx = existing.findIndex((a) => a.email.toLowerCase() === def.email.toLowerCase());
-      if (idx !== -1 && def.password && !existing[idx].password) {
-        existing[idx].password = def.password;
+    } else if (passwordHash) {
+      if (!options?.onlyUnset || !existing[existingIdx].passwordHash) {
+        existing[existingIdx] = {
+          ...existing[existingIdx],
+          passwordHash,
+        };
+        updatedPasswords++;
       }
     }
   }
 
   saveAdmins(existing);
 
-  // Background seed to Neon database
-  initNeonSchema()
-    .then(async () => {
-      for (const a of existing) {
-        await insertNeonAdmin({
-          id: a.id,
-          email: a.email,
-          name: a.name,
-          role: a.role,
-          status: a.status,
-          notes: a.notes,
-          password: a.password,
-        });
-      }
-    })
-    .catch((err) => console.warn("[admin-store] Neon async schema/seed error:", err));
-
-  return { count: added, admins: existing };
+  return { count: added, updatedPasswords, admins: existing.map(sanitizeAdmin) };
 }
 
-export async function seedAdminsAsync(): Promise<{
+export async function seedAdminsAsync(options?: {
+  password?: string;
+  onlyUnset?: boolean;
+}): Promise<{
   count: number;
-  admins: AdminUser[];
+  updatedPasswords: number;
+  admins: PublicAdminUser[];
   neonSynced: boolean;
+  error?: string;
 }> {
-  const res = seedAdmins();
-  let neonSynced = false;
+  const res = seedAdmins(options);
+  if (res.error) {
+    return { ...res, neonSynced: false };
+  }
 
-  try {
+  let neonSynced = false;
+  if (isNeonConfigured()) {
     const initialized = await initNeonSchema();
     if (initialized) {
-      for (const a of res.admins) {
-        await insertNeonAdmin({
+      const localAdmins = getAdmins();
+      const defaultEmails = new Set(DEFAULT_ADMINS.map((d) => d.email.toLowerCase()));
+      let okAll = true;
+      for (const a of localAdmins) {
+        if (!defaultEmails.has(a.email.toLowerCase()) && !a.passwordHash) continue;
+        const ok = await insertNeonAdmin({
           id: a.id,
           email: a.email,
           name: a.name,
           role: a.role,
           status: a.status,
           notes: a.notes,
-          password: a.password,
+          password_hash: a.passwordHash || null,
         });
+        if (!ok) okAll = false;
       }
-      neonSynced = true;
+      neonSynced = okAll;
     }
-  } catch (err) {
-    console.warn("[admin-store] Neon seed error:", err);
   }
 
   return { ...res, neonSynced };

@@ -25,6 +25,13 @@ import {
   type AiOptimizationFocus,
 } from "@/lib/budget-ai-types";
 import type { OriginCountryId } from "@/lib/origin-country-standards";
+import {
+  checkRateLimit,
+  getClientIp,
+  parseSafeJsonBody,
+  safeErrorResponse,
+  validateSameOrigin,
+} from "@/lib/auth-guards";
 
 const VALID_BASES = new Set<BudgetPlanBase>(["personal", "family", "batch"]);
 const VALID_SOURCING = new Set<SourcingMode>([
@@ -109,26 +116,38 @@ function sleep(ms: number): Promise<void> {
 }
 
 export async function POST(request: NextRequest) {
-  const apiKey = process.env.GEMINI_API_KEY?.trim();
-  if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
+  if (!validateSameOrigin(request)) {
     return NextResponse.json(
-      {
-        error:
-          "GEMINI_API_KEY is not configured in Settings > Secrets. Please add a valid Gemini API key to generate AI budget plans.",
-      },
-      { status: 500 }
+      { error: "Invalid request origin." },
+      { status: 403 }
     );
   }
 
-  let body: AiBudgetOptimizeRequest;
-  try {
-    body = (await request.json()) as AiBudgetOptimizeRequest;
-  } catch {
+  const ip = getClientIp(request);
+  const limit = checkRateLimit(`ai-optimize:${ip}`, 15, 15 * 60 * 1000);
+  if (!limit.allowed) {
     return NextResponse.json(
-      { error: "Invalid JSON request body." },
-      { status: 400 }
+      { error: `Too many optimization requests. Please wait ${limit.retryAfterSec} seconds.` },
+      { status: 429, headers: { "Retry-After": String(limit.retryAfterSec) } }
     );
   }
+
+  const apiKey = process.env.GEMINI_API_KEY?.trim();
+  if (!apiKey || apiKey === "MY_GEMINI_API_KEY") {
+    return NextResponse.json(
+      { error: "AI budget optimization is not currently configured on this server." },
+      { status: 503 }
+    );
+  }
+
+  const parsedBody = await parseSafeJsonBody<AiBudgetOptimizeRequest>(request, {
+    maxBytes: 32 * 1024,
+    maxDepth: 6,
+  });
+  if ("response" in parsedBody) {
+    return parsedBody.response;
+  }
+  const body = parsedBody.data;
 
   if (!body || !VALID_BASES.has(body.planBase)) {
     return NextResponse.json(
@@ -162,7 +181,7 @@ export async function POST(request: NextRequest) {
     ? body.familyMembers.slice(0, 20)
     : [];
   const currentFamilyAddons = Array.isArray(body.familyHouseholdAddons)
-    ? body.familyHouseholdAddons
+    ? body.familyHouseholdAddons.filter((id): id is string => typeof id === "string").slice(0, 12)
     : [];
   const currentBatchSubgroups: BatchSubgroup[] = Array.isArray(
     body.batchSubgroups
@@ -170,7 +189,7 @@ export async function POST(request: NextRequest) {
     ? body.batchSubgroups.slice(0, 20)
     : [];
   const currentBatchAddons = Array.isArray(body.batchAddons)
-    ? body.batchAddons
+    ? body.batchAddons.filter((id): id is string => typeof id === "string").slice(0, 12)
     : [];
 
   const baselineCalc =
@@ -581,7 +600,12 @@ ${addonCatalogSummary}`;
 
     return NextResponse.json(result, { status: 200 });
   } catch (err: unknown) {
-    const { status, message } = extractGeminiError(err);
-    return NextResponse.json({ error: message }, { status });
+    const { status } = extractGeminiError(err);
+    const safeStatus = status === 429 ? 429 : status >= 500 ? 502 : 400;
+    const publicMsg =
+      safeStatus === 429
+        ? "Optimization service is busy. Please retry shortly."
+        : "Unable to generate an optimized budget plan right now. Please try again.";
+    return safeErrorResponse("ai-optimize", err, publicMsg, safeStatus);
   }
 }

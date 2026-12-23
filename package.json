@@ -8,7 +8,12 @@
     "start": "next start",
     "lint": "eslint",
     "admin:manage": "tsx scripts/manage-admins.ts",
-    "admin:seed": "tsx scripts/manage-admins.ts seed"
+    "admin:seed": "tsx scripts/manage-admins.ts seed",
+    "admin:list": "tsx scripts/manage-admins.ts list",
+    "admin:create": "tsx scripts/manage-admins.ts create",
+    "admin:update": "tsx scripts/manage-admins.ts update",
+    "admin:password": "tsx scripts/manage-admins.ts password",
+    "admin:delete": "tsx scripts/manage-admins.ts delete"
   },
   "dependencies": {
     "@google/genai": "^3.10.0",

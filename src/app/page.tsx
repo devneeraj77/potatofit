@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { Minus, Plus } from "lucide-react";
 import PrecisionNavbar from "@/components/PrecisionNavbar";
 import BiometricFuelStudio from "@/components/BiometricFuelStudio";
@@ -33,6 +34,8 @@ const VOLUMES = [
 
 function UchitatvamHomeContent() {
   const router = useRouter();
+  const { data: session } = useSession();
+  const isLoggedIn = Boolean(session?.user?.email);
   const {
     goal,
     setGoal,
@@ -100,7 +103,7 @@ function UchitatvamHomeContent() {
   const carbsPct = Math.round(((calibratedMacros.carbsG * 4) / totalMacroKcal) * 100);
   const fatsPct = Math.max(0, 100 - proteinPct - carbsPct);
 
-  if (showDashboard) {
+  if (showDashboard && isLoggedIn) {
     return (
       <>
         <DashboardView
@@ -590,11 +593,26 @@ function UchitatvamHomeContent() {
                 Account &amp; policies
               </h3>
               <ul className="space-y-1.5 text-[13px]">
-                <li>
-                  <Link href="/dashboard" className="hover:text-[var(--text-primary)] transition-colors">
-                    Athlete Dashboard
-                  </Link>
-                </li>
+                {isLoggedIn ? (
+                  <li>
+                    <Link href="/dashboard" className="hover:text-[var(--text-primary)] transition-colors">
+                      Athlete Dashboard
+                    </Link>
+                  </li>
+                ) : (
+                  <>
+                    <li>
+                      <Link href="/signin?callbackUrl=/dashboard" className="hover:text-[var(--text-primary)] transition-colors">
+                        Log in
+                      </Link>
+                    </li>
+                    <li>
+                      <Link href="/signin?mode=signup&callbackUrl=/dashboard" className="hover:text-[var(--text-primary)] transition-colors">
+                        Sign up
+                      </Link>
+                    </li>
+                  </>
+                )}
                 <li>
                   <Link href="/budget-planner/personal" className="hover:text-[var(--text-primary)] transition-colors">
                     Personal Budget

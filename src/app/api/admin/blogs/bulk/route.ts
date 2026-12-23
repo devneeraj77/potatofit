@@ -4,15 +4,36 @@ import {
   bulkToggleBlogStatus,
   bulkDeleteBlogs,
 } from "@/lib/blog-store";
+import { parseSafeJsonBody, requireAdmin, safeErrorResponse } from "@/lib/auth-guards";
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
-    const { ids, action, status, categoryId } = body;
+  const auth = await requireAdmin(request, { checkOrigin: true });
+  if ("response" in auth) return auth.response;
 
-    if (!Array.isArray(ids) || ids.length === 0) {
+  const parsed = await parseSafeJsonBody<Record<string, unknown>>(request, {
+    maxBytes: 32 * 1024,
+    maxDepth: 4,
+  });
+  if ("response" in parsed) return parsed.response;
+
+  try {
+    const body = parsed.data;
+    const rawIds = body.ids;
+    const action = typeof body.action === "string" ? body.action : "";
+    const status = typeof body.status === "string" ? body.status : "";
+    const categoryId = typeof body.categoryId === "string" ? body.categoryId : "";
+
+    if (!Array.isArray(rawIds) || rawIds.length === 0 || rawIds.length > 100) {
       return NextResponse.json(
-        { success: false, error: "Please select at least one article." },
+        { success: false, error: "Please select between 1 and 100 articles." },
+        { status: 400 }
+      );
+    }
+
+    const ids = rawIds.filter((id): id is string => typeof id === "string" && id.trim().length > 0 && id.length <= 120);
+    if (ids.length === 0) {
+      return NextResponse.json(
+        { success: false, error: "No valid article IDs provided." },
         { status: 400 }
       );
     }
@@ -35,13 +56,13 @@ export async function POST(request: NextRequest) {
     }
 
     if (action === "update_status") {
-      if (!status || !["published", "draft", "archived"].includes(status)) {
+      if (!["published", "draft", "archived"].includes(status)) {
         return NextResponse.json(
           { success: false, error: "Invalid or missing status ('published', 'draft', or 'archived')." },
           { status: 400 }
         );
       }
-      const res = bulkUpdateBlogs(ids, { status });
+      const res = bulkUpdateBlogs(ids, { status: status as "published" | "draft" | "archived" });
       return NextResponse.json({
         success: true,
         count: res.count,
@@ -76,11 +97,10 @@ export async function POST(request: NextRequest) {
     }
 
     return NextResponse.json(
-      { success: false, error: `Unknown bulk action: "${action}"` },
+      { success: false, error: "Unknown bulk action." },
       { status: 400 }
     );
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Bulk operation failed";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return safeErrorResponse("admin-blogs-bulk", error, "Bulk operation failed.");
   }
 }

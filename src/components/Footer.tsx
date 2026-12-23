@@ -82,7 +82,6 @@ export default function Footer() {
               <li><Link href="/leaderboards" className="hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors">Member Leaderboard</Link></li>
               <li><Link href="/rewards" className="hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors">Digital Rewards &amp; Perks</Link></li>
               <li><a href="#community" className="hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors">Peer Support Network</a></li>
-              <li><Link href="/admin" className="hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors text-[11px] font-mono font-semibold text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">Admin Control Center →</Link></li>
             </ul>
           </div>
 

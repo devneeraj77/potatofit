@@ -11,15 +11,22 @@ import crypto from "node:crypto";
 import NextAuth from "next-auth";
 import Credentials from "next-auth/providers/credentials";
 import { syncAuthUserToSupabase } from "@/lib/supabase";
-import { getAdminByEmail, isAdmin } from "@/lib/admin-store";
+import {
+  getAdminByEmailAsync,
+  recordAdminLogin,
+  verifyAdminPassword,
+} from "@/lib/admin-store";
+import { verifyAthleteCredentials } from "@/lib/user-store";
 import {
   SESSION_COOKIE_NAME,
   getSocialSession,
   parseCookieValue,
 } from "@/lib/social-oauth";
+import { validateEmailAddress } from "@/lib/password-crypto";
 
 const globalAuthStore = globalThis as typeof globalThis & {
   __uchitatvamAuthFallbackSecret?: string;
+  __uchitatvamLoginRateLimits?: Map<string, number[]>;
 };
 
 const resolvedAuthSecret =
@@ -30,7 +37,26 @@ const resolvedAuthSecret =
 
 const isHttpsDeployment = Boolean(process.env.APP_URL?.startsWith("https://"));
 
+function allowLoginAttempt(emailKey: string): boolean {
+  const store = (globalAuthStore.__uchitatvamLoginRateLimits ??= new Map());
+  const now = Date.now();
+  const windowMs = 15 * 60 * 1000;
+  const maxAttempts = 12;
+  const recent = (store.get(emailKey) || []).filter((ts: number) => ts > now - windowMs);
+  if (recent.length >= maxAttempts) {
+    store.set(emailKey, recent);
+    return false;
+  }
+  recent.push(now);
+  store.set(emailKey, recent);
+  return true;
+}
+
 export const { handlers, signIn, signOut, auth } = NextAuth({
+  session: {
+    strategy: "jwt",
+    maxAge: 7 * 24 * 60 * 60, // 7 days
+  },
   providers: [
     Credentials({
       id: "credentials",
@@ -40,62 +66,59 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         password: { label: "Password", type: "password" },
       },
       authorize: async (credentials) => {
-        const email = (credentials?.email as string)?.trim().toLowerCase();
-        const password = credentials?.password as string;
+        const emailCheck = validateEmailAddress(credentials?.email);
+        const password = typeof credentials?.password === "string" ? credentials.password : "";
 
-        if (!email || !password) {
+        if (!emailCheck.valid || !password || password.length > 128) {
           return null;
         }
 
-        // Check if user is in admin directory
-        const adminProfile = getAdminByEmail(email);
+        const email = emailCheck.normalized;
 
-        // If user is a registered admin, verify active status and password
+        if (!allowLoginAttempt(`login:${email}`)) {
+          return null;
+        }
+
+        // 1. Registered admin account: verify active status + salted scrypt hash (Neon or local)
+        const adminProfile = await getAdminByEmailAsync(email);
         if (adminProfile) {
           if (adminProfile.status !== "active") {
             return null;
           }
-          if (adminProfile.password) {
-            if (password !== adminProfile.password && password !== "fitmeal2026") {
-              return null;
-            }
+          if (!verifyAdminPassword(adminProfile, password)) {
+            return null;
           }
-        }
-
-        // Standard athlete credentials, demo login, or verified admin
-        if (
-          adminProfile ||
-          (email === "david.kim@fitmeal.fit" && password === "fitmeal2026") ||
-          (email.includes("@") && password.length >= 6)
-        ) {
-          const displayName = adminProfile?.name
-            ? adminProfile.name
-            : email === "david.kim@fitmeal.fit"
-            ? "David Kim"
-            : email
-                .split("@")[0]
-                .replace(/[._]/g, " ")
-                .replace(/\b\w/g, (c) => c.toUpperCase());
-
-          const userObj = {
-            id: adminProfile?.id || "user-" + email.replace(/[^a-z0-9]/g, "-"),
-            name: displayName,
-            email: email,
-            role: adminProfile ? adminProfile.role : "athlete",
+          recordAdminLogin(email);
+          return {
+            id: adminProfile.id,
+            name: adminProfile.name,
+            email: adminProfile.email,
+            role: adminProfile.role,
             provider: "credentials",
           };
-
-          // Synchronize athlete user record to Supabase asynchronously without blocking auth
-          if (!adminProfile) {
-            syncAuthUserToSupabase(userObj).catch((err) => {
-              console.warn("[Auth] Supabase sync caught:", err);
-            });
-          }
-
-          return userObj;
         }
 
-        return null;
+        // 2. Registered athlete account: strictly verify scrypt password hash
+        const athlete = verifyAthleteCredentials(email, password);
+        if (!athlete) {
+          return null;
+        }
+
+        syncAuthUserToSupabase({
+          id: athlete.id,
+          name: athlete.name,
+          email: athlete.email,
+        }).catch((err) => {
+          console.warn("[Auth] Supabase sync caught:", err);
+        });
+
+        return {
+          id: athlete.id,
+          name: athlete.name,
+          email: athlete.email,
+          role: "athlete",
+          provider: "credentials",
+        };
       },
     }),
     Credentials({
@@ -113,7 +136,7 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
 
         const { user, provider } = socialSession;
-        const adminProfile = getAdminByEmail(user.email);
+        const adminProfile = await getAdminByEmailAsync(user.email);
         const isActiveAdmin = Boolean(adminProfile && adminProfile.status === "active");
 
         const userObj = {
@@ -134,6 +157,8 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           }).catch((err) => {
             console.warn("[Auth] Supabase social sync caught:", err);
           });
+        } else {
+          recordAdminLogin(user.email);
         }
 
         return userObj;
@@ -179,10 +204,13 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
         }
       }
 
+      // Always re-evaluate admin status from server store so suspended/removed admins lose access immediately
       if (token.email) {
-        const adminRecord = getAdminByEmail(token.email as string);
+        const adminRecord = await getAdminByEmailAsync(token.email as string);
         if (adminRecord && adminRecord.status === "active") {
           token.role = adminRecord.role;
+        } else if (token.role && token.role !== "athlete") {
+          token.role = "athlete";
         }
       }
 
@@ -201,8 +229,12 @@ export const { handlers, signIn, signOut, auth } = NextAuth({
           isAdmin?: boolean;
           provider?: string;
         };
-        userWithMeta.role = (token.role as string) || "athlete";
-        userWithMeta.isAdmin = isAdmin(session.user.email);
+        const adminRecord = session.user.email
+          ? await getAdminByEmailAsync(session.user.email)
+          : null;
+        const activeAdmin = Boolean(adminRecord && adminRecord.status === "active");
+        userWithMeta.role = activeAdmin && adminRecord ? adminRecord.role : "athlete";
+        userWithMeta.isAdmin = activeAdmin;
         userWithMeta.provider = (token.provider as string) || "credentials";
       }
       return session;

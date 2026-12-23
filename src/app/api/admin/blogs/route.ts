@@ -1,12 +1,37 @@
 import { NextRequest, NextResponse } from "next/server";
 import { getBlogs, createBlog } from "@/lib/blog-store";
+import {
+  parseSafeJsonBody,
+  pickAllowedKeys,
+  requireAdmin,
+  safeErrorResponse,
+} from "@/lib/auth-guards";
+
+const BLOG_FIELDS = [
+  "title",
+  "slug",
+  "excerpt",
+  "content",
+  "categoryId",
+  "coverImage",
+  "tags",
+  "status",
+  "authorName",
+  "readTimeMin",
+  "seoTitle",
+  "seoDescription",
+  "featured",
+] as const;
 
 export async function GET(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if ("response" in auth) return auth.response;
+
   try {
     const { searchParams } = new URL(request.url);
     const category = searchParams.get("category");
     const status = searchParams.get("status");
-    const search = searchParams.get("search")?.toLowerCase();
+    const search = searchParams.get("search")?.toLowerCase().slice(0, 120);
 
     let blogs = getBlogs();
 
@@ -29,15 +54,23 @@ export async function GET(request: NextRequest) {
 
     return NextResponse.json({ success: true, count: blogs.length, blogs });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to fetch blogs";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return safeErrorResponse("admin-blogs-get", error, "Failed to fetch blogs.");
   }
 }
 
 export async function POST(request: NextRequest) {
+  const auth = await requireAdmin(request, { checkOrigin: true });
+  if ("response" in auth) return auth.response;
+
+  const parsed = await parseSafeJsonBody<Record<string, unknown>>(request, {
+    maxBytes: 128 * 1024,
+    maxDepth: 6,
+  });
+  if ("response" in parsed) return parsed.response;
+
   try {
-    const body = await request.json();
-    const result = createBlog(body);
+    const dto = pickAllowedKeys<Parameters<typeof createBlog>[0]>(parsed.data, BLOG_FIELDS);
+    const result = createBlog(dto as Parameters<typeof createBlog>[0]);
 
     if (!result.success) {
       return NextResponse.json({ success: false, error: result.error }, { status: 400 });
@@ -45,7 +78,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: true, blog: result.blog }, { status: 201 });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to create blog post";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return safeErrorResponse("admin-blogs-post", error, "Failed to create blog post.");
   }
 }

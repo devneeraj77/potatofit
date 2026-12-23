@@ -1,47 +1,51 @@
 import { NextRequest, NextResponse } from "next/server";
-import { auth } from "@/auth";
+import { parseSafeJsonBody, requireSession, safeErrorResponse } from "@/lib/auth-guards";
 import { getSupabaseProfile, syncAuthUserToSupabase } from "@/lib/supabase";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await requireSession(request);
+  if ("response" in auth) return auth.response;
+
   try {
-    const session = await auth();
-
-    if (!session?.user?.email) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const profile = await getSupabaseProfile(session.user.email);
+    const profile = await getSupabaseProfile(auth.context.email);
 
     return NextResponse.json({
       success: true,
       provider: "supabase",
       profile: profile || {
-        id: session.user.id || "usr_default",
-        email: session.user.email,
-        full_name: session.user.name || "Active Mover",
+        id: auth.context.id,
+        email: auth.context.email,
+        full_name: auth.context.name,
         level: "Level 4 Mover",
         streak_days: 14,
       },
     });
   } catch (err: unknown) {
-    const errorMessage = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ error: errorMessage }, { status: 500 });
+    return safeErrorResponse("user-profile-get", err, "Failed to load profile.");
   }
 }
 
-export async function POST(req: NextRequest) {
+export async function POST(request: NextRequest) {
+  const auth = await requireSession(request, { checkOrigin: true });
+  if ("response" in auth) return auth.response;
+
+  const parsed = await parseSafeJsonBody<{ full_name?: unknown }>(request, {
+    maxBytes: 8 * 1024,
+    maxDepth: 3,
+  });
+  if ("response" in parsed) return parsed.response;
+
   try {
-    const session = await auth();
+    const body = parsed.data;
+    const cleanName =
+      typeof body.full_name === "string" && body.full_name.trim().length >= 2
+        ? body.full_name.trim().slice(0, 60)
+        : auth.context.name;
 
-    if (!session?.user?.email) {
-      return NextResponse.json({ error: "Unauthorized" }, { status: 401 });
-    }
-
-    const body = await req.json();
     const updated = await syncAuthUserToSupabase({
-      id: session.user.id || "user-" + session.user.email,
-      email: session.user.email,
-      name: body.full_name || session.user.name,
+      id: auth.context.id,
+      email: auth.context.email,
+      name: cleanName,
     });
 
     return NextResponse.json({
@@ -50,7 +54,6 @@ export async function POST(req: NextRequest) {
       profile: updated,
     });
   } catch (err: unknown) {
-    const errorMessage = err instanceof Error ? err.message : "Internal Server Error";
-    return NextResponse.json({ error: errorMessage }, { status: 500 });
+    return safeErrorResponse("user-profile-post", err, "Failed to update profile.");
   }
 }

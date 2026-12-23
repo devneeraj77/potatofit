@@ -5,9 +5,8 @@
     "name": "Neeraj Rekwar",
     "role": "super_admin",
     "status": "active",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "notes": "Lead Founder & Super Admin",
-    "password": "fitmeal2026"
+    "createdAt": "2026-10-28T12:35:40.095Z",
+    "notes": "Lead Founder & Super Admin"
   },
   {
     "id": "admin-system",
@@ -15,9 +14,8 @@
     "name": "Uchitatvam Operations",
     "role": "super_admin",
     "status": "active",
-    "createdAt": "2026-01-01T00:00:00.000Z",
-    "notes": "Core Platform Service Admin",
-    "password": "fitmeal2026"
+    "createdAt": "2026-10-28T12:35:40.314Z",
+    "notes": "Core Platform Service Admin"
   },
   {
     "id": "admin-david",
@@ -25,9 +23,8 @@
     "name": "David Kim",
     "role": "admin",
     "status": "active",
-    "createdAt": "2026-02-15T00:00:00.000Z",
-    "notes": "Head Performance & Biometrics Coach",
-    "password": "fitmeal2026"
+    "createdAt": "2026-10-28T12:35:40.524Z",
+    "notes": "Head Performance & Biometrics Coach"
   },
   {
     "id": "admin-mvs3ki6i-u3bk",
@@ -35,8 +32,7 @@
     "name": "Neeraj Rekwar",
     "role": "super_admin",
     "status": "active",
-    "password": "SecretPass123-",
-    "createdAt": "2026-10-28T12:35:10.986Z",
+    "createdAt": "2026-10-28T12:35:40.736Z",
     "notes": "Created via Admin Management"
   }
 ]

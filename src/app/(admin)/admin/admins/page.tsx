@@ -40,7 +40,7 @@ export default function AdminsManagementPage() {
   const [newEmail, setNewEmail] = useState("");
   const [newName, setNewName] = useState("");
   const [newRole, setNewRole] = useState<"super_admin" | "admin" | "editor">("admin");
-  const [newPassword, setNewPassword] = useState("SecretPass123-");
+  const [newPassword, setNewPassword] = useState("");
   const [newNotes, setNewNotes] = useState("");
   const [creating, setCreating] = useState(false);
 

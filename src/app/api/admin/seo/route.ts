@@ -14,8 +14,12 @@ import {
   PageSeoConfig,
   JsonLdSnippet,
 } from "@/lib/seo-store";
+import { parseSafeJsonBody, requireAdmin, safeErrorResponse } from "@/lib/auth-guards";
 
-export async function GET() {
+export async function GET(request: NextRequest) {
+  const auth = await requireAdmin(request);
+  if ("response" in auth) return auth.response;
+
   try {
     const config = getSeoConfig();
     const schemas = config.global.schemas || DEFAULT_SCHEMAS;
@@ -37,23 +41,37 @@ export async function GET() {
       },
     });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to load SEO configuration";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return safeErrorResponse("admin-seo-get", error, "Failed to load SEO configuration.");
   }
 }
 
 export async function PUT(request: NextRequest) {
-  try {
-    const body = await request.json();
+  const auth = await requireAdmin(request, { checkOrigin: true });
+  if ("response" in auth) return auth.response;
 
-    // 1. Updating a specific page's SEO config
+  const isSuper = auth.context.role === "super_admin";
+
+  const parsed = await parseSafeJsonBody<Record<string, unknown>>(request, {
+    maxBytes: 128 * 1024,
+    maxDepth: 8,
+  });
+  if ("response" in parsed) return parsed.response;
+
+  try {
+    const body = parsed.data;
+
     if (body.type === "page") {
-      const { path: pagePath, updates, forceDevMode } = body;
-      if (!pagePath) {
-        return NextResponse.json({ success: false, error: "Page path is required" }, { status: 400 });
+      const pagePath = typeof body.path === "string" ? body.path.trim() : "";
+      const updates =
+        body.updates && typeof body.updates === "object" && !Array.isArray(body.updates)
+          ? (body.updates as Partial<PageSeoConfig>)
+          : null;
+      const forceDevMode = Boolean(body.forceDevMode);
+      if (!pagePath || !updates) {
+        return NextResponse.json({ success: false, error: "Page path and updates object are required" }, { status: 400 });
       }
 
-      const result = updatePageSeo(pagePath, updates, forceDevMode);
+      const result = updatePageSeo(pagePath, updates, isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
@@ -61,20 +79,28 @@ export async function PUT(request: NextRequest) {
       return NextResponse.json({ success: true, page: result.page });
     }
 
-    // 2. Updating global settings (AEO, Technical, Local, Off-Page)
     if (body.type === "global") {
-      const { updates } = body;
+      const updates =
+        body.updates && typeof body.updates === "object" && !Array.isArray(body.updates)
+          ? (body.updates as Parameters<typeof updateGlobalSeo>[0])
+          : null;
+      if (!updates) {
+        return NextResponse.json({ success: false, error: "Updates object is required" }, { status: 400 });
+      }
       const result = updateGlobalSeo(updates);
       return NextResponse.json({ success: true, global: result.global });
     }
 
-    // 3. Schema snippet operations
     if (body.type === "save_schema") {
-      const { snippet, forceDevMode } = body as { snippet: JsonLdSnippet; forceDevMode?: boolean };
-      if (!snippet || !snippet.name || !snippet.jsonContent) {
+      const snippet =
+        body.snippet && typeof body.snippet === "object" && !Array.isArray(body.snippet)
+          ? (body.snippet as JsonLdSnippet)
+          : null;
+      const forceDevMode = Boolean(body.forceDevMode);
+      if (!snippet || typeof snippet.name !== "string" || typeof snippet.jsonContent !== "string") {
         return NextResponse.json({ success: false, error: "Snippet name and JSON content are required" }, { status: 400 });
       }
-      const result = saveSchema(snippet, forceDevMode);
+      const result = saveSchema(snippet, isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
@@ -82,11 +108,13 @@ export async function PUT(request: NextRequest) {
     }
 
     if (body.type === "toggle_schema") {
-      const { id, enabled, forceDevMode } = body;
+      const id = typeof body.id === "string" ? body.id.trim() : "";
+      const enabled = typeof body.enabled === "boolean" ? body.enabled : undefined;
+      const forceDevMode = Boolean(body.forceDevMode);
       if (!id) {
         return NextResponse.json({ success: false, error: "Schema ID is required" }, { status: 400 });
       }
-      const result = toggleSchema(id, enabled, forceDevMode);
+      const result = toggleSchema(id, Boolean(enabled), isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
@@ -94,21 +122,24 @@ export async function PUT(request: NextRequest) {
     }
 
     if (body.type === "delete_schema") {
-      const { id, forceDevMode } = body;
+      const id = typeof body.id === "string" ? body.id.trim() : "";
+      const forceDevMode = Boolean(body.forceDevMode);
       if (!id) {
         return NextResponse.json({ success: false, error: "Schema ID is required" }, { status: 400 });
       }
-      const result = deleteSchema(id, forceDevMode);
+      const result = deleteSchema(id, isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
       return NextResponse.json({ success: true, message: "Schema deleted successfully" });
     }
 
-    // 4. Adding a new dynamic route rule or custom page
     if (body.type === "add_page") {
-      const { page } = body as { page: PageSeoConfig };
-      if (!page || !page.path) {
+      const page =
+        body.page && typeof body.page === "object" && !Array.isArray(body.page)
+          ? (body.page as PageSeoConfig)
+          : null;
+      if (!page || typeof page.path !== "string" || !page.path.trim()) {
         return NextResponse.json({ success: false, error: "Valid page config required" }, { status: 400 });
       }
 
@@ -125,25 +156,44 @@ export async function PUT(request: NextRequest) {
 
     return NextResponse.json({ success: false, error: "Unknown update type" }, { status: 400 });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to update SEO config";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return safeErrorResponse("admin-seo-put", error, "Failed to update SEO config.");
   }
 }
 
 export async function POST(request: NextRequest) {
-  try {
-    const body = await request.json();
+  const auth = await requireAdmin(request, { checkOrigin: true });
+  if ("response" in auth) return auth.response;
 
-    // Toggle Dev Mode safety lock
+  const isSuper = auth.context.role === "super_admin";
+
+  const parsed = await parseSafeJsonBody<Record<string, unknown>>(request, {
+    maxBytes: 128 * 1024,
+    maxDepth: 8,
+  });
+  if ("response" in parsed) return parsed.response;
+
+  try {
+    const body = parsed.data;
+
     if (body.action === "toggle_dev_mode") {
-      const newStatus = toggleDevMode(body.enabled);
+      if (!isSuper) {
+        return NextResponse.json({ success: false, error: "Super admin privileges required." }, { status: 403 });
+      }
+      const enabled = typeof body.enabled === "boolean" ? body.enabled : undefined;
+      const newStatus = toggleDevMode(enabled);
       return NextResponse.json({ success: true, devModeEnabled: newStatus });
     }
 
-    // Schema Actions via POST
     if (body.action === "save_schema") {
-      const { snippet, forceDevMode } = body as { snippet: JsonLdSnippet; forceDevMode?: boolean };
-      const result = saveSchema(snippet, forceDevMode);
+      const snippet =
+        body.snippet && typeof body.snippet === "object" && !Array.isArray(body.snippet)
+          ? (body.snippet as JsonLdSnippet)
+          : null;
+      const forceDevMode = Boolean(body.forceDevMode);
+      if (!snippet || typeof snippet.name !== "string" || typeof snippet.jsonContent !== "string") {
+        return NextResponse.json({ success: false, error: "Snippet name and JSON content are required" }, { status: 400 });
+      }
+      const result = saveSchema(snippet, isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
@@ -151,8 +201,13 @@ export async function POST(request: NextRequest) {
     }
 
     if (body.action === "toggle_schema") {
-      const { id, enabled, forceDevMode } = body;
-      const result = toggleSchema(id, enabled, forceDevMode);
+      const id = typeof body.id === "string" ? body.id.trim() : "";
+      const enabled = Boolean(body.enabled);
+      const forceDevMode = Boolean(body.forceDevMode);
+      if (!id) {
+        return NextResponse.json({ success: false, error: "Schema ID is required" }, { status: 400 });
+      }
+      const result = toggleSchema(id, enabled, isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
@@ -160,16 +215,22 @@ export async function POST(request: NextRequest) {
     }
 
     if (body.action === "delete_schema") {
-      const { id, forceDevMode } = body;
-      const result = deleteSchema(id, forceDevMode);
+      const id = typeof body.id === "string" ? body.id.trim() : "";
+      const forceDevMode = Boolean(body.forceDevMode);
+      if (!id) {
+        return NextResponse.json({ success: false, error: "Schema ID is required" }, { status: 400 });
+      }
+      const result = deleteSchema(id, isSuper ? forceDevMode : false);
       if (!result.success) {
         return NextResponse.json({ success: false, error: result.error }, { status: 403 });
       }
       return NextResponse.json({ success: true, message: "Schema deleted successfully" });
     }
 
-    // Reset all SEO to optimum defaults
     if (body.action === "reset_defaults") {
+      if (!isSuper) {
+        return NextResponse.json({ success: false, error: "Super admin privileges required." }, { status: 403 });
+      }
       const freshData = {
         global: {
           ...DEFAULT_GLOBAL_SEO,
@@ -184,7 +245,6 @@ export async function POST(request: NextRequest) {
 
     return NextResponse.json({ success: false, error: "Unknown action" }, { status: 400 });
   } catch (error: unknown) {
-    const msg = error instanceof Error ? error.message : "Failed to execute SEO action";
-    return NextResponse.json({ success: false, error: msg }, { status: 500 });
+    return safeErrorResponse("admin-seo-post", error, "Failed to execute SEO action.");
   }
 }

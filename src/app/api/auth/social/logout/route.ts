@@ -1,13 +1,9 @@
 import { NextRequest, NextResponse } from "next/server";
-import {
-  SESSION_COOKIE_NAME,
-  deleteSocialSession,
-  isAllowedRequestOrigin,
-} from "@/lib/social-oauth";
+import { SESSION_COOKIE_NAME, deleteSocialSession } from "@/lib/social-oauth";
+import { validateSameOrigin } from "@/lib/auth-guards";
 
 export async function POST(request: NextRequest) {
-  const originHeader = request.headers.get("origin") ?? undefined;
-  if (!isAllowedRequestOrigin(originHeader)) {
+  if (!validateSameOrigin(request)) {
     return NextResponse.json({ error: "Forbidden origin" }, { status: 403 });
   }
 

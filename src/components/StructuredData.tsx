@@ -115,24 +115,49 @@ export default function StructuredData() {
     ],
   };
 
+  const serializeSafeJsonLd = (value: unknown): string =>
+    JSON.stringify(value)
+      .replace(/</g, "\\u003c")
+      .replace(/>/g, "\\u003e")
+      .replace(/&/g, "\\u0026")
+      .replace(/\u2028/g, "\\u2028")
+      .replace(/\u2029/g, "\\u2029");
+
   // 2. Active Schema Builder Snippets (automatically snippeted into root metadata)
   const activeCustomSchemas: { id: string; content: string }[] = [];
   if (Array.isArray(global.schemas)) {
     for (const snippet of global.schemas) {
       if (!snippet.enabled) continue;
       try {
-        // Interpolate core template variables
-        let raw = snippet.jsonContent;
-        raw = raw.replace(/\{canonicalBaseUrl\}/g, baseUrl);
-        raw = raw.replace(/\{siteName\}/g, global.siteName);
-        raw = raw.replace(/\{defaultTitle\}/g, global.defaultTitle);
-        raw = raw.replace(/\{defaultDescription\}/g, global.defaultDescription);
+        // Interpolate core template variables safely via JSON-encoded values
+        const parsed = JSON.parse(snippet.jsonContent) as unknown;
+        const hydrate = (node: unknown): unknown => {
+          if (typeof node === "string") {
+            return node
+              .replace(/\{canonicalBaseUrl\}/g, baseUrl)
+              .replace(/\{siteName\}/g, global.siteName)
+              .replace(/\{defaultTitle\}/g, global.defaultTitle)
+              .replace(/\{defaultDescription\}/g, global.defaultDescription);
+          }
+          if (Array.isArray(node)) return node.map(hydrate);
+          if (node && typeof node === "object") {
+            const out: Record<string, unknown> = {};
+            for (const [k, v] of Object.entries(node as Record<string, unknown>)) {
+              if (k === "__proto__" || k === "constructor" || k === "prototype") continue;
+              out[k] = hydrate(v);
+            }
+            return out;
+          }
+          return node;
+        };
 
-        // Verify valid JSON
-        JSON.parse(raw);
-        activeCustomSchemas.push({ id: snippet.id, content: raw });
+        const safeId = String(snippet.id || "custom").replace(/[^a-zA-Z0-9_-]/g, "");
+        activeCustomSchemas.push({
+          id: safeId,
+          content: serializeSafeJsonLd(hydrate(parsed)),
+        });
       } catch (err) {
-        console.warn(`[StructuredData] Skipping malformed schema snippet "${snippet.id}":`, err);
+        console.warn("[StructuredData] Skipping malformed schema snippet:", err instanceof Error ? err.message : "Invalid JSON");
       }
     }
   }
@@ -142,7 +167,7 @@ export default function StructuredData() {
       {/* Platform Graph */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(webAppSchema) }}
+        dangerouslySetInnerHTML={{ __html: serializeSafeJsonLd(webAppSchema) }}
       />
       {/* Individual JSON-LD Schemas Built via SEO Command Center */}
       {activeCustomSchemas.map((s) => (

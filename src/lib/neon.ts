@@ -7,22 +7,40 @@ export interface NeonAdmin {
   role: string;
   status: string;
   created_at?: string;
+  last_login?: string | null;
   notes?: string;
-  password?: string;
+  password_hash?: string | null;
 }
 
-const DATABASE_URL = process.env.DATABASE_URL;
+let activeDatabaseUrlOverride: string | null = null;
+let schemaInitializedForUrl: string | null = null;
+
+export function setNeonDatabaseUrlOverride(url: string | null) {
+  activeDatabaseUrlOverride = url && url.trim() ? url.trim() : null;
+  schemaInitializedForUrl = null;
+}
+
+export function getResolvedNeonUrl(): string | null {
+  const url = activeDatabaseUrlOverride || process.env.DATABASE_URL?.trim();
+  return url || null;
+}
+
+export function isNeonConfigured(): boolean {
+  return Boolean(getResolvedNeonUrl());
+}
 
 export function getNeonSql() {
-  if (!DATABASE_URL) {
+  const url = getResolvedNeonUrl();
+  if (!url) {
     return null;
   }
-  return neon(DATABASE_URL);
+  return neon(url);
 }
 
-export async function initNeonSchema() {
+export async function initNeonSchema(): Promise<boolean> {
   const sql = getNeonSql();
-  if (!sql) return false;
+  const currentUrl = getResolvedNeonUrl();
+  if (!sql || !currentUrl) return false;
 
   try {
     await sql`
@@ -33,17 +51,16 @@ export async function initNeonSchema() {
         role VARCHAR(50) NOT NULL DEFAULT 'admin',
         status VARCHAR(50) NOT NULL DEFAULT 'active',
         created_at TIMESTAMPTZ DEFAULT NOW(),
+        last_login TIMESTAMPTZ,
         notes TEXT,
-        password TEXT
+        password_hash TEXT
       );
     `;
 
-    // Ensure password column exists if table was created previously
-    try {
-      await sql`ALTER TABLE admins ADD COLUMN IF NOT EXISTS password TEXT;`;
-    } catch {
-      // Column may already exist
-    }
+    // Safe additive migrations for pre-existing tables
+    await sql`ALTER TABLE admins ADD COLUMN IF NOT EXISTS password_hash TEXT;`;
+    await sql`ALTER TABLE admins ADD COLUMN IF NOT EXISTS last_login TIMESTAMPTZ;`;
+    await sql`ALTER TABLE admins ADD COLUMN IF NOT EXISTS notes TEXT;`;
 
     await sql`
       CREATE TABLE IF NOT EXISTS blogs (
@@ -71,88 +88,168 @@ export async function initNeonSchema() {
         id VARCHAR(100) PRIMARY KEY,
         name VARCHAR(255) NOT NULL,
         slug VARCHAR(255) UNIQUE NOT NULL,
-        color VARCHAR(50) DEFAULT '#f7fe72',
+        color VARCHAR(50) DEFAULT '#b44c3b',
         description TEXT,
         created_at TIMESTAMPTZ DEFAULT NOW()
       );
     `;
 
+    schemaInitializedForUrl = currentUrl;
     return true;
   } catch (err) {
-    console.warn("[Neon DB] Schema init caught:", err);
+    console.warn("[Neon DB] Schema init caught:", err instanceof Error ? err.message : "Unknown error");
     return false;
   }
 }
 
-export async function fetchNeonAdmins(): Promise<NeonAdmin[] | null> {
+async function ensureNeonSchema(): Promise<boolean> {
+  const currentUrl = getResolvedNeonUrl();
+  if (!currentUrl) return false;
+  if (schemaInitializedForUrl === currentUrl) return true;
+  return initNeonSchema();
+}
+
+export async function fetchNeonAdmins(options?: {
+  includeHash?: boolean;
+}): Promise<NeonAdmin[] | null> {
   const sql = getNeonSql();
   if (!sql) return null;
 
+  await ensureNeonSchema();
+
   try {
-    const rows = await sql`
-      SELECT id, email, name, role, status, created_at, notes
-      FROM admins
-      ORDER BY created_at ASC;
-    `;
+    const rows = options?.includeHash
+      ? await sql`
+          SELECT id, email, name, role, status, created_at, last_login, notes, password_hash
+          FROM admins
+          ORDER BY created_at ASC;
+        `
+      : await sql`
+          SELECT id, email, name, role, status, created_at, last_login, notes
+          FROM admins
+          ORDER BY created_at ASC;
+        `;
     return rows as NeonAdmin[];
   } catch (err) {
-    console.warn("[Neon DB] fetchNeonAdmins caught:", err);
+    console.warn("[Neon DB] fetchNeonAdmins caught:", err instanceof Error ? err.message : "Unknown error");
     return null;
   }
 }
 
-let schemaInitialized = false;
+export async function fetchNeonAdminByEmail(email: string): Promise<NeonAdmin | null> {
+  const sql = getNeonSql();
+  if (!sql || !email.trim()) return null;
+
+  await ensureNeonSchema();
+
+  try {
+    const rows = await sql`
+      SELECT id, email, name, role, status, created_at, last_login, notes, password_hash
+      FROM admins
+      WHERE LOWER(email) = LOWER(${email.trim()})
+      LIMIT 1;
+    `;
+    if (!rows.length) return null;
+    return rows[0] as NeonAdmin;
+  } catch (err) {
+    console.warn("[Neon DB] fetchNeonAdminByEmail caught:", err instanceof Error ? err.message : "Unknown error");
+    return null;
+  }
+}
 
 export async function insertNeonAdmin(admin: NeonAdmin): Promise<boolean> {
   const sql = getNeonSql();
   if (!sql) return false;
 
-  if (!schemaInitialized) {
-    await initNeonSchema();
-    schemaInitialized = true;
-  }
+  const ready = await ensureNeonSchema();
+  if (!ready) return false;
 
   try {
     await sql`
-      INSERT INTO admins (id, email, name, role, status, notes, password)
-      VALUES (${admin.id}, ${admin.email.toLowerCase()}, ${admin.name}, ${admin.role}, ${admin.status}, ${admin.notes || ""}, ${admin.password || null})
+      INSERT INTO admins (id, email, name, role, status, notes, password_hash)
+      VALUES (
+        ${admin.id},
+        ${admin.email.trim().toLowerCase()},
+        ${admin.name},
+        ${admin.role},
+        ${admin.status},
+        ${admin.notes || ""},
+        ${admin.password_hash || null}
+      )
       ON CONFLICT (email) DO UPDATE SET
         name = EXCLUDED.name,
         role = EXCLUDED.role,
         status = EXCLUDED.status,
         notes = EXCLUDED.notes,
-        password = COALESCE(EXCLUDED.password, admins.password);
+        password_hash = COALESCE(EXCLUDED.password_hash, admins.password_hash);
     `;
     return true;
-  } catch (err: unknown) {
-    const errorObj = err as { code?: string };
-    if (errorObj?.code === "42P01") {
-      await initNeonSchema();
-      try {
-        await sql`
-          INSERT INTO admins (id, email, name, role, status, notes, password)
-          VALUES (${admin.id}, ${admin.email.toLowerCase()}, ${admin.name}, ${admin.role}, ${admin.status}, ${admin.notes || ""}, ${admin.password || null})
-          ON CONFLICT (email) DO UPDATE SET
-            name = EXCLUDED.name,
-            role = EXCLUDED.role,
-            status = EXCLUDED.status,
-            notes = EXCLUDED.notes,
-            password = COALESCE(EXCLUDED.password, admins.password);
-        `;
-        return true;
-      } catch (retryErr) {
-        console.warn("[Neon DB] insertNeonAdmin retry error:", retryErr);
-        return false;
-      }
-    }
-    console.warn("[Neon DB] insertNeonAdmin caught:", err);
+  } catch (err) {
+    console.warn("[Neon DB] insertNeonAdmin caught:", err instanceof Error ? err.message : "Unknown error");
+    return false;
+  }
+}
+
+export async function updateNeonAdmin(
+  email: string,
+  updates: {
+    name?: string;
+    role?: string;
+    status?: string;
+    notes?: string;
+    password_hash?: string | null;
+  }
+): Promise<boolean> {
+  const sql = getNeonSql();
+  if (!sql || !email.trim()) return false;
+
+  const ready = await ensureNeonSchema();
+  if (!ready) return false;
+
+  try {
+    await sql`
+      UPDATE admins
+      SET
+        name = COALESCE(${updates.name ?? null}, name),
+        role = COALESCE(${updates.role ?? null}, role),
+        status = COALESCE(${updates.status ?? null}, status),
+        notes = COALESCE(${updates.notes ?? null}, notes),
+        password_hash = COALESCE(${updates.password_hash ?? null}, password_hash)
+      WHERE LOWER(email) = LOWER(${email.trim()});
+    `;
+    return true;
+  } catch (err) {
+    console.warn("[Neon DB] updateNeonAdmin caught:", err instanceof Error ? err.message : "Unknown error");
+    return false;
+  }
+}
+
+export async function recordNeonAdminLogin(email: string): Promise<boolean> {
+  const sql = getNeonSql();
+  if (!sql || !email.trim()) return false;
+
+  const ready = await ensureNeonSchema();
+  if (!ready) return false;
+
+  try {
+    await sql`
+      UPDATE admins
+      SET last_login = NOW()
+      WHERE LOWER(email) = LOWER(${email.trim()});
+    `;
+    return true;
+  } catch (err) {
+    console.warn("[Neon DB] recordNeonAdminLogin caught:", err instanceof Error ? err.message : "Unknown error");
     return false;
   }
 }
 
 export async function deleteNeonAdmin(email: string): Promise<boolean> {
   const sql = getNeonSql();
-  if (!sql) return false;
+  if (!sql || !email.trim()) return false;
+
+  const ready = await ensureNeonSchema();
+  if (!ready) return false;
 
   try {
     await sql`
@@ -160,7 +257,7 @@ export async function deleteNeonAdmin(email: string): Promise<boolean> {
     `;
     return true;
   } catch (err) {
-    console.warn("[Neon DB] deleteNeonAdmin caught:", err);
+    console.warn("[Neon DB] deleteNeonAdmin caught:", err instanceof Error ? err.message : "Unknown error");
     return false;
   }
 }

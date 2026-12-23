@@ -10,7 +10,6 @@ import {
   ChevronDown,
   LogOut,
   Menu,
-  Shield,
   User,
   X,
 } from "lucide-react";
@@ -266,15 +265,6 @@ export default function Navbar({
         <div className="flex items-center gap-3 shrink-0">
           {session?.user ? (
             <div className="hidden sm:flex items-center gap-2.5">
-              <Link
-                href="/admin"
-                className="inline-flex items-center gap-1 text-xs font-medium text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)] transition-colors whitespace-nowrap shrink-0"
-                title="Admin Control Center"
-              >
-                <Shield className="w-3.5 h-3.5" />
-                <span>Admin</span>
-              </Link>
-
               <button
                 type="button"
                 onClick={handleDashboard}
@@ -392,14 +382,7 @@ export default function Navbar({
                 >
                   Open Dashboard
                 </button>
-                <div className="flex items-center justify-between pt-1">
-                  <Link
-                    href="/admin"
-                    onClick={() => setMobileOpen(false)}
-                    className="text-xs font-medium text-[#505445] dark:text-[var(--text-secondary)] hover:text-[var(--text-primary)] dark:hover:text-[var(--accent-brand)]"
-                  >
-                    Admin Control Center
-                  </Link>
+                <div className="flex items-center justify-end pt-1">
                   <button
                     type="button"
                     onClick={handleFullSignOut}

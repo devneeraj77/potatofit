@@ -1,15 +1,16 @@
-"use client";
-
 import React from "react";
-import { useRouter } from "next/navigation";
-import DashboardView from "@/components/DashboardView";
+import { redirect } from "next/navigation";
+import { auth } from "@/auth";
+import DashboardClientWrapper from "@/components/DashboardClientWrapper";
 
-export default function DashboardPage() {
-  const router = useRouter();
+export const dynamic = "force-dynamic";
 
-  return (
-    <DashboardView
-      onBackToHome={() => router.push("/")}
-    />
-  );
+export default async function DashboardPage() {
+  const session = await auth();
+
+  if (!session?.user?.email) {
+    redirect("/signin?callbackUrl=/dashboard");
+  }
+
+  return <DashboardClientWrapper />;
 }

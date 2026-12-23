@@ -1,120 +1,96 @@
 import { NextRequest, NextResponse } from "next/server";
+import { auth } from "@/auth";
+import { isAdmin } from "@/lib/admin-store";
 
-// Known admin session cookie keys for NextAuth v5 / Auth.js
-const AUTH_COOKIE_NAMES = [
-  "authjs.session-token",
-  "__Secure-authjs.session-token",
-  "next-auth.session-token",
-  "__Secure-next-auth.session-token",
-];
-
-export function isProtectedAdminRoute(pathname: string): boolean {
-  // Always permit access to the admin login portal without redirection loops
-  if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
-    return false;
-  }
-
-  return (
-    pathname === "/admin" ||
-    pathname.startsWith("/admin/") ||
-    pathname === "/api/admin" ||
-    pathname.startsWith("/api/admin/")
-  );
-}
-
-/**
- * Extracts and decodes lightweight session payload or email from Auth.js / NextAuth cookies
- */
-export function extractAuthSession(request: NextRequest): {
-  isAuthenticated: boolean;
-  email?: string;
-  role?: string;
-} {
-  // Check for NextAuth / Auth.js session cookies
-  let hasSessionCookie = false;
-
-  for (const cookieName of AUTH_COOKIE_NAMES) {
-    const c = request.cookies.get(cookieName);
-    if (c?.value) {
-      hasSessionCookie = true;
-      break;
-    }
-  }
-
-  // Check custom admin authorization header or token for development/terminal verification
-  const devAdminHeader = request.headers.get("x-admin-token");
-  if (devAdminHeader === "uchitatvam-admin-secret-2026") {
-    return {
-      isAuthenticated: true,
-      email: "dev.neerajrekwar@gmail.com",
-      role: "super_admin",
-    };
-  }
-
-  if (!hasSessionCookie) {
-    return { isAuthenticated: false };
-  }
-
-  return {
-    isAuthenticated: true,
-    email: undefined,
-    role: undefined,
-  };
-}
-
-/**
- * Core proxy guard preventing unauthorized access to all /(admin)/admin pages and APIs
- * Unauthenticated requests to /admin are redirected directly to /admin/login
- */
-export async function adminGuard(request: NextRequest): Promise<NextResponse> {
+export async function proxy(request: NextRequest): Promise<NextResponse> {
   const { pathname } = request.nextUrl;
 
-  // Never block the admin login route itself
-  if (pathname === "/admin/login" || pathname.startsWith("/admin/login/")) {
-    return NextResponse.next();
+  const isAdminLogin =
+    pathname === "/admin/login" || pathname.startsWith("/admin/login/");
+  const isAdminSetupApi = pathname === "/api/admin/setup";
+  const isAdminApi =
+    !isAdminSetupApi &&
+    (pathname === "/api/admin" || pathname.startsWith("/api/admin/"));
+  const isAdminPage =
+    !isAdminLogin &&
+    (pathname === "/admin" || pathname.startsWith("/admin/"));
+  const isDashboardPage =
+    pathname === "/dashboard" || pathname.startsWith("/dashboard/");
+
+  // Forward pathname so server layouts can enforce route-aware protection without client flashes
+  const requestHeaders = new Headers(request.headers);
+  requestHeaders.set("x-pathname", pathname);
+
+  // Never block public routes or login/setup pages
+  if (!isAdminApi && !isAdminPage && !isDashboardPage) {
+    return NextResponse.next({
+      request: { headers: requestHeaders },
+    });
   }
 
-  // Only protect admin routes
-  if (!isProtectedAdminRoute(pathname)) {
-    return NextResponse.next();
+  const session = await auth();
+  const email = session?.user?.email?.trim().toLowerCase() || null;
+  const authenticated = Boolean(email);
+  const activeAdmin = Boolean(email && isAdmin(email));
+
+  // Protect Athlete Dashboard: redirect unauthenticated visitors to sign in
+  if (isDashboardPage) {
+    if (!authenticated) {
+      const signInUrl = new URL("/signin", request.url);
+      signInUrl.searchParams.set("callbackUrl", pathname);
+      return NextResponse.redirect(signInUrl);
+    }
+    return NextResponse.next({
+      request: { headers: requestHeaders },
+    });
   }
 
-  const session = extractAuthSession(request);
-
-  // If completely unauthenticated (no session cookie or auth headers)
-  if (!session.isAuthenticated) {
-    // For API requests, return JSON 401
-    if (pathname.startsWith("/api/")) {
+  // Protect Admin APIs: 401 when signed out, 403 when signed in as non-admin
+  if (isAdminApi) {
+    if (!authenticated) {
       return NextResponse.json(
-        {
-          error: "Unauthorized",
-          message: "Administrative credentials required to access this endpoint.",
-        },
+        { success: false, error: "Authentication required." },
         { status: 401 }
       );
     }
-
-    // For web browser navigation to /admin, redirect directly to /admin/login with callbackUrl
-    const redirectUrl = new URL("/admin/login", request.url);
-    redirectUrl.searchParams.set("callbackUrl", pathname);
-    redirectUrl.searchParams.set("error", "AdminAccessRequired");
-    return NextResponse.redirect(redirectUrl);
+    if (!activeAdmin) {
+      return NextResponse.json(
+        { success: false, error: "Forbidden." },
+        { status: 403 }
+      );
+    }
+    return NextResponse.next({
+      request: { headers: requestHeaders },
+    });
   }
 
-  // Create response and set verified admin header
-  const response = NextResponse.next();
-  response.headers.set("x-admin-protected", "1");
-  response.headers.set("x-admin-timestamp", new Date().toISOString());
+  // Hide Admin pages from the public and non-admin athletes completely (return 404)
+  if (isAdminPage) {
+    if (!activeAdmin) {
+      const notFoundUrl = new URL("/_not-found", request.url);
+      return NextResponse.rewrite(notFoundUrl, { status: 404 });
+    }
+    const response = NextResponse.next({
+      request: { headers: requestHeaders },
+    });
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    response.headers.set("Cache-Control", "no-store");
+    return response;
+  }
 
-  return response;
+  return NextResponse.next({
+    request: { headers: requestHeaders },
+  });
 }
 
 export const config = {
   matcher: [
+    "/dashboard",
+    "/dashboard/:path*",
     "/admin",
     "/admin/:path*",
     "/api/admin/:path*",
   ],
 };
 
-export default adminGuard;
+export default proxy;
