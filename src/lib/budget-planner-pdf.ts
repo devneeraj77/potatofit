@@ -6,7 +6,9 @@ import {
   formatBudgetMoney,
   type BillingCadence,
   type BudgetPlanCalculation,
+  type FamilyMember,
 } from "@/lib/budget-planner-data";
+import { summarizeHouseholdNutrition } from "@/lib/member-nutrition";
 import type { AiBudgetOptimizationPlan } from "@/lib/budget-ai-types";
 import {
   BENTO_TABLE_STYLES,
@@ -31,6 +33,7 @@ export interface ExportBudgetPdfOptions {
   planTitle: string;
   planSubtitle: string;
   aiPlan?: AiBudgetOptimizationPlan | null;
+  familyMembers?: FamilyMember[];
 }
 
 const SLICE_PALETTE: [number, number, number][] = [
@@ -50,6 +53,7 @@ export function exportBudgetPlanPdf({
   planTitle,
   planSubtitle,
   aiPlan,
+  familyMembers,
 }: ExportBudgetPdfOptions): void {
   const doc = new jsPDF({
     orientation: "portrait",
@@ -312,7 +316,90 @@ export function exportBudgetPlanPdf({
   });
   cursorY += 18;
 
-  // 7. SECTION 05 — OPTIONAL ACTIVE AI OPTIMIZATION STRATEGY
+  // 7. SECTION 05 — HOUSEHOLD BODY FIXTURES & NUTRIENT-RICH FOODS (FAMILY MODE)
+  let nextSectionNum = 5;
+  if (calc.base === "family" && familyMembers && familyMembers.length > 0) {
+    const household = summarizeHouseholdNutrition(familyMembers, countryId);
+    if (cursorY > pageHeight - 190) {
+      doc.addPage();
+      cursorY = drawContinuationHeader(doc, `Budget Report · Member Body Needs`);
+    }
+
+    cursorY = drawSectionHeading(
+      doc,
+      cursorY,
+      String(nextSectionNum).padStart(2, "0"),
+      "Member Body Fixtures & Nutrient-Rich Foods",
+      `${household.totalDailyKcal.toLocaleString()} kcal · ${household.totalDailyProteinG}g P · ${household.totalDailyWaterL} L water/day`
+    );
+    nextSectionNum += 1;
+
+    autoTable(doc, {
+      ...BENTO_TABLE_STYLES,
+      startY: cursorY,
+      margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+      styles: {
+        ...BENTO_TABLE_STYLES.styles,
+        fontSize: 7.5,
+        cellPadding: 4.5,
+      },
+      head: [
+        ["Member", "Age / Sex", "Height / Weight", "BMI & Band", "Energy", "P / C / F", "Water"],
+      ],
+      body: household.memberNotes.map((note) => [
+        sanitizePdfText(note.memberName),
+        `${note.fixture.age} yrs / ${note.fixture.gender === "male" ? "M" : "F"}`,
+        `${note.fixture.heightCm} cm / ${note.fixture.weightKg} kg`,
+        sanitizePdfText(`${note.body.bmi.toFixed(1)} (${note.body.bmiStatus})`),
+        `${note.body.targetKcal.toLocaleString()} kcal`,
+        `${note.body.proteinG}g / ${note.body.carbsG}g / ${note.body.fatsG}g`,
+        `${note.body.waterL} L`,
+      ]),
+      columnStyles: {
+        0: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 96 },
+        4: { halign: "right" },
+        5: { halign: "right" },
+        6: { halign: "right" },
+      },
+    });
+
+    cursorY = getLastTableY(doc, cursorY + 70) + 12;
+
+    if (cursorY > pageHeight - 150) {
+      doc.addPage();
+      cursorY = drawContinuationHeader(doc, `Budget Report · Nutrient-Rich Foods`);
+    }
+
+    autoTable(doc, {
+      ...BENTO_TABLE_STYLES,
+      startY: cursorY,
+      margin: { left: marginX, right: marginX, bottom: PDF_LAYOUT.bottomMargin },
+      styles: {
+        ...BENTO_TABLE_STYLES.styles,
+        fontSize: 7.4,
+        cellPadding: 4.5,
+      },
+      head: [["Member", "Priority Nutrients (Daily Target)", "Recommended Nutrient-Rich Foods"]],
+      body: household.memberNotes.map((note) => [
+        sanitizePdfText(note.memberName),
+        sanitizePdfText(
+          note.priorityNutrients
+            .slice(0, 4)
+            .map((p) => `${p.name}: ${p.dailyTarget}`)
+            .join(" | ")
+        ),
+        sanitizePdfText(note.nutrientRichFoods.map((f) => `${f.food} (${f.focusTag})`).join(" | ")),
+      ]),
+      columnStyles: {
+        0: { fontStyle: "bold", textColor: PDF_THEME.ink, cellWidth: 94 },
+        1: { cellWidth: 196 },
+      },
+    });
+
+    cursorY = getLastTableY(doc, cursorY + 60) + 18;
+  }
+
+  // 8. OPTIONAL ACTIVE AI OPTIMIZATION STRATEGY
   if (aiPlan) {
     if (cursorY > pageHeight - 220) {
       doc.addPage();
@@ -322,7 +409,7 @@ export function exportBudgetPlanPdf({
     cursorY = drawSectionHeading(
       doc,
       cursorY,
-      "05",
+      String(nextSectionNum).padStart(2, "0"),
       "Optimized Budget Strategy & Action Plan",
       `${aiPlan.projectedMonthlySavingsPct}% projected reduction`
     );

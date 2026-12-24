@@ -1,4 +1,10 @@
 import type { OriginCountryId } from "@/lib/origin-country-standards";
+import {
+  calculateFullBodyNutrition,
+  type ActivityLevelId,
+  type BiologicalGender,
+  type NutritionGoalId,
+} from "@/lib/body-nutrition-calculator";
 
 export type BudgetPlanBase = "personal" | "family" | "batch";
 export type BillingCadence = "daily" | "weekly" | "monthly";
@@ -381,6 +387,53 @@ export interface FamilyMember {
   dietTier: DietTier;
   goal: MemberGoal;
   addonIds: string[];
+  age?: number;
+  gender?: BiologicalGender;
+  heightCm?: number;
+  weightKg?: number;
+  activity?: ActivityLevelId;
+}
+
+export const DEFAULT_MEMBER_BODY_BY_STAGE: Record<
+  MemberLifeStage,
+  {
+    age: number;
+    gender: BiologicalGender;
+    heightCm: number;
+    weightKg: number;
+    activity: ActivityLevelId;
+  }
+> = {
+  kid: { age: 8, gender: "male", heightCm: 128, weightKg: 27, activity: "active" },
+  teen: { age: 15, gender: "male", heightCm: 165, weightKg: 54, activity: "active" },
+  adult: { age: 30, gender: "male", heightCm: 174, weightKg: 72, activity: "moderate" },
+  senior: { age: 64, gender: "female", heightCm: 158, weightKg: 62, activity: "light" },
+};
+
+export function mapMemberGoalToNutritionGoal(goal: MemberGoal): NutritionGoalId {
+  if (goal === "fat_cut") return "fat_loss";
+  if (goal === "athletic" || goal === "growth") return "muscle_gain";
+  return "maintain";
+}
+
+export function resolveMemberBodyFixture(member: FamilyMember): {
+  age: number;
+  gender: BiologicalGender;
+  heightCm: number;
+  weightKg: number;
+  activity: ActivityLevelId;
+} {
+  const defaults = DEFAULT_MEMBER_BODY_BY_STAGE[member.lifeStage] ?? DEFAULT_MEMBER_BODY_BY_STAGE.adult;
+  const age = Math.max(1, Math.min(120, Math.round(Number(member.age) || defaults.age)));
+  const heightCm = Math.max(50, Math.min(230, Math.round(Number(member.heightCm) || defaults.heightCm)));
+  const weightKg = Math.max(7, Math.min(200, Math.round((Number(member.weightKg) || defaults.weightKg) * 10) / 10));
+  const gender: BiologicalGender = member.gender === "female" ? "female" : member.gender === "male" ? "male" : defaults.gender;
+  const validActivities: ActivityLevelId[] = ["sedentary", "light", "moderate", "active", "athlete"];
+  const activity: ActivityLevelId =
+    member.activity && validActivities.includes(member.activity)
+      ? member.activity
+      : defaults.activity;
+  return { age, gender, heightCm, weightKg, activity };
 }
 
 export interface BatchSubgroup {
@@ -602,7 +655,8 @@ export function getFamilyBulkDiscountPct(memberCount: number): number {
 export function calculateFamilyBudget(
   members: FamilyMember[],
   sourcingMode: SourcingMode,
-  householdAddonIds: string[]
+  householdAddonIds: string[],
+  originCountryId: OriginCountryId = "IN"
 ): BudgetPlanCalculation {
   const safeMembers = members.length > 0 ? members : [];
   const headcount = safeMembers.length;
@@ -619,12 +673,34 @@ export function calculateFamilyBudget(
     const tier = DIET_TIER_META[m.dietTier];
     const stage = LIFE_STAGE_META[m.lifeStage];
     const goal = MEMBER_GOAL_META[m.goal];
+    const hasCustomBody =
+      Number.isFinite(Number(m.heightCm)) &&
+      Number(m.heightCm) > 0 &&
+      Number.isFinite(Number(m.weightKg)) &&
+      Number(m.weightKg) > 0;
+    const fixture = resolveMemberBodyFixture(m);
+    const bodyRes = hasCustomBody
+      ? calculateFullBodyNutrition({
+          age: fixture.age,
+          gender: fixture.gender,
+          heightCm: fixture.heightCm,
+          weightKg: fixture.weightKg,
+          activity: fixture.activity,
+          goal: mapMemberGoalToNutritionGoal(m.goal),
+          unitSystem: "metric",
+          originCountry: originCountryId,
+        })
+      : null;
 
-    const memberFood =
-      tier.baseDailyInr *
-      sourcing.costFactor *
-      stage.portionFactor *
-      goal.costMultiplier;
+    const memberFood = bodyRes
+      ? tier.baseDailyInr *
+        sourcing.costFactor *
+        (0.6 * Math.max(0.55, Math.min(1.55, bodyRes.targetKcal / tier.baseKcal)) +
+          0.4 * Math.max(0.55, Math.min(1.6, bodyRes.proteinG / tier.baseProteinG)))
+      : tier.baseDailyInr *
+        sourcing.costFactor *
+        stage.portionFactor *
+        goal.costMultiplier;
 
     const memberAddons = BUDGET_ADDONS.filter((a) => m.addonIds.includes(a.id));
     const memberAddonCost = memberAddons.reduce(
@@ -632,14 +708,18 @@ export function calculateFamilyBudget(
       0
     );
 
-    const memberKcal = Math.round(
-      tier.baseKcal * stage.portionFactor * goal.kcalMultiplier +
-        memberAddons.reduce((sum, a) => sum + a.kcalBonus, 0)
-    );
-    const memberProtein = Math.round(
-      tier.baseProteinG * stage.proteinFactor * goal.proteinMultiplier +
-        memberAddons.reduce((sum, a) => sum + a.proteinBonusG, 0)
-    );
+    const memberKcal = bodyRes
+      ? Math.round(bodyRes.targetKcal + memberAddons.reduce((sum, a) => sum + a.kcalBonus, 0))
+      : Math.round(
+          tier.baseKcal * stage.portionFactor * goal.kcalMultiplier +
+            memberAddons.reduce((sum, a) => sum + a.kcalBonus, 0)
+        );
+    const memberProtein = bodyRes
+      ? Math.round(bodyRes.proteinG + memberAddons.reduce((sum, a) => sum + a.proteinBonusG, 0))
+      : Math.round(
+          tier.baseProteinG * stage.proteinFactor * goal.proteinMultiplier +
+            memberAddons.reduce((sum, a) => sum + a.proteinBonusG, 0)
+        );
 
     grossFoodDaily += memberFood;
     memberAddonsDaily += memberAddonCost;
@@ -651,11 +731,14 @@ export function calculateFamilyBudget(
       memberAddons.length > 0
         ? ` + ${memberAddons.length} add-on${memberAddons.length > 1 ? "s" : ""}`
         : "";
+    const fixtureNote = bodyRes
+      ? ` · ${fixture.heightCm} cm / ${fixture.weightKg} kg · BMI ${bodyRes.bmi.toFixed(1)}`
+      : "";
 
     return {
       id: m.id,
       title: m.name.trim() || `${stage.label} Member`,
-      subtitle: `${stage.label} (${stage.ageHint}) · ${tier.label} · ${goal.label}${addonLabels}`,
+      subtitle: `${stage.label} (${bodyRes ? `${fixture.age} yrs` : stage.ageHint})${fixtureNote} · ${tier.label} · ${goal.label}${addonLabels}`,
       membersRepresented: 1,
       dailyKcal: memberKcal,
       dailyProteinG: memberProtein,
@@ -963,6 +1046,11 @@ export const DEFAULT_FAMILY_MEMBERS: FamilyMember[] = [
     dietTier: "high_protein_veg",
     goal: "athletic",
     addonIds: ["whey_isolate"],
+    age: 29,
+    gender: "male",
+    heightCm: 176,
+    weightKg: 74,
+    activity: "active",
   },
   {
     id: "fam-spouse",
@@ -971,6 +1059,11 @@ export const DEFAULT_FAMILY_MEMBERS: FamilyMember[] = [
     dietTier: "sattvic_veg",
     goal: "balanced",
     addonIds: [],
+    age: 27,
+    gender: "female",
+    heightCm: 162,
+    weightKg: 58,
+    activity: "moderate",
   },
   {
     id: "fam-child",
@@ -979,6 +1072,11 @@ export const DEFAULT_FAMILY_MEMBERS: FamilyMember[] = [
     dietTier: "sattvic_veg",
     goal: "growth",
     addonIds: ["kid_growth"],
+    age: 8,
+    gender: "male",
+    heightCm: 128,
+    weightKg: 27,
+    activity: "active",
   },
   {
     id: "fam-senior",
@@ -987,6 +1085,11 @@ export const DEFAULT_FAMILY_MEMBERS: FamilyMember[] = [
     dietTier: "sattvic_veg",
     goal: "balanced",
     addonIds: ["senior_joint"],
+    age: 64,
+    gender: "female",
+    heightCm: 158,
+    weightKg: 62,
+    activity: "light",
   },
 ];
 

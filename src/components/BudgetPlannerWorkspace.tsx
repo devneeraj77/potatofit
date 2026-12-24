@@ -24,6 +24,7 @@ import {
   COUNTRY_CURRENCY_MAP,
   DEFAULT_BATCH_SUBGROUPS,
   DEFAULT_FAMILY_MEMBERS,
+  DEFAULT_MEMBER_BODY_BY_STAGE,
   DIET_TIER_META,
   LIFE_STAGE_META,
   MEMBER_GOAL_META,
@@ -36,6 +37,7 @@ import {
   formatBudgetMoney,
   getBatchTierDiscount,
   getFamilyBulkDiscountPct,
+  resolveMemberBodyFixture,
   type BatchCategory,
   type BatchSubgroup,
   type BillingCadence,
@@ -48,6 +50,15 @@ import {
   type SourcingMode,
   type SyncedPersonalNutritionTarget,
 } from "@/lib/budget-planner-data";
+import {
+  ACTIVITY_OPTIONS,
+  type ActivityLevelId,
+  type BiologicalGender,
+} from "@/lib/body-nutrition-calculator";
+import {
+  evaluateMemberNutrition,
+  summarizeHouseholdNutrition,
+} from "@/lib/member-nutrition";
 import {
   generateSuggestedBudgetPlans,
   type BudgetSuggestionOption,
@@ -207,6 +218,12 @@ export default function BudgetPlannerWorkspace({
                   ...prev,
                   ...parsed,
                   personal: { ...prev.personal, ...(parsed.personal ?? {}) },
+                  familyMembers: Array.isArray(parsed.familyMembers) && parsed.familyMembers.length > 0
+                    ? parsed.familyMembers.map((m) => ({
+                        ...m,
+                        ...resolveMemberBodyFixture(m),
+                      }))
+                    : prev.familyMembers,
                   monthlyCapsInr: {
                     ...prev.monthlyCapsInr,
                     ...(parsed.monthlyCapsInr ?? {}),
@@ -294,9 +311,15 @@ export default function BudgetPlannerWorkspace({
       calculateFamilyBudget(
         state.familyMembers,
         state.familySourcing,
-        state.familyHouseholdAddons
+        state.familyHouseholdAddons,
+        state.countryId
       ),
-    [state.familyMembers, state.familySourcing, state.familyHouseholdAddons]
+    [state.familyMembers, state.familySourcing, state.familyHouseholdAddons, state.countryId]
+  );
+
+  const householdNutrition = useMemo(
+    () => summarizeHouseholdNutrition(state.familyMembers, state.countryId),
+    [state.familyMembers, state.countryId]
   );
 
   const batchCalc = useMemo(
@@ -535,6 +558,7 @@ export default function BudgetPlannerWorkspace({
       planTitle: planMeta.title,
       planSubtitle: planMeta.subtitle,
       aiPlan: aiResult,
+      familyMembers: activeBase === "family" ? state.familyMembers : undefined,
     });
     setPdfExported(true);
     window.setTimeout(() => setPdfExported(false), 2200);
@@ -640,6 +664,7 @@ export default function BudgetPlannerWorkspace({
   const addFamilyMember = (stage: MemberLifeStage) => {
     nextIdRef.current += 1;
     const id = `fam-custom-${nextIdRef.current}`;
+    const bodyDefaults = DEFAULT_MEMBER_BODY_BY_STAGE[stage];
     setState((prev) => ({
       ...prev,
       familyMembers: [
@@ -656,6 +681,11 @@ export default function BudgetPlannerWorkspace({
               : stage === "senior"
                 ? ["senior_joint"]
                 : [],
+          age: bodyDefaults.age,
+          gender: bodyDefaults.gender,
+          heightCm: bodyDefaults.heightCm,
+          weightKg: bodyDefaults.weightKg,
+          activity: bodyDefaults.activity,
         },
       ],
     }));
@@ -1274,13 +1304,13 @@ export default function BudgetPlannerWorkspace({
                     </div>
                   </div>
 
-                  <div className="space-y-2">
-                    <div className="flex items-center justify-between gap-2">
+                  <div className="space-y-2.5">
+                    <div className="flex flex-wrap items-center justify-between gap-2">
                       <span className="text-[12px] text-[var(--text-secondary)]">
                         Household members ({state.familyMembers.length})
                       </span>
-                      <div className="flex gap-1.5">
-                        {(["adult", "kid", "senior"] as const).map((st) => (
+                      <div className="flex flex-wrap gap-1.5">
+                        {(["adult", "teen", "kid", "senior"] as const).map((st) => (
                           <button
                             key={st}
                             type="button"
@@ -1296,19 +1326,25 @@ export default function BudgetPlannerWorkspace({
                     <div className="bento-grid grid-cols-1">
                       {state.familyMembers.map((member) => {
                         const expanded = expandedMemberId === member.id;
+                        const memberEval = evaluateMemberNutrition(member, state.countryId);
+                        const healthyBmi = memberEval.body.bmiCategory === "normal";
                         return (
                           <div key={member.id} className="bento-cell">
                             <div className="px-4 py-3 flex items-center justify-between gap-2">
                               <button
                                 type="button"
                                 onClick={() => setExpandedMemberId(expanded ? null : member.id)}
+                                aria-expanded={expanded}
                                 className="text-left flex-1 min-w-0 cursor-pointer"
                               >
                                 <span className="block text-[13px] font-medium text-[var(--text-primary)] truncate">
                                   {member.name}
                                 </span>
-                                <span className="block text-[11px] text-[var(--text-secondary)]">
-                                  {LIFE_STAGE_META[member.lifeStage].label} · {DIET_TIER_META[member.dietTier].label}
+                                <span className="block text-[11px] text-[var(--text-secondary)] font-mono tabular-nums mt-0.5">
+                                  {memberEval.fixture.age} yrs · {memberEval.fixture.heightCm} cm · {memberEval.fixture.weightKg} kg · BMI {memberEval.body.bmi.toFixed(1)} · {memberEval.body.targetKcal.toLocaleString()} kcal · {memberEval.body.proteinG}g P
+                                </span>
+                                <span className="block text-[11px] text-[var(--text-secondary)] mt-0.5">
+                                  {LIFE_STAGE_META[member.lifeStage].label} · {DIET_TIER_META[member.dietTier].label} · {MEMBER_GOAL_META[member.goal].label}
                                 </span>
                               </button>
                               {state.familyMembers.length > 1 && (
@@ -1323,65 +1359,270 @@ export default function BudgetPlannerWorkspace({
                               )}
                             </div>
                             {expanded && (
-                              <div className="px-4 pb-4 pt-2 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/50 space-y-3">
-                                <input
-                                  type="text"
-                                  value={member.name}
-                                  onChange={(e) =>
-                                    updateFamilyMember(member.id, { name: e.target.value })
-                                  }
-                                  className="w-full h-9 px-3 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px]"
-                                />
-                                <div className="grid grid-cols-2 gap-2">
-                                  <select
-                                    value={member.dietTier}
+                              <div className="px-4 pb-4 pt-3 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/60 space-y-3.5">
+                                <div className="space-y-1">
+                                  <label className="block text-[11px] text-[var(--text-secondary)]">
+                                    Member name
+                                  </label>
+                                  <input
+                                    type="text"
+                                    value={member.name}
                                     onChange={(e) =>
-                                      updateFamilyMember(member.id, {
-                                        dietTier: e.target.value as DietTier,
-                                      })
+                                      updateFamilyMember(member.id, { name: e.target.value })
                                     }
-                                    className="h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px]"
-                                  >
-                                    {(Object.keys(DIET_TIER_META) as DietTier[]).map((t) => (
-                                      <option key={t} value={t}>
-                                        {DIET_TIER_META[t].label}
-                                      </option>
-                                    ))}
-                                  </select>
-                                  <select
-                                    value={member.goal}
-                                    onChange={(e) =>
-                                      updateFamilyMember(member.id, {
-                                        goal: e.target.value as MemberGoal,
-                                      })
-                                    }
-                                    className="h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px]"
-                                  >
-                                    {(Object.keys(MEMBER_GOAL_META) as MemberGoal[]).map((g) => (
-                                      <option key={g} value={g}>
-                                        {MEMBER_GOAL_META[g].label}
-                                      </option>
-                                    ))}
-                                  </select>
+                                    className="w-full h-9 px-3 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] text-[var(--text-primary)]"
+                                  />
                                 </div>
-                                <div className="flex flex-wrap gap-1.5">
-                                  {BUDGET_ADDONS.filter((a) => a.scopes.includes("family")).map((a) => {
-                                    const has = member.addonIds.includes(a.id);
-                                    return (
-                                      <button
-                                        key={a.id}
-                                        type="button"
-                                        onClick={() => toggleMemberAddon(member.id, a.id)}
-                                        className={`px-2 py-1 border text-[11px] cursor-pointer ${
-                                          has
-                                            ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)] text-[var(--accent-brand)]"
-                                            : "bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
-                                        }`}
+
+                                {/* Body Fixture: Age, Sex, Height, Weight, Activity */}
+                                <div className="space-y-2">
+                                  <div className="flex items-center justify-between text-[11px]">
+                                    <span className="text-[var(--text-secondary)] font-medium">
+                                      Body fixture (weight, height &amp; age)
+                                    </span>
+                                    <span
+                                      className={`font-mono tabular-nums ${
+                                        healthyBmi ? "text-[#345444]" : "text-[var(--accent-brand)]"
+                                      }`}
+                                    >
+                                      BMI {memberEval.body.bmi.toFixed(1)} · {memberEval.body.bmiStatus}
+                                    </span>
+                                  </div>
+                                  <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Age (yrs)</span>
+                                      <input
+                                        type="number"
+                                        min={1}
+                                        max={120}
+                                        value={memberEval.fixture.age}
+                                        onChange={(e) => {
+                                          const rawAge = Number(e.target.value);
+                                          if (!Number.isFinite(rawAge)) return;
+                                          const nextAge = Math.max(1, Math.min(120, Math.round(rawAge)));
+                                          const nextStage: MemberLifeStage =
+                                            nextAge <= 12
+                                              ? "kid"
+                                              : nextAge <= 17
+                                                ? "teen"
+                                                : nextAge >= 60
+                                                  ? "senior"
+                                                  : "adult";
+                                          updateFamilyMember(member.id, {
+                                            age: nextAge,
+                                            lifeStage: nextStage,
+                                          });
+                                        }}
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] font-mono tabular-nums text-[var(--text-primary)]"
+                                      />
+                                    </label>
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Sex</span>
+                                      <select
+                                        value={memberEval.fixture.gender}
+                                        onChange={(e) =>
+                                          updateFamilyMember(member.id, {
+                                            gender: e.target.value as BiologicalGender,
+                                          })
+                                        }
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] text-[var(--text-primary)]"
                                       >
-                                        {a.label.split(" ")[0]}
-                                      </button>
-                                    );
-                                  })}
+                                        <option value="male">Male</option>
+                                        <option value="female">Female</option>
+                                      </select>
+                                    </label>
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Height (cm)</span>
+                                      <input
+                                        type="number"
+                                        min={50}
+                                        max={230}
+                                        value={memberEval.fixture.heightCm}
+                                        onChange={(e) => {
+                                          const val = Number(e.target.value);
+                                          if (!Number.isFinite(val)) return;
+                                          updateFamilyMember(member.id, {
+                                            heightCm: Math.max(50, Math.min(230, Math.round(val))),
+                                          });
+                                        }}
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] font-mono tabular-nums text-[var(--text-primary)]"
+                                      />
+                                    </label>
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Weight (kg)</span>
+                                      <input
+                                        type="number"
+                                        min={7}
+                                        max={200}
+                                        step={0.5}
+                                        value={memberEval.fixture.weightKg}
+                                        onChange={(e) => {
+                                          const val = Number(e.target.value);
+                                          if (!Number.isFinite(val)) return;
+                                          updateFamilyMember(member.id, {
+                                            weightKg: Math.max(7, Math.min(200, Number(val.toFixed(1)))),
+                                          });
+                                        }}
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] font-mono tabular-nums text-[var(--text-primary)]"
+                                      />
+                                    </label>
+                                  </div>
+                                  <div className="grid grid-cols-1 sm:grid-cols-3 gap-2">
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Activity</span>
+                                      <select
+                                        value={memberEval.fixture.activity}
+                                        onChange={(e) =>
+                                          updateFamilyMember(member.id, {
+                                            activity: e.target.value as ActivityLevelId,
+                                          })
+                                        }
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] text-[var(--text-primary)]"
+                                      >
+                                        {ACTIVITY_OPTIONS.map((opt) => (
+                                          <option key={opt.id} value={opt.id}>
+                                            {opt.label}
+                                          </option>
+                                        ))}
+                                      </select>
+                                    </label>
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Diet preference</span>
+                                      <select
+                                        value={member.dietTier}
+                                        onChange={(e) =>
+                                          updateFamilyMember(member.id, {
+                                            dietTier: e.target.value as DietTier,
+                                          })
+                                        }
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] text-[var(--text-primary)]"
+                                      >
+                                        {(Object.keys(DIET_TIER_META) as DietTier[]).map((t) => (
+                                          <option key={t} value={t}>
+                                            {DIET_TIER_META[t].label}
+                                          </option>
+                                        ))}
+                                      </select>
+                                    </label>
+                                    <label className="block space-y-1">
+                                      <span className="text-[11px] text-[var(--text-secondary)]">Goal</span>
+                                      <select
+                                        value={member.goal}
+                                        onChange={(e) =>
+                                          updateFamilyMember(member.id, {
+                                            goal: e.target.value as MemberGoal,
+                                          })
+                                        }
+                                        className="w-full h-9 px-2 bg-[var(--bg-surface)] border border-[var(--border-hairline)] text-[12px] text-[var(--text-primary)]"
+                                      >
+                                        {(Object.keys(MEMBER_GOAL_META) as MemberGoal[]).map((g) => (
+                                          <option key={g} value={g}>
+                                            {MEMBER_GOAL_META[g].label}
+                                          </option>
+                                        ))}
+                                      </select>
+                                    </label>
+                                  </div>
+                                </div>
+
+                                {/* Calculated Daily Body Needs Readout */}
+                                <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)]">
+                                  <div className="grid grid-cols-2 sm:grid-cols-4 divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)]">
+                                    <div className="p-2.5">
+                                      <span className="block text-[11px] text-[var(--text-secondary)]">Energy</span>
+                                      <span className="block font-mono text-[12px] font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                                        {memberEval.body.targetKcal.toLocaleString()} kcal
+                                      </span>
+                                    </div>
+                                    <div className="p-2.5">
+                                      <span className="block text-[11px] text-[var(--text-secondary)]">Protein</span>
+                                      <span className="block font-mono text-[12px] font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                                        {memberEval.body.proteinG}g / day
+                                      </span>
+                                    </div>
+                                    <div className="p-2.5">
+                                      <span className="block text-[11px] text-[var(--text-secondary)]">Carbs / Fats</span>
+                                      <span className="block font-mono text-[12px] font-medium text-[var(--text-primary)] tabular-nums mt-0.5">
+                                        {memberEval.body.carbsG}g / {memberEval.body.fatsG}g
+                                      </span>
+                                    </div>
+                                    <div className="p-2.5">
+                                      <span className="block text-[11px] text-[var(--text-secondary)]">Water</span>
+                                      <span className="block font-mono text-[12px] font-medium text-[#345444] tabular-nums mt-0.5">
+                                        {memberEval.body.waterL} L / day
+                                      </span>
+                                    </div>
+                                  </div>
+                                  <div className="px-3 py-2 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/45 text-[11px] text-[var(--text-secondary)] leading-relaxed">
+                                    {memberEval.bodyNote}
+                                  </div>
+                                </div>
+
+                                {/* Priority Nutrients & Nutrient-Rich Foods */}
+                                <div className="space-y-2">
+                                  <span className="block text-[11px] font-medium text-[var(--text-primary)]">
+                                    Body nutrient needs &amp; best nutrient-rich foods
+                                  </span>
+                                  <div className="border border-[var(--border-hairline)] bg-[var(--bg-surface)] divide-y divide-[var(--border-hairline)]">
+                                    {memberEval.priorityNutrients.slice(0, 5).map((nut) => (
+                                      <div
+                                        key={nut.id}
+                                        className="px-3 py-2 grid grid-cols-1 sm:grid-cols-[120px_1fr] gap-1 text-[11px]"
+                                      >
+                                        <div className="flex sm:block items-center justify-between gap-2">
+                                          <span className="font-medium text-[var(--text-primary)]">
+                                            {nut.name}
+                                          </span>
+                                          <span className="block font-mono text-[var(--accent-brand)] tabular-nums">
+                                            {nut.dailyTarget}
+                                          </span>
+                                        </div>
+                                        <span className="text-[var(--text-secondary)] leading-snug">
+                                          {nut.foodSources}
+                                        </span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                                    {memberEval.nutrientRichFoods.map((item) => (
+                                      <div
+                                        key={item.food}
+                                        className="px-2.5 py-2 border border-[var(--border-hairline)] bg-[var(--bg-surface)]"
+                                      >
+                                        <span className="block text-[11px] font-medium text-[var(--text-primary)]">
+                                          {item.food}
+                                        </span>
+                                        <span className="block text-[11px] text-[var(--text-secondary)]">
+                                          {item.focusTag}
+                                        </span>
+                                      </div>
+                                    ))}
+                                  </div>
+                                </div>
+
+                                <div className="space-y-1.5">
+                                  <span className="block text-[11px] text-[var(--text-secondary)]">
+                                    Optional add-ons
+                                  </span>
+                                  <div className="flex flex-wrap gap-1.5">
+                                    {BUDGET_ADDONS.filter((a) => a.scopes.includes("family")).map((a) => {
+                                      const has = member.addonIds.includes(a.id);
+                                      return (
+                                        <button
+                                          key={a.id}
+                                          type="button"
+                                          onClick={() => toggleMemberAddon(member.id, a.id)}
+                                          className={`px-2 py-1 border text-[11px] cursor-pointer ${
+                                            has
+                                              ? "bg-[var(--accent-brand-subtle)] border-[var(--accent-brand-border)] text-[var(--accent-brand)]"
+                                              : "bg-[var(--bg-surface)] border-[var(--border-hairline)] text-[var(--text-secondary)]"
+                                          }`}
+                                        >
+                                          {a.label.split(" ")[0]}
+                                        </button>
+                                      );
+                                    })}
+                                  </div>
                                 </div>
                               </div>
                             )}
@@ -1595,6 +1836,72 @@ export default function BudgetPlannerWorkspace({
                   </div>
                 )}
               </div>
+
+              {activeBase === "family" && (
+                <div className="p-5 sm:p-7 border-t border-[var(--border-hairline)] bg-[var(--bg-canvas)]/40 space-y-4">
+                  <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div>
+                      <h3 className="text-[14px] font-semibold text-[var(--text-primary)]">
+                        Household body needs &amp; shared nutrient-rich foods
+                      </h3>
+                      <p className="text-[12px] text-[var(--text-secondary)] mt-0.5">
+                        Calculated from each member&rsquo;s age, sex, height, weight, and activity level.
+                      </p>
+                    </div>
+                    <span className="font-mono text-[11px] text-[var(--text-secondary)] tabular-nums">
+                      Avg BMI {householdNutrition.avgBmi.toFixed(1)} · {householdNutrition.totalDailyWaterL} L water/day
+                    </span>
+                  </div>
+
+                  <div className="grid grid-cols-2 sm:grid-cols-4 border border-[var(--border-hairline)] bg-[var(--bg-surface)] divide-y sm:divide-y-0 sm:divide-x divide-[var(--border-hairline)]">
+                    <div className="p-3">
+                      <span className="block text-[11px] text-[var(--text-secondary)]">Combined energy</span>
+                      <span className="block font-mono text-[14px] font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                        {householdNutrition.totalDailyKcal.toLocaleString()} kcal
+                      </span>
+                    </div>
+                    <div className="p-3">
+                      <span className="block text-[11px] text-[var(--text-secondary)]">Combined protein</span>
+                      <span className="block font-mono text-[14px] font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                        {householdNutrition.totalDailyProteinG.toLocaleString()}g / day
+                      </span>
+                    </div>
+                    <div className="p-3">
+                      <span className="block text-[11px] text-[var(--text-secondary)]">Combined fiber</span>
+                      <span className="block font-mono text-[14px] font-semibold text-[var(--text-primary)] tabular-nums mt-0.5">
+                        {householdNutrition.totalDailyFiberG.toLocaleString()}g / day
+                      </span>
+                    </div>
+                    <div className="p-3">
+                      <span className="block text-[11px] text-[var(--text-secondary)]">Daily hydration</span>
+                      <span className="block font-mono text-[14px] font-semibold text-[#345444] tabular-nums mt-0.5">
+                        {householdNutrition.totalDailyWaterL} L
+                      </span>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+                    {householdNutrition.sharedPriorityFoods.map((item) => (
+                      <div
+                        key={item.food}
+                        className="p-3 border border-[var(--border-hairline)] bg-[var(--bg-surface)] flex items-start justify-between gap-3"
+                      >
+                        <div className="min-w-0">
+                          <span className="block text-[12px] font-medium text-[var(--text-primary)]">
+                            {item.food}
+                          </span>
+                          <span className="block text-[11px] text-[var(--text-secondary)] mt-0.5">
+                            {item.focusTag}
+                          </span>
+                        </div>
+                        <span className="shrink-0 font-mono text-[11px] text-[var(--accent-brand)] tabular-nums">
+                          {item.forMembersCount}/{state.familyMembers.length}
+                        </span>
+                      </div>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         </section>

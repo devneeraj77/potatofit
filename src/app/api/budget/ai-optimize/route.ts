@@ -12,12 +12,16 @@ import {
   calculateFamilyBudget,
   calculatePersonalBudget,
   formatBudgetMoney,
+  resolveMemberBodyFixture,
   type BatchSubgroup,
   type BudgetPlanBase,
   type DietTier,
   type FamilyMember,
+  type MemberGoal,
+  type MemberLifeStage,
   type SourcingMode,
 } from "@/lib/budget-planner-data";
+import { evaluateMemberNutrition } from "@/lib/member-nutrition";
 import {
   AI_FOCUS_META,
   type AiBudgetOptimizationPlan,
@@ -177,8 +181,36 @@ export async function POST(request: NextRequest) {
     planBase === "personal" && body.syncedBalancedDiet
       ? body.syncedBalancedDiet
       : null;
+  const VALID_STAGES = new Set<MemberLifeStage>(["kid", "teen", "adult", "senior"]);
+  const VALID_GOALS = new Set<MemberGoal>(["balanced", "athletic", "fat_cut", "growth"]);
   const currentFamilyMembers: FamilyMember[] = Array.isArray(body.familyMembers)
-    ? body.familyMembers.slice(0, 20)
+    ? body.familyMembers
+        .slice(0, 20)
+        .filter((m): m is FamilyMember => Boolean(m && typeof m === "object"))
+        .map((m, idx) => {
+          const lifeStage: MemberLifeStage = VALID_STAGES.has(m.lifeStage) ? m.lifeStage : "adult";
+          const dietTier: DietTier = VALID_DIETS.has(m.dietTier) ? m.dietTier : "sattvic_veg";
+          const goal: MemberGoal = VALID_GOALS.has(m.goal) ? m.goal : "balanced";
+          const normalized: FamilyMember = {
+            id: typeof m.id === "string" && m.id.trim() ? m.id.trim().slice(0, 48) : `fam-${idx + 1}`,
+            name: typeof m.name === "string" ? m.name.trim().slice(0, 64) : `Member ${idx + 1}`,
+            lifeStage,
+            dietTier,
+            goal,
+            addonIds: Array.isArray(m.addonIds)
+              ? m.addonIds.filter((id): id is string => typeof id === "string").slice(0, 12)
+              : [],
+          };
+          const bodyFixture = resolveMemberBodyFixture({
+            ...normalized,
+            age: m.age,
+            gender: m.gender,
+            heightCm: m.heightCm,
+            weightKg: m.weightKg,
+            activity: m.activity,
+          });
+          return { ...normalized, ...bodyFixture };
+        })
     : [];
   const currentFamilyAddons = Array.isArray(body.familyHouseholdAddons)
     ? body.familyHouseholdAddons.filter((id): id is string => typeof id === "string").slice(0, 12)
@@ -199,7 +231,8 @@ export async function POST(request: NextRequest) {
         ? calculateFamilyBudget(
             currentFamilyMembers,
             body.familySourcing,
-            currentFamilyAddons
+            currentFamilyAddons,
+            countryId
           )
         : calculateBatchBudget({
             batchName: body.batchName || "Class / Batch Cohort",
@@ -262,10 +295,11 @@ Current Personal Config:
     }`;
   } else if (planBase === "family") {
     const membersDesc = currentFamilyMembers
-      .map(
-        (m) =>
-          `  * ${m.name} (${LIFE_STAGE_META[m.lifeStage].label}, diet=${m.dietTier}, goal=${m.goal}, addons=${m.addonIds.join("+") || "none"})`
-      )
+      .map((m) => {
+        const evalRes = evaluateMemberNutrition(m, countryId);
+        const topFoods = evalRes.nutrientRichFoods.slice(0, 3).map((f) => f.food).join(", ");
+        return `  * ${m.name} (${LIFE_STAGE_META[m.lifeStage].label}, ${evalRes.fixture.age}y ${evalRes.fixture.gender}, ${evalRes.fixture.heightCm}cm/${evalRes.fixture.weightKg}kg, BMI ${evalRes.body.bmi.toFixed(1)} [${evalRes.body.bmiStatus}], needs ${evalRes.body.targetKcal}kcal/${evalRes.body.proteinG}gP, diet=${m.dietTier}, goal=${m.goal}, addons=${m.addonIds.join("+") || "none"}, priority foods: ${topFoods})`;
+      })
       .join("\n");
     planSpecificContext = `
 Current Family Config (${currentFamilyMembers.length} members, ${baselineCalc.bulkDiscountPct}% shared kitchen discount):
@@ -537,7 +571,8 @@ ${addonCatalogSummary}`;
       projectedCalc = calculateFamilyBudget(
         projectedMembers,
         recSourcing,
-        projectedHouseholdAddons
+        projectedHouseholdAddons,
+        countryId
       );
     } else {
       const projectedSubgroups = currentBatchSubgroups.map((g, idx) =>
