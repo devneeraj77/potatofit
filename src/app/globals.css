@@ -3,6 +3,11 @@
 @custom-variant dark (&:where(.dark, .dark *, [data-theme=dark], [data-theme=dark] *));
 
 :root {
+  /* Fonts */
+  --font-plus-jakarta: "Plus Jakarta Sans";
+  --font-dm-sans: "DM Sans";
+  --font-jetbrains-mono: "JetBrains Mono";
+
   /* Refined Japanese Bento — Muji-Inspired (Light Mode Default) */
   --bg-canvas: #F5F4F1;
   --bg-surface: #FFFFFF;

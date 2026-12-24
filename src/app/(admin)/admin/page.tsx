@@ -61,7 +61,7 @@ export default function AdminOverviewPage() {
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[var(--border-hairline)]">
         <div>
           <div className="flex items-center gap-2 mb-1">
-            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] dark:text-[var(--accent-brand)] font-semibold">
+            <span className="text-xs uppercase font-mono tracking-wider text-[var(--accent-brand)] font-semibold">
               Svastha Mission Control
             </span>
             <span className="text-xs text-[var(--text-secondary)]">·</span>
@@ -98,7 +98,6 @@ export default function AdminOverviewPage() {
 
       {/* KPI Metric Cards */}
       <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-        {/* Card 1: Published Blogs */}
         <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-[var(--text-secondary)]">Jnana · Published Articles</span>
@@ -118,7 +117,6 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        {/* Card 2: Total Readership */}
         <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-[var(--text-secondary)]">Total Readership</span>
@@ -134,7 +132,6 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        {/* Card 3: Dharana Categories */}
         <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-[var(--text-secondary)]">Dharana · Focus Areas</span>
@@ -150,7 +147,6 @@ export default function AdminOverviewPage() {
           </div>
         </div>
 
-        {/* Card 4: Active Athletes */}
         <div className="p-5 rounded-none bg-white dark:bg-[var(--bg-surface)] border border-[var(--border-hairline)] shadow-xs space-y-2">
           <div className="flex items-center justify-between">
             <span className="text-xs font-mono uppercase text-[var(--text-secondary)]">Prana · Active Athletes</span>
@@ -169,7 +165,6 @@ export default function AdminOverviewPage() {
 
       {/* Quick Action Cards Grid */}
       <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
-        {/* Action 1 */}
         <Link
           href="/admin/blog/create"
           className="group p-5 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[var(--accent-brand)] transition-all shadow-xs flex flex-col justify-between"
@@ -187,13 +182,12 @@ export default function AdminOverviewPage() {
               </p>
             </div>
           </div>
-          <div className="pt-4 flex items-center gap-1 text-xs font-semibold text-[var(--accent-brand)] dark:text-[var(--accent-brand)]">
+          <div className="pt-4 flex items-center gap-1 text-xs font-semibold text-[var(--accent-brand)]">
             <span>Open Creator</span>
             <ArrowRight className="w-3.5 h-3.5 transition-transform group-hover:translate-x-1" />
           </div>
         </Link>
 
-        {/* Action 2 */}
         <Link
           href="/admin/categories"
           className="group p-5 rounded-none bg-[var(--bg-surface)] border border-[var(--border-hairline)] hover:border-[#60a5fa]/60 transition-all shadow-xs flex flex-col justify-between"
@@ -217,7 +211,6 @@ export default function AdminOverviewPage() {
           </div>
         </Link>
 
-        {/* Action 3: Terminal CLI */}
         <div className="p-5 rounded-none bg-[var(--bg-canvas)] border border-[var(--border-hairline)] text-[var(--text-primary)] flex flex-col justify-between shadow-xs">
           <div className="space-y-3">
             <div className="w-10 h-10 rounded-[2px] bg-[var(--bg-subtle)] text-[var(--accent-positive)] flex items-center justify-center">
@@ -244,14 +237,12 @@ export default function AdminOverviewPage() {
 
       {/* Complete Website Management Modules Grid */}
       <div className="space-y-3">
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-2">
-            <h2 className="text-sm font-bold text-[var(--text-primary)] dark:text-white uppercase font-mono tracking-wider">
-              Website &amp; Platform Management Hub
-            </h2>
-            <span className="text-xs text-[var(--text-secondary)]">/</span>
-            <span className="text-xs font-mono text-[var(--accent-positive)]">All Essential Pages</span>
-          </div>
+        <div className="flex items-center gap-2">
+          <h2 className="text-sm font-bold text-[var(--text-primary)] dark:text-white uppercase font-mono tracking-wider">
+            Website &amp; Platform Management Hub
+          </h2>
+          <span className="text-xs text-[var(--text-secondary)]">/</span>
+          <span className="text-xs font-mono text-[var(--accent-positive)]">All Essential Pages</span>
         </div>
 
         <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-3">
@@ -360,7 +351,7 @@ export default function AdminOverviewPage() {
           </div>
           <Link
             href="/admin/blog"
-            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-brand)] dark:text-[var(--accent-brand)] hover:underline"
+            className="inline-flex items-center gap-1 text-xs font-semibold text-[var(--accent-brand)] hover:underline"
           >
             <span>View All Articles</span>
             <ArrowRight className="w-3.5 h-3.5" />
