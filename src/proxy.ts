@@ -38,11 +38,19 @@ export async function proxy(request: NextRequest): Promise<NextResponse> {
     if (!authenticated) {
       const signInUrl = new URL("/signin", request.url);
       signInUrl.searchParams.set("callbackUrl", pathname);
-      return NextResponse.redirect(signInUrl);
+      const redirectResponse = NextResponse.redirect(signInUrl);
+      redirectResponse.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+      redirectResponse.headers.set("Pragma", "no-cache");
+      redirectResponse.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+      return redirectResponse;
     }
-    return NextResponse.next({
+    const response = NextResponse.next({
       request: { headers: requestHeaders },
     });
+    response.headers.set("Cache-Control", "no-store, no-cache, must-revalidate, private");
+    response.headers.set("Pragma", "no-cache");
+    response.headers.set("X-Robots-Tag", "noindex, nofollow, noarchive");
+    return response;
   }
 
   // Protect Admin APIs: 401 when signed out, 403 when signed in as non-admin

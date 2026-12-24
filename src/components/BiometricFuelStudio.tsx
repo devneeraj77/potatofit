@@ -9,10 +9,12 @@ import { useFuelTelemetry } from "@/components/FuelTelemetryContext";
 
 interface BiometricFuelStudioProps {
   onOpenDashboard: () => void;
+  isAuthenticated?: boolean;
 }
 
 export default function BiometricFuelStudio({
   onOpenDashboard,
+  isAuthenticated = false,
 }: BiometricFuelStudioProps) {
   const {
     calibratedMacros,
@@ -444,7 +446,7 @@ export default function BiometricFuelStudio({
               onClick={onOpenDashboard}
               className="h-10 px-5 bg-[var(--accent-brand)] hover:opacity-90 text-white rounded-none text-[13px] font-medium transition-opacity cursor-pointer whitespace-nowrap shrink-0"
             >
-              Open dashboard
+              {isAuthenticated ? "Open dashboard" : "Sign in to open dashboard"}
             </button>
           ) : (
             <button

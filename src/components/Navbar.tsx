@@ -134,6 +134,10 @@ export default function Navbar({
   const handleDashboard = () => {
     setGuidesOpen(false);
     setMobileOpen(false);
+    if (!session?.user?.email) {
+      router.push("/signin?callbackUrl=/dashboard");
+      return;
+    }
     if (onOpenDashboard) {
       onOpenDashboard();
     } else {

@@ -28,6 +28,7 @@ import {
   Search,
   Sparkle
 } from "lucide-react";
+import { useSession } from "next-auth/react";
 import PotatoFitLogo from "./PotatoFitLogo";
 import { fireTierUnlockConfetti } from "@/lib/confetti";
 
@@ -181,6 +182,8 @@ export default function UchitatvamOnboarding({
   onContinueToDashboard,
   onExploreFullPlatform,
 }: UchitatvamOnboardingProps) {
+  const { data: session } = useSession();
+  const isAuthenticated = Boolean(session?.user?.email);
   const [selectedLevelId, setSelectedLevelId] = useState<AthleteLevelId>("street-athlete");
   const [isDetecting, setIsDetecting] = useState(false);
   const [detectionStep, setDetectionStep] = useState<number>(0);
@@ -261,20 +264,30 @@ export default function UchitatvamOnboarding({
               <span>Global Ladder</span>
             </Link>
 
-            {onContinueToDashboard ? (
-              <button
-                onClick={onContinueToDashboard}
-                className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] text-xs font-black text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:brightness-110 transition-all shadow-md active:scale-95"
-              >
-                <span>Dashboard</span>
-                <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
-              </button>
+            {isAuthenticated ? (
+              onContinueToDashboard ? (
+                <button
+                  onClick={onContinueToDashboard}
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] text-xs font-black text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:brightness-110 transition-all shadow-md active:scale-95"
+                >
+                  <span>Dashboard</span>
+                  <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                </button>
+              ) : (
+                <Link
+                  href="/dashboard"
+                  className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] text-xs font-black text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:brightness-110 transition-all shadow-md active:scale-95"
+                >
+                  <span>Dashboard</span>
+                  <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
+                </Link>
+              )
             ) : (
               <Link
-                href="/dashboard"
+                href="/signin?callbackUrl=/dashboard"
                 className="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-[2px] text-xs font-black text-[var(--accent-action-fg)] bg-[var(--accent-action)] hover:brightness-110 transition-all shadow-md active:scale-95"
               >
-                <span>Dashboard</span>
+                <span>Log in</span>
                 <ChevronRight className="w-3.5 h-3.5 stroke-[2.5]" />
               </Link>
             )}
@@ -554,9 +567,15 @@ export default function UchitatvamOnboarding({
             <span>Precision Athletic Fuel &amp; Biometrics</span>
           </div>
           <div className="flex items-center gap-4 text-[var(--text-secondary)]">
-            <Link href="/dashboard" className="hover:text-[var(--accent-brand)] transition-colors">
-              Athlete Dashboard
-            </Link>
+            {isAuthenticated ? (
+              <Link href="/dashboard" className="hover:text-[var(--accent-brand)] transition-colors">
+                Athlete Dashboard
+              </Link>
+            ) : (
+              <Link href="/signin?callbackUrl=/dashboard" className="hover:text-[var(--accent-brand)] transition-colors">
+                Sign in
+              </Link>
+            )}
             <span>&bull;</span>
             <Link href="/leaderboards" className="hover:text-[var(--accent-brand)] transition-colors">
               Leaderboards
@@ -723,16 +742,26 @@ export default function UchitatvamOnboarding({
 
             {/* Modal Actions */}
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2">
-              <Link
-                href="/dashboard"
-                onClick={() => {
-                  if (onContinueToDashboard) onContinueToDashboard();
-                }}
-                className="w-full py-3.5 px-4 rounded-[2px] bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-black text-center text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:brightness-110 active:scale-95"
-              >
-                <span>Enter Athlete Dashboard</span>
-                <ArrowRight className="w-4 h-4 stroke-[2.5]" />
-              </Link>
+              {isAuthenticated ? (
+                <Link
+                  href="/dashboard"
+                  onClick={() => {
+                    if (onContinueToDashboard) onContinueToDashboard();
+                  }}
+                  className="w-full py-3.5 px-4 rounded-[2px] bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-black text-center text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:brightness-110 active:scale-95"
+                >
+                  <span>Enter Athlete Dashboard</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                </Link>
+              ) : (
+                <Link
+                  href="/signin?callbackUrl=/dashboard"
+                  className="w-full py-3.5 px-4 rounded-[2px] bg-[var(--accent-action)] text-[var(--accent-action-fg)] font-black text-center text-sm shadow-md transition-all flex items-center justify-center gap-2 hover:brightness-110 active:scale-95"
+                >
+                  <span>Sign in for Dashboard</span>
+                  <ArrowRight className="w-4 h-4 stroke-[2.5]" />
+                </Link>
+              )}
 
               <Link
                 href="/leaderboards"

@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef, useMemo } from "react";
 import { Tabs, Dropdown, Button, Label, Description } from "@heroui/react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import {
   Trophy,
   Flame,
@@ -121,6 +122,8 @@ export type { Contender };
 
 export default function LeaderboardsPage() {
   const router = useRouter();
+  const { data: session } = useSession();
+  const isAuthenticated = Boolean(session?.user?.email);
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
 
   // Filter & View States
@@ -1321,13 +1324,15 @@ export default function LeaderboardsPage() {
                 <span> (+150)</span>
               </button>
 
-              <Link
-                href="/dashboard"
-                className="p-1.5 sm:p-2 rounded-[2px] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
-                title="Return to Dashboard"
-              >
-                <LayoutDashboard className="w-4 h-4" />
-              </Link>
+              {isAuthenticated && (
+                <Link
+                  href="/dashboard"
+                  className="p-1.5 sm:p-2 rounded-[2px] border border-[var(--border-hairline)] hover:bg-[var(--bg-subtle)] text-[var(--text-secondary)] hover:text-[var(--text-primary)] transition-colors"
+                  title="Return to Dashboard"
+                >
+                  <LayoutDashboard className="w-4 h-4" />
+                </Link>
+              )}
             </div>
           </div>
         </footer>

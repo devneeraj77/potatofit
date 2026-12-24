@@ -3,6 +3,7 @@
 import React, { useState } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { useSession } from "next-auth/react";
 import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { FuelTelemetryProvider } from "@/components/FuelTelemetryContext";
 import PrecisionNavbar from "@/components/PrecisionNavbar";
@@ -42,6 +43,8 @@ const PLANNER_LINKS = [
 
 function UchitatvamHomeContent() {
   const router = useRouter();
+  const { data: session } = useSession();
+  const isAuthenticated = Boolean(session?.user?.email);
   const [authModalOpen, setAuthModalOpen] = useState(false);
   const [authModalMode, setAuthModalMode] = useState<"login" | "signup">("login");
   const [selectedCoach, setSelectedCoach] = useState<PrecisionCoach | null>(null);
@@ -52,6 +55,10 @@ function UchitatvamHomeContent() {
   };
 
   const openDashboard = () => {
+    if (!isAuthenticated) {
+      openAuth("login");
+      return;
+    }
     router.push("/dashboard");
   };
 
@@ -127,7 +134,10 @@ function UchitatvamHomeContent() {
         </section>
 
         {/* Section 01: Wearable Streams & Meal Box Studio */}
-        <BiometricFuelStudio onOpenDashboard={openDashboard} />
+        <BiometricFuelStudio
+          onOpenDashboard={openDashboard}
+          isAuthenticated={isAuthenticated}
+        />
 
         {/* Section 02 & 03: Biometrics Telemetry & Specialists */}
         <BiometricTelemetryGrid onBookCoach={(coach) => setSelectedCoach(coach)} />
